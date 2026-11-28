@@ -5976,7 +5976,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       const family=labFile.exec(file);
       if (!family) throw new TypeError('Invalid laboratory image name');
       product={id:key,catalogKey:key,catalogSearch:[name,source,reference,sku,key,file,file.slice(0,-5)],title:name,
-        category:'Alat',subcategory:category || 'Laboratorium',sourceProductId:reference,catalogNumber:sku||reference,
+        catalogVisual:visual,category:'Alat',subcategory:category || 'Laboratorium',sourceProductId:reference,catalogNumber:sku||reference,
         internalSku:sku||reference, imageStatus:'ready',imageFile:file,imageFolder:family[1],
         imageUrl:'https://gtkeamanan-sketch.github.io/'+family[1]+'/'+file,price:null,
         localize:lang=>globalThis.DiracProductLocales.lab(name,source,visual,reference,category,key,lang)};
@@ -5984,7 +5984,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       const {format,volume,concentration,segment,reference:ref,image,status,aliases,visual,visual_type:visualType} = row;
       const basename=image.split('/').pop();
       product={id:key,code:key,docId:key,catalogKey:key,catalogSearch:[name,key,ref,format,volume,concentration,basename,basename.replace(/\.webp$/i,''),...aliases],
-        name,category:format||'Parfum',size:volume,concentration,target:segment,ref,
+        name,catalogVisual:visual,category:format||'Parfum',size:volume,concentration,target:segment,ref,
         imageSource:image,imageUrl:importedImage(image),img:basename,imageGenerated:Boolean(image),
         status:'confirm',price:null,brand:'',statusSource:status,
         localize:lang=>globalThis.DiracProductLocales.perfume(name,format,volume,concentration,segment,key,lang,visual,status,visualType)};
@@ -6039,6 +6039,35 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     const existing=legacy.filter(p=>!Object.prototype.hasOwnProperty.call(identities,kind==='lab'?p.id:p.code));
     return existing.concat(...parts.map(group=>group.records.map(row=>makeProduct(row,kind))));
   };
+  const previewText = {
+    id: ["FOTO PRODUK BELUM TERSEDIA", "Produk", "Minta foto terkini dan konfirmasi spesifikasi sebelum memesan."],
+    en: ["PRODUCT PHOTO UNAVAILABLE", "Product", "Ask for a recent photo and confirm the specifications before ordering."],
+    ms: ["FOTO PRODUK BELUM TERSEDIA", "Produk", "Minta foto terkini dan sahkan spesifikasi sebelum membuat pesanan."],
+    fr: ["PHOTO DU PRODUIT INDISPONIBLE", "Produit", "Demandez une photo récente et confirmez les caractéristiques avant de commander."],
+    es: ["FOTO DEL PRODUCTO NO DISPONIBLE", "Producto", "Pida una foto reciente y confirme las especificaciones antes de hacer el pedido."]
+  };
+  const productPreviewSource = title => {
+    const copy = previewText[document.documentElement.lang] || previewText.id;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns,"svg");
+    svg.setAttribute("xmlns",ns); svg.setAttribute("viewBox","0 0 1200 675");
+    const rect = document.createElementNS(ns,"rect");
+    rect.setAttribute("width","1200"); rect.setAttribute("height","675"); rect.setAttribute("fill","#f7f4ec");
+    svg.append(rect);
+    const line = (value,y,size,color) => {
+      const textNode = document.createElementNS(ns,"text");
+      textNode.setAttribute("x","80"); textNode.setAttribute("y",String(y));
+      textNode.setAttribute("font-family","Arial,sans-serif"); textNode.setAttribute("font-size",String(size));
+      textNode.setAttribute("fill",color); textNode.textContent = value; svg.append(textNode);
+    };
+    line(copy[0],155,23,"#79613a");
+    const label = String((title && globalThis.SiteCoreI18n?.text(title)) || title || copy[1]).replace(/[\u0000-\u001f\u007f]/g," ").slice(0,150);
+    line(label.slice(0,48),275,31,"#12334d");
+    line(label.slice(48,96),323,31,"#12334d");
+    line(label.slice(96),371,31,"#12334d");
+    line(copy[2],520,23,"#52675e");
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  };
   const importedPhoto=(image,product,preview)=>{
     const local=product.imageFile || product.img;
     const first=importedImage(product.imageSource || product.imageUrl);
@@ -6067,14 +6096,14 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     link.setAttribute('aria-label',copy[2]+' · '+locale.title);
     const media=element('div',related?'ptd-market-related-media':'ptd-static-product-media');
     const photo=element('img');
-    photo.width=1280; photo.height=720; photo.loading='lazy'; photo.decoding='async';
+    photo.width=related && !product.catalogKey.startsWith('l')?800:1280; photo.height=related && !product.catalogKey.startsWith('l')?600:720; photo.loading='lazy'; photo.decoding='async';
     importedPhoto(photo,product,()=>preview(locale.title));
     media.append(photo);
     const body=element('div',related?'ptd-market-related-copy':'ptd-static-product-body');
     body.append(element('p',related?'ptd-market-related-category':'ptd-static-product-kicker',locale.category),
       element(related?'strong':'h3','',locale.title));
     if(!related)body.append(element('p','ptd-static-product-notes',locale.summary));
-    body.append(element('p',related?'ptd-market-related-price':'ptd-static-product-price',copy[3]));
+    body.append(element(related?'span':'p',related?'ptd-market-related-price':'ptd-static-product-price',copy[3]));
     if(!related){
       const meta=element('div','ptd-static-product-meta');
       meta.append(element('span','ptd-static-product-status',copy[0]),element('span','ptd-static-detail-cta',copy[2]));
@@ -6089,7 +6118,27 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     article.append(link);
     return article;
   };
-  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,path,labels,card,product}),writable:false,configurable:false});
+  const relatedPerfumeText = product => {
+    const language = choose(), index = langs.indexOf(language);
+    const terms = {
+      Parfum:['Parfum','Perfume','Minyak wangi','Parfum','Perfume'],
+      Designer:['Designer','Designer','Pereka','Créateur','De diseñador'],
+      Niche:['Niche','Niche','Niche','Niche','De nicho'],
+      Lokal:['Lokal','Local','Tempatan','Local','Local'],
+      'Timur Tengah':['Timur Tengah','Middle Eastern','Timur Tengah','Moyen-Orient','Oriente Medio']
+    };
+    const title = globalThis.DiracProductLocales.perfume(product.title,'','','','',String(product.code),language).name;
+    return {title,category:terms[product.category]?.[index]||product.category,view:labels()[2],quote:labels()[3]};
+  };
+  const fallbackRelated = async (kind,key,grid) => {
+    if (!grid || grid.children.length) return;
+    const available = await merge([],kind);
+    if (!available || grid.children.length) return;
+    const picks = available.filter(item=>item.catalogKey!==key).map(item=>({item,rank:Math.random()}))
+      .sort((a,b)=>a.rank-b.rank).slice(0,16);
+    grid.replaceChildren(...picks.map(({item})=>card(item,productPreviewSource,true)));
+  };
+  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,path,labels,card,product,preview:productPreviewSource,fallbackRelated,relatedPerfumeText}),writable:false,configurable:false});
   document.addEventListener('DOMContentLoaded',updatedHub,{once:true});
   document.addEventListener('change',event=>{
     if (event.target.id==='dirac-pref-language') Promise.resolve().then(()=>globalThis.SiteCoreI18n?.settled?.()).then(updatedHub);
@@ -6099,7 +6148,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
 (() => {
   'use strict';
 
-  const normalize = value => String(value ?? '').normalize('NFKD')
+  const normalize = value => String(value ?? '').replace(/[™℠®]/gu,'').normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const compact = text => text.replace(/ /g, '');
@@ -6147,18 +6196,23 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     for (const row of rows) if (score < (scores.get(row) ?? Infinity)) scores.set(row, score);
   }
 
-  function index(rows, productOf, getLanguage) {
-    const imports = rows.filter(row => productOf(row).catalogKey);
-    const ids = new Map(), byNumber = new Map();
-    for (const row of imports) {
+  function index(rows, productOf, getLanguage, legacyFields) {
+    const ids = new Map(), byNumber = new Map(), quickNames = new Map();
+    for (const row of rows) {
       const product = productOf(row);
-      const values = [product.catalogKey, ...(product.catalogSearch || [])];
+      const aliases = product.catalogSearch || [];
+      const name = compact(normalize(product.catalogKey ? aliases[0] : product.title));
+      if (name) {
+        add(quickNames,name,row);
+        if (product.catalogVisual) add(quickNames,name+compact(normalize(product.catalogVisual)),row);
+      }
       const identifiers = new Set();
-      for (const value of values) {
-        if (typeof value !== 'string') continue;
-        const clean = compact(normalize(value.replace(/\.webp$/i, '')));
-        if (/^[a-z0-9]+$/.test(clean) && /\d/.test(clean) && !/\s/.test(value)) identifiers.add(clean);
-        const file = /^(.*?)(\d+)\.webp$/i.exec(value);
+      for (const value of [product.catalogKey, String(product.id ?? ''), product.code, product.catalogNumber,
+        product.internalSku, product.sourceProductId, product.imageFile, ...aliases]) {
+        if (typeof value !== 'string' || !value) continue;
+        const id = compact(normalize(value.replace(/\.webp$/i, '')));
+        if (/^[a-z0-9]+$/.test(id) && /\d/.test(id) && !/\s/.test(value)) identifiers.add(id);
+        const file = product.catalogKey && /^(.*?)(\d+)\.webp$/i.exec(value);
         if (file) {
           let families = byNumber.get(file[2]);
           if (!families) byNumber.set(file[2], families = new Map());
@@ -6167,26 +6221,112 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       }
       for (const id of identifiers) add(ids, id, row);
     }
-    let language, labels, words;
-    function prepare() {
-      const next = getLanguage();
-      if (labels && next === language) return;
-      labels = new Map(); words = new Map(); language = next;
-      for (const row of imports) {
-        const product = productOf(row);
-        const terms = new Set(), names = new Set();
-        for (const value of [product.catalogLocale?.()?.title, product.title, product.catalogKey, ...(product.catalogSearch || [])]) {
-          const text = normalize(value);
-          if (!text) continue;
-          names.add(compact(text));
-          for (const token of text.split(' ')) if (token.length >= 2) terms.add(token);
-        }
-        for (const name of names) add(labels, name, row);
-        for (const term of terms) add(words, term, row);
-      }
+
+    function documentFields(product, lang) {
+      if (!product.catalogKey) return legacyFields ? legacyFields(product, lang) : {names:[product.title], text:[]};
+      const current = product.localize ? product.localize(lang) : product.catalogLocale?.() || {};
+      const fields = locale => [locale.name || locale.title, locale.summary, locale.alt, locale.keywords, locale.category,
+        ...(locale.description || []), ...(locale.facts || []).map(pair => pair.slice(0,2).join(' '))];
+      const original = lang !== 'id' && product.localize ? fields(product.localize('id')) : [];
+      return {names:[current.name || current.title, ...(product.catalogSearch || []), product.catalogKey],
+        text:[product.catalogVisual, product.brand, product.size, product.ref, product.target, ...fields(current), ...original]};
     }
+
+    const RowIndex = rows.length <= 65536 ? Uint16Array : Uint32Array;
+    function addIndex(table,word,index,Type=RowIndex) {
+      const previous=table.get(word);
+      if (previous === undefined) { table.set(word,index); return; }
+      if (typeof previous === 'number') { table.set(word,[previous,index]); return; }
+      if (Array.isArray(previous)) {
+        if (previous.length < 24) { previous.push(index); return; }
+        const buffer=new Type(48);
+        buffer.set(previous);
+        buffer[previous.length]=index;
+        table.set(word,{buffer,used:previous.length+1});
+        return;
+      }
+      if (previous.used===previous.buffer.length) {
+        const buffer=new Type(previous.used*2);
+        buffer.set(previous.buffer);
+        previous.buffer=buffer;
+      }
+      previous.buffer[previous.used++]=index;
+    }
+    function scoreIndices(scores,hits,score) {
+      if (typeof hits === 'number') { const row=rows[hits]; if (score < (scores.get(row) ?? Infinity)) scores.set(row,score); return; }
+      for (const index of hits) { const row=rows[index]; if (score < (scores.get(row) ?? Infinity)) scores.set(row,score); }
+    }
+    let state;
+    const yieldTurn = () => new Promise(resolve => setTimeout(resolve,0));
+    function ready() {
+      const language = getLanguage();
+      if (state && state.language === language) return state.promise;
+      const data = {language, labels:new Map(), words:new Map(), body:new Map(), names:[], grams:new Map(), labelNames:[]};
+      state = data;
+      data.promise = (async () => {
+        await globalThis.SiteCoreI18n?.settled?.();
+        let stop = Date.now() + 12;
+        for (let i = 0; i < rows.length; i++) {
+          if (state !== data) return false;
+          const fields = documentFields(productOf(rows[i]), language);
+          const names = new Set(), terms = new Set();
+          for (const value of fields.names.concat(String(productOf(rows[i]).id ?? ''))) {
+            const text = normalize(value);
+            if (!text) continue;
+            names.add(compact(text));
+            for (const word of text.split(' ')) terms.add(word);
+          }
+          data.names[i] = compact(normalize(fields.names[0]));
+          for (const name of names) addIndex(data.labels, name, i);
+          for (const term of terms) addIndex(data.words, term, i);
+          const body = normalize(fields.text.filter(Boolean).join(' '));
+          for (const word of body.split(' ')) if (word) terms.add(word);
+          for (const term of terms) addIndex(data.body, term, i);
+          if (i % 32 === 31 && Date.now() >= stop) {
+            await yieldTurn();
+            stop = Date.now() + 12;
+          }
+        }
+        data.labelNames=Array.from(data.labels.keys());
+        const LabelIndex=data.labelNames.length<=65536 ? Uint16Array : Uint32Array;
+        for (let index=0;index<data.labelNames.length;index++) {
+          const label=data.labelNames[index];
+          const grams=new Set();
+          for (let j=0;j+2<label.length;j++) grams.add(label.slice(j,j+3));
+          for (const gram of grams) addIndex(data.grams,gram,index,LabelIndex);
+          if (index % 128 === 127 && Date.now() >= stop) {
+            await yieldTurn();
+            if (state !== data) return false;
+            stop=Date.now()+12;
+          }
+        }
+        for (const table of [data.body,data.labels,data.words,data.grams]) {
+          let count=0;
+          for (const [word,hits] of table) {
+            if (hits.used) table.set(word,hits.buffer.slice(0,hits.used));
+            if (++count % 512 === 0 && Date.now() >= stop) {
+              await yieldTurn();
+              if (state !== data) return false;
+              stop=Date.now()+12;
+            }
+          }
+        }
+        data.vocabulary=Array.from(data.body.keys()).sort();
+        data.complete=true;
+        return true;
+      })().catch(error => { if (state === data) state = null; throw error; });
+      return data.promise;
+    }
+
     function direct(raw) {
-      return ids.get(compact(normalize(String(raw).trim().replace(/\.webp$/i, ''))));
+      const key=compact(normalize(String(raw).trim().replace(/\.webp$/i, '')));
+      const hits=ids.get(key);
+      if (!hits || hits.length < 2) return hits;
+      const principal=row => {
+        const p=productOf(row);
+        return compact(normalize(p.catalogKey || p.code || p.id)) === key;
+      };
+      return hits.slice().sort((a,b) => Number(principal(b))-Number(principal(a)));
     }
     function byAssetNumber(raw) {
       const value = String(raw).trim().toLowerCase();
@@ -6201,49 +6341,167 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       }
       return matches.size ? matches : null;
     }
+    function includesRow(sorted, index) {
+      let low = 0, high = sorted.length;
+      while (low < high) {
+        const mid = (low + high) >>> 1;
+        if (sorted[mid] < index) low = mid + 1;
+        else high = mid;
+      }
+      return sorted[low] === index;
+    }
     function exact(raw) {
-      prepare();
-      const query = compact(normalize(raw)), matches = new Map();
-      if (!query) return matches;
-      for (const [label, hits] of labels) {
-        const at = label.indexOf(query);
-        if (at >= 0) update(matches, hits, label === query ? -3 : at === 0 ? -2 : -1);
+      const matches = new Map(), text = normalize(raw);
+      if (!state || !text) return matches;
+      const query = compact(text), terms = [...new Set(text.split(' '))];
+      const sourceMatch = quickNames.get(query);
+      if (sourceMatch) update(matches,sourceMatch,-5);
+      const exactNames = state.labels.get(query);
+      if (exactNames !== undefined) scoreIndices(matches, exactNames, -6);
+      const postings = terms.map(term => state.body.get(term));
+      if (postings.every(list => list !== undefined)) {
+        const count = list => typeof list === 'number' ? 1 : list.length;
+        postings.sort((a,b) => count(a)-count(b));
+        const first=postings[0];
+        for (const i of typeof first === 'number' ? [first] : first) {
+          if (!postings.every(list => list === first || (typeof list === 'number' ? list === i : includesRow(list,i)))) continue;
+          const name=state.names[i];
+          const score=name === query ? -6 : name.startsWith(query) ? -4 : name.includes(query) ? -3 : name.length>=5 && query.startsWith(name) ? -2 : 0;
+          if (score < (matches.get(rows[i]) ?? Infinity)) matches.set(rows[i],score);
+        }
+      }
+      // A partially typed last word may occur only in the description.
+      const lastWord=text.slice(text.lastIndexOf(' ')+1);
+      if (!matches.size && lastWord.length>=2) {
+        const previous=terms.filter(term => term!==lastWord).map(term=>state.body.get(term));
+        if (previous.every(list => list!==undefined)) {
+          let low=0,high=state.vocabulary.length;
+          while (low<high) {
+            const mid=(low+high)>>>1;
+            if (state.vocabulary[mid]<lastWord) low=mid+1;
+            else high=mid;
+          }
+          for (let i=low;i<state.vocabulary.length && state.vocabulary[i].startsWith(lastWord);i++) {
+            const list=state.body.get(state.vocabulary[i]);
+            for (const index of typeof list==='number' ? [list] : list) {
+              if (previous.every(group => typeof group==='number' ? group===index : includesRow(group,index))) matches.set(rows[index],1);
+            }
+          }
+        }
+      }
+      const scoreLabel = label => {
+        const at=label.indexOf(query);
+        if (at >= 0) scoreIndices(matches,state.labels.get(label),label===query ? -6 : at===0 ? -4 : -3);
+      };
+      if (query.length < 3) {
+        for (const label of state.labelNames) scoreLabel(label);
+      } else {
+        let rare, minimum=Infinity;
+        for (let i=0;i+2<query.length;i++) {
+          const hits=state.grams.get(query.slice(i,i+3));
+          if (hits === undefined) { rare=undefined; break; }
+          const length=typeof hits==='number' ? 1 : hits.length;
+          if (length<minimum) { rare=hits; minimum=length; }
+        }
+        if (typeof rare === 'number') scoreLabel(state.labelNames[rare]);
+        else if (rare) for (const index of rare) scoreLabel(state.labelNames[index]);
       }
       return matches;
     }
     function similar(raw) {
-      prepare();
       const text = normalize(raw), query = compact(text), matches = new Map();
-      if (!query || query.length > 256) return matches;
-      for (const [label, hits] of labels) {
-        const limit = 10;
-        const d = distance(query, label, limit);
-        if (d <= limit) update(matches, hits, d);
+      if (!state || !query || query.length > 256) return matches;
+      for (const [label, hits] of state.labels) {
+        const d = distance(query, label, 10);
+        if (d <= 10) scoreIndices(matches, hits, d);
       }
-      const parts = [...new Set(text.split(' '))];
       let shared;
-      for (const part of parts) {
+      for (const part of new Set(text.split(' '))) {
         const scores = new Map();
-        for (const [word, hits] of words) {
-          const limit = /^\d+$/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
+        const limit = /^\d+$/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
+        for (const [word,hits] of state.words) {
           const d = distance(part, word, limit);
-          if (d <= limit) update(scores, hits, d);
+          if (d <= limit) scoreIndices(scores,hits,d);
         }
         if (!shared) shared = scores;
-        else for (const [row, previous] of shared) {
+        else for (const [row,previous] of shared) {
           const sum = previous + (scores.get(row) ?? Infinity);
-          if (sum <= 10) shared.set(row, sum);
+          if (sum <= 10) shared.set(row,sum);
           else shared.delete(row);
         }
         if (!shared.size) break;
       }
-      if (shared) for (const [row, score] of shared) update(matches, [row], score);
+      if (shared) for (const [row,score] of shared) update(matches,[row],score);
       return matches;
     }
-    return {direct, byAssetNumber, exact, similar};
+    const preview = raw => state?.complete && state.language === getLanguage() ? null : quickNames.get(compact(normalize(raw)));
+    return {ready, direct, byAssetNumber, exact, similar, preview};
   }
 
-  Object.defineProperty(globalThis, 'DiracProductSearch', {value: Object.freeze({index})});
+  const searchField = '#lab-search,[data-market-search]';
+  const changed = new WeakSet();
+  const queryText = value => String(value || '').replace(/\s+/gu,' ').trim().slice(0,4096);
+  function remember(field, commit = false) {
+    if (!field || !field.matches(searchField)) return;
+    changed.add(field);
+    if (!commit) return;
+    const url = new URL(location.href);
+    if (url.searchParams.has('produk')) return;
+    const query = queryText(field.value);
+    if (query === (url.searchParams.get('cari') || '')) return;
+    if (query) url.searchParams.set('cari',query);
+    else url.searchParams.delete('cari');
+    history.replaceState(history.state,'',url);
+  }
+  function restore(field) {
+    if (!field || changed.has(field) || field.value) return;
+    const values = new URLSearchParams(location.search).getAll('cari');
+    if (values.length === 1) field.value = queryText(values[0]);
+  }
+  document.addEventListener('input',event => {
+    if (event.target?.matches?.(searchField)) remember(event.target);
+  },true);
+  document.addEventListener('click',event => {
+    const link=event.target?.closest?.('a.ptd-static-product-link[href]');
+    const grid=link?.closest('#lab-grid,[data-market-grid]');
+    if (!grid) return;
+    const target=new URL(link.href,document.baseURI);
+    if (target.origin!==location.origin || !target.searchParams.has('produk')) return;
+    const field=grid.id==='lab-grid' ? document.getElementById('lab-search') : grid.closest('[data-market-catalog]')?.querySelector('[data-market-search]');
+    remember(field,true);
+  },true);
+  document.addEventListener('paste',event => {
+    const field = event.target;
+    if (!field?.matches?.(searchField + ',[data-detail-search]') || !event.clipboardData) return;
+    const pasted = event.clipboardData.getData('text/plain');
+    if (!/[\n\r\t]/u.test(pasted)) return;
+    event.preventDefault();
+    const start = field.selectionStart ?? field.value.length, end = field.selectionEnd ?? start;
+    const available = Math.max(0,4096-(field.value.length-end+start));
+    field.setRangeText(pasted.replace(/\s+/gu,' ').slice(0,available),start,end,'end');
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  },true);
+  async function verified(read) {
+    try { return await read(); }
+    catch (_) {
+      await new Promise(resolve => setTimeout(resolve,220));
+      return read();
+    }
+  }
+  function unavailable(target, retry) {
+    if (!target) return;
+    const messages = {
+      id:['Katalog belum dapat dimuat lengkap.','Coba lagi'],en:['The full catalog could not be loaded.','Try again'],
+      ms:['Katalog penuh belum dapat dimuatkan.','Cuba lagi'],fr:['Le catalogue complet n’a pas pu être chargé.','Réessayer'],
+      es:['No se pudo cargar el catálogo completo.','Reintentar']
+    };
+    const copy = messages[document.documentElement.lang] || messages.id;
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = copy[1];
+    button.addEventListener('click',() => { button.disabled = true; retry(); },{once:true});
+    target.setAttribute('role','status'); target.textContent = copy[0]+' '; target.append(button);
+  }
+  Object.defineProperty(globalThis, 'DiracProductSearch', {value: Object.freeze({index,queryText,remember,restore,verified,unavailable})});
 })();
 
 if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname) && !new URLSearchParams(location.search).has('item')) {
@@ -6547,7 +6805,7 @@ const nativeSourceFields={"l1":["Glassco",null,null],"l2":["Dispolab",null,null]
   'use strict';
   const params=new URLSearchParams(location.search), keys=params.getAll('produk'), ls=params.getAll('lang');
   const key=keys.length===1?keys[0]:'', file=nativeCatalogFile(key);
-  const locales=['id','en','ms','fr','es'], languageNames=['Bahasa Indonesia','English','Bahasa Melayu','Français','Español'];
+  const locales=['id','en','ms','fr','es'];
   if (!file || !/(?:^|\/)(laboratorium|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname) || ls.length>1 || (ls.length && !locales.includes(ls[0]))) return;
   const want=ls[0]||'id';
   const currentFile=location.pathname.split('/').filter(Boolean).pop().replace(/\.html$/i,'')+'.html';
@@ -6589,8 +6847,6 @@ const nativeSourceFields={"l1":["Glassco",null,null],"l2":["Dispolab",null,null]
     for(const l of ['canonical',...locales,'x-default']){const primary=l==='canonical';let e=document.head.querySelector(primary?'link[rel="canonical"]':'link[rel="alternate"][hreflang="'+l+'"]');if(!e){e=node('link');e.rel=primary?'canonical':'alternate';if(!primary)e.hreflang=l;document.head.append(e);}e.href=canonical(primary?want:l==='x-default'?'id':l);}
     const robots=document.head.querySelector('meta[name="robots"]');if(robots)robots.content='index,follow';
   };
-  const pending=['Foto produk belum tersedia.','The product photo is not available yet.','Foto produk belum tersedia.','La photo du produit n’est pas encore disponible.','La foto del producto aún no está disponible.'][index];
-  const labelLanguage=['Bahasa','Language','Bahasa','Langue','Idioma'][index];
   const fallbackError=['Detail produk belum dapat dimuat.','Product details could not be loaded.','Butiran produk belum dapat dimuatkan.','La fiche produit n’a pas pu être chargée.','No se pudieron cargar los detalles del producto.'][index];
   const lswitch=control=>{if(locales.includes(control.value)&&control.value!==want)location.assign(canonical(control.value));};
   function fill(detail,r,cp,m){
@@ -6617,26 +6873,22 @@ const nativeSourceFields={"l1":["Glassco",null,null],"l2":["Dispolab",null,null]
     const bank=put('.dirac-payment-inline a',m.bank);if(bank)bank.href='./kebijakan-transaksi.html'+(want==='id'?'':'?lang='+want)+'#dirac-payment-notice';
     if(want!=='id')for(const relatedLink of all('.dirac-discovery a[href]')){const u=new URL(relatedLink.getAttribute('href'),location.href);if(u.origin===location.origin){u.searchParams.set('lang',want);relatedLink.href=u.href;}}
     const logo=select('.ptd-market-brand img');if(logo)logo.src=new URL('./favicon.png',location.href).href;
-    let note=select('#lab-workbook-photo-note,[data-native-photo-note]');if(!note){note=node('p');note.className='ptd-market-gallery-note';note.setAttribute('data-native-photo-note','');select('.ptd-market-image-wrap')?.after(note);}
-    fixed(note,m.imageNote);note.hidden=false;
-    const mail=document.getElementById('dirac-footer-email');
-    if(mail && mail.protocol==='mailto:'){const a=node('a',mail.pathname);a.href=mail.href.split('?')[0];note.append(' ',a);}
-    if(quote){const a=node('a','WhatsApp');const u=new URL(quote.href);u.searchParams.set('text',m.photoText);a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';note.append(' · ',a);}
-    const img=select('#lab-detail-image,[data-detail-image]');
-    urlImage(img,r,m.alt,()=>{const wrap=select('.ptd-market-image-wrap');if(wrap&&!wrap.querySelector('[data-native-photo-status]')){const b=node('p',pending);b.className='ptd-market-gallery-note';b.setAttribute('data-native-photo-status','');wrap.append(b);}});
-    const form=select('[data-detail-search-form]');if(form){form.action=file;form.method='get';form.addEventListener('submit',event=>{event.preventDefault();location.assign(listAddress(form.querySelector('input[type=search]')?.value.trim()));});}
-    if(!select('[data-native-detail-language]')){const label=node('label',labelLanguage+' '),field=node('select');field.className='dirac-preferences__select';field.setAttribute('data-native-detail-language','');locales.forEach((language,n)=>{const option=node('option',languageNames[n]);option.value=language;option.selected=language===want;field.append(option);});label.append(field);select('.ptd-market-panel')?.append(label);}
-    const related=select('#lab-related-grid,[data-detail-related]');
-    if(related && !related.children.length){
-      const n=Number(key.slice(1)),last=lab?8831:9228,ids=[n+1,n-1,n+2,n-2].filter(i=>i>0&&i<=last).map(i=>key[0]+i);
-      Promise.all(ids.map(id=>DiracCatalogImport.product(id))).then(rows=>{for(const item of rows.filter(Boolean)){const locale=display(item),a=node('a');a.className='ptd-market-related-card';a.href=nativeCatalogPath(item.key,want);const media=node('div');media.className='ptd-market-related-media';const photo=node('img');photo.width=320;photo.height=180;media.append(photo);urlImage(photo,item,locale.alt||locale.name);photo.loading='lazy';const copy=node('div');copy.className='ptd-market-related-copy';copy.append(node('strong',locale.name),node('span',locale.category));a.append(media,copy);related.append(a);}}).catch(()=>{});
+    const note=select('#lab-workbook-photo-note');
+    if(note){
+      fixed(note,m.imageNote);note.hidden=false;
+      const mail=document.getElementById('dirac-footer-email');
+      if(mail && mail.protocol==='mailto:'){const a=node('a',mail.pathname);a.href=mail.href.split('?')[0];note.append(' ',a);}
+      if(quote){const a=node('a','WhatsApp');const u=new URL(quote.href);u.searchParams.set('text',m.photoText);a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';note.append(' · ',a);}
     }
+    const img=select('#lab-detail-image,[data-detail-image]');
+    urlImage(img,r,m.alt,()=>{img.hidden=false;img.src=DiracCatalogImport.preview(m.title);});
+    const form=select('[data-detail-search-form]');if(form){form.action=file;form.method='get';form.addEventListener('submit',event=>{event.preventDefault();location.assign(listAddress(form.querySelector('input[type=search]')?.value.trim()));});}
     const mainFooter=document.querySelector('footer.site-footer');if(mainFooter&&!detail.contains(mainFooter))detail.append(mainFooter);
     if(detail.parentElement!==document.body)document.body.append(detail);
     document.body.classList.add('ptd-market-open');if(lab)document.body.classList.add('lab-detail-open');
     detail.hidden=false;detail.scrollTop=0;
     const footerLocale=document.getElementById('dirac-pref-language');if(footerLocale)footerLocale.setAttribute('data-native-detail-preference','');
-    document.addEventListener('change',e=>{if(e.target?.matches?.('[data-native-detail-language],#dirac-pref-language'))lswitch(e.target);});
+    document.addEventListener('change',e=>{if(e.target?.matches?.('#dirac-pref-language'))lswitch(e.target);});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))location.assign(listAddress());});
   }
   async function start(){
@@ -6648,7 +6900,10 @@ const nativeSourceFields={"l1":["Glassco",null,null],"l2":["Dispolab",null,null]
       fill(detail,record,cp,model);quickMeta(cp,model,record);
       if(globalThis.SiteCoreI18nReady)Promise.resolve(globalThis.SiteCoreI18nReady).then(()=>globalThis.SiteCoreI18n?.settled?.()).then(()=>quickMeta(cp,model,record)).catch(()=>{});
     }catch{if(detail && !detail.hasAttribute('data-native-item')){const error=node('p',fallbackError),back=node('a',nativeDetailWords[lab?'backLab':'backPerfume'][index]);back.href=listAddress();replaceContents(detail,error,back);detail.hidden=false;if(detail.parentElement!==document.body)document.body.append(detail);document.body.classList.add('ptd-market-open');if(lab)document.body.classList.add('lab-detail-open');}}
-    finally{root.removeAttribute('data-native-item-pending');}
+    finally{
+      root.removeAttribute('data-native-item-pending');
+      if(detail?.hasAttribute('data-native-item'))requestAnimationFrame(()=>requestAnimationFrame(()=>document.dispatchEvent(new Event('dirac:native-detail-ready'))));
+    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
