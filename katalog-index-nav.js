@@ -1,3 +1,4 @@
+if (document.querySelector('body[data-catalog]')) {
 /* The corporate menu on SEO catalog pages.
  * One delegated click handler, no recurring tasks or iterative navigation.
  * Product/search/auth/security business logic remains with its existing owner. */
@@ -209,3 +210,6284 @@
   language?.addEventListener('change', updateDirection);
   updateDirection();
 })();
+
+}
+if (/(?:^|\/)(?:laboratorium|produk|sitemap|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname)) {
+'use strict';
+(() => {
+const nouns = {
+ "tutup": [
+  "closure",
+  "Lid",
+  "Tudung",
+  "Couvercle",
+  "Tapa"
+ ],
+ "rak": [
+  "support",
+  "Rack",
+  "Rak",
+  "Portoir",
+  "Gradilla"
+ ],
+ "dudukan": [
+  "support",
+  "Holder",
+  "Pemegang",
+  "Support",
+  "Soporte"
+ ],
+ "wadah": [
+  "contain",
+  "Container",
+  "Bekas",
+  "Récipient",
+  "Recipiente"
+ ],
+ "kotak": [
+  "contain",
+  "Box",
+  "Kotak",
+  "Boîte",
+  "Caja"
+ ],
+ "tabung": [
+  "contain",
+  "Tube",
+  "Tiub",
+  "Tube",
+  "Tubo"
+ ],
+ "adaptor": [
+  "flow",
+  "Adapter",
+  "Penyesuai",
+  "Adaptateur",
+  "Adaptador"
+ ],
+ "labu": [
+  "contain",
+  "Flask",
+  "Kelalang",
+  "Ballon de laboratoire",
+  "Matraz"
+ ],
+ "pelat": [
+  "mechanic",
+  "Plate",
+  "Plat",
+  "Plaque",
+  "Placa"
+ ],
+ "baki": [
+  "contain",
+  "Tray",
+  "Dulang",
+  "Plateau",
+  "Bandeja"
+ ],
+ "botol": [
+  "contain",
+  "Bottle",
+  "Botol",
+  "Flacon",
+  "Frasco"
+ ],
+ "pipet": [
+  "flow",
+  "Pipette",
+  "Pipet",
+  "Pipette",
+  "Pipeta"
+ ],
+ "pompa": [
+  "flow",
+  "Pump",
+  "Pam",
+  "Pompe",
+  "Bomba"
+ ],
+ "filter": [
+  "filter",
+  "Filter",
+  "Penuras",
+  "Filtre",
+  "Filtro"
+ ],
+ "selang": [
+  "flow",
+  "Hose",
+  "Hos",
+  "Tuyau souple",
+  "Manguera"
+ ],
+ "batang": [
+  "mechanic",
+  "Rod",
+  "Batang",
+  "Tige",
+  "Varilla"
+ ],
+ "pengaduk": [
+  "mix",
+  "Stirrer",
+  "Pengacau",
+  "Agitateur",
+  "Agitador"
+ ],
+ "kabel": [
+  "electric",
+  "Cable",
+  "Kabel",
+  "Câble",
+  "Cable"
+ ],
+ "troli": [
+  "support",
+  "Trolley",
+  "Troli",
+  "Chariot",
+  "Carro"
+ ],
+ "kantong": [
+  "contain",
+  "Bag",
+  "Beg",
+  "Sachet",
+  "Bolsa"
+ ],
+ "sambungan": [
+  "flow",
+  "Fitting",
+  "Penyambung",
+  "Raccord",
+  "Racor"
+ ],
+ "dispenser": [
+  "flow",
+  "Dispenser",
+  "Pendispens",
+  "Distributeur",
+  "Dispensador"
+ ],
+ "kartrid": [
+  "general",
+  "Cartridge",
+  "Kartrij",
+  "Cartouche",
+  "Cartucho"
+ ],
+ "cawan": [
+  "contain",
+  "Dish",
+  "Piring makmal",
+  "Coupelle",
+  "Cápsula"
+ ],
+ "unit": [
+  "general",
+  "Unit",
+  "Unit",
+  "Unité",
+  "Unidad"
+ ],
+ "vial": [
+  "contain",
+  "Vial",
+  "Vial",
+  "Fiole",
+  "Vial"
+ ],
+ "sumbat": [
+  "closure",
+  "Stopper",
+  "Penyumbat",
+  "Bouchon",
+  "Tapón"
+ ],
+ "pita": [
+  "surface",
+  "Tape",
+  "Pita",
+  "Ruban",
+  "Cinta"
+ ],
+ "cincin": [
+  "mechanic",
+  "Ring",
+  "Gelang",
+  "Anneau",
+  "Anillo"
+ ],
+ "probe": [
+  "meter",
+  "Probe",
+  "Prob",
+  "Sonde",
+  "Sonda"
+ ],
+ "rotor": [
+  "mechanic",
+  "Rotor",
+  "Rotor",
+  "Rotor",
+  "Rotor"
+ ],
+ "penutup": [
+  "closure",
+  "Cover",
+  "Penutup",
+  "Capot",
+  "Cubierta"
+ ],
+ "pengukur": [
+  "meter",
+  "Gauge",
+  "Alat ukur",
+  "Instrument de mesure",
+  "Instrumento de medida"
+ ],
+ "klem": [
+  "support",
+  "Clamp",
+  "Pengapit",
+  "Pince de fixation",
+  "Abrazadera"
+ ],
+ "katup": [
+  "flow",
+  "Valve",
+  "Injap",
+  "Vanne",
+  "Válvula"
+ ],
+ "pipa": [
+  "flow",
+  "Pipe",
+  "Paip",
+  "Conduite",
+  "Conducto"
+ ],
+ "ujung": [
+  "general",
+  "Tip",
+  "Hujung",
+  "Embout",
+  "Punta"
+ ],
+ "sensor": [
+  "meter",
+  "Sensor",
+  "Penderia",
+  "Capteur",
+  "Sensor"
+ ],
+ "alas": [
+  "support",
+  "Base",
+  "Tapak",
+  "Base",
+  "Base"
+ ],
+ "penyangga": [
+  "support",
+  "Support",
+  "Penyokong",
+  "Support",
+  "Soporte"
+ ],
+ "meja": [
+  "support",
+  "Table",
+  "Meja",
+  "Table",
+  "Mesa"
+ ],
+ "bola": [
+  "mechanic",
+  "Ball",
+  "Bebola",
+  "Bille",
+  "Bola"
+ ],
+ "pelindung": [
+  "general",
+  "Guard",
+  "Pelindung",
+  "Protection",
+  "Protector"
+ ],
+ "kaca": [
+  "general",
+  "Glass component",
+  "Komponen kaca",
+  "Élément en verre",
+  "Componente de vidrio"
+ ],
+ "kepala": [
+  "general",
+  "Head",
+  "Kepala",
+  "Tête",
+  "Cabezal"
+ ],
+ "konektor": [
+  "general",
+  "Connector",
+  "Penyambung",
+  "Connecteur",
+  "Conector"
+ ],
+ "kabinet": [
+  "contain",
+  "Cabinet",
+  "Kabinet",
+  "Armoire",
+  "Armario"
+ ],
+ "bak": [
+  "contain",
+  "Basin",
+  "Takung",
+  "Bac",
+  "Cubeta"
+ ],
+ "kondensor": [
+  "thermal",
+  "Condenser",
+  "Pemeluwap",
+  "Réfrigérant",
+  "Condensador"
+ ],
+ "sisipan": [
+  "general",
+  "Insert",
+  "Sisipan",
+  "Insert",
+  "Inserto"
+ ],
+ "blok": [
+  "mechanic",
+  "Block",
+  "Blok",
+  "Bloc",
+  "Bloque"
+ ],
+ "segel": [
+  "closure",
+  "Seal",
+  "Pengedap",
+  "Joint",
+  "Sello"
+ ],
+ "tangki": [
+  "contain",
+  "Tank",
+  "Tangki",
+  "Réservoir",
+  "Depósito"
+ ],
+ "lemari": [
+  "contain",
+  "Cabinet",
+  "Almari",
+  "Armoire",
+  "Armario"
+ ],
+ "modul": [
+  "general",
+  "Module",
+  "Modul",
+  "Module",
+  "Módulo"
+ ],
+ "penjepit": [
+  "tool",
+  "Clamp",
+  "Penyepit",
+  "Pince",
+  "Pinza"
+ ],
+ "ember": [
+  "contain",
+  "Bucket",
+  "Baldi",
+  "Seau",
+  "Cubo"
+ ],
+ "corong": [
+  "flow",
+  "Funnel",
+  "Corong",
+  "Entonnoir",
+  "Embudo"
+ ],
+ "manifold": [
+  "flow",
+  "Manifold",
+  "Manifold",
+  "Collecteur",
+  "Colector"
+ ],
+ "lampu": [
+  "electric",
+  "Lamp",
+  "Lampu",
+  "Lampe",
+  "Lámpara"
+ ],
+ "lembar": [
+  "surface",
+  "Sheet",
+  "Kepingan",
+  "Feuille",
+  "Lámina"
+ ],
+ "lembaran": [
+  "surface",
+  "Sheet",
+  "Kepingan",
+  "Feuille",
+  "Lámina"
+ ],
+ "pinset": [
+  "tool",
+  "Tweezers",
+  "Penyepit halus",
+  "Brucelles",
+  "Pinzas de precisión"
+ ],
+ "gasket": [
+  "closure",
+  "Gasket",
+  "Gasket",
+  "Joint",
+  "Junta"
+ ],
+ "paking": [
+  "closure",
+  "Gasket",
+  "Gasket",
+  "Joint",
+  "Junta"
+ ],
+ "panel": [
+  "general",
+  "Panel",
+  "Panel",
+  "Panneau",
+  "Panel"
+ ],
+ "papan": [
+  "support",
+  "Board",
+  "Papan",
+  "Panneau",
+  "Tablero"
+ ],
+ "mikroskop": [
+  "optic",
+  "Microscope",
+  "Mikroskop",
+  "Microscope",
+  "Microscopio"
+ ],
+ "klip": [
+  "support",
+  "Clip",
+  "Klip",
+  "Clip",
+  "Clip"
+ ],
+ "gulungan": [
+  "general",
+  "Roll",
+  "Gulungan",
+  "Rouleau",
+  "Rollo"
+ ],
+ "nosel": [
+  "flow",
+  "Nozzle",
+  "Muncung",
+  "Buse",
+  "Boquilla"
+ ],
+ "sarung": [
+  "wear",
+  "Covering",
+  "Sarung",
+  "Enveloppe de protection",
+  "Funda de protección"
+ ],
+ "kunci": [
+  "tool",
+  "Key or wrench",
+  "Kunci",
+  "Clé",
+  "Llave"
+ ],
+ "pengendali": [
+  "general",
+  "Controller",
+  "Pengawal",
+  "Contrôleur",
+  "Controlador"
+ ],
+ "pengontrol": [
+  "general",
+  "Controller",
+  "Pengawal",
+  "Contrôleur",
+  "Controlador"
+ ],
+ "pengatur": [
+  "general",
+  "Controller",
+  "Pengawal",
+  "Contrôleur",
+  "Controlador"
+ ],
+ "gelas": [
+  "contain",
+  "Laboratory glassware",
+  "Peralatan kaca makmal",
+  "Verrerie de laboratoire",
+  "Material de vidrio"
+ ],
+ "sikat": [
+  "tool",
+  "Brush",
+  "Berus",
+  "Brosse",
+  "Cepillo"
+ ],
+ "mesin": [
+  "general",
+  "Machine",
+  "Mesin",
+  "Machine",
+  "Máquina"
+ ],
+ "silinder": [
+  "general",
+  "Cylinder",
+  "Silinder",
+  "Cylindre",
+  "Cilindro"
+ ],
+ "kaset": [
+  "contain",
+  "Cassette",
+  "Kaset",
+  "Cassette",
+  "Casete"
+ ],
+ "selubung": [
+  "general",
+  "Sleeve",
+  "Sarung",
+  "Gaine",
+  "Funda"
+ ],
+ "selongsong": [
+  "general",
+  "Sleeve",
+  "Sarung",
+  "Gaine",
+  "Funda"
+ ],
+ "ruang": [
+  "contain",
+  "Chamber",
+  "Kebuk",
+  "Chambre",
+  "Cámara"
+ ],
+ "alu": [
+  "tool",
+  "Pestle",
+  "Alu",
+  "Pilon",
+  "Pistilo"
+ ],
+ "pengocok": [
+  "mix",
+  "Shaker",
+  "Penggoncang",
+  "Agitateur",
+  "Agitador"
+ ],
+ "keranjang": [
+  "contain",
+  "Basket",
+  "Bakul",
+  "Panier",
+  "Cesta"
+ ],
+ "stoples": [
+  "contain",
+  "Jar",
+  "Balang",
+  "Bocal",
+  "Tarro"
+ ],
+ "sendok": [
+  "tool",
+  "Spoon",
+  "Sudu",
+  "Cuillère",
+  "Cuchara"
+ ],
+ "tas": [
+  "contain",
+  "Bag",
+  "Beg",
+  "Sac",
+  "Bolsa"
+ ],
+ "cakram": [
+  "mechanic",
+  "Disc",
+  "Cakera",
+  "Disque",
+  "Disco"
+ ],
+ "tudung": [
+  "closure",
+  "Hood",
+  "Tudung",
+  "Capot",
+  "Cubierta"
+ ],
+ "braket": [
+  "support",
+  "Bracket",
+  "Pendakap",
+  "Équerre de fixation",
+  "Soporte de fijación"
+ ],
+ "keran": [
+  "flow",
+  "Tap",
+  "Pili",
+  "Robinet",
+  "Llave de paso"
+ ],
+ "meter": [
+  "meter",
+  "Meter",
+  "Meter",
+  "Appareil de mesure",
+  "Medidor"
+ ],
+ "lup": [
+  "optic",
+  "Magnifier",
+  "Kanta pembesar",
+  "Loupe",
+  "Lupa"
+ ],
+ "sekop": [
+  "tool",
+  "Scoop",
+  "Pencedok",
+  "Pelle de prélèvement",
+  "Pala de muestreo"
+ ],
+ "rumah": [
+  "general",
+  "Housing",
+  "Perumah",
+  "Boîtier",
+  "Carcasa"
+ ],
+ "penggiling": [
+  "mix",
+  "Grinder",
+  "Pengisar",
+  "Broyeur",
+  "Molino"
+ ],
+ "pendingin": [
+  "thermal",
+  "Cooling device",
+  "Alat penyejuk",
+  "Dispositif de refroidissement",
+  "Dispositivo de refrigeración"
+ ],
+ "elektrode": [
+  "meter",
+  "Electrode",
+  "Elektrod",
+  "Électrode",
+  "Electrodo"
+ ],
+ "elektroda": [
+  "meter",
+  "Electrode",
+  "Elektrod",
+  "Électrode",
+  "Electrodo"
+ ],
+ "rangka": [
+  "support",
+  "Frame",
+  "Rangka",
+  "Bâti",
+  "Bastidor"
+ ],
+ "pemanas": [
+  "thermal",
+  "Heater",
+  "Pemanas",
+  "Élément chauffant",
+  "Calentador"
+ ],
+ "penguji": [
+  "meter",
+  "Tester",
+  "Penguji",
+  "Appareil d’essai",
+  "Equipo de ensayo"
+ ],
+ "catu": [
+  "electric",
+  "Power supply",
+  "Bekalan kuasa",
+  "Alimentation électrique",
+  "Fuente de alimentación"
+ ],
+ "pemotong": [
+  "tool",
+  "Cutter",
+  "Pemotong",
+  "Outil de coupe",
+  "Herramienta de corte"
+ ],
+ "pengambil": [
+  "tool",
+  "Sampler",
+  "Pensampel",
+  "Outil de prélèvement",
+  "Muestreador"
+ ],
+ "buret": [
+  "flow",
+  "Burette",
+  "Buret",
+  "Burette",
+  "Bureta"
+ ],
+ "kapiler": [
+  "flow",
+  "Capillary",
+  "Kapilari",
+  "Capillaire",
+  "Capilar"
+ ],
+ "platform": [
+  "support",
+  "Platform",
+  "Pelantar",
+  "Plateforme",
+  "Plataforma"
+ ],
+ "film": [
+  "surface",
+  "Film",
+  "Filem",
+  "Film",
+  "Película"
+ ],
+ "poros": [
+  "mechanic",
+  "Shaft",
+  "Aci",
+  "Arbre",
+  "Eje"
+ ],
+ "mangkuk": [
+  "contain",
+  "Bowl",
+  "Mangkuk",
+  "Bol",
+  "Cuenco"
+ ],
+ "bilah": [
+  "mechanic",
+  "Blade",
+  "Bilah",
+  "Lame",
+  "Hoja"
+ ],
+ "inkubator": [
+  "thermal",
+  "Incubator",
+  "Inkubator",
+  "Incubateur",
+  "Incubadora"
+ ],
+ "sel": [
+  "general",
+  "Cell",
+  "Sel",
+  "Cellule",
+  "Celda"
+ ],
+ "saringan": [
+  "filter",
+  "Filter",
+  "Penapis",
+  "Filtre",
+  "Filtro"
+ ],
+ "penyaring": [
+  "filter",
+  "Filter",
+  "Penapis",
+  "Filtre",
+  "Filtro"
+ ],
+ "roda": [
+  "mechanic",
+  "Wheel",
+  "Roda",
+  "Roue",
+  "Rueda"
+ ],
+ "pengering": [
+  "thermal",
+  "Dryer",
+  "Pengering",
+  "Dispositif de séchage",
+  "Secador"
+ ],
+ "ayakan": [
+  "filter",
+  "Sieve",
+  "Ayak",
+  "Tamis",
+  "Tamiz"
+ ],
+ "membran": [
+  "general",
+  "Membrane",
+  "Membran",
+  "Membrane",
+  "Membrana"
+ ],
+ "gayung": [
+  "contain",
+  "Dipper",
+  "Pencedok",
+  "Louche",
+  "Cucharón"
+ ],
+ "kolom": [
+  "general",
+  "Column",
+  "Turus",
+  "Colonne",
+  "Columna"
+ ],
+ "badan": [
+  "general",
+  "Body",
+  "Badan",
+  "Corps",
+  "Cuerpo"
+ ],
+ "jas": [
+  "wear",
+  "Coat",
+  "Kot",
+  "Blouse",
+  "Bata"
+ ],
+ "rakitan": [
+  "general",
+  "Assembly",
+  "Pemasangan",
+  "Ensemble",
+  "Conjunto"
+ ],
+ "kain": [
+  "surface",
+  "Fabric",
+  "Kain",
+  "Tissu",
+  "Tejido"
+ ],
+ "jaring": [
+  "surface",
+  "Mesh",
+  "Jejaring",
+  "Filet",
+  "Malla"
+ ],
+ "sakelar": [
+  "electric",
+  "Switch",
+  "Suis",
+  "Interrupteur",
+  "Interruptor"
+ ],
+ "kuvet": [
+  "optic",
+  "Cuvette",
+  "Kuvet",
+  "Cuve optique",
+  "Cubeta óptica"
+ ],
+ "kaki": [
+  "support",
+  "Foot or leg",
+  "Kaki",
+  "Pied",
+  "Pie"
+ ],
+ "statif": [
+  "support",
+  "Laboratory stand",
+  "Kaki retort",
+  "Statif",
+  "Soporte de laboratorio"
+ ],
+ "mikropipet": [
+  "flow",
+  "Micropipette",
+  "Mikropipet",
+  "Micropipette",
+  "Micropipeta"
+ ],
+ "jeriken": [
+  "contain",
+  "Jerrycan",
+  "Jerikan",
+  "Bidon",
+  "Bidón"
+ ],
+ "penganalisis": [
+  "meter",
+  "Analyzer",
+  "Penganalisis",
+  "Analyseur",
+  "Analizador"
+ ],
+ "ambalan": [
+  "support",
+  "Shelf",
+  "Para",
+  "Étagère",
+  "Estante"
+ ],
+ "sepatu": [
+  "wear",
+  "Footwear",
+  "Kasut",
+  "Chaussures",
+  "Calzado"
+ ],
+ "monitor": [
+  "meter",
+  "Monitor",
+  "Pemantau",
+  "Moniteur",
+  "Monitor"
+ ],
+ "bantalan": [
+  "mechanic",
+  "Pad or bearing",
+  "Pelapik atau galas",
+  "Élément d’appui",
+  "Elemento de apoyo"
+ ],
+ "pengikis": [
+  "tool",
+  "Scraper",
+  "Pengikis",
+  "Grattoir",
+  "Rascador"
+ ],
+ "kertas": [
+  "surface",
+  "Paper",
+  "Kertas",
+  "Papier",
+  "Papel"
+ ],
+ "kaleng": [
+  "contain",
+  "Can",
+  "Tin",
+  "Boîte",
+  "Lata"
+ ],
+ "pegangan": [
+  "mechanic",
+  "Handle",
+  "Pemegang",
+  "Poignée",
+  "Mango"
+ ],
+ "gagang": [
+  "mechanic",
+  "Handle",
+  "Pemegang",
+  "Poignée",
+  "Mango"
+ ],
+ "pengisi": [
+  "flow",
+  "Filler",
+  "Pengisi",
+  "Dispositif de remplissage",
+  "Dispositivo de llenado"
+ ],
+ "celemek": [
+  "wear",
+  "Apron",
+  "Apron",
+  "Tablier",
+  "Delantal"
+ ],
+ "lengan": [
+  "mechanic",
+  "Arm",
+  "Lengan",
+  "Bras",
+  "Brazo"
+ ],
+ "perangkap": [
+  "general",
+  "Trap",
+  "Perangkap",
+  "Piège",
+  "Trampa"
+ ],
+ "rel": [
+  "support",
+  "Rail",
+  "Rel",
+  "Rail",
+  "Carril"
+ ],
+ "tali": [
+  "general",
+  "Cord",
+  "Tali",
+  "Cordon",
+  "Cordón"
+ ],
+ "reservoir": [
+  "contain",
+  "Reservoir",
+  "Takungan",
+  "Réservoir",
+  "Depósito"
+ ],
+ "elemen": [
+  "general",
+  "Element",
+  "Elemen",
+  "Élément",
+  "Elemento"
+ ],
+ "sekrup": [
+  "mechanic",
+  "Screw",
+  "Skru",
+  "Vis",
+  "Tornillo"
+ ],
+ "baju": [
+  "wear",
+  "Garment",
+  "Pakaian",
+  "Vêtement",
+  "Prenda"
+ ],
+ "pembuka": [
+  "tool",
+  "Opener",
+  "Pembuka",
+  "Outil d’ouverture",
+  "Herramienta de apertura"
+ ],
+ "bejana": [
+  "contain",
+  "Vessel",
+  "Bejana",
+  "Récipient",
+  "Recipiente"
+ ],
+ "oven": [
+  "thermal",
+  "Oven",
+  "Ketuhar",
+  "Étuve",
+  "Estufa de laboratorio"
+ ],
+ "pencuci": [
+  "general",
+  "Washer",
+  "Pencuci",
+  "Dispositif de lavage",
+  "Dispositivo de lavado"
+ ],
+ "dongkrak": [
+  "support",
+  "Jack",
+  "Bicu",
+  "Cric",
+  "Gato elevador"
+ ],
+ "rol": [
+  "mechanic",
+  "Roller",
+  "Penggelek",
+  "Rouleau",
+  "Rodillo"
+ ],
+ "bingkai": [
+  "support",
+  "Frame",
+  "Bingkai",
+  "Cadre",
+  "Marco"
+ ],
+ "paket": [
+  "general",
+  "Set",
+  "Set",
+  "Ensemble",
+  "Juego"
+ ],
+ "koper": [
+  "contain",
+  "Case",
+  "Beg peralatan",
+  "Mallette",
+  "Maletín"
+ ],
+ "magnet": [
+  "mechanic",
+  "Magnet",
+  "Magnet",
+  "Aimant",
+  "Imán"
+ ],
+ "penahan": [
+  "support",
+  "Retainer",
+  "Penahan",
+  "Dispositif de retenue",
+  "Retenedor"
+ ],
+ "strip": [
+  "surface",
+  "Strip",
+  "Jalur",
+  "Bande",
+  "Tira"
+ ],
+ "soket": [
+  "general",
+  "Socket",
+  "Soket",
+  "Douille",
+  "Receptáculo"
+ ],
+ "spatula": [
+  "tool",
+  "Spatula",
+  "Spatula",
+  "Spatule",
+  "Espátula"
+ ],
+ "spuit": [
+  "flow",
+  "Syringe",
+  "Picagari",
+  "Seringue",
+  "Jeringa"
+ ],
+ "pena": [
+  "general",
+  "Pen",
+  "Pen",
+  "Stylo",
+  "Bolígrafo"
+ ],
+ "penangas": [
+  "thermal",
+  "Bath",
+  "Mandian",
+  "Bain",
+  "Baño"
+ ],
+ "impeler": [
+  "mix",
+  "Impeller",
+  "Pendesak",
+  "Turbine",
+  "Impulsor"
+ ],
+ "penggerak": [
+  "mechanic",
+  "Drive",
+  "Pemacu",
+  "Entraînement",
+  "Accionamiento"
+ ],
+ "motor": [
+  "mechanic",
+  "Drive",
+  "Pemacu",
+  "Entraînement",
+  "Accionamiento"
+ ],
+ "mixer": [
+  "mix",
+  "Mixer",
+  "Pengadun",
+  "Mélangeur",
+  "Mezclador"
+ ],
+ "kontainer": [
+  "contain",
+  "Container",
+  "Bekas",
+  "Conteneur",
+  "Contenedor"
+ ],
+ "penerima": [
+  "general",
+  "Receiver",
+  "Penerima",
+  "Récepteur",
+  "Receptor"
+ ],
+ "sabuk": [
+  "mechanic",
+  "Belt",
+  "Tali sawat",
+  "Courroie",
+  "Correa"
+ ],
+ "penetes": [
+  "flow",
+  "Dropper",
+  "Penitis",
+  "Compte-gouttes",
+  "Cuentagotas"
+ ],
+ "fotometer": [
+  "meter",
+  "Photometer",
+  "Fotometer",
+  "Photomètre",
+  "Fotómetro"
+ ],
+ "sterilisator": [
+  "general",
+  "Sterilizer",
+  "Pensteril",
+  "Stérilisateur",
+  "Esterilizador"
+ ],
+ "lensa": [
+  "optic",
+  "Lens",
+  "Kanta",
+  "Lentille",
+  "Lente"
+ ],
+ "regulator": [
+  "general",
+  "Regulator",
+  "Pengawal selia",
+  "Régulateur",
+  "Regulador"
+ ],
+ "pemberat": [
+  "mechanic",
+  "Weight",
+  "Pemberat",
+  "Poids",
+  "Pesa"
+ ],
+ "aspirator": [
+  "flow",
+  "Aspirator",
+  "Aspirator",
+  "Aspirateur",
+  "Aspirador"
+ ],
+ "tisu": [
+  "surface",
+  "Wipe",
+  "Tisu",
+  "Lingette",
+  "Toallita"
+ ],
+ "kerucut": [
+  "general",
+  "Cone",
+  "Kon",
+  "Cône",
+  "Cono"
+ ],
+ "tempat": [
+  "contain",
+  "Holder or receptacle",
+  "Bekas atau tempat letak",
+  "Support ou récipient",
+  "Soporte o recipiente"
+ ],
+ "kopling": [
+  "mechanic",
+  "Coupling",
+  "Gandingan",
+  "Accouplement",
+  "Acoplamiento"
+ ],
+ "perangkat": [
+  "general",
+  "Device",
+  "Peranti",
+  "Dispositif",
+  "Dispositivo"
+ ],
+ "stasiun": [
+  "general",
+  "Station",
+  "Stesen",
+  "Station",
+  "Estación"
+ ],
+ "baterai": [
+  "electric",
+  "Battery",
+  "Bateri",
+  "Batterie",
+  "Batería"
+ ],
+ "krus": [
+  "contain",
+  "Crucible",
+  "Krusibel",
+  "Creuset",
+  "Crisol"
+ ],
+ "tiang": [
+  "support",
+  "Post",
+  "Tiang",
+  "Montant",
+  "Columna de soporte"
+ ],
+ "ekstraktor": [
+  "general",
+  "Extractor",
+  "Pengekstrak",
+  "Extracteur",
+  "Extractor"
+ ],
+ "ampul": [
+  "contain",
+  "Ampoule",
+  "Ampul",
+  "Ampoule",
+  "Ampolla"
+ ]
+};
+const specifics = {
+ "kotak penyimpanan": [
+  "contain",
+  "Storage box",
+  "Kotak penyimpanan",
+  "Boîte de rangement",
+  "Caja de almacenamiento"
+ ],
+ "kantong sampel": [
+  "contain",
+  "Sample bag",
+  "Beg sampel",
+  "Sachet de prélèvement",
+  "Bolsa para muestras"
+ ],
+ "ujung pipet": [
+  "flow",
+  "Pipette tip",
+  "Tip pipet",
+  "Embout de pipette",
+  "Punta de pipeta"
+ ],
+ "pengaduk magnetik": [
+  "mix",
+  "Magnetic stirrer",
+  "Pengacau magnet",
+  "Agitateur magnétique",
+  "Agitador magnético"
+ ],
+ "labu kaca": [
+  "contain",
+  "Glass flask",
+  "Kelalang kaca",
+  "Ballon en verre",
+  "Matraz de vidrio"
+ ],
+ "kartrid filter": [
+  "filter",
+  "Filter cartridge",
+  "Kartrij penuras",
+  "Cartouche filtrante",
+  "Cartucho filtrante"
+ ],
+ "tutup wadah": [
+  "closure",
+  "Container lid",
+  "Penutup bekas",
+  "Couvercle de récipient",
+  "Tapa de recipiente"
+ ],
+ "tutup botol": [
+  "closure",
+  "Bottle cap",
+  "Penutup botol",
+  "Bouchon de flacon",
+  "Tapón de frasco"
+ ],
+ "pipet tetes": [
+  "flow",
+  "Dropping pipette",
+  "Pipet penitis",
+  "Pipette compte-gouttes",
+  "Pipeta cuentagotas"
+ ],
+ "blok pemanas": [
+  "thermal",
+  "Heating block",
+  "Blok pemanas",
+  "Bloc chauffant",
+  "Bloque calefactor"
+ ],
+ "tabung kaca": [
+  "contain",
+  "Glass tube",
+  "Tiub kaca",
+  "Tube en verre",
+  "Tubo de vidrio"
+ ],
+ "kondensor kaca": [
+  "thermal",
+  "Glass condenser",
+  "Pemeluwap kaca",
+  "Réfrigérant en verre",
+  "Condensador de vidrio"
+ ],
+ "dudukan tabung": [
+  "support",
+  "Tube holder",
+  "Pemegang tiub",
+  "Support de tube",
+  "Soporte para tubos"
+ ],
+ "wadah sampel": [
+  "contain",
+  "Sample container",
+  "Bekas sampel",
+  "Récipient à échantillon",
+  "Recipiente para muestras"
+ ],
+ "rak ujung pipet": [
+  "support",
+  "Pipette tip rack",
+  "Rak tip pipet",
+  "Portoir pour embouts de pipette",
+  "Gradilla para puntas de pipeta"
+ ],
+ "sensor suhu": [
+  "meter",
+  "Temperature sensor",
+  "Penderia suhu",
+  "Capteur de température",
+  "Sensor de temperatura"
+ ],
+ "vial kaca": [
+  "contain",
+  "Glass vial",
+  "Vial kaca",
+  "Flacon en verre",
+  "Vial de vidrio"
+ ],
+ "botol kaca": [
+  "contain",
+  "Glass bottle",
+  "Botol kaca",
+  "Bouteille en verre",
+  "Botella de vidrio"
+ ],
+ "cincin segel": [
+  "closure",
+  "Sealing ring",
+  "Gelang pengedap",
+  "Joint annulaire",
+  "Anillo de sellado"
+ ],
+ "kotak pendingin": [
+  "thermal",
+  "Cool box",
+  "Kotak penyejuk",
+  "Glacière",
+  "Nevera portátil"
+ ],
+ "bak cuci": [
+  "contain",
+  "Sink",
+  "Sinki",
+  "Évier",
+  "Fregadero"
+ ],
+ "sendok sampel": [
+  "tool",
+  "Sampling spoon",
+  "Sudu pengambilan sampel",
+  "Cuillère de prélèvement",
+  "Cuchara de muestreo"
+ ],
+ "sekop sampel": [
+  "tool",
+  "Sampling scoop",
+  "Pencedok sampel",
+  "Pelle de prélèvement",
+  "Pala de muestreo"
+ ],
+ "konektor selang": [
+  "flow",
+  "Hose connector",
+  "Penyambung hos",
+  "Raccord pour tuyau souple",
+  "Conector de manguera"
+ ],
+ "sambungan selang": [
+  "flow",
+  "Hose fitting",
+  "Penyambung hos",
+  "Raccord pour tuyau souple",
+  "Racor para manguera"
+ ],
+ "adaptor daya": [
+  "electric",
+  "Power adapter",
+  "Penyesuai kuasa",
+  "Adaptateur d’alimentation",
+  "Adaptador de alimentación"
+ ],
+ "tutup kotak": [
+  "closure",
+  "Box lid",
+  "Penutup kotak",
+  "Couvercle de boîte",
+  "Tapa de caja"
+ ],
+ "rotor sentrifus": [
+  "mechanic",
+  "Centrifuge rotor",
+  "Rotor empar",
+  "Rotor de centrifugeuse",
+  "Rotor de centrífuga"
+ ],
+ "poros pengaduk": [
+  "mix",
+  "Stirrer shaft",
+  "Aci pengacau",
+  "Arbre d’agitateur",
+  "Eje de agitación"
+ ],
+ "rak kawat": [
+  "support",
+  "Wire rack",
+  "Rak dawai",
+  "Support en fil métallique",
+  "Rejilla de alambre"
+ ],
+ "rak mikrotabung": [
+  "support",
+  "Microtube rack",
+  "Rak mikrotiub",
+  "Portoir pour microtubes",
+  "Gradilla para microtubos"
+ ],
+ "kabel daya": [
+  "electric",
+  "Power cable",
+  "Kabel kuasa",
+  "Câble d’alimentation",
+  "Cable de alimentación"
+ ],
+ "baki pewarnaan": [
+  "contain",
+  "Staining tray",
+  "Dulang pewarnaan",
+  "Bac de coloration",
+  "Cubeta de tinción"
+ ],
+ "unit filtrasi": [
+  "filter",
+  "Filtration unit",
+  "Unit penurasan",
+  "Unité de filtration",
+  "Unidad de filtración"
+ ],
+ "kotak ujung pipet": [
+  "contain",
+  "Pipette tip box",
+  "Kotak tip pipet",
+  "Boîte à embouts de pipette",
+  "Caja para puntas de pipeta"
+ ],
+ "kotak angkut": [
+  "contain",
+  "Transport box",
+  "Kotak pengangkutan",
+  "Boîte de transport",
+  "Caja de transporte"
+ ],
+ "lampu uv": [
+  "optic",
+  "UV lamp",
+  "Lampu UV",
+  "Lampe UV",
+  "Lámpara UV"
+ ],
+ "rumah filter": [
+  "filter",
+  "Filter housing",
+  "Perumah penuras",
+  "Corps de filtre",
+  "Carcasa de filtro"
+ ],
+ "troli rak": [
+  "support",
+  "Shelving trolley",
+  "Troli berpara",
+  "Chariot à étagères",
+  "Carro con estantes"
+ ],
+ "rak pipet": [
+  "support",
+  "Pipette rack",
+  "Rak pipet",
+  "Portoir pour pipettes",
+  "Soporte para pipetas"
+ ],
+ "selang pompa": [
+  "flow",
+  "Pump tubing",
+  "Tiub pam",
+  "Tuyau de pompe",
+  "Tubo de bomba"
+ ],
+ "sambungan kaca": [
+  "flow",
+  "Glass joint",
+  "Sambungan kaca",
+  "Raccord en verre",
+  "Unión de vidrio"
+ ],
+ "cakram filter": [
+  "filter",
+  "Filter disc",
+  "Cakera penuras",
+  "Disque filtrant",
+  "Disco filtrante"
+ ],
+ "troli platform": [
+  "support",
+  "Platform trolley",
+  "Troli platform",
+  "Chariot à plateau",
+  "Carro de plataforma"
+ ],
+ "labu schlenk": [
+  "contain",
+  "Schlenk flask",
+  "Kelalang Schlenk",
+  "Ballon de Schlenk",
+  "Matraz de Schlenk"
+ ],
+ "pengisi pipet": [
+  "flow",
+  "Pipette filler",
+  "Pengisi pipet",
+  "Propipette",
+  "Auxiliar de pipeteo"
+ ],
+ "pinset presisi": [
+  "tool",
+  "Precision tweezers",
+  "Penyepit jitu",
+  "Pince de précision",
+  "Pinzas de precisión"
+ ],
+ "wadah vakum": [
+  "contain",
+  "Vacuum vessel",
+  "Bekas vakum",
+  "Enceinte à vide",
+  "Recipiente de vacío"
+ ],
+ "sikat pembersih": [
+  "tool",
+  "Cleaning brush",
+  "Berus pembersih",
+  "Brosse de nettoyage",
+  "Cepillo de limpieza"
+ ],
+ "dudukan filter": [
+  "filter",
+  "Filter holder",
+  "Pemegang penuras",
+  "Porte-filtre",
+  "Portafiltros"
+ ],
+ "modul sensor": [
+  "meter",
+  "Sensor module",
+  "Modul penderia",
+  "Module de capteur",
+  "Módulo sensor"
+ ],
+ "gayung sampel": [
+  "tool",
+  "Sampling dipper",
+  "Pencedok sampel",
+  "Louche de prélèvement",
+  "Cazo de muestreo"
+ ],
+ "elemen pemanas": [
+  "thermal",
+  "Heating element",
+  "Elemen pemanas",
+  "Élément chauffant",
+  "Elemento calefactor"
+ ],
+ "dudukan pipet": [
+  "support",
+  "Pipette holder",
+  "Pemegang pipet",
+  "Support de pipette",
+  "Soporte para pipetas"
+ ],
+ "tas angkut": [
+  "contain",
+  "Carrying bag",
+  "Beg pembawa",
+  "Sac de transport",
+  "Bolsa de transporte"
+ ],
+ "kantong limbah": [
+  "contain",
+  "Waste bag",
+  "Beg sisa",
+  "Sac à déchets",
+  "Bolsa para residuos"
+ ],
+ "jas laboratorium": [
+  "wear",
+  "Laboratory coat",
+  "Kot makmal",
+  "Blouse de laboratoire",
+  "Bata de laboratorio"
+ ],
+ "wadah penyimpanan": [
+  "contain",
+  "Storage container",
+  "Bekas penyimpanan",
+  "Récipient de stockage",
+  "Recipiente de almacenamiento"
+ ],
+ "ember laboratorium": [
+  "contain",
+  "Laboratory bucket",
+  "Baldi makmal",
+  "Seau de laboratoire",
+  "Cubo de laboratorio"
+ ],
+ "tabung mikro": [
+  "contain",
+  "Microtube",
+  "Mikrotiub",
+  "Microtube",
+  "Microtubo"
+ ],
+ "probe ph": [
+  "meter",
+  "pH probe",
+  "Prob pH",
+  "Sonde de pH",
+  "Sonda de pH"
+ ],
+ "adaptor kaca": [
+  "flow",
+  "Glass adapter",
+  "Penyesuai kaca",
+  "Adaptateur en verre",
+  "Adaptador de vidrio"
+ ],
+ "ampul kaca": [
+  "contain",
+  "Glass ampoule",
+  "Ampul kaca",
+  "Ampoule en verre",
+  "Ampolla de vidrio"
+ ],
+ "pengocok vorteks": [
+  "mix",
+  "Vortex mixer",
+  "Pengadun vorteks",
+  "Agitateur vortex",
+  "Agitador vórtex"
+ ],
+ "kapiler kaca": [
+  "flow",
+  "Glass capillary",
+  "Kapilari kaca",
+  "Capillaire en verre",
+  "Capilar de vidrio"
+ ],
+ "wadah dewar": [
+  "thermal",
+  "Dewar vessel",
+  "Bekas Dewar",
+  "Vase de Dewar",
+  "Vaso Dewar"
+ ],
+ "rak pengering": [
+  "support",
+  "Drying rack",
+  "Rak pengering",
+  "Égouttoir de séchage",
+  "Gradilla de secado"
+ ],
+ "dudukan mikroskop": [
+  "support",
+  "Microscope stand",
+  "Penyangga mikroskop",
+  "Support de microscope",
+  "Soporte para microscopio"
+ ],
+ "tutup krus": [
+  "closure",
+  "Crucible lid",
+  "Penutup mangkuk pijar",
+  "Couvercle de creuset",
+  "Tapa de crisol"
+ ],
+ "membran filter": [
+  "filter",
+  "Filter membrane",
+  "Membran penuras",
+  "Membrane filtrante",
+  "Membrana filtrante"
+ ],
+ "dudukan corong": [
+  "support",
+  "Funnel holder",
+  "Pemegang corong",
+  "Support pour entonnoir",
+  "Soporte para embudo"
+ ],
+ "sel konduktivitas": [
+  "meter",
+  "Conductivity cell",
+  "Sel kekonduksian",
+  "Cellule de conductivité",
+  "Celda de conductividad"
+ ],
+ "labu kultur": [
+  "contain",
+  "Culture flask",
+  "Kelalang kultur",
+  "Flacon de culture",
+  "Matraz de cultivo"
+ ],
+ "tutup silikon": [
+  "closure",
+  "Silicone cap",
+  "Penutup silikon",
+  "Bouchon en silicone",
+  "Tapón de silicona"
+ ],
+ "sambungan pipa": [
+  "flow",
+  "Pipe joint",
+  "Sambungan paip",
+  "Raccord de tuyauterie",
+  "Unión de tubería"
+ ],
+ "botol semprot": [
+  "contain",
+  "Spray bottle",
+  "Botol semburan",
+  "Flacon pulvérisateur",
+  "Frasco pulverizador"
+ ],
+ "segel vakum": [
+  "closure",
+  "Vacuum seal",
+  "Pengedap vakum",
+  "Joint d’étanchéité pour vide",
+  "Junta de vacío"
+ ],
+ "pipet volumetrik": [
+  "flow",
+  "Volumetric pipette",
+  "Pipet volumetrik",
+  "Pipette jaugée",
+  "Pipeta aforada"
+ ],
+ "stoples kaca": [
+  "contain",
+  "Glass jar",
+  "Balang kaca",
+  "Bocal en verre",
+  "Tarro de vidrio"
+ ],
+ "selang spiral": [
+  "flow",
+  "Spiral hose",
+  "Hos berlingkar",
+  "Tuyau spiralé",
+  "Manguera en espiral"
+ ],
+ "corong kaca": [
+  "flow",
+  "Glass funnel",
+  "Corong kaca",
+  "Entonnoir en verre",
+  "Embudo de vidrio"
+ ],
+ "kolom distilasi": [
+  "flow",
+  "Distillation column",
+  "Turus penyulingan",
+  "Colonne de distillation",
+  "Columna de destilación"
+ ],
+ "penggerak pompa": [
+  "mechanic",
+  "Pump drive",
+  "Pemacu pam",
+  "Entraînement de pompe",
+  "Accionamiento de bomba"
+ ],
+ "pengocok orbital": [
+  "mix",
+  "Orbital shaker",
+  "Penggoncang orbit",
+  "Agitateur orbital",
+  "Agitador orbital"
+ ],
+ "filter optik": [
+  "optic",
+  "Optical filter",
+  "Penuras optik",
+  "Filtre optique",
+  "Filtro óptico"
+ ],
+ "pencuci pipet": [
+  "tool",
+  "Pipette washer",
+  "Pencuci pipet",
+  "Lave-pipettes",
+  "Lavapipetas"
+ ],
+ "pemancar tekanan": [
+  "meter",
+  "Pressure transmitter",
+  "Pemancar tekanan",
+  "Transmetteur de pression",
+  "Transmisor de presión"
+ ],
+ "silinder ukur": [
+  "meter",
+  "Graduated cylinder",
+  "Silinder penyukat",
+  "Éprouvette graduée",
+  "Probeta graduada"
+ ],
+ "wadah timbang": [
+  "contain",
+  "Weighing container",
+  "Bekas penimbangan",
+  "Récipient de pesée",
+  "Recipiente para pesaje"
+ ],
+ "kolom kromatografi": [
+  "flow",
+  "Chromatography column",
+  "Turus kromatografi",
+  "Colonne de chromatographie",
+  "Columna cromatográfica"
+ ],
+ "pengering vakum": [
+  "thermal",
+  "Vacuum dryer",
+  "Pengering vakum",
+  "Sécheur sous vide",
+  "Secador al vacío"
+ ],
+ "pengukur aliran": [
+  "meter",
+  "Flow meter",
+  "Meter aliran",
+  "Débitmètre",
+  "Caudalímetro"
+ ],
+ "kepala pompa": [
+  "flow",
+  "Pump head",
+  "Kepala pam",
+  "Tête de pompe",
+  "Cabezal de bomba"
+ ],
+ "pengikis sel": [
+  "tool",
+  "Cell scraper",
+  "Pengikis sel",
+  "Grattoir à cellules",
+  "Raspador celular"
+ ],
+ "buret kaca": [
+  "flow",
+  "Glass burette",
+  "Buret kaca",
+  "Burette en verre",
+  "Bureta de vidrio"
+ ],
+ "tutup desikator": [
+  "closure",
+  "Desiccator lid",
+  "Penutup desikator",
+  "Couvercle de dessiccateur",
+  "Tapa de desecador"
+ ],
+ "elektroda ph": [
+  "meter",
+  "pH electrode",
+  "Elektrod pH",
+  "Électrode de pH",
+  "Electrodo de pH"
+ ],
+ "pengatur waktu": [
+  "meter",
+  "Timer",
+  "Pemasa",
+  "Minuterie",
+  "Temporizador"
+ ],
+ "kuvet kuarsa": [
+  "optic",
+  "Quartz cuvette",
+  "Kuvet kuarza",
+  "Cuve en quartz",
+  "Cubeta de cuarzo"
+ ],
+ "kotak limbah": [
+  "contain",
+  "Waste box",
+  "Kotak sisa",
+  "Boîte à déchets",
+  "Caja para residuos"
+ ],
+ "wadah reaksi": [
+  "contain",
+  "Reaction vessel",
+  "Bekas tindak balas",
+  "Récipient de réaction",
+  "Recipiente de reacción"
+ ],
+ "rak tabung sentrifus": [
+  "support",
+  "Centrifuge tube rack",
+  "Rak tiub empar",
+  "Portoir pour tubes à centrifuger",
+  "Gradilla para tubos de centrífuga"
+ ],
+ "catu daya elektroforesis": [
+  "electric",
+  "Electrophoresis power supply",
+  "Bekalan kuasa elektroforesis",
+  "Générateur pour électrophorèse",
+  "Fuente de alimentación para electroforesis"
+ ],
+ "unit filtrasi vakum": [
+  "filter",
+  "Vacuum filtration unit",
+  "Unit penurasan vakum",
+  "Unité de filtration sous vide",
+  "Unidad de filtración al vacío"
+ ],
+ "pompa vakum manual": [
+  "flow",
+  "Hand-operated vacuum pump",
+  "Pam vakum tangan",
+  "Pompe à vide manuelle",
+  "Bomba de vacío manual"
+ ],
+ "selang pompa peristaltik": [
+  "flow",
+  "Peristaltic pump tubing",
+  "Tiub pam peristaltik",
+  "Tuyau de pompe péristaltique",
+  "Tubo para bomba peristáltica"
+ ],
+ "kertas saring kualitatif": [
+  "filter",
+  "Qualitative filter paper",
+  "Kertas turas kualitatif",
+  "Papier filtre qualitatif",
+  "Papel de filtro cualitativo"
+ ],
+ "sarung tangan kriogenik": [
+  "wear",
+  "Cryogenic gloves",
+  "Sarung tangan kriogenik",
+  "Gants cryogéniques",
+  "Guantes criogénicos"
+ ],
+ "sarung tangan tahan sayat": [
+  "wear",
+  "Cut-resistant gloves",
+  "Sarung tangan tahan potong",
+  "Gants résistants aux coupures",
+  "Guantes resistentes a los cortes"
+ ],
+ "sarung tangan tahan dingin": [
+  "wear",
+  "Cold-resistant gloves",
+  "Sarung tangan tahan sejuk",
+  "Gants de protection contre le froid",
+  "Guantes de protección contra el frío"
+ ],
+ "lensa objektif": [
+  "optic",
+  "Objective lens",
+  "Kanta objektif",
+  "Objectif optique",
+  "Lente objetivo"
+ ],
+ "meja aliran laminar": [
+  "general",
+  "Laminar flow bench",
+  "Meja aliran lamina",
+  "Poste à flux laminaire",
+  "Cabina de flujo laminar"
+ ],
+ "ruang uji iklim": [
+  "general",
+  "Climatic test chamber",
+  "Kebuk ujian iklim",
+  "Enceinte d’essais climatiques",
+  "Cámara de ensayos climáticos"
+ ],
+ "penguji titik leleh": [
+  "meter",
+  "Melting point tester",
+  "Alat uji takat lebur",
+  "Appareil de mesure du point de fusion",
+  "Aparato de punto de fusión"
+ ],
+ "kolom distilasi vigreux": [
+  "flow",
+  "Vigreux distillation column",
+  "Turus penyulingan Vigreux",
+  "Colonne à distiller de Vigreux",
+  "Columna de destilación Vigreux"
+ ],
+ "filter serat kaca": [
+  "filter",
+  "Glass fibre filter",
+  "Penuras gentian kaca",
+  "Filtre en fibres de verre",
+  "Filtro de fibra de vidrio"
+ ],
+ "batang pengaduk magnetik": [
+  "mix",
+  "Magnetic stir bar",
+  "Bar pengacau magnet",
+  "Barreau agitateur magnétique",
+  "Barra de agitación magnética"
+ ],
+ "bola pengisap pipet": [
+  "flow",
+  "Pipette bulb",
+  "Bebuli penyedut pipet",
+  "Poire à pipeter",
+  "Pera para pipeta"
+ ],
+ "tabung sampel nmr": [
+  "contain",
+  "NMR sample tube",
+  "Tiub sampel NMR",
+  "Tube à échantillon pour RMN",
+  "Tubo de muestras para RMN"
+ ],
+ "klem buret ganda": [
+  "support",
+  "Double burette clamp",
+  "Pengapit buret berganda",
+  "Pince double pour burettes",
+  "Pinza doble para buretas"
+ ],
+ "kartrid pemurni air": [
+  "filter",
+  "Water purification cartridge",
+  "Kartrij penulen air",
+  "Cartouche de purification d’eau",
+  "Cartucho de purificación de agua"
+ ],
+ "kertas saring silinder": [
+  "filter",
+  "Cylindrical filter paper",
+  "Kertas turas silinder",
+  "Papier filtre cylindrique",
+  "Papel de filtro cilíndrico"
+ ],
+ "sarung tangan": [
+  "wear",
+  "Gloves",
+  "Sarung tangan",
+  "Gants",
+  "Guantes"
+ ],
+ "gelas ukur": [
+  "meter",
+  "Graduated cylinder",
+  "Silinder penyukat",
+  "Éprouvette graduée",
+  "Probeta graduada"
+ ],
+ "labu ukur": [
+  "meter",
+  "Volumetric flask",
+  "Kelalang volumetrik",
+  "Fiole jaugée",
+  "Matraz aforado"
+ ],
+ "labu erlenmeyer": [
+  "contain",
+  "Erlenmeyer flask",
+  "Kelalang Erlenmeyer",
+  "Fiole Erlenmeyer",
+  "Matraz Erlenmeyer"
+ ],
+ "cawan petri": [
+  "contain",
+  "Petri dish",
+  "Piring Petri",
+  "Boîte de Petri",
+  "Placa de Petri"
+ ],
+ "batang pengaduk": [
+  "mix",
+  "Stirring rod",
+  "Batang pengacau",
+  "Baguette d’agitation",
+  "Varilla agitadora"
+ ],
+ "rak mikropipet": [
+  "support",
+  "Micropipette rack",
+  "Rak mikropipet",
+  "Portoir pour micropipettes",
+  "Gradilla para micropipetas"
+ ],
+ "tabung sentrifus": [
+  "contain",
+  "Centrifuge tube",
+  "Tiub empar",
+  "Tube à centrifuger",
+  "Tubo de centrífuga"
+ ],
+ "kondensor kaca spiral": [
+  "thermal",
+  "Spiral glass condenser",
+  "Pemeluwap kaca berpilin",
+  "Réfrigérant en verre à serpentin",
+  "Condensador de vidrio con serpentín"
+ ],
+ "gelas beker": [
+  "contain",
+  "Beaker",
+  "Bikar",
+  "Bécher",
+  "Vaso de precipitados"
+ ],
+ "kaca objek": [
+  "optic",
+  "Microscope slide",
+  "Slaid mikroskop",
+  "Lame porte-objet",
+  "Portaobjetos"
+ ],
+ "kaca penutup preparat": [
+  "optic",
+  "Microscope coverslip",
+  "Kaca penutup slaid",
+  "Lamelle couvre-objet",
+  "Cubreobjetos"
+ ],
+ "kaca pembesar": [
+  "optic",
+  "Magnifying glass",
+  "Kanta pembesar",
+  "Loupe",
+  "Lupa"
+ ],
+ "alat ukur": [
+  "meter",
+  "Measuring instrument",
+  "Alat ukur",
+  "Instrument de mesure",
+  "Instrumento de medida"
+ ],
+ "alat uji": [
+  "meter",
+  "Testing instrument",
+  "Alat uji",
+  "Appareil d’essai",
+  "Equipo de ensayo"
+ ],
+ "rak tabung": [
+  "support",
+  "Tube rack",
+  "Rak tiub",
+  "Portoir pour tubes",
+  "Gradilla para tubos"
+ ],
+ "kotak sarung tangan": [
+  "contain",
+  "Glove box",
+  "Kotak sarung tangan",
+  "Boîte à gants",
+  "Caja de guantes"
+ ],
+ "tabung sampel": [
+  "contain",
+  "Sample tube",
+  "Tiub sampel",
+  "Tube à échantillon",
+  "Tubo de muestras"
+ ],
+ "pengambil sampel": [
+  "tool",
+  "Sampler",
+  "Pensampel",
+  "Préleveur",
+  "Muestreador"
+ ],
+ "kaki tiga": [
+  "support",
+  "Tripod",
+  "Kaki tiga",
+  "Trépied",
+  "Trípode"
+ ],
+ "cawan timbang": [
+  "contain",
+  "Weighing dish",
+  "Piring timbang",
+  "Coupelle de pesée",
+  "Cápsula de pesada"
+ ],
+ "sumbat karet": [
+  "closure",
+  "Rubber stopper",
+  "Penyumbat getah",
+  "Bouchon en caoutchouc",
+  "Tapón de goma"
+ ],
+ "pompa vakum": [
+  "flow",
+  "Vacuum pump",
+  "Pam vakum",
+  "Pompe à vide",
+  "Bomba de vacío"
+ ],
+ "pelat sumur": [
+  "contain",
+  "Well plate",
+  "Plat telaga",
+  "Plaque à puits",
+  "Placa de pocillos"
+ ],
+ "pipet ukur": [
+  "flow",
+  "Graduated pipette",
+  "Pipet bersenggat",
+  "Pipette graduée",
+  "Pipeta graduada"
+ ],
+ "kertas saring": [
+  "filter",
+  "Filter paper",
+  "Kertas turas",
+  "Papier filtre",
+  "Papel de filtro"
+ ],
+ "tutup ulir": [
+  "closure",
+  "Screw cap",
+  "Penutup skru",
+  "Bouchon à vis",
+  "Tapón de rosca"
+ ],
+ "catu daya": [
+  "electric",
+  "Power supply",
+  "Bekalan kuasa",
+  "Alimentation électrique",
+  "Fuente de alimentación"
+ ],
+ "rak penyimpanan": [
+  "support",
+  "Storage rack",
+  "Rak penyimpanan",
+  "Rayonnage",
+  "Estantería"
+ ],
+ "tabung reaksi": [
+  "contain",
+  "Test tube",
+  "Tabung uji",
+  "Tube à essai",
+  "Tubo de ensayo"
+ ],
+ "corong pisah": [
+  "flow",
+  "Separating funnel",
+  "Corong pemisah",
+  "Ampoule à décanter",
+  "Embudo de decantación"
+ ],
+ "jas lab": [
+  "wear",
+  "Laboratory coat",
+  "Kot makmal",
+  "Blouse de laboratoire",
+  "Bata de laboratorio"
+ ],
+ "kacamata": [
+  "wear",
+  "Eyewear",
+  "Cermin mata",
+  "Lunettes",
+  "Gafas"
+ ],
+ "termometer": [
+  "meter",
+  "Thermometer",
+  "Termometer",
+  "Thermomètre",
+  "Termómetro"
+ ],
+ "termokopel": [
+  "meter",
+  "Thermocouple",
+  "Termogandingan",
+  "Thermocouple",
+  "Termopar"
+ ],
+ "homogenizer": [
+  "mix",
+  "Homogenizer",
+  "Penghomogen",
+  "Homogénéisateur",
+  "Homogeneizador"
+ ],
+ "spatula": [
+  "tool",
+  "Spatula",
+  "Spatula",
+  "Spatule",
+  "Espátula"
+ ],
+ "mikroplat": [
+  "contain",
+  "Microplate",
+  "Mikroplat",
+  "Microplaque",
+  "Microplaca"
+ ],
+ "fotometer": [
+  "meter",
+  "Photometer",
+  "Fotometer",
+  "Photomètre",
+  "Fotómetro"
+ ]
+};
+const families = {
+ "contain": [
+  "Wadah",
+  "Container",
+  "Bekas",
+  "Récipient",
+  "Recipiente"
+ ],
+ "support": [
+  "Penyangga",
+  "Support",
+  "Penyokong",
+  "Support",
+  "Soporte"
+ ],
+ "closure": [
+  "Penutup",
+  "Closure",
+  "Penutup",
+  "Fermeture",
+  "Cierre"
+ ],
+ "flow": [
+  "Komponen aliran",
+  "Fluid-path component",
+  "Komponen aliran",
+  "Composant de circuit fluidique",
+  "Componente de circuito de fluidos"
+ ],
+ "filter": [
+  "Komponen penyaringan",
+  "Filtration component",
+  "Komponen penurasan",
+  "Composant de filtration",
+  "Componente de filtración"
+ ],
+ "meter": [
+  "Peralatan pengukuran",
+  "Measurement equipment",
+  "Peralatan pengukuran",
+  "Matériel de mesure",
+  "Equipo de medición"
+ ],
+ "thermal": [
+  "Peralatan terkait suhu",
+  "Temperature-related equipment",
+  "Peralatan berkaitan suhu",
+  "Matériel thermique",
+  "Equipo térmico"
+ ],
+ "mix": [
+  "Peralatan pencampuran",
+  "Mixing equipment",
+  "Peralatan pencampuran",
+  "Matériel de mélange",
+  "Equipo de mezcla"
+ ],
+ "optic": [
+  "Peralatan optik",
+  "Optical equipment",
+  "Peralatan optik",
+  "Matériel optique",
+  "Equipo óptico"
+ ],
+ "wear": [
+  "Perlengkapan pakai",
+  "Wearable item",
+  "Kelengkapan untuk dipakai",
+  "Article à porter",
+  "Artículo para uso personal"
+ ],
+ "electric": [
+  "Komponen listrik",
+  "Electrical component",
+  "Komponen elektrik",
+  "Composant électrique",
+  "Componente eléctrico"
+ ],
+ "tool": [
+  "Perkakas",
+  "Hand tool",
+  "Perkakas tangan",
+  "Outil à main",
+  "Herramienta manual"
+ ],
+ "surface": [
+  "Bahan atau komponen lembaran",
+  "Sheet or surface component",
+  "Bahan atau komponen kepingan",
+  "Matériau en feuille ou élément de surface",
+  "Material en lámina o componente de superficie"
+ ],
+ "mechanic": [
+  "Komponen mekanis",
+  "Mechanical component",
+  "Komponen mekanikal",
+  "Composant mécanique",
+  "Componente mecánico"
+ ],
+ "general": [
+  "Perlengkapan laboratorium",
+  "Laboratory item",
+  "Kelengkapan makmal",
+  "Article de laboratoire",
+  "Artículo de laboratorio"
+ ]
+};
+const profiles = {
+ "contain": [
+  "Bentuk bagian dalam menentukan cara benda ini menampung isi. Bibir, leher dan alas membantu membedakan wadah yang tampak serupa dari luar. Ukuran bukaan juga dapat berbeda pada dua wadah dengan kapasitas nominal yang sama. Kapasitas total, kapasitas kerja dan volume yang ditunjukkan garis ukur menjelaskan tiga hal berbeda; masing-masing memerlukan nilai tersendiri.",
+  "The vessel's interior determines the space available for its contents. Its rim, neck and base help distinguish containers that look alike in a front view. Two vessels with the same nominal capacity can have different openings. Total capacity, working volume and the value at a graduation mark describe different quantities, so each calls for its own specification.",
+  "Bentuk bahagian dalam menentukan ruang untuk kandungan. Bibir, leher dan tapak membezakan bekas yang kelihatan serupa dari hadapan. Dua bekas dengan kapasiti nominal yang sama boleh mempunyai bukaan berlainan. Kapasiti penuh, isi padu kerja dan nilai pada tanda senggatan membawa maksud berbeza serta memerlukan angka tersendiri.",
+  "La forme intérieure détermine la place disponible pour le contenu. Le bord, le col et le fond permettent de distinguer des récipients semblables vus de face. À capacité nominale égale, deux ouvertures peuvent avoir des dimensions différentes. La capacité totale, le volume utile et la valeur d’une graduation désignent trois grandeurs distinctes qui demandent chacune une indication propre.",
+  "La forma interior determina el espacio disponible para el contenido. El borde, el cuello y la base permiten distinguir recipientes parecidos de frente. Dos modelos con la misma capacidad nominal pueden tener aberturas diferentes. La capacidad total, el volumen útil y el valor de una marca de graduación describen tres magnitudes distintas, cada una con su propia especificación."
+ ],
+ "support": [
+  "Bagian penopang menghubungkan benda yang ditopang dengan alas atau titik pemasangan. Lebar permukaan kontak, jarak antardudukan dan ruang bebas di sekeliling memengaruhi kecocokan fisik. Lebar luar yang sama dapat menyembunyikan pola dudukan yang berbeda. Foto memperlihatkan susunan tersebut dari satu arah, sedangkan gambar berdimensi menetapkan jarak antartitik dan tinggi efektif.",
+  "The support forms the physical interface between an item and its base or mounting point. Contact width, spacing between positions and clearance around them affect fit. Two supports of equal external width can have different mounting patterns. A photograph shows the layout from one angle; a dimensioned drawing gives the spacing and effective height.",
+  "Bahagian penyokong menjadi perantara antara objek dengan tapak atau titik pemasangannya. Lebar sentuhan, jarak antara kedudukan dan ruang di sekeliling menentukan kesesuaian fizikal. Dua penyokong yang sama lebar boleh mempunyai corak pemasangan berbeza. Foto menunjukkan susunannya dari satu sudut, manakala lukisan berdimensi memberikan jarak dan ketinggian sebenar.",
+  "Le support relie l’objet à sa base ou à son point de fixation. La largeur de contact, l’espacement et le dégagement disponible influent sur l’ajustement. Deux supports de même largeur extérieure peuvent présenter des implantations différentes. La photographie montre la disposition sous un angle, tandis que le dessin coté indique l’entraxe et la hauteur utile.",
+  "El soporte une el objeto con su base o punto de fijación. El ancho de contacto, la distancia entre posiciones y el espacio libre alrededor afectan al ajuste. Dos soportes igual de anchos pueden tener patrones de montaje distintos. La fotografía muestra la disposición desde un ángulo, mientras que el plano acotado indica la separación y la altura útil."
+ ],
+ "closure": [
+  "Bidang kontak pada penutup mengikuti bentuk pasangannya. Diameter luar saja belum menentukan apakah dua penutup dapat saling menggantikan karena letak bibir, kedalaman dudukan dan jenis sambungan juga berperan. Penampilan rapat dalam ilustrasi menunjukkan posisi relatif bagian-bagian tersebut. Nilai kekedapan atau ketahanan tekanan memerlukan spesifikasi terpisah untuk pasangan yang tepat.",
+  "A closure meets a corresponding seat or opening. External diameter alone does not establish interchangeability because the lip, seating depth and connection type also matter. A close fit in an illustration shows the relative position of the parts. A claim about leakage or pressure resistance requires a separate specification for the particular closure and its counterpart.",
+  "Penutup bersentuhan dengan dudukan atau bukaan pasangannya. Diameter luar sahaja belum menentukan keserasian kerana bibir, kedalaman dudukan dan jenis sambungan turut mempengaruhinya. Kedudukan yang rapat dalam ilustrasi menunjukkan hubungan fizikal antara bahagian. Nilai kekedapan atau ketahanan tekanan memerlukan spesifikasi bagi pasangan yang tepat.",
+  "Une fermeture prend appui sur une portée ou une ouverture correspondante. Le diamètre extérieur seul ne démontre pas l’interchangeabilité, car la lèvre, la profondeur d’appui et le type de raccord comptent aussi. L’illustration montre la position relative des pièces. Une valeur d’étanchéité ou de tenue en pression exige une spécification propre à la fermeture et à sa contrepartie.",
+  "El cierre se apoya en un asiento o una abertura correspondiente. El diámetro exterior por sí solo no demuestra que dos piezas sean intercambiables, pues también cuentan el reborde, la profundidad del asiento y el tipo de conexión. La ilustración muestra la posición relativa de las piezas. La estanqueidad y la resistencia a la presión requieren especificaciones para la combinación concreta."
+ ],
+ "flow": [
+  "Pada komponen aliran, jalur di bagian dalam dan ujung sambungan menjelaskan hal yang berbeda. Diameter luar membantu mengidentifikasi bentuk, tetapi diameter dalam menentukan luas lintasan yang tersedia. Sambungan yang tampak serupa juga dapat memiliki ulir atau dudukan yang berlainan. Laju alir, volume takaran atau batas tekanan hanya berlaku bila pabrikan mencantumkan nilainya untuk konfigurasi itu.",
+  "For fluid-path components, the internal passage and the end connection describe different features. Outer diameter helps identify the shape, while inner diameter defines the available passage area. Similar-looking ends can use different threads or seats. A flow rate, a delivered volume or a pressure limit applies only when the manufacturer specifies it for that particular configuration.",
+  "Bagi komponen aliran, laluan di dalam dan hujung sambungan menerangkan dua ciri berlainan. Diameter luar membantu mengenal bentuk, manakala diameter dalam menentukan luas laluan. Sambungan yang serupa boleh menggunakan ulir atau dudukan berlainan. Kadar alir, isi padu penghantaran atau had tekanan bergantung pada nilai yang pengilang nyatakan bagi konfigurasi tersebut.",
+  "Dans un composant fluidique, le passage intérieur et le raccord terminal décrivent deux caractéristiques distinctes. Le diamètre extérieur aide à reconnaître la forme, tandis que le diamètre intérieur détermine la section de passage. Des raccords visuellement proches peuvent avoir des filetages différents. Le débit, le volume délivré ou la limite de pression dépendent de la configuration spécifiée par le fabricant.",
+  "En un componente de circulación de fluidos, el paso interior y la conexión terminal describen características distintas. El diámetro exterior ayuda a reconocer la forma, mientras que el interior determina la sección de paso. Dos extremos de aspecto similar pueden tener roscas diferentes. Un caudal, un volumen dispensado o un límite de presión solo se aplican a la configuración que especifica el fabricante."
+ ],
+ "filter": [
+  "Dalam kelompok penyaringan, media, rumah dan penyangga memiliki peran berlainan meskipun semuanya dapat mengikuti bentuk cakram atau tabung. Ukuran fisik komponen menentukan dudukannya. Ukuran pori atau bukaan efektif merupakan karakteristik lain yang perlu nilai dan satuan tersendiri. Warna atau pola yang tampak pada gambar tidak mengidentifikasi kelas penyaringan.",
+  "In filtration, the medium, its housing and its support have different roles even when all three share a disc or cylindrical outline. The physical size of a component determines how it sits in its holder. Pore size or effective aperture is a separate property with its own unit and value. Colour and visible surface pattern do not identify a filtration grade.",
+  "Dalam penurasan, medium, perumah dan penyokong mempunyai fungsi berlainan walaupun semuanya mungkin berbentuk cakera atau silinder. Saiz luaran menentukan kedudukan komponen dalam pemegang. Saiz liang atau bukaan berkesan memerlukan nilai dan unit tersendiri. Warna dan corak permukaan pada gambar tidak menentukan gred penurasan.",
+  "En filtration, le milieu filtrant, son boîtier et son support remplissent des fonctions distinctes même s’ils ont tous une forme cylindrique ou circulaire. La dimension extérieure détermine l’ajustement au support. La taille des pores ou l’ouverture effective demande sa propre valeur et son unité. La couleur et le motif de surface ne permettent pas d’attribuer un grade de filtration.",
+  "En filtración, el medio filtrante, su carcasa y su soporte cumplen funciones distintas aunque compartan un contorno circular o cilíndrico. Las dimensiones externas determinan el ajuste al alojamiento. El tamaño de poro o la abertura efectiva constituyen una propiedad aparte, con su valor y unidad. El color y el dibujo de la superficie no identifican un grado de filtración."
+ ],
+ "meter": [
+  "Dalam pengukuran, besaran yang diamati, satuannya, rentang dan resolusi mempunyai arti masing-masing. Tampilan digital atau adanya skala hanya membantu mengenali cara membaca hasil. Jumlah digit, jarak tanda dan bentuk sensor belum menetapkan ketelitian, status kalibrasi atau ketidakpastian pengukuran. Data itu mengikuti model beserta konfigurasi yang tercantum dalam lembar teknisnya.",
+  "In measurement, the quantity, its unit, the range and the resolution each have a distinct meaning. A digital display or a graduated scale helps identify how a result is read. The number of digits, spacing between marks or shape of a sensor does not establish accuracy, calibration status or measurement uncertainty. Those data belong to a particular model and configuration.",
+  "Dalam pengukuran, kuantiti, unit, julat dan resolusi membawa makna masing-masing. Paparan digital atau skala bersenggat mengenal pasti cara membaca hasil. Bilangan digit, jarak antara tanda atau bentuk penderia tidak menentukan kejituan, status penentukuran atau ketidakpastian pengukuran. Data tersebut merujuk model dan konfigurasi tertentu dalam helaian teknikalnya.",
+  "En métrologie, la grandeur, son unité, l’étendue et la résolution ont chacune un sens distinct. Un afficheur ou une échelle graduée indique le mode de lecture. Le nombre de chiffres, l’espacement des traits ou la forme du capteur ne caractérisent pas l’exactitude, l’état d’étalonnage ou l’incertitude. Ces données correspondent à un modèle précis dans une configuration donnée.",
+  "En medición, la magnitud, la unidad, el intervalo y la resolución tienen significados distintos. Una pantalla o una escala graduada indica el modo de lectura. El número de dígitos, la separación entre marcas o la forma del sensor no determinan la exactitud, el estado de calibración ni la incertidumbre. Estos datos corresponden al modelo y la configuración que identifica su ficha técnica."
+ ],
+ "thermal": [
+  "Peralatan terkait suhu dapat memindahkan panas, menampung benda selama perubahan suhu atau menjadi bagian dari rakitan termal. Bentuk permukaan kontak membedakan berbagai konfigurasi. Suhu permukaan, suhu isi dan angka setelan menyatakan besaran yang berlainan. Luas area kerja dan batas suhu juga memerlukan angka dari model yang tepat; keduanya tidak dapat dihitung dari jumlah tombol atau warna bahan.",
+  "Temperature-related equipment may transfer heat, hold an object during a temperature change or form part of a thermal assembly. The contact surface helps distinguish configurations. Surface temperature, content temperature and a controller setting represent different quantities. The working area and temperature limits need model-specific values; neither follows from the number of controls or the colour of a surface.",
+  "Peralatan berkaitan suhu boleh memindahkan haba, memegang objek sewaktu perubahan suhu atau menjadi sebahagian daripada pemasangan terma. Permukaan sentuhan membezakan konfigurasi. Suhu permukaan, suhu kandungan dan nilai tetapan membawa maksud berlainan. Luas kerja dan had suhu memerlukan nilai bagi model tepat; bilangan tombol atau warna permukaan tidak menentukan kedua-duanya.",
+  "Le matériel thermique peut transférer de la chaleur, maintenir un objet pendant une variation de température ou appartenir à un ensemble plus vaste. La surface de contact distingue les configurations. La température de surface, celle du contenu et la consigne désignent des grandeurs différentes. La zone utile et les limites thermiques demandent des valeurs propres au modèle, indépendamment de l’aspect des commandes.",
+  "El material térmico puede transferir calor, sostener un objeto durante un cambio de temperatura o formar parte de un conjunto. La superficie de contacto distingue configuraciones. La temperatura de la superficie, la del contenido y la consigna designan magnitudes diferentes. El área útil y los límites térmicos requieren valores propios del modelo y no se pueden deducir del número de mandos ni del color."
+ ],
+ "mix": [
+  "Bagian yang bergerak, bagian yang memegang wadah dan penggerak menunjukkan bagian berbeda dari sebuah sistem pencampuran. Bentuk kepala atau dudukan membantu membedakan varian yang menggunakan prinsip gerak serupa. Kecepatan, lintasan atau kapasitas yang sesuai bergantung pada rakitan lengkap. Gambar satu bagian tidak menentukan nilai tersebut ataupun memastikan bahwa penggerak termasuk dalam kemasan.",
+  "The moving element, the vessel holder and the drive play different roles in a mixing system. The head or mounting shape helps distinguish variants that share a motion principle. Speed, travel and capacity depend on the complete assembly. An image of one component establishes none of these values, and does not establish whether the drive comes with that component.",
+  "Elemen bergerak, pemegang bekas dan pemacu mempunyai peranan berbeza dalam sistem pencampuran. Bentuk kepala atau dudukan membezakan varian yang menggunakan prinsip gerakan serupa. Kelajuan, jarak gerakan dan kapasiti bergantung pada pemasangan lengkap. Gambar satu komponen tidak menetapkan nilai itu atau mengesahkan bahawa pembungkusan turut mengandungi pemacu.",
+  "L’élément mobile, le porte-récipient et l’entraînement jouent des rôles différents dans un système de mélange. La forme de la tête ou de la fixation distingue des variantes qui partagent un principe de mouvement. Vitesse, course et capacité dépendent de l’ensemble complet. L’image d’une seule pièce ne donne pas ces valeurs et ne confirme pas la présence de l’entraînement dans le conditionnement.",
+  "El elemento móvil, el soporte del recipiente y el accionamiento cumplen funciones distintas en un sistema de mezcla. La forma del cabezal o del montaje distingue variantes con el mismo principio de movimiento. La velocidad, el recorrido y la capacidad dependen del conjunto completo. La imagen de una pieza no establece esos valores ni confirma que el accionamiento forme parte de la presentación."
+ ],
+ "optic": [
+  "Dalam sebuah sistem optik, jalur cahaya menghubungkan objek, permukaan optik dan posisi pengamatan. Bentuk bingkai serta cara komponen duduk pada pasangannya membantu mengenali model. Ukuran bidang pandang, jarak kerja dan pembesaran merupakan data yang berbeda. Sebuah tampilan bening atau tepi lensa yang melengkung tidak menetapkan nilai untuk ketiganya.",
+  "In an optical system, the light path links the object, the optical surfaces and the viewing position. The frame and the way the component meets its holder help identify the model. Field of view, working distance and magnification are distinct properties. A transparent surface or a curved lens edge does not supply a value for any of them.",
+  "Dalam sistem optik, laluan cahaya menghubungkan objek, permukaan optik dan kedudukan pemerhatian. Bingkai serta padanan komponen dengan pemegang membantu mengenal pasti model. Medan pandangan, jarak kerja dan pembesaran ialah sifat yang berbeza. Permukaan lutsinar atau pinggir kanta yang melengkung tidak memberikan nilai bagi sifat tersebut.",
+  "Dans un système optique, le trajet lumineux relie l’objet, les surfaces optiques et la position d’observation. La monture et la manière dont la pièce s’y insère aident à identifier le modèle. Le champ de vision, la distance de travail et le grossissement décrivent des propriétés distinctes. Une surface transparente ou un bord de lentille courbe ne suffit pas à les quantifier.",
+  "En un sistema óptico, el trayecto de la luz une el objeto, las superficies ópticas y la posición de observación. La montura y el ajuste con el soporte ayudan a identificar el modelo. El campo de visión, la distancia de trabajo y el aumento describen propiedades distintas. Una superficie transparente o el borde curvo de una lente no permiten cuantificarlas."
+ ],
+ "wear": [
+  "Untuk barang yang dipakai atau menjadi lapisan luar, bentuk bukaan, tepi dan bagian yang menutupi permukaan membedakan satu varian dari varian lain. Ukuran nominal dan ukuran bagian yang benar-benar tertutup merupakan dua hal yang berbeda. Tekstur atau warna pada ilustrasi hanya membantu identifikasi visual. Kelas perlindungan, bila ada, memerlukan keterangan khusus untuk model tersebut.",
+  "For a wearable item or an outer covering, the opening, edge and area covered help distinguish one variant from another. Nominal size and actual coverage are different dimensions. Texture and colour in the illustration are visual identifiers only. A protection class, if applicable, requires an explicit model-specific statement.",
+  "Bagi barang yang dipakai atau lapisan luar, bentuk bukaan, tepi dan kawasan litupan membezakan varian. Saiz nominal dan ukuran kawasan yang dilitupi ialah dua perkara berlainan. Tekstur serta warna dalam ilustrasi hanya membantu pengecaman visual. Kelas perlindungan, jika berkenaan, memerlukan kenyataan khusus bagi model tersebut.",
+  "Pour un article à porter ou une enveloppe externe, l’ouverture, le bord et la zone couverte distinguent les variantes. La taille nominale et la surface réellement couverte sont deux informations différentes. La texture et la couleur de l’illustration servent au repérage visuel. Une classe de protection éventuelle exige une indication explicite propre au modèle.",
+  "En un artículo que se lleva puesto o en una funda externa, la abertura, el borde y la zona cubierta distinguen variantes. La talla nominal y la cobertura real describen dimensiones diferentes. La textura y el color de la ilustración solo sirven como referencias visuales. Una clase de protección, si corresponde, exige una indicación explícita del modelo."
+ ],
+ "electric": [
+  "Komponen listrik memiliki identitas mekanis dan identitas kelistrikan. Bentuk konektor, posisi kontak dan penempatan komponen membantu mengenali bentuk fisik. Tegangan, arus dan jenis sinyal membutuhkan keterangan terpisah. Dua komponen yang memiliki bentuk muka serupa dapat memakai spesifikasi berbeda, sehingga foto tidak memberikan dasar untuk menyatakan keduanya dapat dipertukarkan.",
+  "An electrical component has both a mechanical identity and an electrical specification. Connector shape, contact position and arrangement help identify the physical form. Voltage, current and signal type need separate information. Two components with similar faces can have different ratings, so a photograph cannot establish interchangeability.",
+  "Komponen elektrik mempunyai identiti mekanikal serta spesifikasi elektrik. Bentuk penyambung, kedudukan sesentuh dan susunan bahagian membantu pengecaman fizikal. Voltan, arus dan jenis isyarat memerlukan maklumat berasingan. Dua komponen yang serupa rupa boleh mempunyai kadaran berlainan, maka foto tidak dapat mengesahkan kesalingbolehtukaran.",
+  "Un composant électrique possède une identité mécanique et une spécification électrique. La forme du connecteur, la position des contacts et la disposition des pièces aident à reconnaître son aspect matériel. Tension, courant et type de signal demandent des indications distinctes. Des éléments de même apparence peuvent avoir des caractéristiques différentes.",
+  "Un componente eléctrico tiene una identidad mecánica y una especificación eléctrica. La forma del conector, la posición de los contactos y la disposición ayudan a reconocer su configuración física. La tensión, la corriente y el tipo de señal requieren datos separados. Dos componentes de aspecto similar pueden tener valores distintos, por lo que una imagen no prueba la intercambiabilidad."
+ ],
+ "tool": [
+  "Bentuk ujung kerja menentukan bagian objek yang dapat disentuh atau dijangkau sebuah perkakas. Panjang total, lebar ujung dan panjang efektif menjelaskan dimensi yang berbeda. Pegangan pada ilustrasi membantu mengenali orientasi perkakas, tetapi sudut pandang dapat membuat panjangnya tampak lebih pendek. Perbandingan antarmodel perlu menggunakan dimensi yang mengacu pada titik ukur yang sama.",
+  "The shape of a tool's working end determines which part of an object it can reach or contact. Overall length, tip width and effective reach are different dimensions. A handle in an illustration helps show orientation, but perspective can shorten its apparent length. Comparisons between models require dimensions measured between the same reference points.",
+  "Bentuk hujung kerja menentukan bahagian objek yang dapat dicapai atau disentuh oleh perkakas. Panjang keseluruhan, lebar hujung dan jangkauan berkesan ialah ukuran berlainan. Pemegang dalam ilustrasi menunjukkan orientasi tetapi perspektif boleh menyingkatkan panjang yang kelihatan. Perbandingan antara model memerlukan ukuran daripada titik rujukan yang sama.",
+  "La forme de l’extrémité active d’un outil détermine les parties de l’objet qu’il peut atteindre ou toucher. La longueur totale, la largeur de pointe et la portée utile sont des dimensions différentes. La poignée aide à situer l’orientation, mais la perspective raccourcit parfois la longueur apparente. Une comparaison réclame des dimensions mesurées entre les mêmes repères.",
+  "La forma del extremo de trabajo determina qué parte de un objeto puede alcanzar o tocar una herramienta. La longitud total, el ancho de la punta y el alcance útil son dimensiones distintas. El mango orienta al lector en la imagen, aunque la perspectiva puede acortar su longitud aparente. La comparación entre modelos requiere dimensiones con los mismos puntos de referencia."
+ ],
+ "surface": [
+  "Pada komponen berbentuk lembaran, dimensi bidang dan ketebalan menjelaskan ukuran yang berlainan. Tekstur muka, bentuk tepi dan pola pada permukaan membantu membedakan varian, terutama bila bentuk luarnya sama. Potongan yang tampak di foto juga belum menunjukkan panjang satu gulung atau jumlah lembar dalam satu kemasan. Nilai tersebut mengikuti satuan kemasan untuk referensi yang tepat.",
+  "For sheet and surface components, in-plane dimensions and thickness describe different measurements. Face texture, edge form and surface pattern help distinguish variants with similar outlines. A piece in an illustration does not establish the length of a roll or the number of sheets per pack. These values belong to the package specification for the individual reference.",
+  "Bagi komponen kepingan, ukuran permukaan dan ketebalan menerangkan dimensi berlainan. Tekstur muka, bentuk tepi dan corak permukaan membezakan varian yang serupa garis luarnya. Sekeping bahan dalam ilustrasi tidak menetapkan panjang segulung atau bilangan kepingan sebungkus. Nilai tersebut bergantung pada spesifikasi pembungkusan bagi rujukan berkenaan.",
+  "Pour les articles en feuille, les dimensions dans le plan et l’épaisseur décrivent des mesures différentes. Texture de face, forme du bord et motif de surface distinguent des variantes au contour similaire. Un fragment figuré ne donne pas la longueur du rouleau ni le nombre de feuilles par emballage. Ces valeurs relèvent du conditionnement de la référence précise.",
+  "En componentes en lámina, las dimensiones en el plano y el espesor son medidas distintas. La textura, la forma del borde y el patrón superficial distinguen variantes con contornos parecidos. Un fragmento en la ilustración no establece la longitud de un rollo ni las hojas por envase. Esos valores corresponden a la presentación de la referencia concreta."
+ ],
+ "mechanic": [
+  "Pada komponen mekanis, bentuk badan dan bagian yang bersentuhan dengan pasangannya perlu dibaca secara terpisah. Komponen yang tampak sama besar dapat berbeda pada diameter lubang, panjang efektif atau posisi bidang kontak. Ciri ini membantu membedakan suatu bagian dari rakitan tempatnya digunakan. Dimensi nominal dan toleransi memerlukan keterangan model, bukan perkiraan dari perspektif gambar.",
+  "For a mechanical component, body shape and the mating surfaces describe different features. Parts of similar overall size can differ in bore diameter, effective length or contact position. Those features help distinguish one component from the assembly in which it belongs. Nominal dimensions and tolerances require model data rather than an estimate from image perspective.",
+  "Bagi komponen mekanikal, bentuk badan dan permukaan yang bertemu pasangannya menerangkan ciri berlainan. Bahagian yang sama besar boleh berbeza pada diameter lubang, panjang berkesan atau kedudukan sentuhan. Ciri ini membantu membezakan sesuatu komponen daripada pemasangan lengkap. Dimensi nominal dan toleransi memerlukan data model, bukan anggaran daripada perspektif gambar.",
+  "Pour un composant mécanique, la forme du corps et les surfaces en contact avec la pièce associée se décrivent séparément. Des éléments de taille voisine peuvent différer par l’alésage, la longueur utile ou la position de l’appui. Ces critères distinguent une pièce de l’ensemble auquel elle appartient. Cotes nominales et tolérances nécessitent des données propres au modèle.",
+  "En un componente mecánico, la forma del cuerpo y las superficies de unión describen características diferentes. Piezas de tamaño parecido pueden variar en el diámetro interior, la longitud útil o el punto de apoyo. Estos rasgos distinguen una pieza del conjunto al que pertenece. Las dimensiones nominales y las tolerancias requieren datos del modelo y no una estimación visual."
+ ],
+ "general": [
+  "Perlengkapan ini memiliki identitas tersendiri dalam daftar laboratorium. Nama lengkapnya membedakan jenis barang, bagian pengganti dan varian yang secara visual berdekatan. Saat satu gambar memperlihatkan beberapa bagian, susunan itu menjelaskan hubungannya dalam tampilan, tetapi belum menetapkan daftar isi kemasan. Nomor model dan rincian komponennya menentukan apa yang termasuk dalam satu unit.",
+  "This item has its own identity in the laboratory inventory. The full designation helps distinguish an instrument, a replacement component and a visually related variant. When several parts appear together, their arrangement explains the view without defining package contents. The model reference and its component list determine what belongs to one supplied unit.",
+  "Kelengkapan ini mempunyai identiti tersendiri dalam senarai makmal. Nama penuhnya membantu membezakan alat, komponen ganti dan varian yang hampir serupa. Apabila sebuah gambar memaparkan beberapa bahagian, susunan itu menerangkan rupa bentuk tetapi tidak menentukan isi pembungkusan. Nombor model dan senarai komponennya menentukan perkara yang termasuk dalam satu unit.",
+  "Cet article possède sa propre identité dans l’inventaire du laboratoire. La désignation complète distingue un instrument, une pièce de rechange et une variante voisine. Lorsque plusieurs éléments apparaissent ensemble, leur disposition explique la vue mais ne définit pas le contenu du conditionnement. La référence du modèle et sa nomenclature précisent la composition d’une unité.",
+  "Este artículo tiene su propia identidad en el inventario de laboratorio. La denominación completa distingue un instrumento, un repuesto y una variante de aspecto próximo. Si aparecen varias piezas juntas, su disposición describe la vista sin definir el contenido del envase. La referencia del modelo y la lista de componentes determinan qué incluye una unidad."
+ ]
+};
+const categories = {
+ "Perlengkapan Laboratorium Penelitian": [
+  "Perlengkapan Laboratorium Penelitian",
+  "Research laboratory supplies",
+  "Kelengkapan makmal penyelidikan",
+  "Fournitures de laboratoire de recherche",
+  "Material de laboratorio de investigación"
+ ],
+ "Alat Gelas, Resin, Wadah Logam": [
+  "Alat Gelas, Resin, Wadah Logam",
+  "Glassware, resinware and metal containers",
+  "Peralatan kaca, resin dan bekas logam",
+  "Verrerie, matériel en résine et récipients métalliques",
+  "Material de vidrio, resina y recipientes metálicos"
+ ],
+ "Penyimpanan, Peralatan, Fasilitas Laboratorium": [
+  "Penyimpanan, Peralatan, Fasilitas Laboratorium",
+  "Storage, equipment and laboratory facilities",
+  "Penyimpanan, peralatan dan kemudahan makmal",
+  "Rangement, équipement et installations de laboratoire",
+  "Almacenamiento, equipos e instalaciones de laboratorio"
+ ],
+ "Pengaduk, Penghancur, Pencampur": [
+  "Pengaduk, Penghancur, Pencampur",
+  "Stirring, grinding and mixing",
+  "Pengacauan, pengisaran dan pencampuran",
+  "Agitation, broyage et mélange",
+  "Agitación, trituración y mezcla"
+ ],
+ "Alat Ukur, Dispenser Pipet, Suntikan": [
+  "Alat Ukur, Dispenser Pipet, Suntikan",
+  "Measuring equipment, pipette dispensers and syringes",
+  "Alat ukur, pendispens pipet dan picagari",
+  "Instruments de mesure, distributeurs de pipettes et seringues",
+  "Instrumentos de medida, dispensadores de pipetas y jeringas"
+ ],
+ "Fraksinasi, Separasi, Ekstraksi, Filtrasi": [
+  "Fraksinasi, Separasi, Ekstraksi, Filtrasi",
+  "Fractionation, separation, extraction and filtration",
+  "Pemeringkatan, pemisahan, pengekstrakan dan penurasan",
+  "Fractionnement, séparation, extraction et filtration",
+  "Fraccionamiento, separación, extracción y filtración"
+ ],
+ "Pemanas, Pendingin, Kotak Pendingin": [
+  "Pemanas, Pendingin, Kotak Pendingin",
+  "Heating, cooling and insulated boxes",
+  "Pemanasan, penyejukan dan kotak berpenebat",
+  "Chauffage, refroidissement et glacières",
+  "Calefacción, refrigeración y cajas isotérmicas"
+ ],
+ "Bioteknologi": [
+  "Bioteknologi",
+  "Biotechnology",
+  "Bioteknologi",
+  "Biotechnologie",
+  "Biotecnología"
+ ],
+ "Meja, Lemari Area Bersih": [
+  "Meja, Lemari Area Bersih",
+  "Tables and cabinets for clean areas",
+  "Meja dan kabinet untuk kawasan bersih",
+  "Tables et armoires pour zones propres",
+  "Mesas y armarios para zonas limpias"
+ ],
+ "Peralatan Analisa Lingkungan": [
+  "Peralatan Analisa Lingkungan",
+  "Environmental analysis equipment",
+  "Peralatan analisis alam sekitar",
+  "Matériel d’analyse environnementale",
+  "Equipos de análisis ambiental"
+ ],
+ "Uji Air, Tanah": [
+  "Uji Air, Tanah",
+  "Water and soil testing",
+  "Pengujian air dan tanah",
+  "Analyse de l’eau et des sols",
+  "Análisis de aguas y suelos"
+ ],
+ "Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan": [
+  "Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan",
+  "Cleaning, sterilization, sanitation and waste disposal",
+  "Pembersihan, pensterilan, sanitasi dan pelupusan sisa",
+  "Nettoyage, stérilisation, assainissement et élimination des déchets",
+  "Limpieza, esterilización, saneamiento y eliminación de residuos"
+ ],
+ "Pemurnian Air, Produk Terkait": [
+  "Pemurnian Air, Produk Terkait",
+  "Water purification and related products",
+  "Penulenan air dan produk berkaitan",
+  "Purification de l’eau et produits associés",
+  "Purificación de agua y productos relacionados"
+ ],
+ "Alat dan Perlengkapan Laboratorium": [
+  "Alat dan Perlengkapan Laboratorium",
+  "Laboratory instruments and supplies",
+  "Peralatan dan kelengkapan makmal",
+  "Instruments et fournitures de laboratoire",
+  "Instrumentos y suministros de laboratorio"
+ ]
+};
+const traits = [
+ [
+  "bening transparan",
+  "bening",
+  "transparent",
+  "lutsinar",
+  "transparent",
+  "transparente"
+ ],
+ [
+  "translusen",
+  "translusen",
+  "translucent",
+  "lut cahaya",
+  "translucide",
+  "translúcido"
+ ],
+ [
+  "hitam",
+  "hitam",
+  "black",
+  "hitam",
+  "noir",
+  "negro"
+ ],
+ [
+  "putih",
+  "putih",
+  "white",
+  "putih",
+  "blanc",
+  "blanco"
+ ],
+ [
+  "biru",
+  "biru",
+  "blue",
+  "biru",
+  "bleu",
+  "azul"
+ ],
+ [
+  "merah",
+  "merah",
+  "red",
+  "merah",
+  "rouge",
+  "rojo"
+ ],
+ [
+  "hijau",
+  "hijau",
+  "green",
+  "hijau",
+  "vert",
+  "verde"
+ ],
+ [
+  "ungu",
+  "ungu",
+  "purple",
+  "ungu",
+  "violet",
+  "violeta"
+ ],
+ [
+  "krem",
+  "krem",
+  "cream",
+  "krim",
+  "crème",
+  "crema"
+ ],
+ [
+  "oranye jingga",
+  "jingga",
+  "orange",
+  "jingga",
+  "orange",
+  "naranja"
+ ],
+ [
+  "kuning",
+  "kuning",
+  "yellow",
+  "kuning",
+  "jaune",
+  "amarillo"
+ ],
+ [
+  "cokelat coklat",
+  "cokelat",
+  "brown",
+  "coklat",
+  "brun",
+  "marrón"
+ ],
+ [
+  "abu-abu kelabu abu",
+  "abu-abu",
+  "grey",
+  "kelabu",
+  "gris",
+  "gris"
+ ],
+ [
+  "gelap",
+  "gelap",
+  "dark",
+  "gelap",
+  "foncé",
+  "oscuro"
+ ],
+ [
+  "mengilap mengkilap berkilau",
+  "permukaan mengilap",
+  "glossy surface",
+  "permukaan berkilat",
+  "surface brillante",
+  "superficie brillante"
+ ],
+ [
+  "spiral",
+  "spiral",
+  "spiral",
+  "lingkaran berpilin",
+  "spirale",
+  "espiral"
+ ],
+ [
+  "persegi panjang",
+  "persegi panjang",
+  "rectangle",
+  "segi empat tepat",
+  "rectangle",
+  "rectángulo"
+ ],
+ [
+  "persegi",
+  "persegi",
+  "quadrilateral outline",
+  "bentuk segi empat",
+  "contour quadrangulaire",
+  "contorno cuadrangular"
+ ],
+ [
+  "bundar bulat",
+  "bentuk bulat",
+  "round profile",
+  "bentuk bulat",
+  "profil rond",
+  "perfil redondo"
+ ],
+ [
+  "silinder silindris",
+  "bentuk silinder",
+  "cylinder",
+  "bentuk silinder",
+  "cylindre",
+  "cilindro"
+ ],
+ [
+  "oval lonjong",
+  "bentuk oval",
+  "oval profile",
+  "bentuk bujur",
+  "profil ovale",
+  "perfil ovalado"
+ ],
+ [
+  "kerucut konis",
+  "bentuk kerucut",
+  "conical profile",
+  "bentuk kon",
+  "profil conique",
+  "perfil cónico"
+ ],
+ [
+  "beralur alur",
+  "alur",
+  "grooves",
+  "alur",
+  "rainures",
+  "ranuras"
+ ],
+ [
+  "berulir ulir",
+  "ulir",
+  "thread",
+  "ulir",
+  "filetage",
+  "rosca"
+ ],
+ [
+  "berengsel engsel",
+  "engsel",
+  "hinge",
+  "engsel",
+  "charnière",
+  "bisagra"
+ ],
+ [
+  "berlubang lubang",
+  "lubang",
+  "openings",
+  "bukaan",
+  "ouvertures",
+  "aberturas"
+ ],
+ [
+  "pegangan gagang",
+  "gagang",
+  "handle",
+  "pemegang",
+  "poignée",
+  "mango"
+ ],
+ [
+  "kenop",
+  "kenop",
+  "knob",
+  "tombol putar",
+  "molette",
+  "mando giratorio"
+ ],
+ [
+  "layar",
+  "layar",
+  "display",
+  "paparan",
+  "écran",
+  "pantalla"
+ ],
+ [
+  "kabel",
+  "kabel",
+  "cable",
+  "kabel",
+  "câble",
+  "cable"
+ ],
+ [
+  "tombol",
+  "tombol",
+  "button",
+  "butang",
+  "bouton",
+  "botón"
+ ],
+ [
+  "nosel",
+  "nosel",
+  "nozzle",
+  "muncung",
+  "buse",
+  "boquilla"
+ ],
+ [
+  "konektor",
+  "konektor",
+  "connector",
+  "penyambung",
+  "connecteur",
+  "conector"
+ ],
+ [
+  "port",
+  "port",
+  "port",
+  "port",
+  "orifice de raccordement",
+  "puerto"
+ ],
+ [
+  "cincin",
+  "cincin",
+  "ring",
+  "gelang",
+  "anneau",
+  "anillo"
+ ],
+ [
+  "keran",
+  "keran",
+  "tap",
+  "pili",
+  "robinet",
+  "llave de paso"
+ ],
+ [
+  "klem",
+  "klem",
+  "clamp",
+  "pengapit",
+  "pince de fixation",
+  "abrazadera"
+ ],
+ [
+  "tutup",
+  "tutup",
+  "lid",
+  "tudung",
+  "couvercle",
+  "tapa"
+ ],
+ [
+  "sumbat",
+  "sumbat",
+  "stopper",
+  "penyumbat",
+  "bouchon",
+  "tapón"
+ ],
+ [
+  "sekrup",
+  "sekrup",
+  "screw",
+  "skru",
+  "vis",
+  "tornillo"
+ ],
+ [
+  "skala",
+  "skala",
+  "scale markings",
+  "tanda skala",
+  "graduations",
+  "graduaciones"
+ ],
+ [
+  "rak",
+  "rak",
+  "rack",
+  "rak",
+  "portoir",
+  "gradilla"
+ ],
+ [
+  "baki",
+  "baki",
+  "tray",
+  "dulang",
+  "plateau",
+  "bandeja"
+ ],
+ [
+  "kisi",
+  "kisi",
+  "grid",
+  "kekisi",
+  "grille",
+  "rejilla"
+ ],
+ [
+  "pelat",
+  "pelat",
+  "plate",
+  "plat",
+  "plaque",
+  "placa"
+ ],
+ [
+  "pintu",
+  "pintu",
+  "door",
+  "pintu",
+  "porte",
+  "puerta"
+ ],
+ [
+  "ruang",
+  "ruang",
+  "chamber",
+  "ruang",
+  "compartiment",
+  "compartimento"
+ ],
+ [
+  "cabang",
+  "cabang",
+  "branch",
+  "cabang",
+  "ramification",
+  "derivación"
+ ],
+ [
+  "kaki",
+  "kaki",
+  "supporting feet",
+  "kaki",
+  "pieds",
+  "patas"
+ ],
+ [
+  "bibir",
+  "bibir",
+  "rim",
+  "bibir",
+  "rebord",
+  "borde"
+ ],
+ [
+  "cerat",
+  "cerat",
+  "spout",
+  "muncung tuang",
+  "bec verseur",
+  "pico vertedor"
+ ],
+ [
+  "leher",
+  "leher",
+  "neck",
+  "leher",
+  "col",
+  "cuello"
+ ],
+ [
+  "batang",
+  "batang",
+  "shaft or stem",
+  "batang",
+  "tige",
+  "vástago"
+ ],
+ [
+  "jari",
+  "jari",
+  "finger section",
+  "bahagian jari",
+  "partie pour les doigts",
+  "sección de los dedos"
+ ],
+ [
+  "manset",
+  "manset",
+  "cuff",
+  "manset",
+  "manchette",
+  "puño"
+ ],
+ [
+  "alas",
+  "alas",
+  "base",
+  "tapak",
+  "base",
+  "base"
+ ],
+ [
+  "bingkai rangka",
+  "rangka",
+  "frame",
+  "rangka",
+  "cadre",
+  "marco"
+ ],
+ [
+  "logam",
+  "tampilan logam",
+  "metallic appearance",
+  "rupa logam",
+  "aspect métallique",
+  "aspecto metálico"
+ ],
+ [
+  "kaca",
+  "tampilan kaca",
+  "glass-like appearance",
+  "rupa kaca",
+  "aspect du verre",
+  "aspecto de vidrio"
+ ],
+ [
+  "plastik",
+  "tampilan plastik",
+  "plastic-like appearance",
+  "rupa plastik",
+  "aspect plastique",
+  "aspecto plástico"
+ ],
+ [
+  "kain",
+  "tampilan tekstil",
+  "textile appearance",
+  "rupa tekstil",
+  "aspect textile",
+  "aspecto textil"
+ ],
+ [
+  "keramik porselen",
+  "tampilan keramik",
+  "ceramic appearance",
+  "rupa seramik",
+  "aspect céramique",
+  "aspecto cerámico"
+ ]
+];
+const modifiers = [
+ [
+  "kaca",
+  "glass",
+  "kaca",
+  "verre",
+  "vidrio"
+ ],
+ [
+  "laboratorium lab",
+  "laboratory",
+  "makmal",
+  "laboratoire",
+  "laboratorio"
+ ],
+ [
+  "tabung",
+  "tube",
+  "tiub",
+  "tube",
+  "tubo"
+ ],
+ [
+  "pipet",
+  "pipette",
+  "pipet",
+  "pipette",
+  "pipeta"
+ ],
+ [
+  "sampel",
+  "sample",
+  "sampel",
+  "échantillon",
+  "muestra"
+ ],
+ [
+  "mikropipet",
+  "micropipette",
+  "mikropipet",
+  "micropipette",
+  "micropipeta"
+ ],
+ [
+  "botol",
+  "bottle",
+  "botol",
+  "flacon",
+  "frasco"
+ ],
+ [
+  "meja",
+  "table",
+  "meja",
+  "table",
+  "mesa"
+ ],
+ [
+  "logam",
+  "metal",
+  "logam",
+  "métal",
+  "metal"
+ ],
+ [
+  "vakum",
+  "vacuum",
+  "vakum",
+  "vide",
+  "vacío"
+ ],
+ [
+  "ujung",
+  "tip",
+  "hujung",
+  "embout",
+  "punta"
+ ],
+ [
+  "pelindung",
+  "guard",
+  "pelindung",
+  "protection",
+  "protección"
+ ],
+ [
+  "air",
+  "water",
+  "air",
+  "eau",
+  "agua"
+ ],
+ [
+  "tutup bertutup",
+  "lid",
+  "penutup",
+  "couvercle",
+  "tapa"
+ ],
+ [
+  "filter filtrasi",
+  "filtration",
+  "penurasan",
+  "filtration",
+  "filtración"
+ ],
+ [
+  "ruang",
+  "chamber",
+  "kebuk",
+  "chambre",
+  "cámara"
+ ],
+ [
+  "bening",
+  "transparent",
+  "lutsinar",
+  "transparent",
+  "transparente"
+ ],
+ [
+  "persegi",
+  "quadrangular",
+  "segi empat",
+  "quadrangulaire",
+  "cuadrangular"
+ ],
+ [
+  "kantong",
+  "bag",
+  "beg",
+  "sachet",
+  "bolsa"
+ ],
+ [
+  "vial",
+  "vial",
+  "vial",
+  "fiole",
+  "vial"
+ ],
+ [
+  "pendingin",
+  "cooling",
+  "penyejukan",
+  "refroidissement",
+  "refrigeración"
+ ],
+ [
+  "kabel",
+  "cable",
+  "kabel",
+  "câble",
+  "cable"
+ ],
+ [
+  "segel",
+  "seal",
+  "pengedap",
+  "joint",
+  "sello"
+ ],
+ [
+  "pemanas",
+  "heating",
+  "pemanasan",
+  "chauffage",
+  "calefacción"
+ ],
+ [
+  "mikroskop",
+  "microscope",
+  "mikroskop",
+  "microscope",
+  "microscopio"
+ ],
+ [
+  "baja",
+  "steel",
+  "keluli",
+  "acier",
+  "acero"
+ ],
+ [
+  "pipa",
+  "pipe",
+  "paip",
+  "tube",
+  "tubo"
+ ],
+ [
+  "penyimpanan",
+  "storage",
+  "penyimpanan",
+  "stockage",
+  "almacenamiento"
+ ],
+ [
+  "katup",
+  "valve",
+  "injap",
+  "vanne",
+  "válvula"
+ ],
+ [
+  "bola",
+  "ball",
+  "bebola",
+  "bille",
+  "bola"
+ ],
+ [
+  "kepala",
+  "head",
+  "kepala",
+  "tête",
+  "cabezal"
+ ],
+ [
+  "bundar bulat",
+  "round",
+  "bulat",
+  "rond",
+  "redondo"
+ ],
+ [
+  "silinder",
+  "cylindrical",
+  "silinder",
+  "cylindrique",
+  "cilíndrico"
+ ],
+ [
+  "rotor",
+  "rotor",
+  "rotor",
+  "rotor",
+  "rotor"
+ ],
+ [
+  "plastik",
+  "plastic",
+  "plastik",
+  "plastique",
+  "plástico"
+ ],
+ [
+  "klem",
+  "clamp",
+  "pengapit",
+  "pince",
+  "abrazadera"
+ ],
+ [
+  "mikro",
+  "micro",
+  "mikro",
+  "micro",
+  "micro"
+ ],
+ [
+  "ulir",
+  "thread",
+  "ulir",
+  "filetage",
+  "rosca"
+ ],
+ [
+  "karet",
+  "rubber",
+  "getah",
+  "caoutchouc",
+  "goma"
+ ],
+ [
+  "sentrifus",
+  "centrifuge",
+  "empar",
+  "centrifugeuse",
+  "centrífuga"
+ ],
+ [
+  "suhu",
+  "temperature",
+  "suhu",
+  "température",
+  "temperatura"
+ ],
+ [
+  "daya",
+  "power",
+  "kuasa",
+  "alimentation",
+  "alimentación"
+ ],
+ [
+  "pengganti",
+  "replacement part",
+  "alat ganti",
+  "pièce de rechange",
+  "repuesto"
+ ],
+ [
+  "preparat",
+  "microscope slide",
+  "slaid mikroskop",
+  "lame de microscope",
+  "portaobjetos"
+ ],
+ [
+  "genggam",
+  "handheld",
+  "genggam",
+  "à main",
+  "de mano"
+ ],
+ [
+  "digital",
+  "digital",
+  "digital",
+  "numérique",
+  "digital"
+ ],
+ [
+  "silikon",
+  "silicone",
+  "silikon",
+  "silicone",
+  "silicona"
+ ],
+ [
+  "magnetik",
+  "magnetic",
+  "magnet",
+  "magnétique",
+  "magnético"
+ ],
+ [
+  "keramik",
+  "ceramic",
+  "seramik",
+  "céramique",
+  "cerámica"
+ ],
+ [
+  "kerucut konis",
+  "conical",
+  "kon",
+  "conique",
+  "cónico"
+ ],
+ [
+  "spiral",
+  "spiral",
+  "berpilin",
+  "spirale",
+  "espiral"
+ ],
+ [
+  "manual",
+  "manual",
+  "manual",
+  "manuel",
+  "manual"
+ ],
+ [
+  "elektrik listrik",
+  "electric",
+  "elektrik",
+  "électrique",
+  "eléctrico"
+ ],
+ [
+  "elektronik",
+  "electronic",
+  "elektronik",
+  "électronique",
+  "electrónico"
+ ],
+ [
+  "otomatis",
+  "automatic",
+  "automatik",
+  "automatique",
+  "automático"
+ ],
+ [
+  "porselen",
+  "porcelain",
+  "porselin",
+  "porcelaine",
+  "porcelana"
+ ],
+ [
+  "pipih datar",
+  "flat",
+  "rata",
+  "plat",
+  "plano"
+ ],
+ [
+  "benang",
+  "thread",
+  "benang",
+  "fil",
+  "hilo"
+ ],
+ [
+  "aluminium aluminum",
+  "aluminium",
+  "aluminium",
+  "aluminium",
+  "aluminio"
+ ],
+ [
+  "polipropilena",
+  "polypropylene",
+  "polipropilena",
+  "polypropylène",
+  "polipropileno"
+ ],
+ [
+  "kriogenik",
+  "cryogenic",
+  "kriogenik",
+  "cryogénie",
+  "criogenia"
+ ],
+ [
+  "binokular",
+  "binocular",
+  "binokular",
+  "binoculaire",
+  "binocular"
+ ],
+ [
+  "steril",
+  "sterile",
+  "steril",
+  "stérile",
+  "estéril"
+ ],
+ [
+  "kecil mini",
+  "small",
+  "kecil",
+  "petit format",
+  "formato pequeño"
+ ],
+ [
+  "panjang",
+  "long",
+  "panjang",
+  "long",
+  "largo"
+ ],
+ [
+  "pendek",
+  "short",
+  "pendek",
+  "court",
+  "corto"
+ ],
+ [
+  "besar",
+  "large",
+  "besar",
+  "grand format",
+  "formato grande"
+ ],
+ [
+  "perak",
+  "silver-coloured",
+  "warna perak",
+  "argenté",
+  "plateado"
+ ],
+ [
+  "biru",
+  "blue",
+  "biru",
+  "bleu",
+  "azul"
+ ],
+ [
+  "hijau",
+  "green",
+  "hijau",
+  "vert",
+  "verde"
+ ],
+ [
+  "merah",
+  "red",
+  "merah",
+  "rouge",
+  "rojo"
+ ],
+ [
+  "hitam",
+  "black",
+  "hitam",
+  "noir",
+  "negro"
+ ],
+ [
+  "putih",
+  "white",
+  "putih",
+  "blanc",
+  "blanco"
+ ],
+ [
+  "pH",
+  "pH",
+  "pH",
+  "pH",
+  "pH"
+ ],
+ [
+  "PTFE",
+  "PTFE",
+  "PTFE",
+  "PTFE",
+  "PTFE"
+ ],
+ [
+  "PVC",
+  "PVC",
+  "PVC",
+  "PVC",
+  "PVC"
+ ],
+ [
+  "NMR",
+  "NMR",
+  "NMR",
+  "RMN",
+  "RMN"
+ ],
+ [
+  "PFA",
+  "PFA",
+  "PFA",
+  "PFA",
+  "PFA"
+ ],
+ [
+  "PP",
+  "PP",
+  "PP",
+  "PP",
+  "PP"
+ ]
+];
+const formats = {
+ "Decant": [
+  "Parfum dekant",
+  "Decant",
+  "Wangian dekant",
+  "Décant de parfum",
+  "Decant de perfume"
+ ],
+ "Botol Reguler": [
+  "Botol reguler",
+  "Regular bottle",
+  "Botol biasa",
+  "Flacon standard",
+  "Frasco estándar"
+ ],
+ "Tester": [
+  "Tester",
+  "Tester",
+  "Penguji wangian",
+  "Testeur",
+  "Probador"
+ ],
+ "Vial / Sample": [
+  "Vial sampel",
+  "Sample vial",
+  "Vial sampel",
+  "Échantillon en fiole",
+  "Vial de muestra"
+ ],
+ "Miniatur": [
+  "Miniatur",
+  "Miniature",
+  "Miniatur",
+  "Miniature",
+  "Miniatura"
+ ],
+ "Gift Set": [
+  "Set hadiah",
+  "Gift set",
+  "Set hadiah",
+  "Coffret cadeau",
+  "Estuche de regalo"
+ ],
+ "Deodoran": [
+  "Deodoran",
+  "Deodorant",
+  "Deodoran",
+  "Déodorant",
+  "Desodorante"
+ ],
+ "Body Mist": [
+  "Semprotan tubuh",
+  "Body mist",
+  "Semburan badan",
+  "Brume corporelle",
+  "Bruma corporal"
+ ],
+ "Hair Mist": [
+  "Semprotan rambut",
+  "Hair mist",
+  "Semburan rambut",
+  "Brume capillaire",
+  "Bruma capilar"
+ ],
+ "Segel Rusak": [
+  "Segel rusak",
+  "Damaged seal",
+  "Pengedap rosak",
+  "Scellé endommagé",
+  "Precinto dañado"
+ ],
+ "Kotak Rusak": [
+  "Kotak rusak",
+  "Damaged carton",
+  "Kotak rosak",
+  "Boîte endommagée",
+  "Caja dañada"
+ ],
+ "Designer": [
+  "Parfum desainer",
+  "Designer fragrance",
+  "Wangian pereka",
+  "Parfum de créateur",
+  "Perfume de diseñador"
+ ],
+ "Niche": [
+  "Parfum niche",
+  "Niche fragrance",
+  "Wangian khusus",
+  "Parfum de niche",
+  "Perfume de nicho"
+ ],
+ "Lokal": [
+  "Parfum lokal",
+  "Local fragrance",
+  "Wangian tempatan",
+  "Parfum de la catégorie locale",
+  "Perfume de categoría local"
+ ],
+ "Timur Tengah": [
+  "Parfum Timur Tengah",
+  "Middle Eastern fragrance",
+  "Wangian Timur Tengah",
+  "Parfum du Moyen-Orient",
+  "Perfume de Oriente Medio"
+ ],
+ "Luxury Fragrance": [
+  "Parfum mewah",
+  "Luxury fragrance",
+  "Wangian mewah",
+  "Parfum de luxe",
+  "Perfume de lujo"
+ ],
+ "Miniso": [
+  "Parfum Miniso",
+  "Miniso fragrance",
+  "Wangian Miniso",
+  "Parfum Miniso",
+  "Perfume Miniso"
+ ],
+ "Parfum": [
+  "Parfum",
+  "Fragrance",
+  "Wangian",
+  "Parfum",
+  "Perfume"
+ ],
+ "Aksesoris": [
+  "Aksesori parfum",
+  "Fragrance accessory",
+  "Aksesori wangian",
+  "Accessoire de parfumerie",
+  "Accesorio de perfumería"
+ ],
+ "Bundle": [
+  "Paket gabungan",
+  "Bundle",
+  "Pakej gabungan",
+  "Lot",
+  "Lote"
+ ]
+};
+const fragranceProfiles = {
+ "decant": [
+  "Dekant merupakan sebagian isi parfum yang dipindahkan dari wadah asal ke wadah lain. Nama parfum mengidentifikasi wewangiannya, sedangkan volume dekant mengidentifikasi porsinya. Bentuk wadah kecil dapat berbeda dari desain flakon reguler. Wadah itu sendiri tidak memberi informasi tentang ukuran botol asal, jenis tutup aslinya atau jumlah unit yang pernah dihasilkan dari botol tersebut.",
+  "A decant is a portion of fragrance transferred from its original container into a separate vessel. The fragrance name identifies the scent, while the decant volume identifies the portion. The smaller container can differ from the retail flacon. It does not identify the source bottle's size, the original closure or the number of portions taken from that bottle.",
+  "Dekant ialah sebahagian wangian yang dipindahkan daripada bekas asal ke bekas lain. Nama wangian mengenal pasti harumannya, manakala isi padu dekant mengenal pasti bahagiannya. Botol kecil boleh berbeza daripada flakon runcit. Bekas tersebut tidak menerangkan saiz botol asal, jenis penutup asal atau jumlah bahagian yang diambil daripada botol itu.",
+  "Un décant correspond à une portion de parfum transvasée du contenant initial dans un autre récipient. Le nom identifie la fragrance et le volume identifie la portion. Le petit contenant peut différer du flacon de vente. Sa forme ne renseigne ni sur la taille du flacon d’origine, ni sur sa fermeture, ni sur le nombre de portions prélevées.",
+  "Un decant es una porción de perfume trasladada desde el envase original a otro recipiente. El nombre identifica la fragancia y el volumen identifica la porción. El recipiente pequeño puede diferir del frasco comercial. Su forma no indica el tamaño del frasco de origen, su cierre ni el número de porciones extraídas."
+ ],
+ "regular": [
+  "Botol reguler mengacu pada penyajian parfum dalam flakon untuk varian yang tercantum. Satu nama parfum dapat mencakup beberapa ukuran flakon. Bentuk luar atau perbandingan tinggi botol dengan tutupnya membantu mengenali keluarga kemasan, tetapi tidak menetapkan isi bersih. Keterangan botol reguler juga tidak menetapkan bentuk dus, sistem isi ulang atau jumlah semprotan per botol.",
+  "A regular bottle identifies the presentation of the listed variant in a retail flacon. A fragrance name can appear on several bottle sizes. The outline and the height of the cap relative to the body may identify a packaging family, but do not establish net contents. The regular-bottle designation alone says nothing about the carton, refill mechanism or sprays per bottle.",
+  "Botol biasa merujuk persembahan varian wangian dalam flakon runcit. Satu nama wangian boleh hadir dalam beberapa saiz botol. Garis luar dan tinggi penutup berbanding badan membantu mengecam keluarga pembungkusan tetapi tidak menetapkan kandungan bersih. Keterangan botol biasa juga tidak menetapkan bentuk kotak, mekanisme isi semula atau bilangan semburan.",
+  "Le flacon standard désigne la présentation commerciale de la variante indiquée. Un nom de parfum peut figurer sur plusieurs contenances. La silhouette et la hauteur du bouchon par rapport au corps aident à reconnaître une gamme d’emballages, sans établir le contenu net. La mention du flacon standard ne précise ni l’étui, ni le mécanisme de recharge, ni le nombre de pulvérisations.",
+  "El frasco estándar identifica la presentación comercial de la variante. Un mismo nombre puede aparecer en varios tamaños de frasco. La silueta y la altura del tapón respecto al cuerpo ayudan a reconocer una familia de envases, pero no establecen el contenido neto. Esta designación tampoco precisa el estuche, el mecanismo de recarga ni el número de pulverizaciones."
+ ],
+ "tester": [
+  "Sebutan tester menjelaskan peruntukan unit sebagai contoh pengenalan produk. Penamaan ini terpisah dari nama varian, konsentrasi dan volume. Bentuk botol dapat menyerupai flakon reguler, sementara rincian tutup, dus atau penanda pada kemasan bergantung pada edisinya. Kata tester saja tidak menunjukkan tingkat isi, kondisi segel atau perubahan pada formulanya.",
+  "The tester designation identifies a unit intended to demonstrate a product. It is separate from the variant name, concentration and volume. Its bottle may resemble the regular flacon, while the cap, carton or marking depends on the edition. The term tester by itself does not establish the fill level, seal condition or a change of formula.",
+  "Istilah penguji menerangkan tujuan unit untuk memperkenalkan produk. Istilah ini berasingan daripada nama varian, kepekatan dan isi padu. Botolnya boleh menyerupai flakon biasa, tetapi penutup, kotak dan penandaan bergantung pada edisi. Istilah penguji sahaja tidak menentukan tahap isian, keadaan pengedap atau perubahan formula.",
+  "La mention testeur identifie une unité destinée à la présentation du produit. Elle se distingue du nom de la variante, de la concentration et du volume. Le flacon peut ressembler à la présentation standard, tandis que le bouchon, l’étui et le marquage dépendent de l’édition. Cette mention ne précise à elle seule ni le niveau de remplissage, ni l’état du scellé, ni une modification de formule.",
+  "La denominación probador identifica una unidad destinada a presentar el producto. Es independiente del nombre de la variante, la concentración y el volumen. El frasco puede parecerse al estándar, mientras que el tapón, el estuche y las marcas dependen de la edición. El término probador no establece por sí solo el nivel de llenado, el estado del precinto ni cambios de fórmula."
+ ],
+ "sample": [
+  "Vial sampel merupakan penyajian contoh dalam wadah kecil. Nama parfum mengacu pada wewangian di dalamnya, sedangkan istilah vial menjelaskan wadah contoh. Bentuk penerapan dapat berbeda antarvial dan tidak selalu mengikuti mekanisme flakon reguler. Keterangan vial juga tidak menetapkan bahwa sampel ini merupakan miniatur dengan desain botol yang sama atau bahwa ada dus tertentu.",
+  "A sample vial presents a small fragrance sample. The perfume name identifies the scent, while vial describes the sample container. Application mechanisms can vary and need not follow the regular flacon. The vial designation does not establish that this sample is a miniature replica of the full-size bottle or that it includes a particular carton.",
+  "Vial sampel membentangkan contoh wangian dalam bekas kecil. Nama wangian merujuk harumannya, manakala vial merujuk bekas sampel. Kaedah pemakaian boleh berlainan dan tidak semestinya mengikut mekanisme flakon biasa. Istilah vial tidak bermakna botol itu salinan miniatur botol biasa atau dilengkapi kotak tertentu.",
+  "L’échantillon en fiole présente une petite quantité de fragrance. Le nom de parfum identifie la fragrance et le mot fiole décrit le récipient. Le mode d’application peut varier et ne suit pas nécessairement celui du flacon standard. La mention de fiole n’implique ni une réplique miniature du grand flacon, ni la présence d’un étui déterminé.",
+  "Un vial presenta una pequeña muestra de fragancia. El nombre identifica el perfume, mientras que vial describe el recipiente de muestra. El modo de aplicación puede variar y no tiene por qué reproducir el del frasco estándar. La mención de vial no establece que sea una réplica en miniatura del frasco grande ni que incluya un estuche concreto."
+ ],
+ "mini": [
+  "Miniatur menjelaskan ukuran penyajian yang lebih kecil dalam lini parfum. Istilah ini membantu membedakannya dari dekant yang berasal dari pemindahan isi botol. Bentuk miniatur bisa mengikuti tema flakon reguler, tetapi mekanisme penutup, skala hiasan dan cara pengeluaran isi dapat berbeda. Nama miniatur sendiri tidak memberikan volume dalam mililiter.",
+  "A miniature is a smaller presentation within a fragrance line. The term distinguishes it from a decant transferred out of another bottle. A miniature can echo the regular flacon's design while differing in closure, scale of decoration or dispensing mechanism. The word miniature alone does not specify a millilitre volume.",
+  "Miniatur menerangkan persembahan bersaiz kecil dalam satu barisan wangian. Istilah ini membezakannya daripada dekant yang dipindahkan daripada botol lain. Bentuk miniatur mungkin menyerupai flakon biasa, namun penutup, skala hiasan dan mekanisme pengeluaran isi boleh berbeza. Nama miniatur sahaja tidak memberikan angka mililiter.",
+  "Une miniature est une présentation réduite d’une ligne de parfum. Ce terme la distingue d’un décant transvasé depuis un autre flacon. Elle peut reprendre le dessin du grand flacon avec une fermeture, une échelle décorative ou un système de distribution différents. Le mot miniature ne définit pas à lui seul le volume en millilitres.",
+  "Una miniatura es una presentación pequeña dentro de una línea de perfumes. Se distingue de un decant trasvasado desde otro frasco. Puede reproducir el diseño del frasco estándar con cambios de cierre, escala decorativa o dosificación. La palabra miniatura por sí sola no identifica un volumen en mililitros."
+ ],
+ "set": [
+  "Dalam satu set, nama parfum dapat menamai keseluruhan paket, sementara tiap komponen mempunyai jenis dan volume sendiri. Penulisan dengan tanda tambah mengelompokkan beberapa isi, dan angka perkalian menyatakan jumlah unit dengan ukuran yang sama. Jumlah unit, volume tiap unit dan total isi menjawab pertanyaan berbeda. Satu angka pada judul tidak cukup untuk menetapkan ukuran seluruh komponen.",
+  "In a set, the fragrance name may identify the whole presentation while each component has its own type and volume. A plus sign groups components and a multiplication sign indicates multiple units of a stated size. Unit count, volume per unit and total content describe different things. A single number in the title cannot determine the size of every component.",
+  "Dalam satu set, nama wangian boleh menamakan seluruh pakej sedangkan setiap komponen mempunyai jenis dan isi padu sendiri. Tanda tambah menghimpunkan komponen dan tanda darab menandakan beberapa unit pada saiz tertentu. Bilangan unit, isi padu setiap unit dan jumlah kandungan membawa maksud berlainan. Satu angka dalam tajuk tidak menentukan saiz semua komponen.",
+  "Dans un coffret, le nom du parfum peut désigner l’ensemble alors que chaque composant possède sa nature et sa contenance. Un signe plus sépare les composants et une multiplication indique plusieurs unités d’un volume donné. Le nombre de pièces, le volume unitaire et le contenu total répondent à des questions distinctes. Un chiffre isolé dans le titre ne définit pas toutes les contenances.",
+  "En un estuche, el nombre del perfume puede identificar el conjunto mientras que cada componente tiene su tipo y volumen. El signo más agrupa componentes y la multiplicación indica varias unidades del tamaño escrito. El número de unidades, el volumen unitario y el contenido total describen cosas distintas. Una cifra aislada en el título no determina el tamaño de todos los componentes."
+ ],
+ "other": [
+  "Sebutan pada entri mengidentifikasi satu varian dalam kelompok wewangian dan produk terkait. Nama lini yang sama dapat muncul pada beberapa bentuk kemasan, ukuran atau produk pendamping. Keterangan kategori menyebutkan cara sumber mengelompokkan barang. Kategori itu sendiri tidak menetapkan model botol, isi suatu set, jenis aplikator atau kondisi fisik kemasan.",
+  "The designation identifies one variant among fragrances and related products. A line name can appear on different presentations, sizes or accompanying articles. The category records how the source groups the item. That category alone does not establish the bottle design, contents of a set, applicator type or physical condition of the packaging.",
+  "Nama ini mengenal pasti satu varian dalam kumpulan wangian dan produk berkaitan. Nama barisan yang sama boleh muncul pada bentuk pembungkusan, saiz atau produk pelengkap berlainan. Kategori menyatakan cara sumber mengelaskan item. Kategori itu sahaja tidak menetapkan reka bentuk botol, isi set, jenis aplikator atau keadaan pembungkusan.",
+  "La désignation identifie une variante parmi les parfums et articles associés. Une même ligne peut apparaître sous plusieurs présentations, tailles ou produits complémentaires. La catégorie reprend le classement de l’article dans la source. Elle ne définit pas à elle seule le dessin du flacon, le contenu d’un coffret, le type d’applicateur ou l’état de l’emballage.",
+  "La denominación identifica una variante entre perfumes y productos relacionados. Una línea puede incluir distintas presentaciones, tamaños o artículos complementarios. La categoría recoge la clasificación del artículo en la fuente. Por sí sola no establece el diseño del frasco, el contenido del estuche, el tipo de aplicador ni el estado del envase."
+ ],
+ "condition": [
+  "Keterangan kondisi melekat pada kemasan yang disebut dalam nama varian. Kondisi segel dan kondisi kotak menjelaskan bagian berbeda. Keterangan tersebut tidak mengidentifikasi adanya kehilangan isi, perubahan cairan atau kerusakan flakon. Nama parfum, volume dan konsentrasi tetap merupakan bidang identitas yang perlu dibaca secara terpisah.",
+  "The condition note applies to the packaging element named for this variant. A seal and a carton are separate elements. The note does not establish loss of contents, a change in the liquid or damage to the flacon. The fragrance name, volume and concentration remain distinct elements of the variant's identity.",
+  "Catatan keadaan merujuk bahagian pembungkusan yang dinamakan bagi varian ini. Pengedap dan kotak ialah unsur berlainan. Catatan tersebut tidak menetapkan kehilangan kandungan, perubahan cecair atau kerosakan flakon. Nama wangian, isi padu dan kepekatan merupakan unsur identiti berasingan.",
+  "La mention d’état s’applique à l’élément d’emballage nommé pour cette variante. Le scellé et l’étui sont distincts. La mention n’établit ni perte de contenu, ni modification du liquide, ni détérioration du flacon. Le nom de parfum, le volume et la concentration restent des éléments d’identité séparés.",
+  "La nota de estado se refiere al elemento de envase citado en la variante. El precinto y la caja son elementos distintos. La nota no establece pérdida de contenido, cambios en el líquido ni daños en el frasco. El nombre, el volumen y la concentración siguen siendo elementos independientes de la identidad."
+ ],
+ "mist": [
+  "Istilah semprotan merujuk pada bentuk penyajian produk. Nama varian membedakan produk rambut dari produk tubuh walaupun dua barang dalam satu lini dapat menggunakan tema kemasan serupa. Bentuk kepala semprot menjelaskan wadah dan mekanisme keluarnya isi. Bentuk tersebut sendiri tidak mengidentifikasi formula, ukuran tetesan atau konsentrasi bahan pewangi.",
+  "The mist designation identifies the product presentation. The variant name distinguishes a hair product from a body product even when both share a packaging theme within one line. The spray head concerns the container and delivery mechanism. Its form does not identify the formula, droplet size or concentration of fragrance material.",
+  "Istilah semburan mengenal pasti bentuk persembahan produk. Nama varian membezakan produk rambut daripada produk badan walaupun kedua-duanya mempunyai tema pembungkusan sama. Kepala semburan menerangkan bekas dan mekanisme penghantaran. Bentuknya tidak menentukan formula, saiz titisan atau kepekatan bahan wangian.",
+  "La mention de brume identifie une présentation. Le nom de variante distingue un produit capillaire d’un produit corporel, même s’ils partagent un thème d’emballage. La tête de pulvérisation relève du contenant et du système de distribution. Sa forme n’indique ni la formule, ni la taille des gouttelettes, ni la concentration en substances parfumantes.",
+  "La mención de bruma identifica una presentación. El nombre de variante distingue un producto capilar de uno corporal aunque compartan diseño de envase. El cabezal pulverizador corresponde al recipiente y al mecanismo de distribución. Su forma no identifica la fórmula, el tamaño de las gotas ni la concentración de materias aromáticas."
+ ],
+ "accessory": [
+  "Aksesori perjalanan berhubungan dengan wadah atau cara membawa barang. Angka ukuran pada nama dapat menjelaskan kapasitas wadah. Kapasitas dan jumlah cairan yang termasuk merupakan dua informasi berbeda. Nama aksesori saja tidak menetapkan adanya isi parfum, bahan pewangi tertentu atau flakon utama dalam penyajian tersebut.",
+  "A travel accessory concerns a container or a way of carrying an item. A size in the designation can describe the capacity of a container. Capacity and the quantity of liquid included are different facts. The name of an accessory alone does not establish that fragrance liquid, a particular formula or a full-size flacon is included.",
+  "Aksesori perjalanan merujuk bekas atau cara membawa sesuatu barang. Saiz dalam nama boleh menerangkan kapasiti bekas. Kapasiti dan jumlah cecair yang disertakan ialah maklumat berlainan. Nama aksesori sahaja tidak menentukan sama ada persembahan termasuk wangian, formula tertentu atau flakon bersaiz biasa.",
+  "Un accessoire de voyage concerne un contenant ou un mode de transport. Une taille dans la désignation peut exprimer la capacité d’un récipient. La capacité et la quantité de liquide incluse sont distinctes. Le nom d’accessoire seul ne confirme ni la présence de parfum liquide, ni une formule particulière, ni un grand flacon.",
+  "Un accesorio de viaje se refiere a un recipiente o a una forma de transportar un artículo. El tamaño indicado puede describir la capacidad del envase. La capacidad y la cantidad de líquido incluida son datos distintos. El nombre de un accesorio no establece que incluya perfume, una fórmula determinada ni un frasco de tamaño estándar."
+ ],
+ "deodorant": [
+  "Deodoran dalam lini wewangian mempunyai nama produk sendiri, walaupun dapat memakai nama lini yang sama dengan parfum. Penamaan stik, bila tercantum, menjelaskan bentuk penyajian. Massa bersih dalam gram dan volume cairan dalam mililiter merupakan besaran berbeda. Desain wadah, jenis penutup dan mekanisme dasar tidak memberikan ukuran untuk komposisi atau kinerja produk.",
+  "A deodorant in a fragrance line is a separate product even when it shares the perfume's line name. Where the designation specifies a stick, that word describes its presentation. Net mass in grams and liquid volume in millilitres are different quantities. The container, closure or base mechanism does not quantify composition or performance.",
+  "Deodoran dalam barisan wangian merupakan produk tersendiri walaupun menggunakan nama barisan yang sama. Istilah stik, apabila dinyatakan, menerangkan bentuk persembahan. Jisim bersih dalam gram dan isi padu cecair dalam mililiter ialah kuantiti berlainan. Bekas, penutup dan mekanisme tapak tidak mengukur komposisi atau prestasi produk.",
+  "Un déodorant d’une ligne parfumée constitue un produit à part entière même s’il reprend le nom de la ligne. Le mot stick, lorsqu’il figure dans la désignation, précise la présentation. Masse nette en grammes et volume liquide en millilitres sont des grandeurs distinctes. Le contenant, la fermeture et le mécanisme de base ne quantifient ni la composition ni la performance.",
+  "Un desodorante de una línea perfumada es un producto propio aunque comparta el nombre de la línea. La mención de barra, cuando aparece, describe su presentación. La masa neta en gramos y el volumen de líquido en mililitros son magnitudes distintas. El envase, el cierre y el mecanismo de la base no cuantifican la composición ni las prestaciones."
+ ]
+};
+const copy = {
+ "labIntro": [
+  "{name} termasuk dalam kelompok {cat}. Daftar produk memberikan nama rujukan “{source}” dan nomor {ref}. Nama rujukan menghubungkan istilah katalog dengan model atau kelompok varian yang tercantum pada sumber.",
+  "{name} belongs to the category {cat}. The product list gives the reference designation “{source}” and the reference {ref}. This wording links the catalogue label to the model or variant group in the source.",
+  "{name} tergolong dalam kategori {cat}. Senarai produk memberikan nama rujukan “{source}” dan nombor {ref}. Nama rujukan ini memadankan label katalog dengan model atau kumpulan varian dalam sumber.",
+  "{name} figure dans la catégorie « {cat} ». La liste de produits donne la désignation de référence « {source} » et le numéro {ref}. Cette désignation relie l’intitulé du catalogue au modèle ou au groupe de variantes de la source.",
+  "{name} figura en la categoría «{cat}». La lista de productos indica la denominación de referencia «{source}» y el número {ref}. Ese nombre vincula el título del catálogo con el modelo o el grupo de variantes de la fuente."
+ ],
+ "features": [
+  "Ciri yang disebut pada keterangan gambar mencakup {features}.",
+  "The illustration description identifies the following visual features: {features}.",
+  "Keterangan ilustrasi menyenaraikan ciri visual berikut: {features}.",
+  "La description de l’illustration relève les caractéristiques visuelles suivantes : {features}.",
+  "La descripción de la ilustración identifica estos rasgos visibles: {features}."
+ ],
+ "visualBasis": [
+  "Ilustrasi katalog membantu membedakan bentuk keseluruhan, batas antarkomponen dan orientasinya. Sudut pandang dan pencahayaan dapat mengubah kesan panjang atau warna. Gambar sumber merupakan rekonstruksi visual; ukuran gambar dalam piksel menjelaskan berkas ilustrasinya, sedangkan dimensi fisik produk memerlukan angka dan satuan ukuran pada spesifikasi model.",
+  "The catalogue illustration helps identify the outline, boundaries between parts and their orientation. Perspective and lighting can change apparent length or colour. The source image is a visual reconstruction. Its pixel dimensions describe the illustration file; physical dimensions require measurements with units in the model specification.",
+  "Ilustrasi katalog membantu mengenal garis luar, sempadan antara bahagian dan orientasi. Perspektif dan pencahayaan boleh mengubah panjang atau warna yang kelihatan. Gambar sumber merupakan binaan visual. Dimensi piksel menerangkan fail ilustrasi, manakala dimensi fizikal produk memerlukan ukuran berserta unit pada spesifikasi model.",
+  "L’illustration du catalogue renseigne sur la silhouette, les limites entre les pièces et leur orientation. Perspective et éclairage peuvent modifier la longueur ou la couleur apparente. L’image source est une reconstitution visuelle. Ses dimensions en pixels décrivent le fichier graphique ; les dimensions physiques nécessitent des mesures accompagnées de leurs unités dans la spécification du modèle.",
+  "La ilustración del catálogo ayuda a identificar el contorno, los límites entre piezas y su orientación. La perspectiva y la iluminación pueden modificar la longitud o el color aparentes. La fuente presenta una reconstrucción visual. Sus dimensiones en píxeles describen el archivo gráfico; las dimensiones físicas requieren medidas con unidades en la especificación del modelo."
+ ],
+ "labVariants": [
+  "Penamaan pemasok mempertahankan penanda seri, singkatan bahan atau kode varian bila sumber mencantumkannya. Saat membandingkan dengan nama yang mirip, periksa bagian setelah nama keluarga produk. Sufiks yang berbeda dapat mengidentifikasi bagian atau ukuran lain. Entri {code} merujuk pada nama dan nomor rujukan di atas sebagai satu kesatuan.",
+  "The supplier designation preserves series markers, material abbreviations or variant codes when the source includes them. When comparing similar names, consider the terms that follow the family name. A different suffix can identify a different component or size. Entry {code} refers to the combination of designation and reference number given above.",
+  "Penamaan pembekal mengekalkan tanda siri, singkatan bahan atau kod varian apabila sumber menyatakannya. Apabila membandingkan nama yang hampir serupa, perhatikan perkataan selepas nama keluarga produk. Akhiran berlainan boleh menandakan komponen atau saiz berbeza. Entri {code} merujuk gabungan nama dan nombor rujukan di atas.",
+  "La désignation du fournisseur conserve les repères de série, abréviations de matériau ou codes de variante présents dans la source. Pour rapprocher deux noms voisins, il faut aussi considérer les termes suivant le nom de famille du produit. Un autre suffixe peut distinguer une pièce ou une taille. L’entrée {code} correspond à l’association de la désignation et de la référence ci-dessus.",
+  "La denominación del proveedor conserva las marcas de serie, abreviaturas de materiales y códigos de variante presentes en la fuente. Al comparar nombres parecidos, también importan los términos posteriores al nombre de la familia. Un sufijo distinto puede distinguir otra pieza u otro tamaño. La entrada {code} corresponde a la combinación de denominación y referencia indicada arriba."
+ ],
+ "perfIntro": [
+  "{name}. Entri {code} menggunakan kategori “{cat}”. Identitas varian mencakup nama wewangian dan keterangan penyajiannya. Nama yang mirip pada botol, dekant, vial atau set hadiah dapat merujuk pada varian dengan ukuran atau konsentrasi berbeda.",
+  "{name}. Entry {code} uses the category “{cat}”. The variant identity combines its fragrance name with the presentation information. Similar names on a bottle, decant, sample vial or gift set can refer to presentations with different volumes or concentrations.",
+  "{name}. Entri {code} menggunakan kategori “{cat}”. Identiti varian menggabungkan nama wangian dengan maklumat persembahannya. Nama serupa pada botol, dekant, vial atau set hadiah boleh merujuk kepada varian dengan isi padu atau kepekatan berlainan.",
+  "{name}. L’entrée {code} relève de la catégorie « {cat} ». Le nom de la fragrance et les indications de présentation forment l’identité de la variante. Des noms proches sur un flacon, un décant, une fiole ou un coffret peuvent correspondre à des volumes ou des concentrations différents.",
+  "{name}. La entrada {code} utiliza la categoría «{cat}». El nombre de la fragancia y su presentación identifican la variante. Nombres parecidos en frascos, decants, viales o estuches pueden corresponder a volúmenes o concentraciones distintos."
+ ],
+ "volume": [
+  "Sumber mencantumkan isi {v}. Angka ini menjelaskan volume yang tertulis untuk penyajian tersebut. Ukuran luar wadah mencakup dinding, ruang di atas cairan dan elemen kemasan, sehingga tidak dapat menggantikan angka isi bersih.",
+  "The source lists the contents as {v}. This is the volume information for the stated presentation. The outside of a container includes its walls, headspace and packaging elements, so its dimensions cannot be substituted for a net-content figure.",
+  "Sumber mencatatkan isi {v}. Angka ini menerangkan isi padu bagi persembahan berkenaan. Ukuran luar bekas turut merangkumi dinding, ruang di atas cecair dan unsur pembungkusan, maka ukuran tersebut tidak boleh menggantikan nilai kandungan bersih.",
+  "La source indique un contenu de {v}. Cette indication de volume concerne la présentation décrite. Les dimensions extérieures englobent les parois, l’espace libre au-dessus du liquide et les éléments d’emballage ; elles ne remplacent donc pas l’indication du contenu net.",
+  "La fuente indica un contenido de {v}. Este dato de volumen corresponde a la presentación descrita. Las dimensiones externas incluyen las paredes, el espacio libre sobre el líquido y los elementos del envase, por lo que no sustituyen al contenido neto."
+ ],
+ "noVolume": [
+  "Sumber tidak memberikan nilai isi bersih yang berdiri sendiri pada kolom volume. Ukuran contoh atau botol yang tampak dalam ilustrasi tidak menetapkan berapa mililiter cairan yang dimuat. Karena itu tidak ada angka tambahan yang dapat dilekatkan pada varian ini berdasarkan kemiripan bentuk dengan kemasan lain.",
+  "The source gives no separate net-content value in its volume field. The apparent size of a sample or bottle in an illustration cannot establish the number of millilitres it contains. Resemblance to another presentation therefore provides no basis for assigning an additional volume to this variant.",
+  "Sumber tidak memberikan nilai kandungan bersih berasingan pada ruangan isi padu. Saiz sampel atau botol dalam ilustrasi tidak menentukan bilangan mililiter cecair. Oleh itu persamaan dengan bentuk pembungkusan lain tidak memberikan asas untuk menambah nilai isi padu bagi varian ini.",
+  "La source ne donne pas de valeur distincte de contenu net dans le champ du volume. La taille apparente d’une fiole ou d’un flacon dans l’illustration ne permet pas d’établir sa contenance. La ressemblance avec un autre conditionnement ne justifie donc aucune valeur de volume supplémentaire pour cette variante.",
+  "La fuente no proporciona un contenido neto independiente en el campo de volumen. El tamaño aparente de una muestra o un frasco en la ilustración no determina cuántos mililitros contiene. Por tanto, la semejanza con otro envase no justifica añadir una cifra de volumen a esta variante."
+ ],
+ "conc": [
+  "Penamaan konsentrasi pada data adalah {c}. Istilah tersebut membedakan penamaan formulanya dari ukuran isi dan jenis wadah. Nama konsentrasi tidak memberikan persentase bahan pewangi secara pasti, daftar komposisi, piramida aroma atau lama wangi pada kulit. Deskripsi ini hanya menggunakan penamaan yang menyertai varian tersebut.",
+  "The source gives the concentration designation {c}. This identifies the naming of the formulation separately from the amount and container type. A concentration name does not specify an exact percentage of aromatic material, a composition, a note pyramid or duration on the skin. The designation here belongs to the individual variant.",
+  "Data memberikan penamaan kepekatan {c}. Istilah ini membezakan penamaan formulasi daripada kuantiti dan jenis bekas. Nama kepekatan tidak memberikan peratus bahan aroma yang tepat, senarai ramuan, susunan nota wangian atau tempoh bau pada kulit. Penamaan di sini merujuk kepada varian berkenaan.",
+  "La source donne la désignation de concentration {c}. Cette mention distingue l’appellation de la formule de la quantité et du type de contenant. Une désignation de concentration ne donne pas de pourcentage aromatique exact, de composition, de pyramide olfactive ni de durée sur la peau. Elle se rapporte ici à la variante indiquée.",
+  "La fuente da la denominación de concentración {c}. Esta mención distingue el nombre de la formulación de la cantidad y del tipo de recipiente. Una denominación de concentración no establece el porcentaje aromático exacto, la composición, la pirámide olfativa ni la duración en la piel. Aquí corresponde a la variante indicada."
+ ],
+ "noConc": [
+  "Kolom konsentrasi tidak memberikan penamaan formula khusus untuk entri ini. Nama lini dan bentuk kemasan merupakan informasi yang terpisah dari penamaan formula. Menyamakan dengan konsentrasi dari barang lain yang memakai nama lini serupa dapat menghasilkan identifikasi varian yang keliru.",
+  "The concentration field gives no separate formulation designation for this entry. A line name and packaging format are distinct from the formulation name. Assigning a concentration from a similar name elsewhere in the line could therefore identify the wrong variant.",
+  "Ruangan kepekatan tidak memberikan nama formulasi khusus bagi entri ini. Nama barisan dan bentuk pembungkusan berbeza daripada penamaan formulasi. Menggunakan kepekatan item lain yang mempunyai nama serupa dalam barisan yang sama boleh menyebabkan varian tersalah dikenal pasti.",
+  "Le champ de concentration n’attribue pas de désignation distincte de formule à cette entrée. Le nom de ligne et le type d’emballage sont deux informations indépendantes de l’appellation de la formule. Reprendre la concentration d’un autre article au nom proche pourrait donc conduire à identifier la mauvaise variante.",
+  "El campo de concentración no da una denominación independiente de fórmula para esta entrada. El nombre de línea y el envase son datos distintos de la denominación de la fórmula. Asignar la concentración de otro artículo de nombre parecido podría llevar a identificar una variante equivocada."
+ ],
+ "seg": [
+  "Sumber mengelompokkan varian pada segmen {s}. Segmen menjelaskan pengelompokan katalog; nama tersebut tidak merinci komposisi atau daftar bahan.",
+  "The source classifies the variant in the {s} segment. This describes a catalogue grouping and does not identify an ingredient list or composition.",
+  "Sumber mengelaskan varian dalam segmen {s}. Segmen menerangkan pengelasan katalog dan tidak mengenal pasti senarai ramuan atau komposisinya.",
+  "La source classe la variante dans le segment « {s} ». Ce repère correspond au classement du catalogue et ne constitue ni une composition ni une liste d’ingrédients.",
+  "La fuente clasifica la variante en el segmento «{s}». Esta indicación describe una agrupación del catálogo y no identifica una lista de ingredientes ni una composición."
+ ],
+ "noSeg": [
+  "Kolom segmen tidak menetapkan kelompok pengguna tersendiri untuk entri ini. Nama varian tetap menjadi penanda untuk membedakannya dari penyajian lain dalam lini yang sama.",
+  "The segment field does not assign a separate audience group to this entry. The variant name remains the reference for distinguishing it from other presentations in the same line.",
+  "Ruangan segmen tidak menetapkan kumpulan pengguna tersendiri bagi entri ini. Nama varian kekal sebagai rujukan untuk membezakannya daripada persembahan lain dalam barisan sama.",
+  "Le champ de segment ne définit pas de groupe de public distinct pour cette entrée. Le nom de la variante reste le repère pour la distinguer des autres présentations de la même ligne.",
+  "El campo de segmento no asigna un grupo de público independiente a esta entrada. El nombre de la variante sigue siendo la referencia para distinguirla de otras presentaciones de la misma línea."
+ ]
+};
+const labels = {
+ "code": [
+  "Kode katalog",
+  "Catalogue code",
+  "Kod katalog",
+  "Code de catalogue",
+  "Código de catálogo"
+ ],
+ "topic": [
+  "Kategori",
+  "Category",
+  "Kategori",
+  "Catégorie",
+  "Categoría"
+ ],
+ "ref": [
+  "Referensi",
+  "Reference",
+  "Rujukan",
+  "Référence",
+  "Referencia"
+ ],
+ "model": [
+  "Penamaan sumber",
+  "Source designation",
+  "Nama dalam sumber",
+  "Désignation source",
+  "Denominación de origen"
+ ],
+ "visual": [
+  "Ciri ilustrasi",
+  "Illustration features",
+  "Ciri ilustrasi",
+  "Caractéristiques illustrées",
+  "Rasgos de la ilustración"
+ ],
+ "volume": [
+  "Isi",
+  "Contents",
+  "Kandungan",
+  "Contenu",
+  "Contenido"
+ ],
+ "concentration": [
+  "Konsentrasi",
+  "Concentration",
+  "Kepekatan",
+  "Concentration",
+  "Concentración"
+ ],
+ "segment": [
+  "Segmen",
+  "Segment",
+  "Segmen",
+  "Segment",
+  "Segmento"
+ ],
+ "catalog": [
+  "Katalog",
+  "Catalogue",
+  "Katalog",
+  "Catalogue",
+  "Catálogo"
+ ],
+ "fragrance": [
+  "Wewangian",
+  "Fragrances",
+  "Wangian",
+  "Parfumerie",
+  "Perfumería"
+ ],
+ "lab": [
+  "Laboratorium",
+  "Laboratory",
+  "Makmal",
+  "Laboratoire",
+  "Laboratorio"
+ ],
+ "pria": [
+  "pria",
+  "men",
+  "lelaki",
+  "homme",
+  "hombre"
+ ],
+ "wanita": [
+  "wanita",
+  "women",
+  "wanita",
+  "femme",
+  "mujer"
+ ],
+ "unisex": [
+  "uniseks",
+  "unisex",
+  "uniseks",
+  "mixte",
+  "unisex"
+ ]
+};
+const pictureObjects = [
+ [
+  "kondensor",
+  "kondensor",
+  "condenser",
+  "pemeluwap",
+  "réfrigérant",
+  "condensador"
+ ],
+ [
+  "rak",
+  "rak",
+  "rack",
+  "rak",
+  "portoir",
+  "gradilla"
+ ],
+ [
+  "lubang",
+  "lubang",
+  "opening",
+  "bukaan",
+  "ouverture",
+  "abertura"
+ ],
+ [
+  "nosel",
+  "nosel",
+  "nozzle",
+  "muncung",
+  "buse",
+  "boquilla"
+ ],
+ [
+  "konektor",
+  "konektor",
+  "connector",
+  "penyambung",
+  "connecteur",
+  "conector"
+ ],
+ [
+  "kaki",
+  "kaki",
+  "foot",
+  "kaki",
+  "pied",
+  "pata"
+ ],
+ [
+  "baris",
+  "baris",
+  "row",
+  "baris",
+  "rangée",
+  "fila"
+ ],
+ [
+  "pintu",
+  "pintu",
+  "door",
+  "pintu",
+  "porte",
+  "puerta"
+ ],
+ [
+  "port",
+  "port",
+  "port",
+  "port",
+  "orifice",
+  "puerto"
+ ],
+ [
+  "tombol",
+  "tombol",
+  "button",
+  "butang",
+  "bouton",
+  "botón"
+ ],
+ [
+  "cabang",
+  "cabang",
+  "branch",
+  "cabang",
+  "embranchement",
+  "derivación"
+ ],
+ [
+  "kenop",
+  "kenop",
+  "knob",
+  "tombol putar",
+  "molette",
+  "mando"
+ ],
+ [
+  "roda",
+  "roda",
+  "wheel",
+  "roda",
+  "roue",
+  "rueda"
+ ],
+ [
+  "slot",
+  "slot",
+  "slot",
+  "slot",
+  "fente",
+  "ranura"
+ ],
+ [
+  "sumur",
+  "sumur",
+  "well",
+  "telaga",
+  "puits",
+  "pocillo"
+ ],
+ [
+  "spiral",
+  "spiral",
+  "spiral",
+  "gegelung",
+  "spirale",
+  "espiral"
+ ],
+ [
+  "pegangan gagang",
+  "pegangan",
+  "handle",
+  "pemegang",
+  "poignée",
+  "mango"
+ ],
+ [
+  "tutup",
+  "tutup",
+  "lid",
+  "penutup",
+  "couvercle",
+  "tapa"
+ ],
+ [
+  "tabung",
+  "tabung",
+  "tube",
+  "tiub",
+  "tube",
+  "tubo"
+ ],
+ [
+  "layar",
+  "layar",
+  "screen",
+  "skrin",
+  "écran",
+  "pantalla"
+ ],
+ [
+  "panel",
+  "panel",
+  "panel",
+  "panel",
+  "panneau",
+  "panel"
+ ],
+ [
+  "pelat",
+  "pelat",
+  "plate",
+  "plat",
+  "plaque",
+  "placa"
+ ],
+ [
+  "alas",
+  "alas",
+  "base",
+  "tapak",
+  "base",
+  "base"
+ ],
+ [
+  "badan bodi",
+  "badan",
+  "body",
+  "badan",
+  "corps",
+  "cuerpo"
+ ],
+ [
+  "tuas",
+  "tuas",
+  "lever",
+  "tuil",
+  "levier",
+  "palanca"
+ ],
+ [
+  "sudut",
+  "sudut",
+  "corner",
+  "penjuru",
+  "angle",
+  "esquina"
+ ],
+ [
+  "batang",
+  "batang",
+  "rod",
+  "batang",
+  "tige",
+  "varilla"
+ ],
+ [
+  "ujung",
+  "ujung",
+  "tip",
+  "hujung",
+  "extrémité",
+  "extremo"
+ ],
+ [
+  "takik lekukan",
+  "lekukan",
+  "recess",
+  "lekukan",
+  "encoche",
+  "muesca"
+ ],
+ [
+  "pipa",
+  "pipa",
+  "pipe",
+  "paip",
+  "conduite",
+  "conducto"
+ ],
+ [
+  "leher",
+  "leher",
+  "neck",
+  "leher",
+  "col",
+  "cuello"
+ ],
+ [
+  "kabel",
+  "kabel",
+  "cable",
+  "kabel",
+  "câble",
+  "cable"
+ ],
+ [
+  "bingkai",
+  "bingkai",
+  "frame",
+  "bingkai",
+  "cadre",
+  "marco"
+ ],
+ [
+  "sekrup",
+  "sekrup",
+  "screw",
+  "skru",
+  "vis",
+  "tornillo"
+ ],
+ [
+  "tangkai",
+  "tangkai",
+  "stem",
+  "tangkai",
+  "tige",
+  "vástago"
+ ],
+ [
+  "jari",
+  "jari",
+  "finger",
+  "jari",
+  "doigt",
+  "dedo"
+ ],
+ [
+  "bibir",
+  "bibir",
+  "rim",
+  "bibir",
+  "bord",
+  "borde"
+ ],
+ [
+  "kisi",
+  "kisi",
+  "grid",
+  "kekisi",
+  "grille",
+  "rejilla"
+ ],
+ [
+  "sarung tangan",
+  "sarung tangan",
+  "glove",
+  "sarung tangan",
+  "gant",
+  "guante"
+ ],
+ [
+  "klem",
+  "klem",
+  "clamp",
+  "pengapit",
+  "pince",
+  "abrazadera"
+ ],
+ [
+  "manset",
+  "manset",
+  "cuff",
+  "manset",
+  "manchette",
+  "puño"
+ ],
+ [
+  "cincin",
+  "cincin",
+  "ring",
+  "gelang",
+  "anneau",
+  "anillo"
+ ],
+ [
+  "piringan cakram",
+  "cakram",
+  "disc",
+  "cakera",
+  "disque",
+  "disco"
+ ],
+ [
+  "vial",
+  "vial",
+  "vial",
+  "vial",
+  "fiole",
+  "vial"
+ ],
+ [
+  "sumbat",
+  "sumbat",
+  "stopper",
+  "penyumbat",
+  "bouchon",
+  "tapón"
+ ],
+ [
+  "baki",
+  "baki",
+  "tray",
+  "dulang",
+  "plateau",
+  "bandeja"
+ ],
+ [
+  "ceruk",
+  "ceruk",
+  "recess",
+  "lekuk",
+  "renfoncement",
+  "hueco"
+ ],
+ [
+  "baut",
+  "baut",
+  "bolt",
+  "bolt",
+  "boulon",
+  "perno"
+ ],
+ [
+  "rol",
+  "rol",
+  "roller",
+  "penggelek",
+  "rouleau",
+  "rodillo"
+ ],
+ [
+  "engsel",
+  "engsel",
+  "hinge",
+  "engsel",
+  "charnière",
+  "bisagra"
+ ],
+ [
+  "bukaan",
+  "bukaan",
+  "opening",
+  "bukaan",
+  "ouverture",
+  "abertura"
+ ],
+ [
+  "sirip",
+  "sirip",
+  "fin",
+  "sirip",
+  "ailette",
+  "aleta"
+ ],
+ [
+  "ruas",
+  "ruas",
+  "section",
+  "ruas",
+  "section",
+  "sección"
+ ],
+ [
+  "ruang",
+  "ruang",
+  "chamber",
+  "ruang",
+  "chambre",
+  "cámara"
+ ],
+ [
+  "nampan",
+  "nampan",
+  "tray",
+  "dulang",
+  "plateau",
+  "bandeja"
+ ],
+ [
+  "jarum",
+  "jarum",
+  "needle",
+  "jarum",
+  "aiguille",
+  "aguja"
+ ],
+ [
+  "lengan",
+  "lengan",
+  "arm",
+  "lengan",
+  "bras",
+  "brazo"
+ ],
+ [
+  "pijakan",
+  "pijakan",
+  "footrest",
+  "tempat pijak",
+  "repose-pieds",
+  "reposapiés"
+ ],
+ [
+  "tingkat",
+  "tingkat",
+  "tier",
+  "tingkat",
+  "niveau",
+  "nivel"
+ ],
+ [
+  "saluran",
+  "saluran",
+  "channel",
+  "saluran",
+  "canal",
+  "canal"
+ ],
+ [
+  "garis",
+  "garis",
+  "line",
+  "garis",
+  "ligne",
+  "línea"
+ ],
+ [
+  "bilah",
+  "bilah",
+  "blade",
+  "bilah",
+  "lame",
+  "hoja"
+ ],
+ [
+  "sambungan",
+  "sambungan",
+  "fitting",
+  "penyambung",
+  "raccord",
+  "racor"
+ ],
+ [
+  "tab",
+  "tab",
+  "tab",
+  "tab",
+  "languette",
+  "pestaña"
+ ]
+];
+const appearanceWords = [
+ [
+  "ulir berulir",
+  "berulir",
+  "threaded",
+  "berulir",
+  "filetage",
+  "rosca"
+ ],
+ [
+  "bergaris",
+  "bergaris",
+  "striped",
+  "berjalur",
+  "rayures",
+  "rayas"
+ ],
+ [
+  "beralur",
+  "beralur",
+  "grooved",
+  "beralur",
+  "rainures",
+  "ranuras"
+ ],
+ [
+  "berputar",
+  "berputar",
+  "rotating",
+  "berputar",
+  "rotation",
+  "giro"
+ ],
+ [
+  "vertikal tegak",
+  "tegak",
+  "upright",
+  "tegak",
+  "orientation verticale",
+  "orientación vertical"
+ ],
+ [
+  "miring",
+  "miring",
+  "inclined",
+  "condong",
+  "inclinaison",
+  "inclinación"
+ ],
+ [
+  "horizontal mendatar",
+  "mendatar",
+  "horizontal",
+  "mendatar",
+  "orientation horizontale",
+  "orientación horizontal"
+ ],
+ [
+  "tirus meruncing",
+  "tirus",
+  "tapered",
+  "menirus",
+  "forme effilée",
+  "forma ahusada"
+ ],
+ [
+  "panjang",
+  "panjang",
+  "long",
+  "panjang",
+  "grande longueur",
+  "gran longitud"
+ ],
+ [
+  "pendek",
+  "pendek",
+  "short",
+  "pendek",
+  "faible longueur",
+  "poca longitud"
+ ],
+ [
+  "kecil",
+  "kecil",
+  "small",
+  "kecil",
+  "petite taille",
+  "tamaño pequeño"
+ ],
+ [
+  "lebar",
+  "lebar",
+  "wide",
+  "lebar",
+  "grande largeur",
+  "gran anchura"
+ ],
+ [
+  "ramping",
+  "ramping",
+  "slender",
+  "langsing",
+  "profil élancé",
+  "perfil esbelto"
+ ],
+ [
+  "tebal",
+  "tebal",
+  "thick",
+  "tebal",
+  "forte épaisseur",
+  "gran espesor"
+ ],
+ [
+  "tipis",
+  "tipis",
+  "thin",
+  "nipis",
+  "faible épaisseur",
+  "poco espesor"
+ ],
+ [
+  "berengsel",
+  "berengsel",
+  "hinged",
+  "berengsel",
+  "charnière",
+  "bisagra"
+ ],
+ [
+  "persegi panjang",
+  "persegi panjang",
+  "rectangular",
+  "segi empat tepat",
+  "rectangle",
+  "rectángulo"
+ ],
+ [
+  "berbentuk U",
+  "bentuk U",
+  "U-shaped",
+  "bentuk U",
+  "forme en U",
+  "forma de U"
+ ],
+ [
+  "berbentuk T",
+  "bentuk T",
+  "T-shaped",
+  "bentuk T",
+  "forme en T",
+  "forma de T"
+ ],
+ [
+  "berbentuk L",
+  "bentuk L",
+  "L-shaped",
+  "bentuk L",
+  "forme en L",
+  "forma de L"
+ ],
+ [
+  "berbentuk Y",
+  "bentuk Y",
+  "Y-shaped",
+  "bentuk Y",
+  "forme en Y",
+  "forma de Y"
+ ],
+ [
+  "berbentuk V",
+  "bentuk V",
+  "V-shaped",
+  "bentuk V",
+  "forme en V",
+  "forma de V"
+ ],
+ [
+  "sejajar",
+  "sejajar",
+  "parallel",
+  "selari",
+  "parallèle",
+  "paralelo"
+ ],
+ [
+  "berjajar",
+  "berjajar",
+  "aligned",
+  "berjajar",
+  "alignement",
+  "alineación"
+ ],
+ [
+  "berujung kerucut",
+  "ujung kerucut",
+  "conical tip",
+  "hujung kon",
+  "extrémité conique",
+  "extremo cónico"
+ ],
+ [
+  "berpori",
+  "berpori",
+  "porous",
+  "berliang",
+  "porosité visible",
+  "porosidad visible"
+ ],
+ [
+  "fleksibel lentur",
+  "lentur",
+  "flexible",
+  "lentur",
+  "souple",
+  "flexible"
+ ]
+];
+const principles = [
+ [
+  "^kondensor",
+  "Pada kondensor, permukaan pertukaran panas memisahkan lintasan yang mengalami pendinginan dari lingkungan atau lintasan pendinginnya.",
+  "A condenser provides a heat-transfer surface between the path being cooled and its surroundings or a separate cooling path.",
+  "Pemeluwap mempunyai permukaan pemindahan haba antara laluan yang disejukkan dengan persekitaran atau laluan penyejuk.",
+  "Un réfrigérant dispose d’une surface d’échange thermique entre le trajet refroidi et le milieu ou circuit de refroidissement.",
+  "Un condensador dispone de una superficie de intercambio térmico entre el trayecto enfriado y el entorno o circuito de refrigeración."
+ ],
+ [
+  "^rak (tabung|mikro|pipet|vial)",
+  "Pada rak ini, jarak antarposisi dan bentuk penopang menentukan bagaimana beberapa unit tersusun tanpa saling menumpuk.",
+  "In this rack, spacing between positions and support shape determine how several items sit side by side.",
+  "Pada rak ini, jarak antara kedudukan dan bentuk penyokong menentukan susunan beberapa unit bersebelahan.",
+  "Sur ce portoir, l’espacement et la forme des appuis déterminent la disposition des articles côte à côte.",
+  "En esta gradilla, la separación y la forma de los apoyos determinan cómo se disponen varias piezas una junto a otra."
+ ],
+ [
+  "^tabung sentrifus",
+  "Tabung sentrifus mempunyai bagian badan untuk menampung sampel serta profil dasar yang membedakan varian dan dudukannya.",
+  "A centrifuge tube has a sample-holding body and a base profile that helps distinguish variants and their holders.",
+  "Tiub empar mempunyai badan untuk memuatkan sampel dan bentuk dasar yang membezakan varian serta pemegangnya.",
+  "Un tube à centrifuger comprend un corps de réception de l’échantillon et un fond dont le profil distingue les variantes et leurs supports.",
+  "Un tubo de centrífuga tiene un cuerpo para la muestra y un perfil de fondo que distingue las variantes y sus soportes."
+ ],
+ [
+  "^labu (ukur|volumetrik)",
+  "Pada labu volumetrik, nama alat merujuk pada volume rujukan. Penanda pada leher berbeda fungsinya dari satuan ukuran luar labu.",
+  "For a volumetric flask, the designation refers to a reference volume. A mark on the neck serves a different purpose from an external dimension.",
+  "Pada kelalang volumetrik, nama alat merujuk isi padu rujukan. Tanda pada leher berlainan fungsinya daripada ukuran luar kelalang.",
+  "Dans une fiole jaugée, le nom renvoie à un volume de référence. Le trait du col remplit un rôle distinct des dimensions extérieures.",
+  "En un matraz aforado, el nombre alude al volumen de referencia. La marca del cuello cumple una función distinta de las dimensiones exteriores."
+ ],
+ [
+  "^labu erlenmeyer",
+  "Profil kerucut dan leher yang lebih sempit membedakan bentuk Erlenmeyer dari gelas beker berdinding lurus.",
+  "The conical body and narrower neck distinguish the Erlenmeyer shape from a straight-sided beaker.",
+  "Badan berbentuk kon dan leher lebih sempit membezakan bentuk Erlenmeyer daripada bikar berdinding lurus.",
+  "Le corps conique et le col plus étroit distinguent l’Erlenmeyer d’un bécher à parois droites.",
+  "El cuerpo cónico y el cuello más estrecho distinguen el matraz Erlenmeyer de un vaso de paredes rectas."
+ ],
+ [
+  "^(pipet|mikropipet)\\b",
+  "Pada pipet, bagian pengambil atau pengantar cairan berbeda dari badan yang digenggam. Nama lengkap membantu membedakan pipet utuh dari aksesori khusus pipet.",
+  "For a pipette, the liquid-contact part and the body held by the user serve different roles. The full name helps distinguish an entire pipette from its accessories.",
+  "Pada pipet, bahagian yang bersentuhan dengan cecair berlainan peranan daripada badan yang dipegang. Nama penuh membezakan pipet lengkap daripada aksesori.",
+  "Sur une pipette, la partie en contact avec le liquide et le corps tenu en main ont des rôles distincts. Le nom complet différencie la pipette entière de ses accessoires.",
+  "En una pipeta, la parte en contacto con el líquido y el cuerpo que se sujeta cumplen funciones distintas. El nombre completo la distingue de sus accesorios."
+ ],
+ [
+  "^selang\\b",
+  "Kelenturan jalur dan ukuran ujung merupakan ciri yang berbeda. Foto selang yang digulung menunjukkan cara penataan, bukan panjang total dalam kemasan.",
+  "Flexibility and end size are distinct properties. A coil in the image shows an arrangement, rather than the total length in the package.",
+  "Kelenturan laluan dan saiz hujung ialah ciri berlainan. Gegelung dalam gambar menunjukkan susunan dan bukan panjang keseluruhan dalam bungkusan.",
+  "La souplesse et la dimension d’extrémité sont deux propriétés distinctes. Un tuyau enroulé dans l’image n’indique pas la longueur du conditionnement.",
+  "La flexibilidad y el tamaño del extremo son propiedades distintas. Una manguera enrollada en la imagen no indica la longitud total del envase."
+ ],
+ [
+  "^botol\\b",
+  "Badan botol menampung isi, sedangkan leher menyediakan bukaan serta bidang pertemuan dengan penutup. Ukuran leher tidak sama dengan kapasitas badan.",
+  "The bottle body contains the contents, while the neck forms the opening and the interface with the closure. Neck size is separate from body capacity.",
+  "Badan botol menampung kandungan, manakala leher membentuk bukaan dan tempat sentuhan penutup. Saiz leher berbeza daripada kapasiti badan.",
+  "Le corps reçoit le contenu tandis que le col forme l’ouverture et la portée de la fermeture. La dimension du col est indépendante de la capacité du corps.",
+  "El cuerpo recibe el contenido, mientras que el cuello forma la abertura y la unión con el cierre. El diámetro del cuello es distinto de la capacidad del cuerpo."
+ ],
+ [
+  "^troli\\b",
+  "Troli menyediakan struktur bergerak untuk menempatkan barang. Luas permukaan, jarak antartingkat dan susunan roda merupakan tiga ciri pembeda.",
+  "A trolley provides a mobile structure for items. Surface area, shelf spacing and wheel arrangement distinguish configurations.",
+  "Troli menyediakan struktur bergerak untuk menempatkan barang. Luas permukaan, jarak antara tingkat dan susunan roda membezakan konfigurasi.",
+  "Un chariot fournit une structure mobile pour les articles. La surface utile, l’écartement des niveaux et la disposition des roues différencient les configurations.",
+  "Un carro proporciona una estructura móvil para los artículos. La superficie útil, la distancia entre niveles y la disposición de las ruedas distinguen las configuraciones."
+ ],
+ [
+  "^klem\\b",
+  "Klem memiliki bagian yang memegang serta bagian yang bertumpu pada penyangganya. Bentuk rahang membantu membedakan benda yang dapat dipegang.",
+  "A clamp has a gripping part and a supporting attachment. Jaw shape helps distinguish the forms it can hold.",
+  "Pengapit mempunyai bahagian pencengkam dan sambungan pada penyokong. Bentuk rahang membezakan bentuk yang dapat dipegang.",
+  "Une pince de fixation possède une partie de préhension et une liaison au support. La forme des mors distingue les profils à maintenir.",
+  "Una abrazadera tiene una parte de sujeción y otra de fijación al soporte. La forma de las mordazas distingue los perfiles que puede sujetar."
+ ],
+ [
+  "^corong\\b",
+  "Bukaan masuk yang lebar dan bagian keluar yang lebih sempit merupakan dua bagian corong. Fungsi tambahan mengikuti jenis corong pada namanya.",
+  "The broad inlet and narrower outlet are distinct parts of a funnel. Additional functions depend on the particular funnel type in the designation.",
+  "Bukaan masuk yang luas dan saluran keluar yang sempit ialah bahagian berlainan pada corong. Fungsi tambahan bergantung pada jenis corong yang dinyatakan.",
+  "L’entrée large et la sortie plus étroite constituent deux parties distinctes d’un entonnoir. Les fonctions supplémentaires dépendent du type indiqué.",
+  "La entrada ancha y la salida más estrecha son dos partes distintas de un embudo. Las funciones adicionales dependen del tipo indicado."
+ ],
+ [
+  "^cawan petri",
+  "Cawan Petri memberi bidang dasar yang luas dibandingkan tingginya. Diameter luar cawan, luas bidang dasar dan tinggi dinding merupakan ukuran terpisah.",
+  "A Petri dish has a broad base relative to its height. Outer diameter, base area and wall height are separate dimensions.",
+  "Piring Petri mempunyai dasar luas berbanding tingginya. Diameter luar, luas dasar dan tinggi dinding ialah ukuran tersendiri.",
+  "Une boîte de Petri possède une base large par rapport à sa hauteur. Diamètre extérieur, aire du fond et hauteur de paroi sont des dimensions distinctes.",
+  "Una placa de Petri presenta una base ancha respecto a su altura. El diámetro exterior, el área de la base y la altura de pared son dimensiones distintas."
+ ],
+ [
+  "^(mikroskop|lup)\\b",
+  "Bidang yang dapat diamati bergantung pada sistem optik lengkap. Nama alat, dudukan dan aksesori optiknya perlu dibedakan ketika membandingkan dua konfigurasi.",
+  "The field that can be observed depends on the complete optical system. Instrument, mount and optical accessory names distinguish configurations.",
+  "Medan yang dapat diperhatikan bergantung pada sistem optik lengkap. Nama alat, pelekap dan aksesori optik membezakan konfigurasi.",
+  "Le champ observable dépend du système optique complet. Le nom de l’instrument, de la monture et de l’accessoire optique distingue les configurations.",
+  "El campo observable depende del sistema óptico completo. Los nombres del instrumento, la montura y el accesorio óptico distinguen las configuraciones."
+ ],
+ [
+  "^sarung tangan\\b",
+  "Pada sarung tangan, bagian jari, telapak dan manset memiliki letak serta bentuk berbeda. Panjang manset merupakan ukuran terpisah dari ukuran telapak.",
+  "In a glove the fingers, palm and cuff occupy different positions. Cuff length is a separate measurement from palm size.",
+  "Pada sarung tangan, jari, tapak dan manset berada di kedudukan berlainan. Panjang manset ialah ukuran tersendiri daripada saiz tapak tangan.",
+  "Les doigts, la paume et la manchette d’un gant occupent des positions distinctes. La longueur de manchette se distingue de la taille de paume.",
+  "En un guante, los dedos, la palma y el puño ocupan posiciones diferentes. La longitud del puño es una medida distinta del tamaño de la palma."
+ ],
+ [
+  "^p[aou]mpa\\b",
+  "Nama pompa merujuk pada bagian yang menghasilkan perpindahan aliran. Kepala, selang dan aksesori yang berkaitan dapat memiliki referensi tersendiri.",
+  "A pump designation refers to the part responsible for moving a fluid. Its head, tubing and related accessories can have their own references.",
+  "Nama pam merujuk bahagian yang menggerakkan bendalir. Kepala, hos dan aksesori yang berkaitan boleh mempunyai rujukan tersendiri.",
+  "Le nom de la pompe renvoie à la partie qui assure le déplacement du fluide. La tête, les tuyaux et les accessoires peuvent avoir leurs propres références.",
+  "El nombre de la bomba se refiere a la parte que desplaza el fluido. El cabezal, las mangueras y los accesorios pueden tener sus propias referencias."
+ ],
+ [
+  "^(cincin|gasket|paking|segel)\\b",
+  "Untuk komponen berbentuk cincin atau segel, diameter dalam, diameter luar dan tebal penampang mempunyai arti berbeda dalam identifikasi ukuran.",
+  "For a ring or seal, inside diameter, outside diameter and cross-section thickness describe different aspects of its size.",
+  "Bagi gelang atau pengedap, diameter dalam, diameter luar dan ketebalan keratan rentas menerangkan ukuran yang berbeza.",
+  "Pour un anneau ou un joint, le diamètre intérieur, le diamètre extérieur et l’épaisseur de section décrivent des dimensions différentes.",
+  "En un anillo o junta, el diámetro interior, el exterior y el espesor de sección describen dimensiones distintas."
+ ],
+ [
+  "^(kertas saring|saringan|ayakan)\\b",
+  "Bentuk bingkai atau tepi media tidak menetapkan ukuran setiap bukaan. Penamaan bahan dan pengelompokan ukuran bukaan membantu membedakan varian.",
+  "The shape of a frame or medium edge does not establish its aperture size. Material designation and aperture class help distinguish variants.",
+  "Bentuk bingkai atau tepi medium tidak menentukan saiz bukaan. Nama bahan dan kelas bukaan membantu membezakan varian.",
+  "La forme du cadre ou du bord du milieu ne détermine pas l’ouverture. Le matériau et la classe d’ouverture distinguent les variantes.",
+  "La forma del marco o del borde no determina el tamaño de abertura. El material y la clase de abertura distinguen las variantes."
+ ],
+ [
+  "^(kabel|konektor)\\b",
+  "Bentuk kedua ujung dan susunan titik kontak merupakan ciri berbeda. Kesamaan warna pelapis hanya menjadi petunjuk visual.",
+  "End shapes and contact arrangements are separate identifiers. A matching jacket colour provides only a visual clue.",
+  "Bentuk hujung dan susunan sesentuh ialah ciri pengecaman berlainan. Warna pelapik yang sama hanya memberikan petunjuk visual.",
+  "La forme des extrémités et la disposition des contacts sont deux repères distincts. Une même couleur de gaine reste un indice visuel.",
+  "La forma de los extremos y la disposición de los contactos son identificadores distintos. Un color de revestimiento similar solo es una pista visual."
+ ]
+];
+const localTerms = [
+ [
+  "\\bperawatan tubuh\\b",
+  "perawatan tubuh",
+  "body care",
+  "penjagaan badan",
+  "soin corporel",
+  "cuidado corporal"
+ ],
+ [
+  "\\bpembersih\\b",
+  "pembersih",
+  "cleanser",
+  "pencuci",
+  "nettoyant",
+  "limpiador"
+ ],
+ [
+  "\\blosion\\b",
+  "losion",
+  "lotion",
+  "losen",
+  "lotion",
+  "loción"
+ ],
+ [
+  "\\bkrim\\b",
+  "krim",
+  "cream",
+  "krim",
+  "crème",
+  "crema"
+ ],
+ [
+  "\\b(?:botol reguler|regular bottle)\\b",
+  "botol reguler",
+  "regular bottle",
+  "botol biasa",
+  "flacon standard",
+  "frasco estándar"
+ ],
+ [
+  "\\b(?:broken seal|segel rusak)\\b",
+  "segel rusak",
+  "damaged seal",
+  "pengedap rosak",
+  "scellé endommagé",
+  "precinto dañado"
+ ],
+ [
+  "\\b(?:broken box|kotak rusak)\\b",
+  "kotak rusak",
+  "damaged carton",
+  "kotak rosak",
+  "étui endommagé",
+  "caja dañada"
+ ],
+ [
+  "\\b(?:for (?:women|ladies)|untuk wanita)\\b",
+  "untuk wanita",
+  "for women",
+  "untuk wanita",
+  "pour femme",
+  "para mujer"
+ ],
+ [
+  "\\b(?:for men|untuk pria)\\b",
+  "untuk pria",
+  "for men",
+  "untuk lelaki",
+  "pour homme",
+  "para hombre"
+ ],
+ [
+  "\\b(?:for unisex|untuk unisex)\\b",
+  "uniseks",
+  "unisex",
+  "uniseks",
+  "mixte",
+  "unisex"
+ ],
+ [
+  "\\b(?:vial / sample|vial sampel)\\b",
+  "vial sampel",
+  "sample vial",
+  "vial sampel",
+  "fiole échantillon",
+  "vial de muestra"
+ ],
+ [
+  "\\b(?:gift set|set hadiah)\\b",
+  "set hadiah",
+  "gift set",
+  "set hadiah",
+  "coffret cadeau",
+  "estuche de regalo"
+ ],
+ [
+  "\\b(?:miniatur|miniature)\\b",
+  "miniatur",
+  "miniature",
+  "miniatur",
+  "miniature",
+  "miniatura"
+ ],
+ [
+  "\\b(?:decant|dekant)\\b",
+  "dekant",
+  "decant",
+  "dekant",
+  "décant",
+  "decant"
+ ],
+ [
+  "\\btester\\b",
+  "tester",
+  "tester",
+  "penguji wangian",
+  "testeur",
+  "probador"
+ ],
+ [
+  "\\b(?:varian|variant)\\b",
+  "varian",
+  "variant",
+  "varian",
+  "variante",
+  "variante"
+ ],
+ [
+  "\\b(?:segel|sealed)\\b",
+  "segel",
+  "sealed",
+  "berpengedap",
+  "scellé",
+  "precintado"
+ ],
+ [
+  "\\b(?:produk|product)\\b",
+  "produk",
+  "product",
+  "produk",
+  "produit",
+  "producto"
+ ],
+ [
+  "\\bpria\\b",
+  "pria",
+  "men",
+  "lelaki",
+  "homme",
+  "hombre"
+ ],
+ [
+  "\\bwanita\\b",
+  "wanita",
+  "women",
+  "wanita",
+  "femme",
+  "mujer"
+ ],
+ [
+  "\\b(?:unisex|uniseks)\\b",
+  "uniseks",
+  "unisex",
+  "uniseks",
+  "mixte",
+  "unisex"
+ ],
+ [
+  "\\b(?:parfum pria|men's fragrance)\\b",
+  "parfum pria",
+  "men's fragrance",
+  "wangian lelaki",
+  "parfum masculin",
+  "perfume masculino"
+ ],
+ [
+  "\\bbody mist\\b",
+  "semprotan tubuh",
+  "body mist",
+  "semburan badan",
+  "brume corporelle",
+  "bruma corporal"
+ ],
+ [
+  "\\bhair mist\\b",
+  "semprotan rambut",
+  "hair mist",
+  "semburan rambut",
+  "brume capillaire",
+  "bruma capilar"
+ ],
+ [
+  "\\btravel size\\b",
+  "ukuran perjalanan",
+  "travel size",
+  "saiz perjalanan",
+  "format voyage",
+  "tamaño de viaje"
+ ],
+ [
+  "\\btravel spray\\b",
+  "semprotan perjalanan",
+  "travel spray",
+  "semburan perjalanan",
+  "vaporisateur de voyage",
+  "pulverizador de viaje"
+ ],
+ [
+  "\\bdeodorant stick\\b",
+  "deodoran stik",
+  "deodorant stick",
+  "deodoran stik",
+  "déodorant en stick",
+  "desodorante en barra"
+ ],
+ [
+  "\\bshower gel\\b",
+  "gel mandi",
+  "shower gel",
+  "gel mandian",
+  "gel douche",
+  "gel de ducha"
+ ],
+ [
+  "\\bbody shower\\b",
+  "produk mandi",
+  "bath product",
+  "produk mandian",
+  "produit pour le bain",
+  "producto de baño"
+ ],
+ [
+  "\\bcewek\\b",
+  "wanita",
+  "women",
+  "wanita",
+  "femme",
+  "mujer"
+ ],
+ [
+  "\\b(?:botol decant parfum atomizer / tempat botol parfum|botol dekant parfum atomizer / tempat botol parfum)\\b",
+  "botol atomizer untuk dekant parfum",
+  "fragrance decant atomizer bottle",
+  "botol pengabus untuk dekant wangian",
+  "flacon vaporisateur pour décant",
+  "frasco atomizador para decant de perfume"
+ ],
+ [
+  "\\b(?:dekant|decant|décant) parfum (?!(?:eau|de))",
+  "dekant parfum ",
+  "fragrance decant ",
+  "dekant wangian ",
+  "décant de parfum ",
+  "decant de perfume "
+ ]
+];
+const visualLocales = ['id','en','ms','fr','es'];
+const visualFeatures = [
+  ["vessel", /(?:vial|tabung) kaca bening/i, ["vial kaca bening","a clear glass vial","vial kaca jernih","un flacon échantillon en verre transparent","un vial de vidrio transparente"]],
+  ["vessel", /(?:botol|badan) kaca (?:berbentuk )?persegi panjang/i, ["botol kaca berpenampang persegi panjang","a rectangular glass bottle","botol kaca berbentuk segi empat tepat","un flacon rectangulaire en verre","un frasco rectangular de vidrio"]],
+  ["vessel", /botol kaca (?:berbentuk )?oval/i, ["botol kaca oval","an oval glass bottle","botol kaca bujur","un flacon ovale en verre","un frasco ovalado de vidrio"]],
+  ["vessel", /(?:botol|badan) kaca buram/i, ["badan botol kaca buram","a frosted glass bottle body","badan botol kaca kabur","un corps de flacon en verre dépoli","un cuerpo de vidrio esmerilado"]],
+  ["vessel", /(?:botol|badan) kaca bening/i, ["badan botol kaca bening","a clear glass bottle body","badan botol kaca jernih","un corps de flacon en verre transparent","un cuerpo de vidrio transparente"]],
+  ["vessel", /botol kaca ramping/i, ["botol kaca ramping","a slim glass bottle","botol kaca yang langsing","un flacon fin en verre","un frasco estrecho de vidrio"]],
+  ["vessel", /wadah silinder (?:berwarna )?putih gading/i, ["wadah silinder putih gading","an ivory cylindrical container","bekas silinder berwarna gading","un contenant cylindrique couleur ivoire","un envase cilíndrico de color marfil"]],
+  ["vessel", /wadah silinder hitam/i, ["wadah silinder hitam","a black cylindrical container","bekas silinder hitam","un contenant cylindrique noir","un envase cilíndrico negro"]],
+  ["spray", /kepala semprot (?:berwarna )?hitam/i, ["kepala semprot hitam","a black spray head","kepala semburan hitam","un pulvérisateur noir","un pulverizador negro"]],
+  ["spray", /kepala semprot (?:berwarna )?putih/i, ["kepala semprot putih","a white spray head","kepala semburan putih","un pulvérisateur blanc","un pulverizador blanco"]],
+  ["spray", /kepala semprot (?:berwarna )?perak/i, ["kepala semprot berwarna perak","a silver-coloured spray head","kepala semburan berwarna perak","un pulvérisateur argenté","un pulverizador plateado"]],
+  ["cap", /(?:ber)?tutup (?:berwarna )?hitam (?:doff|matte)/i, ["tutup hitam dof","a matte black cap","penutup hitam kusam","un bouchon noir mat","un tapón negro mate"]],
+  ["cap", /(?:ber)?tutup (?:berwarna )?hitam mengilap/i, ["tutup hitam mengilap","a glossy black cap","penutup hitam berkilat","un bouchon noir brillant","un tapón negro brillante"]],
+  ["cap", /(?:ber)?tutup silinder (?:berwarna )?hitam/i, ["tutup silinder hitam","a black cylindrical cap","penutup silinder hitam","un bouchon cylindrique noir","un tapón cilíndrico negro"]],
+  ["cap", /(?:ber)?tutup (?:berwarna )?hitam/i, ["tutup hitam","a black cap","penutup hitam","un bouchon noir","un tapón negro"]],
+  ["cap", /(?:ber)?tutup silinder (?:berwarna )?perak/i, ["tutup silinder berwarna perak","a silver-coloured cylindrical cap","penutup silinder berwarna perak","un bouchon cylindrique argenté","un tapón cilíndrico plateado"]],
+  ["cap", /(?:ber)?tutup (?:berwarna )?perak/i, ["tutup berwarna perak","a silver-coloured cap","penutup berwarna perak","un bouchon argenté","un tapón plateado"]],
+  ["cap", /(?:ber)?tutup logam mengilap/i, ["tutup logam mengilap","a polished metal cap","penutup logam berkilat","un bouchon en métal brillant","un tapón de metal brillante"]],
+  ["label", /label (?:kertas )?(?:berwarna )?putih/i, ["label putih","a white label","label putih","une étiquette blanche","una etiqueta blanca"]]
+];
+const visualIntro = ["Ilustrasi kemasan menampilkan {}.","The packaging illustration shows {}.","Ilustrasi pembungkusan menunjukkan {}.","L’illustration de l’emballage montre {}.","La ilustración del envase muestra {}."];
+const visualConjunction = [" dan "," and "," dan "," et "," y "];
+const visualSupplier = ["Bentuk vial mengacu pada kemasan decant {}.","The vial follows the design of the {} decant container.","Bentuk vial mengikut pembungkusan decant {}.","La forme du flacon reprend le conditionnement des échantillons transvasés de {}.","La forma del vial sigue el envase que {} utiliza para sus muestras trasvasadas."];
+const visualCorrection = ["Konsentrasi varian ini adalah Extrait de Parfum. Ilustrasi masih memakai label EDP.","This variant has the Extrait de Parfum concentration. The illustration still carries an EDP label.","Varian ini mempunyai kepekatan Extrait de Parfum. Ilustrasi masih memaparkan label EDP.","Cette variante porte la concentration Extrait de Parfum. L’illustration porte encore la mention EDP.","Esta variante tiene la concentración Extrait de Parfum. La ilustración todavía muestra la indicación EDP."];
+function perfumeVisual(visual, lang, status = '', visualType = '') {
+  if (!visual) return '';
+  const locale = visualLocales.indexOf(lang);
+  if (locale < 0) return '';
+  const features = new Map();
+  for (const [part, pattern, labels] of visualFeatures) {
+    if (!features.has(part) && pattern.test(visual)) features.set(part, labels[locale]);
+  }
+  const words = Array.from(features.values());
+  const lines = [];
+  if (words.length) {
+    const phrase = words.length === 1 ? words[0] : words.slice(0, -1).join(', ') + visualConjunction[locale] + words[words.length - 1];
+    lines.push(visualIntro[locale].replace('{}', phrase));
+  }
+  const source = /vial decant (Gudang Parfum Impor|Klik ETC)$/i.exec(visualType);
+  if (source) lines.push(visualSupplier[locale].replace('{}', source[1]));
+  if (status === 'Gambar perlu koreksi label') lines.push(visualCorrection[locale]);
+  return lines.join(' ');
+}
+
+const allLocales = ['id','en','ms','fr','es'];
+const localeIndex = lang => Math.max(0, allLocales.indexOf(lang));
+const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
+const escRe = text => text.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g, '\\$&');
+const interpolate = (template, fields) => template.replace(/\{(\w+)\}/g, (_, key) => fields[key] ?? '');
+const blocks = Object.entries(specifics).sort((a,b) => b[0].length - a[0].length);
+const lookupTerms = localTerms.map(([pattern, ...variants]) => [new RegExp(pattern, 'gi'), variants]);
+const classPatterns = entries => entries.map(([terms, ...text]) => {
+  const tokens = terms === 'persegi panjang' ? [terms] : terms.toLowerCase().split(' ');
+  const pattern = new RegExp('(?:^|[^a-z0-9])(?:' + tokens.map(escRe).join('|') + ')(?=$|[^a-z0-9])', 'i');
+  return {pattern, text};
+});
+const traitPatterns = classPatterns(traits);
+const modifierPatterns = classPatterns(modifiers);
+const formatProfile = {
+  'Decant':'decant','Botol Reguler':'regular','Tester':'tester','Vial / Sample':'sample',
+  'Miniatur':'mini','Gift Set':'set','Bundle':'set','Segel Rusak':'condition','Kotak Rusak':'condition',
+  'Body Mist':'mist','Hair Mist':'mist','Aksesoris':'accessory','Deodoran':'deodorant'
+};
+const norm = input => clean(input).toLowerCase();
+const quantities = Object.freeze({satu:1,sebuah:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11,'dua belas':12,'lima belas':15,empatbelas:14,sepasang:2});
+const positions = {
+ atas:['atas','top','atas','haut','arriba'],bawah:['bawah','bottom','bawah','bas','abajo'],kiri:['kiri','left','kiri','gauche','izquierda'],kanan:['kanan','right','kanan','droite','derecha'],depan:['depan','front','depan','avant','delante'],belakang:['belakang','back','belakang','arrière','detrás'],tengah:['tengah','centre','tengah','centre','centro'],dalam:['dalam','inside','dalam','intérieur','interior'],luar:['luar','outside','luar','extérieur','exterior'],samping:['samping','side','sisi','côté','lateral']
+};
+const visualLabels = [
+ ['Ciri yang tampak','Visible features','Ciri yang kelihatan','Caractéristiques visibles','Rasgos visibles'],
+ ['letak','position','kedudukan','position','posición'],
+ ['Rincian bagian pada ilustrasi','Parts shown in the illustration','Butiran bahagian dalam ilustrasi','Détails des pièces illustrées','Detalles de las piezas ilustradas']
+];
+const phraseKeys = new Set(['persegi panjang','sarung tangan','berujung kerucut']);
+const splitAliases = s => phraseKeys.has(s) || s.startsWith('berbentuk ') ? [s.toLowerCase()] : s.toLowerCase().split(' ');
+const lookupMap = rows => new Map(rows.flatMap(([terms,...values]) => splitAliases(terms).map(alias=>[alias,values])));
+const partNames = lookupMap(pictureObjects);
+const propertyNames = lookupMap([...traits.slice(0,21),...traits.slice(-5),...appearanceWords]);
+const partRx = [...partNames.keys()].sort((a,b)=>b.length-a.length).map(escRe).join('|');
+const propertyRx = [...propertyNames.keys()].sort((a,b)=>b.length-a.length).map(escRe).join('|');
+const numberRx = Object.keys(quantities).sort((a,b)=>b.length-a.length).map(escRe).join('|');
+const picturedRx = new RegExp('\\b(?:('+numberRx+'|[1-9]\\d?)\\s+)?('+partRx+')\\b','gi');
+const attachedProperty = new RegExp('^\\s+(?:(?:berwarna|berbentuk)\\s+)?('+propertyRx+')\\b','i');
+const attachedPosition = /^(?:\s+(?:yang|terletak|berada|terpasang|tampak)){0,2}\s+(?:di|pada)\s+(?:(?:bagian|sisi|ujung)\s+)?(atas|bawah|kiri|kanan|depan|belakang|tengah|dalam|luar|samping)\b/i;
+function labIllustration(caption, i) {
+  const source = norm(caption).replace(/\b(?:tanpa|tidak ada|tidak memiliki)\s+(?:(?:bagian|adanya)\s+)?[\w-]+/gi,' ');
+  const set = new Set(), details = [], matches = new Set();
+  for (const hit of source.matchAll(picturedRx)) {
+    const [token,quantity,noun] = hit;
+    const tag = partNames.get(noun)[i];
+    const num = quantities[quantity] || Number(quantity) || 0;
+    let tail = source.slice(hit.index+token.length), notes=[];
+    for (let n=0;n<4;n++) {
+      const p=attachedProperty.exec(tail);
+      if (!p) break;
+      notes.push(propertyNames.get(p[1])[i]); matches.add(p[1]);
+      tail=tail.slice(p[0].length);
+    }
+    const pos=attachedPosition.exec(tail);
+    if (pos) notes.push(visualLabels[1][i]+' '+positions[pos[1]][i]);
+    if (num) notes.unshift('×'+num);
+    if (notes.length) {
+      set.add(noun);
+      details.push(tag+' ('+[...new Set(notes)].join(', ')+')');
+    }
+  }
+  const tags = traitPatterns.filter(t=>t.pattern.test(source) && ![...set,...matches].some(x=>t.pattern.test(x))).map(t=>t.text[i]);
+  const uniq = [...new Set(details)].slice(0,8);
+  const rest = [...new Set(tags)].slice(0,8);
+  return {all:[...uniq,...rest],text:[uniq.length && visualLabels[2][i]+': '+uniq.join('; ')+'.',rest.length && visualLabels[0][i]+': '+rest.join(', ')+'.'].filter(Boolean).join(' ')};
+}
+
+const equipmentPurposes = [
+  [/^kondensor\b/i,
+    'Kondensor memindahkan panas dari uap ke permukaan yang lebih dingin sehingga uap mengembun menjadi cairan. Pada desain gelas berspiral, lilitan menyediakan bidang pertukaran panas dalam ruang yang ringkas.',
+    'A condenser carries heat away from vapour so that the vapour changes back into liquid on a cooler surface. In a coiled glass design, the coil provides a heat exchange surface in a compact space.',
+    'Pemeluwap memindahkan haba daripada wap ke permukaan yang lebih sejuk sehingga wap bertukar menjadi cecair. Dalam reka bentuk kaca berlingkar, lingkaran menyediakan permukaan pertukaran haba dalam ruang yang padat.',
+    'Un réfrigérant évacue la chaleur de la vapeur, qui se condense au contact d’une surface plus froide. Dans un modèle en verre à serpentin, les spires offrent une surface d’échange dans un espace réduit.',
+    'Un condensador transfiere el calor del vapor a una superficie más fría, donde el vapor se convierte en líquido. En un diseño de vidrio con serpentín, las espiras aportan superficie de intercambio en un espacio reducido.'],
+  [/^(?:rak|dudukan|penyangga) (?:mikro)?pipet\b/i,
+    'Dudukan menyediakan tempat bagi pipet di antara pemakaian. Penopang untuk pipet genggam menahan bagian badan atau gagang, sedangkan rak untuk pipet panjang menyediakan titik tumpu yang sesuai dengan bentuk batang. Jarak antarposisi menentukan ruang yang tersedia bagi tiap pipet.',
+    'A pipette holder gives the instrument a resting place between uses. A stand for handheld pipettes supports the body or handle, while a rack for long pipettes provides supports suited to the shaft. The spacing between positions determines how much room each pipette has.',
+    'Pemegang menyediakan tempat untuk pipet antara penggunaan. Pemegang pipet tangan menyokong badan atau pemegang alat, manakala rak untuk pipet panjang mempunyai titik sokongan yang sesuai dengan batangnya. Jarak antara kedudukan menentukan ruang bagi setiap pipet.',
+    'Un portoir accueille les pipettes entre deux utilisations. Un support pour pipettes manuelles soutient le corps ou la poignée, tandis qu’un râtelier pour pipettes longues offre des appuis adaptés à leur tige. L’écartement des emplacements détermine la place disponible pour chacune.',
+    'Un soporte proporciona un lugar donde dejar la pipeta entre usos. El soporte para pipetas de mano sostiene el cuerpo o la empuñadura, mientras que una gradilla para pipetas largas ofrece puntos de apoyo para el vástago. La separación entre posiciones determina el espacio disponible para cada una.'],
+  [/^(?:rak|dudukan|penyangga) (?:mikro)?(?:tabung|vial)\b/i,
+    'Rak menjaga wadah tetap pada posisi masing-masing. Diameter lubang memengaruhi kecocokan dengan badan wadah, sedangkan jarak pusat antarlubang menentukan ruang untuk tutup dan jari saat wadah diambil.',
+    'The rack keeps the containers in individual positions. The diameter of each opening determines which container bodies fit. Centre-to-centre spacing determines the clearance for caps and for grasping an individual container.',
+    'Rak mengekalkan bekas pada kedudukan masing-masing. Diameter bukaan menentukan saiz badan bekas yang sesuai. Jarak antara pusat bukaan menentukan ruang untuk penutup dan jari ketika mengambil bekas.',
+    'Le portoir maintient chaque récipient à sa place. Le diamètre des ouvertures détermine quels corps de récipient peuvent y entrer. L’entraxe détermine l’espace disponible pour les bouchons et pour saisir un récipient.',
+    'La gradilla mantiene cada recipiente en su posición. El diámetro de los orificios determina qué cuerpos encajan. La distancia entre los centros determina cuánto espacio queda para los tapones y para sujetar un recipiente.'],
+  [/^(tutup|penutup|segel|sumbat)\b/i,
+    'Bagian penutup berpasangan dengan bukaan atau bidang tepi komponen lain. Dua penutup yang tampak sama lebar dapat memiliki profil tepi, ulir, atau cara duduk yang berbeda. Kecocokan bergantung pada bentuk kedua permukaan yang bertemu.',
+    'The closure mates with an opening or rim on another component. Two covers of similar apparent width can differ in edge profile, thread or the way they seat. Fit depends on the shape of the two surfaces that meet.',
+    'Penutup berpasangan dengan bukaan atau bibir pada komponen lain. Dua penutup yang kelihatan sama lebar boleh berbeza dari segi profil tepi, ulir atau cara penutup terletak pada bukaan. Keserasian bergantung pada bentuk kedua-dua permukaan yang bertemu.',
+    'La fermeture se place sur une ouverture ou sur le bord d’une autre pièce. Deux couvercles de largeur apparemment voisine peuvent différer par le profil du bord, le filetage ou la portée. Leur compatibilité dépend des deux surfaces en contact.',
+    'El cierre encaja en la abertura o el borde de otra pieza. Dos tapas de anchura aparentemente similar pueden tener distinto perfil, rosca o asiento. El ajuste depende de la forma de las dos superficies de contacto.'],
+  [/^katup\b/i,
+    'Katup mengatur aliran pada suatu jalur. Bagian sambungan menghubungkan badan katup dengan jalur itu, sedangkan bagian internal menentukan cara aliran terbuka, tertutup, atau terbagi. Ukuran sambungan dan fungsi katup merupakan dua spesifikasi yang berbeda.',
+    'A valve controls flow through a line. End connections join the valve body to the line, while the internal element determines how the path opens, closes or divides. Connection size and valve function describe different aspects of the component.',
+    'Injap mengawal aliran melalui suatu saluran. Sambungan hujung menghubungkan badan injap dengan saluran, manakala bahagian dalaman menentukan cara laluan terbuka, tertutup atau bercabang. Saiz sambungan dan fungsi injap ialah dua ciri yang berbeza.',
+    'Une vanne commande l’écoulement dans une conduite. Les raccords relient son corps à la conduite, tandis que l’organe interne détermine comment le passage s’ouvre, se ferme ou se divise. La dimension du raccord et la fonction de la vanne sont deux caractéristiques distinctes.',
+    'Una válvula controla el flujo en una conducción. Las conexiones unen el cuerpo de la válvula a la línea y el elemento interno determina cómo se abre, se cierra o se divide el paso. El tamaño de conexión y la función de la válvula describen características distintas.'],
+  [/^kabel\b/i,
+    'Kabel menghubungkan dua bagian perangkat melalui penghantar atau jalur sinyal. Bentuk kepala sambungan membantu mengenali pasangannya, tetapi susunan kontak dan fungsi tiap jalur juga menentukan apakah sambungan itu sesuai.',
+    'A cable connects parts of an instrument through conductors or a signal path. Connector shape helps identify its mating part. Contact layout and the function assigned to each path also determine whether the connection is suitable.',
+    'Kabel menyambungkan bahagian peralatan melalui pengalir atau laluan isyarat. Bentuk penyambung membantu mengenal pasti pasangannya. Susunan sesentuh dan fungsi setiap laluan turut menentukan keserasian sambungan.',
+    'Un câble relie des parties d’un appareil par des conducteurs ou une voie de signal. La forme du connecteur aide à identifier la pièce correspondante. L’agencement des contacts et la fonction de chaque voie déterminent aussi la compatibilité.',
+    'Un cable conecta partes de un equipo mediante conductores o una vía de señal. La forma del conector ayuda a reconocer su pareja. La disposición de los contactos y la función de cada vía también determinan la compatibilidad.'],
+  [/^(selang|pipa)\b/i,
+    'Saluran membawa fluida dari satu titik ke titik lain. Diameter dalam menentukan ukuran jalur aliran, sedangkan diameter luar berhubungan dengan ruang pemasangan dan jenis sambungan. Dua saluran dengan diameter luar yang sama dapat memiliki ketebalan dinding berbeda.',
+    'The line carries fluid from one point to another. Its inside diameter describes the flow passage; its outside diameter affects mounting space and connection fit. Two lines with the same outside diameter can have different wall thicknesses.',
+    'Saluran membawa bendalir dari satu titik ke titik lain. Diameter dalam menunjukkan saiz laluan aliran. Diameter luar berkaitan dengan ruang pemasangan dan keserasian sambungan. Dua saluran dengan diameter luar yang sama boleh mempunyai ketebalan dinding yang berbeza.',
+    'La conduite transporte un fluide d’un point à un autre. Le diamètre intérieur caractérise le passage du fluide. Le diamètre extérieur intervient dans l’encombrement et le raccordement. Deux conduites de même diamètre extérieur peuvent avoir des épaisseurs de paroi différentes.',
+    'La conducción lleva fluido de un punto a otro. El diámetro interior describe el paso del fluido. El diámetro exterior afecta al espacio de montaje y al ajuste de la conexión. Dos conducciones con el mismo diámetro exterior pueden tener distinto espesor de pared.'],
+  [/^(adaptor|sambungan|manifold)\b/i,
+    'Komponen penghubung mempertemukan dua atau lebih bagian suatu rakitan. Pada sambungan berulir, diameter saja belum menggambarkan pasangan yang sesuai karena bentuk dan jarak ulir juga berperan. Pada sambungan tanpa ulir, permukaan kontak dan arah pemasangan menentukan kedudukannya.',
+    'A connecting part joins two or more elements of an assembly. For a threaded connection, diameter alone does not define the mating part because thread form and pitch also matter. On an unthreaded joint the contact surfaces and orientation determine how the parts seat.',
+    'Komponen penyambung menyatukan dua atau lebih bahagian pemasangan. Bagi sambungan berulir, diameter sahaja belum menentukan pasangannya kerana bentuk dan jarak ulir juga penting. Bagi sambungan tanpa ulir, permukaan sentuhan dan arah pemasangan menentukan kedudukannya.',
+    'Une pièce de raccordement réunit deux éléments ou plus d’un assemblage. Pour un raccord fileté, le diamètre ne suffit pas à définir la pièce compatible car le profil et le pas du filet comptent aussi. Sans filetage, les surfaces de contact et l’orientation déterminent la position.',
+    'Una pieza de conexión une dos o más elementos de un conjunto. En una unión roscada, el diámetro por sí solo no identifica la pieza compatible porque también importan el perfil y el paso de la rosca. En una unión sin rosca, las superficies de contacto y la orientación determinan el asiento.'],
+  [/^corong\b/i,
+    'Bukaan lebar pada corong menerima bahan dan mengarahkannya ke bukaan yang lebih sempit. Lebar mulut, bentuk kerucut dan panjang batang berpengaruh pada kecocokan dengan wadah penerima. Corong pemisah dan corong penyaring memiliki susunan yang berbeda dari corong pemindah biasa.',
+    'A funnel receives material at its wide opening and guides it toward a narrower outlet. Mouth width, cone shape and stem length affect how it fits the receiving vessel. Separating and filter funnels have different arrangements from a plain transfer funnel.',
+    'Bukaan lebar corong menerima bahan dan mengarahkannya ke saluran keluar yang lebih sempit. Lebar mulut, bentuk kon dan panjang batang mempengaruhi kesesuaian dengan bekas penerima. Corong pemisah dan corong turas mempunyai susunan yang berbeza daripada corong pemindahan biasa.',
+    'L’entonnoir reçoit la matière par sa large ouverture et la dirige vers une sortie plus étroite. La largeur de la bouche, la forme du cône et la longueur de la tige influent sur son adaptation au récipient. Les modèles de séparation et de filtration diffèrent d’un entonnoir de transfert simple.',
+    'El embudo recibe el material por su abertura ancha y lo dirige hacia una salida más estrecha. El ancho de la boca, la forma del cono y la longitud del vástago influyen en el ajuste al recipiente. Los embudos de separación y de filtración tienen una configuración distinta a la de un embudo de trasvase.'],
+  [/^(gelas ukur|silinder ukur|labu ukur)\b/i,
+    'Tanda volume berkaitan dengan bentuk wadah. Silinder ukur mempunyai deret garis untuk membaca lebih dari satu volume, sedangkan labu ukur biasanya mempunyai satu garis acuan pada leher yang sempit. Toleransi ukur merupakan spesifikasi tersendiri.',
+    'Volume marks relate to the vessel geometry. A graduated cylinder has a series of marks for reading multiple volumes, while a volumetric flask generally has one reference mark on a narrow neck. Measurement tolerance is a separate specification.',
+    'Tanda isipadu berkaitan dengan bentuk bekas. Silinder penyukat mempunyai beberapa tanda untuk membaca pelbagai isipadu, manakala kelalang volumetrik lazimnya mempunyai satu tanda rujukan pada leher yang sempit. Toleransi ukuran ialah spesifikasi yang berasingan.',
+    'Les repères de volume correspondent à la géométrie du récipient. Une éprouvette graduée porte une série de traits pour lire plusieurs volumes, tandis qu’une fiole jaugée porte généralement un seul trait sur un col étroit. La tolérance de mesure constitue une spécification distincte.',
+    'Las marcas de volumen se relacionan con la geometría del recipiente. Una probeta tiene varias graduaciones para leer distintos volúmenes, mientras que un matraz aforado suele tener una sola marca en un cuello estrecho. La tolerancia de medida constituye una especificación independiente.'],
+  [/^kuvet\b/i,
+    'Kuvet menempatkan sampel pada jalur cahaya suatu instrumen optik. Panjang lintasan cahaya berbeda dari lebar luar wadah. Bahan dinding dan rentang panjang gelombang yang sesuai menentukan pemakaiannya pada instrumen tertentu.',
+    'A cuvette holds a sample in the light path of an optical instrument. Optical path length is distinct from the external width of the container. Wall material and the applicable wavelength range determine suitability for a particular instrument.',
+    'Kuvet menempatkan sampel pada laluan cahaya alat optik. Panjang laluan cahaya berbeza daripada lebar luar bekas. Bahan dinding dan julat panjang gelombang yang sesuai menentukan keserasian dengan alat tertentu.',
+    'Une cuvette place l’échantillon sur le trajet lumineux d’un instrument optique. Le trajet optique est distinct de la largeur extérieure du récipient. Le matériau des parois et la gamme de longueurs d’onde déterminent son adéquation à l’appareil.',
+    'Una cubeta coloca la muestra en el trayecto de luz de un instrumento óptico. La longitud del paso óptico es distinta del ancho exterior del recipiente. El material de las paredes y el intervalo de longitudes de onda determinan su idoneidad para el instrumento.'],
+  [/^(batang pengaduk|pengaduk magnetik)\b/i,
+    'Pengaduk memindahkan gerakan ke cairan melalui bagian yang bersentuhan dengan cairan tersebut. Batang langsung dan batang magnetik menerima gerakan dengan cara berbeda. Bentuk dasar wadah dan ukuran batang menentukan ruang yang tersedia untuk gerak pengaduk.',
+    'A stirrer transfers motion to liquid through the part in contact with it. A hand-driven rod and a magnetic stir bar receive motion in different ways. Vessel-base geometry and bar size determine the space available for the stirring element to move.',
+    'Pengacau memindahkan gerakan kepada cecair melalui bahagian yang menyentuh cecair. Batang tangan dan batang magnet menerima gerakan dengan cara yang berbeza. Bentuk dasar bekas dan saiz batang menentukan ruang pergerakan pengacau.',
+    'Un agitateur transmet un mouvement au liquide par la pièce qui le touche. Une tige entraînée à la main et un barreau magnétique reçoivent ce mouvement différemment. La forme du fond du récipient et les dimensions du barreau déterminent l’espace disponible.',
+    'Un agitador transmite movimiento al líquido a través de la pieza que lo toca. Una varilla manual y una barra magnética reciben el movimiento de distinta manera. La geometría del fondo del recipiente y el tamaño de la barra determinan el espacio disponible para la agitación.']
+];
+function labPurpose(name, lang) {
+  const i = ['id','en','ms','fr','es'].indexOf(lang);
+  if (i < 0) return '';
+  const row = equipmentPurposes.find(entry => entry[0].test(name));
+  return row ? row[i+1] : '';
+}
+
+const purposeTests = principles.map(([p,...v])=>[new RegExp(p,'i'),v]);
+const categoryOrFamily = (raw, family, i) => categories[clean(raw)]?.[i] || families[family][i];
+const concentrationTerms = {EDP:'eau de parfum', EDT:'eau de toilette', EDC:'eau de cologne', Extrait:'extrait de parfum'};
+const referenceModel = source => clean(source).replace(/\s*\((?:Penjepit|Penyimpan|Rak |Pengatur|Sekop|Celemek|Jerigen|Sarung|Sensor |Pelindung|Cawan|Meja|Pipet)[^)]*\)\s*$/i,'').trim() || clean(source);
+function perfumeTerm(value, i) {
+  return lookupTerms.reduce((str, [pattern, variants]) => str.replace(pattern, () => variants[i]), clean(value));
+}
+function phrase(fragments) {
+  return fragments.filter(Boolean).join(' · ');
+}
+function collect(phraseText, patterns, index, maximum) {
+  const hits = patterns.filter(item => item.pattern.test(phraseText)).map(item => item.text[index]);
+  return [...new Set(hits)].slice(0,maximum);
+}
+function getLab(name, sourceName, visual, reference, category, key, lang) {
+  const i = localeIndex(lang);
+  const original = clean(name);
+  const normalized = norm(original);
+  const exact = blocks.find(([head]) => normalized === head || normalized.startsWith(head+' '));
+  const head = exact?.[0] || normalized.split(/[\s,;(/]+/)[0];
+  const classification = exact?.[1] || nouns[head];
+  const family = classification?.[0] || 'general';
+  const noun = i ? classification?.[i] || families[family][i] : original;
+  const cat = categoryOrFamily(category,family,i);
+  const ref = clean(reference);
+  const code = clean(key).toUpperCase();
+  const model = referenceModel(sourceName) || original;
+  const sub = normalized.slice(head.length);
+  const visualText = clean(visual);
+  const view = labIllustration(visualText,i);
+  const subterms = i ? collect(sub,modifierPatterns,i - 1,5) : [];
+  const qualified = i && subterms.length ? noun+' ('+subterms.join(', ')+')' : noun;
+  const displayName = i ? phrase([qualified, model]) : original;
+  const exactPurpose = labPurpose(original, lang);
+  const principle = purposeTests.find(([re])=>re.test(original))?.[1]?.[i] || '';
+  const functionText = exactPurpose || principle;
+  const contextual = functionText && (functionText.length > 235 || /^kondensor/i.test(original)) ? '' : profiles[family][i];
+  const introduction = interpolate(copy.labIntro[i],{name:qualified,cat,source:model,ref});
+  const description = [
+    introduction,
+    [functionText,contextual].filter(Boolean).join(' '),
+    [view.text,copy.visualBasis[i]].filter(Boolean).join(' '),
+    interpolate(copy.labVariants[i],{code})
+  ];
+  const summary = phrase([qualified, cat, ref, i ? model : view.all.slice(0,4).join(', ')]);
+  const title = phrase([displayName,code]);
+  const facts = [
+    [labels.code[i],code,'sku'],[labels.topic[i],cat,'category'],[labels.ref[i],ref,'mpn'],
+    [labels.model[i],model,'']
+  ];
+  return {name:displayName, title, summary, keywords:[displayName,model,ref,cat,code].filter(Boolean).join(', '),
+    alt:phrase([qualified,view.all.slice(0,4).join(', ')]), description, facts, category:cat, topic:cat};
+}
+function getPerfume(name, format, volume, concentration, segment, key, lang, visual='', status='', visualType='') {
+  const i = localeIndex(lang);
+  const category = (/^botol decant parfum atomizer/i.test(name) ? formats.Aksesoris : formats[format] || formats.Parfum)[i];
+  const accessory = /^botol decant parfum atomizer/i.test(name) || format === 'Aksesoris';
+  const group = accessory ? 'accessory' : formatProfile[format] || 'other';
+  const titleSource = clean(name).replace(/\btester for (?:her women|him men)\b/ig,(_,offset,str)=>/her women/i.test(str.slice(offset,offset+21))?'Tester for Women':'Tester for Men').replace(/\b(for her|pour femme) women\b/ig,'$1').replace(/\b(for him|pour homme) men\b/ig,'$1').replace(/(?:parfum wanita )?perfume cewek tahan lama dan wangi|(?:original )?tahan lama(?: dan wangi)?/ig,'').replace(/(ED[PTC]|extrait|parfum)\s+original(?=\s*(?:$|-|\d))/ig,'$1').trim();
+  const named = /^botol decant parfum atomizer/i.test(name) ? ['Botol atomizer perjalanan untuk dekant parfum','Travel atomizer bottle for fragrance decants','Botol pengabus perjalanan untuk dekant wangian','Flacon vaporisateur de voyage pour décant','Frasco atomizador de viaje para decant'][i]+' '+clean(volume) : perfumeTerm(titleSource,i);
+  const code = clean(key).toUpperCase();
+  const v = perfumeTerm(volume,i);
+  const c = clean(concentration);
+  const s = labels[norm(segment)]?.[i] || '';
+  const descC = concentrationTerms[c] ? c+' ('+concentrationTerms[c]+')' : c;
+  const description = [
+    interpolate(copy.perfIntro[i],{name:named,cat:category,code}),
+    fragranceProfiles[group][i],
+    v ? interpolate(copy.volume[i],{v}) : copy.noVolume[i],
+    c ? interpolate(copy.conc[i],{c:descC}) : copy.noConc[i],
+    s ? interpolate(copy.seg[i],{s}) : copy.noSeg[i]
+  ];
+  const appearance = perfumeVisual(clean(visual), allLocales[i], clean(status), clean(visualType));
+  if (appearance) description.push(appearance);
+  const facts = [
+    [labels.code[i],code,'sku'],[labels.topic[i],category,'category'],
+    [labels.volume[i],v,''],[labels.concentration[i],descC,''],[labels.segment[i],s,'']
+  ].filter(item => item[1]);
+  const details = [category,v,c,s].filter(Boolean);
+  return { name:named, title:phrase([named,code]), summary:phrase([named,...details]), keywords:[named,...details,code].join(', '),
+    alt:phrase([named,category,v]), description, facts, category, topic:category };
+}
+globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume});
+
+})();
+
+(() => {
+  'use strict';
+  const groups = Object.freeze({"lab":["katalog-pijarlab-data.json","katalog-rantalab-2-data.json","katalog-arunalab-2-data.json","katalog-bayulab-2-data.json","katalog-bayulab-data.json","katalog-arunalab-data.json"],"perfume":["katalog-rantalab-data.json","katalog-pijarlab-2-data.json","katalog-ombaklab-2-data.json","katalog-ombaklab-data.json","katalog-bumilab-data.json","katalog-embunlab-data.json","katalog-ularlab-2-data.json"]});
+  const langs = ['id','en','ms','fr','es'];
+  const choose = () => {
+    const language = globalThis.SiteCoreI18n?.language?.() || document.documentElement.getAttribute('data-dirac-ui-lang') || new URLSearchParams(location.search).get('lang') || document.documentElement.lang;
+    return langs.includes(language) ? language : 'id';
+  };
+  const path = (key, language = choose()) => {
+    if (!/^[lp][1-9]\d{0,4}$/.test(key)) throw new TypeError('Invalid catalogue key');
+    return './sitemap.html?item=' + key + (language === 'id' || !langs.includes(language) ? '' : '&lang=' + language);
+  };
+  const filePattern = /^[a-z0-9][a-z0-9._-]{0,100}\.webp$/i;
+  const labFile = /^((?:seri00[1-7]lab|arunikalab|porcshe|mejalab))([1-9]\d{0,2}|1000)\.webp$/;
+  const importedImage = value => {
+    if (!value) return '';
+    if (filePattern.test(value)) return new URL(value,document.baseURI).href;
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.search || url.hash || !/^\/[a-z0-9]+\/[a-z0-9._-]+\.webp$/i.test(url.pathname)) return '';
+    return ['gtkeamanan-sketch.github.io','gtlivechat-cpu.github.io'].includes(url.host) ? url.href : '';
+  };
+  const catalogueLabels = {
+    id:['Konfirmasi ketersediaan','Parfum','Lihat detail','Harga melalui penawaran','Jelajahi katalog lengkap'],
+    en:['Confirm availability','Perfume','View details','Request a quote','Browse the full catalogue'],
+    ms:['Sahkan ketersediaan','Minyak wangi','Lihat butiran','Minta sebut harga','Terokai katalog lengkap'],
+    fr:['Disponibilité à confirmer','Parfum','Voir les détails','Demander un devis','Parcourir le catalogue complet'],
+    es:['Confirmar disponibilidad','Perfume','Ver detalles','Solicitar presupuesto','Ver el catálogo completo']
+  };
+  const labels = () => catalogueLabels[choose()];
+  const updatedHub = () => {
+    const lang = choose();
+    for (const link of document.querySelectorAll('a[data-import-hub]')) {
+      link.textContent = labels()[4];
+      link.href='./sitemap.html?daftar=produk'+(lang==='id'?'':'&lang='+lang);
+    }
+  };
+  const makeProduct = (row,kind) => {
+    const lab=kind==='lab';
+    const {key,name} = row;
+    if (!(lab ? /^l[1-9]\d{0,4}$/ : /^p[1-9]\d{0,4}$/).test(key)) throw new TypeError('Invalid catalogue record');
+    let product;
+    if (lab) {
+      const {source_name:source,visual,reference,category,sku,image_local:file} = row;
+      const family=labFile.exec(file);
+      if (!family) throw new TypeError('Invalid laboratory image name');
+      product={id:key,catalogKey:key,catalogSearch:[name,source,reference,sku,key,file,file.slice(0,-5)],title:name,
+        category:'Alat',subcategory:category || 'Laboratorium',sourceProductId:reference,catalogNumber:sku||reference,
+        internalSku:sku||reference, imageStatus:'ready',imageFile:file,imageFolder:family[1],
+        imageUrl:'https://gtkeamanan-sketch.github.io/'+family[1]+'/'+file,price:null,
+        localize:lang=>globalThis.DiracProductLocales.lab(name,source,visual,reference,category,key,lang)};
+    } else {
+      const {format,volume,concentration,segment,reference:ref,image,status,aliases,visual,visual_type:visualType} = row;
+      const basename=image.split('/').pop();
+      product={id:key,code:key,docId:key,catalogKey:key,catalogSearch:[name,key,ref,format,volume,concentration,basename,basename.replace(/\.webp$/i,''),...aliases],
+        name,category:format||'Parfum',size:volume,concentration,target:segment,ref,
+        imageUrl:importedImage(image),img:basename,imageGenerated:Boolean(image),
+        status:'confirm',price:null,brand:'',statusSource:status,
+        localize:lang=>globalThis.DiracProductLocales.perfume(name,format,volume,concentration,segment,key,lang,visual,status,visualType)};
+    }
+    let lastLanguage,display;
+    product.catalogLocale=() => {
+      const lang=choose();
+      if (lang!==lastLanguage) {
+        const detail=product.localize(lang);
+        display={title:detail.name,summary:detail.summary,category:detail.category,alt:detail.alt};
+        lastLanguage=lang;
+      }
+      return display;
+    };
+    if (!lab) Object.defineProperties(product,{
+      title:{get:()=>product.catalogLocale().title},
+      notes:{get:()=>product.catalogLocale().summary},
+      statusLabel:{get:()=>labels()[0]}
+    });
+    return product;
+  };
+  const readGroup = async (kind,index) => {
+    if (!Object.prototype.hasOwnProperty.call(groups,kind) || !Number.isInteger(index) || index < 0 || index >= groups[kind].length) throw new TypeError('Invalid catalogue group');
+    const envelope = await globalThis.DiracJSON.read(groups[kind][index]);
+    const group = envelope.catalogImport;
+    if (!group || !Array.isArray(group.records) || group.records.length < 1 || group.records.length > 1500) throw new TypeError('Invalid catalogue data');
+    return group;
+  };
+  const product = async key => {
+    if (typeof key !== 'string' || !/^[lp][1-9]\d{0,4}$/.test(key)) return null;
+    const kind = key[0] === 'l' ? 'lab' : 'perfume';
+    const number = Number(key.slice(1))-1;
+    const index = Math.floor(number/1500);
+    if (index >= groups[kind].length) return null;
+    const group = await readGroup(kind,index);
+    const row = group.records[number%1500];
+    return row?.key === key && row.kind === kind ? row : null;
+  };
+  const merge = async (legacy,kind) => {
+    if (!Object.prototype.hasOwnProperty.call(groups,kind)) throw new TypeError('Invalid catalogue');
+    const parts = await Promise.all(groups[kind].map((_,index)=>readGroup(kind,index)));
+    const identities=parts[0].aliases;
+    const request=new URLSearchParams(location.search);
+    const codes=request.getAll('produk');
+    const oldHash=location.hash.match(kind==='lab'?/^#lab-produk-(\d{1,5})$/:/^#(?:produk|detail|rincian-produk)-([A-Za-z0-9]+)$/i);
+    const code=codes.length===1?codes[0]:!codes.length && oldHash?oldHash[1]:'';
+    if (code && Object.prototype.hasOwnProperty.call(identities,code)) {
+      const lang=request.get('lang')||choose();
+      location.replace(path(identities[code],lang));
+      return null;
+    }
+    const existing=legacy.filter(p=>!Object.prototype.hasOwnProperty.call(identities,kind==='lab'?p.id:p.code));
+    return existing.concat(...parts.map(group=>group.records.map(row=>makeProduct(row,kind))));
+  };
+  const importedPhoto=(image,product,preview)=>{
+    const local=product.imageFile || product.img;
+    const first=importedImage(product.imageUrl);
+    const alternative=filePattern.test(local)?new URL(local,document.baseURI).href:'';
+    image.alt=product.catalogLocale().alt || product.catalogLocale().title;
+    if (!first) { image.src=preview(); return; }
+    image.addEventListener('error',()=>{
+      if (alternative && alternative!==first) {
+        image.addEventListener('error',()=>{image.src=preview();},{once:true});
+        image.src=alternative;
+      } else image.src=preview();
+    },{once:true});
+    image.src=first;
+  };
+  const element=(tag,style,text)=>{
+    const node=document.createElement(tag);
+    if(style)node.className=style;
+    if(text)node.textContent=text;
+    return node;
+  };
+  const card=(product,preview,related=false)=>{
+    const locale=product.catalogLocale(),copy=labels();
+    const link=element('a',related?'ptd-market-related-card':'ptd-static-product-link');
+    link.href=path(product.catalogKey);
+    link.setAttribute('data-dirac-no-translate','');
+    link.setAttribute('aria-label',copy[2]+' · '+locale.title);
+    const media=element('div',related?'ptd-market-related-media':'ptd-static-product-media');
+    const photo=element('img');
+    photo.width=1280; photo.height=720; photo.loading='lazy'; photo.decoding='async';
+    importedPhoto(photo,product,()=>preview(locale.title));
+    media.append(photo);
+    const body=element('div',related?'ptd-market-related-copy':'ptd-static-product-body');
+    body.append(element('p',related?'ptd-market-related-category':'ptd-static-product-kicker',locale.category),
+      element(related?'strong':'h3','',locale.title));
+    if(!related)body.append(element('p','ptd-static-product-notes',locale.summary));
+    body.append(element('p',related?'ptd-market-related-price':'ptd-static-product-price',copy[3]));
+    if(!related){
+      const meta=element('div','ptd-static-product-meta');
+      meta.append(element('span','ptd-static-product-status',copy[0]),element('span','ptd-static-detail-cta',copy[2]));
+      body.append(meta);
+    }
+    link.append(media,body);
+    if(related)return link;
+    const article=element('article','ptd-static-product');
+    article.setAttribute('data-dirac-no-translate','');
+    article.setAttribute('data-market-card','');
+    article.dataset.catalogKey=product.catalogKey;
+    article.append(link);
+    return article;
+  };
+  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,path,labels,card,product}),writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',updatedHub,{once:true});
+  document.addEventListener('change',event=>{
+    if (event.target.id==='dirac-pref-language') Promise.resolve().then(()=>globalThis.SiteCoreI18n?.settled?.()).then(updatedHub);
+  });
+})();
+
+(() => {
+  'use strict';
+
+  const normalize = value => String(value ?? '').normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const compact = text => text.replace(/ /g, '');
+
+  // Banded optimal-string-alignment distance. A neighbouring transposition counts as one edit.
+  function distance(left, right, limit) {
+    if (left === right) return 0;
+    if (Math.abs(left.length - right.length) > limit) return Infinity;
+    let start = 0, endA = left.length, endB = right.length;
+    while (start < endA && start < endB && left[start] === right[start]) start++;
+    while (endA > start && endB > start && left[endA - 1] === right[endB - 1]) { endA--; endB--; }
+    const rows = endA - start, cols = endB - start;
+    if (!rows || !cols) return Math.max(rows, cols) <= limit ? Math.max(rows, cols) : Infinity;
+    const beyond = limit + 1;
+    let older = new Uint16Array(cols + 2).fill(beyond);
+    let prior = new Uint16Array(cols + 2).fill(beyond);
+    let current = new Uint16Array(cols + 2).fill(beyond);
+    for (let j = 0; j <= Math.min(cols, limit); j++) prior[j] = j;
+    for (let i = 1; i <= rows; i++) {
+      const first = Math.max(1, i - limit), last = Math.min(cols, i + limit);
+      current[first - 1] = first === 1 ? i : beyond;
+      let lowest = current[first - 1];
+      for (let j = first; j <= last; j++) {
+        let value = Math.min(prior[j] + 1, current[j - 1] + 1,
+          prior[j - 1] + Number(left[start + i - 1] !== right[start + j - 1]));
+        if (i > 1 && j > 1 && left[start + i - 1] === right[start + j - 2] &&
+            left[start + i - 2] === right[start + j - 1]) value = Math.min(value, older[j - 2] + 1);
+        current[j] = value;
+        lowest = Math.min(lowest, value);
+      }
+      if (lowest > limit) return Infinity;
+      current[last + 1] = beyond;
+      const spare = older; older = prior; prior = current; current = spare;
+    }
+    return prior[cols] <= limit ? prior[cols] : Infinity;
+  }
+
+  function add(map, key, row) {
+    const group = map.get(key);
+    if (group) group.push(row);
+    else map.set(key, [row]);
+  }
+
+  function update(scores, rows, score) {
+    for (const row of rows) if (score < (scores.get(row) ?? Infinity)) scores.set(row, score);
+  }
+
+  function index(rows, productOf, getLanguage) {
+    const imports = rows.filter(row => productOf(row).catalogKey);
+    const ids = new Map(), byNumber = new Map();
+    for (const row of imports) {
+      const product = productOf(row);
+      const values = [product.catalogKey, ...(product.catalogSearch || [])];
+      const identifiers = new Set();
+      for (const value of values) {
+        if (typeof value !== 'string') continue;
+        const clean = compact(normalize(value.replace(/\.webp$/i, '')));
+        if (/^[a-z0-9]+$/.test(clean) && /\d/.test(clean) && !/\s/.test(value)) identifiers.add(clean);
+        const file = /^(.*?)(\d+)\.webp$/i.exec(value);
+        if (file) {
+          let families = byNumber.get(file[2]);
+          if (!families) byNumber.set(file[2], families = new Map());
+          add(families, compact(normalize(file[1])), row);
+        }
+      }
+      for (const id of identifiers) add(ids, id, row);
+    }
+    let language, labels, words;
+    function prepare() {
+      const next = getLanguage();
+      if (labels && next === language) return;
+      labels = new Map(); words = new Map(); language = next;
+      for (const row of imports) {
+        const product = productOf(row);
+        const terms = new Set(), names = new Set();
+        for (const value of [product.catalogLocale?.()?.title, product.title, product.catalogKey, ...(product.catalogSearch || [])]) {
+          const text = normalize(value);
+          if (!text) continue;
+          names.add(compact(text));
+          for (const token of text.split(' ')) if (token.length >= 2) terms.add(token);
+        }
+        for (const name of names) add(labels, name, row);
+        for (const term of terms) add(words, term, row);
+      }
+    }
+    function direct(raw) {
+      return ids.get(compact(normalize(String(raw).trim().replace(/\.webp$/i, ''))));
+    }
+    function byAssetNumber(raw) {
+      const value = String(raw).trim().toLowerCase();
+      const file = /^([a-z\d]*?[a-z])([1-9]\d*)(\.webp)?$/.exec(value);
+      if (!file || !(file[3] || file[1].includes('lab') || file[1].includes('prfm'))) return null;
+      const families = byNumber.get(file[2]);
+      if (!families) return null;
+      const matches = new Map();
+      for (const [family, hits] of families) {
+        const d = distance(file[1], family, 10);
+        if (d <= 10) update(matches, hits, d);
+      }
+      return matches.size ? matches : null;
+    }
+    function exact(raw) {
+      prepare();
+      const query = compact(normalize(raw)), matches = new Map();
+      if (!query) return matches;
+      for (const [label, hits] of labels) {
+        const at = label.indexOf(query);
+        if (at >= 0) update(matches, hits, label === query ? -3 : at === 0 ? -2 : -1);
+      }
+      return matches;
+    }
+    function similar(raw) {
+      prepare();
+      const text = normalize(raw), query = compact(text), matches = new Map();
+      if (!query || query.length > 256) return matches;
+      for (const [label, hits] of labels) {
+        const limit = 10;
+        const d = distance(query, label, limit);
+        if (d <= limit) update(matches, hits, d);
+      }
+      const parts = [...new Set(text.split(' '))];
+      let shared;
+      for (const part of parts) {
+        const scores = new Map();
+        for (const [word, hits] of words) {
+          const limit = /^\d+$/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
+          const d = distance(part, word, limit);
+          if (d <= limit) update(scores, hits, d);
+        }
+        if (!shared) shared = scores;
+        else for (const [row, previous] of shared) {
+          const sum = previous + (scores.get(row) ?? Infinity);
+          if (sum <= 10) shared.set(row, sum);
+          else shared.delete(row);
+        }
+        if (!shared.size) break;
+      }
+      if (shared) for (const [row, score] of shared) update(matches, [row], score);
+      return matches;
+    }
+    return {direct, byAssetNumber, exact, similar};
+  }
+
+  Object.defineProperty(globalThis, 'DiracProductSearch', {value: Object.freeze({index})});
+})();
+
+if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname) && !new URLSearchParams(location.search).has('item')) {
+(() => {
+  'use strict';
+  const aliases = Object.freeze({"PF357":"p7464","PF358":"p7465","PF360":"p7506","PF361":"p7505","PF362":"p7516","PF366":"p7508","PF367":"p7510","PF371":"p7512","PF372":"p7507","PF375":"p7894","PF376":"p7880","PF377":"p7881","PF379":"p7879","PF382":"p7876","PF383":"p7877","PF384":"p8295","PF386":"p8294","PF388":"p7882","PF389":"p7889","PF391":"p9146","PF393":"p9147","PF396":"p9133","PF397":"p9132","PF398":"p9134","PF399":"p9135","PF401":"p9138","PF402":"p9139","PF403":"p9137","PF406":"p9131","PF408":"p9140","PF414":"p8016","PF415":"p8015","PF416":"p8017","PF417":"p8018","PF419":"p8026","PF420":"p8027","PF422":"p8021","PF423":"p8023","PF424":"p8022","PF426":"p8024","PF428":"p8025","PF429":"p9074","PF432":"p9085","PF433":"p9082","PF434":"p9087","PF435":"p9083","PF436":"p9070","PF437":"p9071","PF438":"p9072","PF441":"p9075","PF442":"p9076","PF443":"p9088","PF446":"p7997","PF448":"p8032","PF449":"p8030","PF451":"p8041","PF452":"p8036","PF453":"p8037","PF454":"p8038","PF455":"p8039","PF456":"p8034","PF457":"p8035","PF458":"p8028","PF459":"p8942","PF463":"p8941","PF464":"p8946","PF466":"p8939","PF467":"p8940","PF468":"p8930","PF470":"p8949","PF471":"p8950","PF472":"p8937","PF473":"p8936","PF474":"p8933","PF476":"p9060","PF477":"p9058","PF478":"p9059","PF479":"p9061","PF480":"p9052","PF481":"p9054","PF482":"p9051","PF483":"p9053","PF484":"p9055","PF485":"p9062","PF490":"p8061","PF492":"p8063","PF493":"p8060","PF495":"p8045","PF496":"p8048","PF497":"p8052","PF498":"p8053","PF499":"p8055","PF500":"p8056","PF501":"p8066","PF505":"p8312","PF506":"p8311","PF507":"p7473","PF511":"p7475","PF513":"p7477","PF514":"p7476","PF517":"p8317","PF520":"p9023","PF522":"p9017","PF523":"p9009","PF524":"p9012","PF527":"p9031","PF528":"p9027","PF529":"p9019","PF530":"p9018","PF531":"p9010","PF532":"p9029","PF533":"p9030","PF534":"p9013","PF535":"p9016","PF536":"p9014","PF537":"p9011","PF538":"p9015","PF540":"p8244","PF541":"p8245","PF542":"p8247","PF543":"p8246","PF544":"p8248","PF545":"p8251","PF546":"p8252","PF547":"p8240","PF549":"p8242","PF550":"p8243","PF551":"p8241","PF553":"p8249","PF554":"p8250","PF555":"p7542","PF556":"p7543","PF557":"p7541","PF558":"p7546","PF559":"p7553","PF560":"p7549","PF561":"p7552","PF562":"p7555","PF563":"p7556","PF564":"p7550","PF565":"p7547","PF566":"p7544","PF567":"p7558","PF568":"p7545","PF569":"p7551","PF570":"p7548","PF571":"p7554","PF572":"p9096","PF573":"p9097","PF574":"p9111","PF575":"p9118","PF576":"p9119","PF577":"p9120","PF578":"p9121","PF579":"p9109","PF580":"p9110","PF581":"p9107","PF582":"p9105","PF583":"p9104","PF584":"p9108","PF585":"p9100","PF586":"p9098","PF587":"p9095","PF588":"p9116","PF589":"p8883","PF590":"p8884","PF591":"p8869","PF592":"p8880","PF593":"p8888","PF594":"p8889","PF595":"p8891","PF596":"p8877","PF597":"p8892","PF598":"p8879","PF599":"p8867","PF600":"p8885","PF601":"p8882","PF602":"p8876","PF603":"p8871","PF604":"p8872","PF605":"p8875","PF606":"p8886"});
+  const params=new URLSearchParams(location.search);
+  const values=params.getAll('sku');
+  const sku=values.length===1?values[0].trim().toUpperCase():'';
+  const languages=params.getAll('lang');
+  const lang=languages.length===1 && ['en','ms','fr','es'].includes(languages[0])?languages[0]:'';
+  if(Object.hasOwn(aliases,sku)){
+    const key=aliases[sku];
+    location.replace(DiracCatalogImport.path(key,lang || 'id'));
+    return;
+  }
+  const archive=document.getElementById('arsip-produk-lengkap');
+  if(!archive)return;
+  for(const entry of archive.querySelectorAll('details[data-product-sku]')){
+    if(Object.hasOwn(aliases,entry.dataset.productSku))entry.hidden=true;
+  }
+  const link=document.createElement('a');
+  const translations={id:'Jelajahi katalog lengkap',en:'Browse the full catalogue',ms:'Terokai katalog lengkap',fr:'Parcourir le catalogue complet',es:'Ver el catálogo completo'};
+  link.setAttribute('data-dirac-no-translate','');
+  const update=()=>{
+    const selected=globalThis.SiteCoreI18n?.language?.() || document.documentElement.lang || 'id';
+    const choice=Object.hasOwn(translations,selected)?selected:'id';
+    link.textContent=translations[choice];
+    link.href='./sitemap.html?daftar=produk'+(choice==='id'?'':'&lang='+choice);
+  };
+  update();archive.before(link);
+  document.addEventListener('change',event=>{
+    if(event.target.id==='dirac-pref-language') Promise.resolve().then(()=>globalThis.SiteCoreI18n?.settled?.()).then(update);
+  });
+})();
+
+}
+if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname)) {
+  const values = new URLSearchParams(location.search);
+  const keys = values.getAll('item'), languages = values.getAll('lang');
+  if (keys.length === 1 && /^[lp][1-9]\d{0,4}$/.test(keys[0])) {
+    const language = languages.length === 1 && ['en','ms','fr','es'].includes(languages[0]) ? languages[0] : 'id';
+    location.replace(DiracCatalogImport.path(keys[0], language));
+  }
+}
+(() => {
+  'use strict';
+  if (!/(?:^|\/)sitemap(?:\.html)?\/?$/i.test(location.pathname)) return;
+  const query = new URLSearchParams(location.search);
+  const items = query.getAll('item'), lists = query.getAll('daftar'), langs = query.getAll('lang');
+  if (items.length + lists.length !== 1 || langs.length > 1) return;
+  const key = items[0], listing = lists[0];
+  const languages = ['id','en','ms','fr','es'];
+  const native = ['Bahasa Indonesia','English','Bahasa Melayu','Français','Español'];
+  if (langs.length && !languages.includes(langs[0])) return;
+  if (key && !/^[lp][1-9]\d{0,4}$/.test(key)) return;
+  if (listing && listing !== 'produk' && !/^c\d{3}-\d{3}$/.test(listing)) return;
+  if (!(key || listing)) return;
+  const groups = [{"id":"c001","kind":"lab","titles":{"id":"Peralatan terkait suhu","en":"Temperature-related equipment","ms":"Peralatan berkaitan suhu","fr":"Matériel thermique","es":"Equipo térmico"},"keys":["l1","l16","l34","l51","l61","l63","l69","l76","l112","l121","l150","l168","l194","l198","l214","l245","l248","l270","l276","l324","l341","l348","l431","l471","l521","l539","l543","l642","l724","l733","l741","l773","l957","l4487","l4854","l4864","l5140","l5182","l5321","l5364","l5381","l5415","l5460","l6001","l6029","l6714","l7494","l7532","l7537","l7569","l7578"]},{"id":"c002","kind":"lab","titles":{"id":"Penyangga","en":"Support","ms":"Penyokong","fr":"Support","es":"Soporte"},"keys":["l2","l22","l33","l47","l71","l72","l73","l83","l85","l93","l101","l102","l106","l120","l125","l136","l137","l145","l152","l153","l160","l181","l185","l192","l197","l200","l207","l213","l231","l234","l243","l253","l256","l262","l264","l273","l282","l286","l290","l305","l306","l311","l329","l330","l332","l333","l342","l347","l349","l360","l363","l370","l374","l376","l384","l387","l390","l392","l400","l416","l424","l425","l428","l433","l434","l437","l441","l444","l454","l455","l470","l472","l475","l480","l481","l485","l486","l489","l496","l499","l502","l504","l511","l520","l522","l524","l536","l537","l538","l542","l545","l548","l554","l555","l557","l558","l561","l575","l581","l586","l587","l606","l609","l617","l620","l638","l641","l644","l651","l657","l687","l695","l703","l719","l723","l726","l729","l734","l736","l765","l767","l769","l787","l791","l795","l797","l800","l807","l810","l816","l820","l824","l826","l831","l855","l869","l875","l887","l910","l927","l929","l952","l958","l978","l984","l993","l996","l997","l998","l1205","l4294","l4466","l4474","l4476","l4576","l4580","l4763","l4777","l4785","l4799","l4874","l5147","l5220","l5239","l5252","l5294","l5330","l5388","l5393","l5552","l5643","l5682","l5832","l5836","l5888","l5942","l5969","l5971","l5972","l5989","l6020","l6031","l6033","l6036","l6041","l6042","l6044","l6116","l6125","l6201","l6364","l6375","l6441","l6569","l6589","l6728","l6775","l6795","l6800","l6975","l7164","l7173","l7438","l7442","l7529","l7591","l7818","l7821","l8214","l8219","l8344","l8358","l8374","l8483","l8492","l8520","l8596","l8602","l8703","l8706"]},{"id":"c003","kind":"lab","titles":{"id":"Wadah","en":"Container","ms":"Bekas","fr":"Récipient","es":"Recipiente"},"keys":["l3","l4","l5","l11","l14","l15","l25","l31","l36","l38","l43","l44","l57","l60","l62","l65","l68","l77","l80","l109","l117","l126","l128","l133","l144","l151","l158","l162","l167","l174","l178","l183","l186","l187","l193","l204","l208","l230","l242","l247","l252","l254","l255","l257","l259","l274","l284","l289","l295","l308","l317","l320","l335","l338","l340","l350","l354","l359","l361","l371","l373","l381","l383","l385","l386","l389","l391","l394","l397","l399","l401","l403","l405","l407","l410","l414","l415","l423","l429","l430","l440","l453","l458","l462","l464","l465","l468","l474","l483","l490","l495","l514","l517","l518","l526","l527","l530","l546","l553","l568","l569","l576","l578","l591","l595","l596","l608","l610","l613","l621","l626","l633","l634","l635","l637","l639","l643","l648","l652","l655","l664","l667","l669","l672","l676","l685","l688","l691","l696","l701","l705","l711","l713","l716","l720","l722","l727","l732","l752","l761","l762","l766","l771","l777","l780","l782","l785","l790","l794","l796","l798","l809","l817","l821","l832","l836","l857","l864","l870","l872","l873","l876","l882","l889","l892","l906","l912","l914","l918","l919","l923","l936","l937","l940","l942","l947","l948","l954","l956","l959","l962","l965","l969","l971","l980","l985","l986","l988","l999","l1025","l1218","l4307","l4417","l4422","l4568","l4742","l4752","l4905","l5081","l5085","l5093","l5104","l5120","l5131","l5151","l5156","l5163","l5168","l5173","l5305","l5320","l5322","l5352","l5355","l5394","l5458","l5510","l5525","l5538","l5564","l5568","l5573","l5579","l5595","l5598","l5610","l5614","l5677","l5680","l5705","l5794","l5840","l5869","l5874","l5880","l5958","l6105","l6149","l6152","l6167","l6195","l6260","l6279","l6292","l6342","l6386","l6420","l6425","l6431","l6435","l6446","l6490","l6491","l6521","l6526","l6531","l6577","l6582","l6591","l6691","l6692","l6693","l6695","l6811","l6961","l7366","l7370","l7489","l7492","l7535","l7582","l7608","l7674","l7748","l7750","l7752","l7820","l7958","l8185","l8216","l8356","l8371","l8484","l8603","l8669","l8738","l8750","l8765","l8767","l8768"]},{"id":"c004","kind":"lab","titles":{"id":"Perkakas","en":"Hand tool","ms":"Perkakas tangan","fr":"Outil à main","es":"Herramienta manual"},"keys":["l6","l13","l18","l21","l39","l42","l46","l48","l50","l52","l53","l58","l59","l74","l91","l114","l131","l138","l142","l147","l148","l157","l171","l182","l191","l211","l216","l221","l237","l240","l261","l281","l316","l322","l327","l343","l346","l353","l357","l406","l451","l506","l516","l529","l593","l632","l645","l661","l690","l746","l803","l871","l885","l4277","l4410","l4418","l4423","l4582","l4764","l4778","l4824","l5123","l5245","l5377","l5384","l5516","l5519","l5706","l5814","l5831","l5986","l6523","l6564","l6581","l6598","l6637","l6726","l6799","l6976","l7312","l7344","l7804","l8119","l8726"]},{"id":"c005","kind":"lab","titles":{"id":"Perlengkapan laboratorium","en":"Laboratory item","ms":"Kelengkapan makmal","fr":"Article de laboratoire","es":"Artículo de laboratorio"},"keys":["l7","l12","l55","l70","l81","l96","l97","l98","l99","l104","l111","l118","l140","l149","l159","l164","l166","l173","l177","l224","l225","l227","l233","l241","l246","l250","l263","l266","l268","l283","l287","l291","l297","l299","l315","l344","l345","l358","l362","l367","l369","l372","l375","l396","l398","l417","l420","l427","l439","l447","l456","l460","l461","l466","l473","l478","l487","l488","l493","l498","l503","l505","l509","l513","l532","l534","l541","l550","l571","l579","l584","l588","l611","l616","l623","l624","l625","l627","l636","l640","l650","l658","l659","l665","l668","l675","l678","l679","l698","l699","l700","l702","l704","l706","l709","l710","l721","l728","l740","l743","l753","l757","l758","l759","l760","l763","l764","l774","l775","l776","l778","l788","l789","l792","l802","l804","l806","l819","l823","l825","l827","l828","l829","l833","l837","l838","l843","l844","l845","l846","l850","l852","l858","l860","l863","l868","l874","l878","l883","l886","l888","l897","l898","l899","l900","l904","l907","l920","l925","l932","l934","l939","l949","l955","l960","l966","l970","l972","l973","l976","l977","l979","l981","l982","l990","l1000","l1014","l4283","l4292","l4569","l4620","l4741","l4753","l4771","l4775","l4790","l4803","l4815","l4818","l4825","l4831","l4858","l4887","l4904","l4911","l4991","l5080","l5083","l5100","l5235","l5297","l5328","l5347","l5358","l5363","l5403","l5453","l5526","l5535","l5569","l5585","l5672","l5685","l5815","l5915","l5940","l5959","l5976","l6108","l6114","l6163","l6166","l6169","l6173","l6175","l6192","l6212","l6290","l6293","l6329","l6355","l6388","l6392","l6447","l6482","l6486","l6501","l6510","l6515","l6575","l6580","l6678","l6720","l6791","l6796","l6803","l6838","l6839","l6935","l6966","l6978","l7168","l7253","l7309","l7389","l7485","l7531","l7619","l7670","l7673","l7676","l7751","l7965","l8109","l8112","l8122","l8218","l8221","l8225","l8258","l8346","l8347","l8375","l8418","l8493","l8498","l8523","l8594","l8658","l8662"]},{"id":"c006","kind":"lab","titles":{"id":"Peralatan pengukuran","en":"Measurement equipment","ms":"Peralatan pengukuran","fr":"Matériel de mesure","es":"Equipo de medición"},"keys":["l8","l10","l64","l92","l202","l232","l298","l319","l452","l491","l585","l599","l602","l604","l629","l656","l662","l663","l670","l681","l682","l683","l684","l692","l712","l735","l748","l750","l781","l801","l812","l848","l851","l859","l895","l901","l913","l915","l928","l931","l946","l4475","l4745","l4757","l4862","l5152","l5293","l5508","l5511","l6046","l6218","l6284","l6353","l7139","l7183","l7570","l7960","l8117"]},{"id":"c007","kind":"lab","titles":{"id":"Peralatan pencampuran","en":"Mixing equipment","ms":"Peralatan pencampuran","fr":"Matériel de mélange","es":"Equipo de mezcla"},"keys":["l9","l19","l37","l75","l78","l94","l107","l132","l143","l179","l217","l229","l236","l251","l258","l260","l267","l275","l303","l326","l331","l337","l364","l378","l380","l382","l388","l393","l402","l418","l438","l457","l459","l467","l476","l477","l484","l512","l519","l523","l528","l533","l544","l551","l618","l622","l628","l649","l666","l680","l725","l770","l839","l902","l909","l933","l4767","l4769","l4879","l4889","l5223","l5867","l5898","l6606","l6717","l7165","l8186","l8494","l8507"]},{"id":"c008","kind":"lab","titles":{"id":"Perlengkapan pakai","en":"Wearable item","ms":"Kelengkapan untuk dipakai","fr":"Article à porter","es":"Artículo para uso personal"},"keys":["l17","l23","l29","l32","l86","l89","l116","l195","l223","l293","l310","l501","l974","l5007","l5008","l5411","l6373","l6379"]},{"id":"c009","kind":"lab","titles":{"id":"Komponen aliran","en":"Fluid-path component","ms":"Komponen aliran","fr":"Composant de circuit fluidique","es":"Componente de circuito de fluidos"},"keys":["l20","l24","l26","l30","l41","l49","l67","l79","l84","l90","l95","l100","l103","l105","l108","l110","l119","l122","l124","l129","l139","l146","l156","l161","l163","l172","l175","l180","l190","l196","l201","l203","l205","l206","l209","l215","l219","l228","l249","l265","l278","l285","l288","l292","l294","l302","l312","l318","l334","l339","l351","l355","l356","l377","l404","l408","l412","l413","l419","l422","l426","l463","l500","l525","l547","l549","l559","l560","l562","l563","l564","l565","l566","l570","l574","l592","l594","l598","l612","l614","l646","l654","l677","l686","l718","l747","l751","l756","l772","l784","l811","l814","l834","l840","l847","l849","l867","l877","l890","l891","l893","l903","l905","l911","l921","l922","l926","l935","l941","l944","l945","l951","l975","l992","l995","l4286","l4298","l4409","l4746","l4747","l4817","l4823","l4837","l4838","l4863","l5116","l5118","l5122","l5135","l5148","l5157","l5161","l5295","l5296","l5372","l5423","l5446","l5451","l5457","l5544","l5553","l5558","l5602","l5845","l5961","l5966","l5974","l5979","l5988","l6133","l6188","l6189","l6207","l6219","l6360","l6361","l6400","l6438","l6439","l6440","l6442","l6449","l6475","l6480","l6555","l6574","l6597","l6601","l6607","l6777","l6790","l6797","l6807","l6962","l7137","l7305","l7308","l7373","l7586","l7679","l7682","l7803","l7817","l7834","l8108","l8126","l8196","l8212","l8257","l8360","l8369","l8482","l8645","l8667"]},{"id":"c010","kind":"lab","titles":{"id":"Peralatan optik","en":"Optical equipment","ms":"Peralatan optik","fr":"Matériel optique","es":"Equipo óptico"},"keys":["l27","l35","l88","l123","l130","l134","l154","l165","l189","l199","l222","l226","l235","l296","l307","l313","l445","l492","l601","l630","l653","l689","l744","l805","l818","l894","l950","l5183","l5853","l6359","l6805"]},{"id":"c011","kind":"lab","titles":{"id":"Penutup","en":"Closure","ms":"Penutup","fr":"Fermeture","es":"Cierre"},"keys":["l28","l54","l87","l135","l238","l272","l279","l280","l309","l314","l336","l365","l411","l421","l435","l443","l449","l531","l567","l572","l573","l577","l589","l597","l603","l615","l671","l674","l697","l708","l737","l739","l793","l799","l808","l830","l862","l865","l930","l938","l967","l991","l4841","l5095","l5097","l5106","l5112","l5164","l5534","l5539","l5574","l5584","l5589","l5603","l5606","l5754","l5868","l6039","l6104","l6132","l6185","l6215","l6256","l6259","l6346","l6429","l6444","l6485","l6495","l6496","l6498","l6517","l6518","l6533","l6554","l6643","l6646","l6694","l6783","l6794","l7247","l7306","l7411","l7577","l7678","l8222","l8255","l8259","l8487"]},{"id":"c012","kind":"lab","titles":{"id":"Komponen mekanis","en":"Mechanical component","ms":"Komponen mekanikal","fr":"Composant mécanique","es":"Componente mecánico"},"keys":["l40","l56","l66","l82","l113","l115","l170","l184","l212","l218","l239","l244","l277","l321","l323","l328","l366","l368","l409","l432","l436","l448","l469","l479","l482","l494","l510","l535","l540","l552","l556","l580","l583","l590","l607","l619","l647","l693","l694","l707","l714","l717","l731","l738","l745","l749","l755","l779","l783","l786","l813","l815","l854","l861","l880","l881","l908","l916","l917","l943","l953","l961","l968","l994","l4779","l4794","l4811","l4832","l4908","l5096","l5114","l5228","l5338","l5615","l5687","l5701","l5849","l5967","l5983","l5999","l6030","l6106","l6130","l6190","l6443","l6640","l6792","l7490","l7538","l7922","l7957","l8227","l8365","l8486","l8524","l8604"]},{"id":"c013","kind":"lab","titles":{"id":"Komponen listrik","en":"Electrical component","ms":"Komponen elektrik","fr":"Composant électrique","es":"Componente eléctrico"},"keys":["l45","l141","l210","l220","l269","l325","l395","l442","l507","l515","l582","l660","l715","l730","l742","l841","l853","l856","l866","l964","l987","l4411","l6172","l6191","l6784","l7536"]},{"id":"c014","kind":"lab","titles":{"id":"Komponen penyaringan","en":"Filtration component","ms":"Komponen penurasan","fr":"Composant de filtration","es":"Componente de filtración"},"keys":["l127","l155","l169","l176","l188","l271","l300","l301","l304","l352","l446","l450","l497","l508","l600","l605","l631","l754","l768","l835","l842","l879","l896","l983","l4784","l5087","l5520","l6423","l7587","l7598","l8187","l8485"]},{"id":"c015","kind":"lab","titles":{"id":"Bahan atau komponen lembaran","en":"Sheet or surface component","ms":"Bahan atau komponen kepingan","fr":"Matériau en feuille ou élément de surface","es":"Material en lámina o componente de superficie"},"keys":["l379","l673","l822","l884","l924","l963","l989","l4288","l4588","l4756","l4789","l4798","l4807","l5133","l5507","l5808","l5817","l5857","l5980","l6157","l6280","l6351","l6715","l6793","l7594","l7612","l8349","l8514","l8597","l8740"]},{"id":"c016","kind":"lab","titles":{"id":"Alat Gelas, Resin, Wadah Logam","en":"Glassware, resinware and metal containers","ms":"Peralatan kaca, resin dan bekas logam","fr":"Verrerie, matériel en résine et récipients métalliques","es":"Material de vidrio, resina y recipientes metálicos"},"keys":["l1001","l1002","l1003","l1004","l1005","l1006","l1007","l1009","l1010","l1011","l1017","l1019","l1022","l1037","l1039","l1040","l1041","l1044","l1046","l1053","l1054","l1056","l1057","l1060","l1063","l1068","l1073","l1074","l1079","l1082","l1083","l1084","l1088","l1092","l1093","l1094","l1104","l1106","l1114","l1116","l1119","l1120","l1123","l1124","l1125","l1126","l1133","l1144","l1146","l1147","l1155","l1156","l1157","l1163","l1167","l1171","l1172","l1173","l1174","l1176","l1185","l1186","l1188","l1189","l1192","l1194","l1196","l1197","l1199","l1203","l1208","l1212","l1213","l1217","l1222","l1223","l1224","l1225","l1226","l1227","l1228","l1229","l1230","l1234","l1235","l1236","l1241","l1244","l1245","l1249","l1250","l1252","l1255","l1257","l1260","l1263","l1274","l1275","l1279","l1280","l1296","l1297","l1301","l1306","l1397","l1417","l1442","l1463","l1470","l1471","l1477","l1496","l1499","l1527","l1534","l1539","l1540","l1550","l1582","l1589","l1591","l1596","l1602","l1603","l1609","l1611","l1614","l1616","l1619","l1622","l1625","l1626","l1629","l1631","l1637","l1640","l1641","l1645","l1646","l1649","l1662","l1672","l1681","l1686","l1689","l1692","l1695","l1710","l1714","l1725","l1741","l1758","l1762","l1765","l1766","l1769","l1772","l1775","l1776","l1779","l1795","l1800","l1802","l1804","l1810","l1814","l1820","l1827","l1837","l1866","l1873","l1901","l1909","l1926","l1933","l1951","l1957","l1968","l1969","l1976","l1989","l1993","l2049","l2113","l2118","l2121","l2123","l2146","l2158","l2170","l2183","l2184","l2232","l2233","l2234","l2251","l2257","l2263","l2265","l2282","l2301","l2305","l2312","l2313","l2342","l2347","l2348","l2351","l2370","l2373","l2374","l2379","l2381","l2382","l2387","l2388","l2389","l2390","l2395","l2396","l2401","l2403","l2405","l2407","l2409","l2411","l2435","l2457","l2474","l2483","l2485","l2488","l2492","l2493","l2495","l2542","l2547","l2551","l2552","l2555","l2569","l2573","l2576","l2579","l2581","l2583","l2598","l2604","l2606","l2615","l2616","l2629","l2660","l2665","l2667","l2668","l2671","l2676","l2678","l2679","l2680","l2685","l2698","l2701","l2703","l2708","l2712","l2714","l2726","l2735","l2758","l2774","l2775","l2779","l2780","l2783","l2785","l2787","l2798","l2799","l2804","l2807","l2816","l2817","l2818","l2822","l2823","l2828","l2830","l2831","l2833","l2841","l2842","l2843","l2845","l2862","l2866","l2927","l2932","l2950","l2955","l2963","l2964","l2965","l2966","l2968","l2969","l2970","l2973","l2975","l2976","l2980","l2981","l2982","l2987","l2990","l2994","l2997","l2998","l3004","l3005","l3009","l3012","l3027","l3028","l3030","l3039","l3042","l3053","l3055","l3059","l3064","l3065","l3069","l3090","l3092","l3094","l3097","l3100","l3104","l3113","l3127","l3146","l3151","l3153","l3167","l3169","l3172","l3173","l3194","l3195","l3198","l3199","l3203","l3209","l3228","l3238","l3241","l3242","l3247","l3252","l3253","l3255","l3257","l3258","l3259","l3261","l3263","l3264","l3265","l3266","l3271","l3272","l3274","l3275","l3276","l3277","l3339","l3340","l3341","l3343","l3344","l3347","l3362","l3363","l3402","l3403","l3404","l3408","l3409","l3411","l3413","l3417","l3418","l3420","l3422","l3423","l3424","l3438","l3444","l3462","l3464","l3474","l3477","l3501","l3502","l3524","l3562","l3570","l3573","l3580","l3587","l3629","l3637","l3656","l3660","l3680","l3696","l3702","l3703","l3705","l3717","l3719","l3723","l3725","l3754","l3756","l3758","l3766","l3767","l3786","l3788","l3818","l3824","l3935","l3939","l3943","l3946","l3948","l3949","l3951","l3953","l3965","l3967","l3976","l3989","l4013","l4016","l4020","l4022","l4023","l4024","l4026","l4028","l4031","l4032","l4038","l4041","l4043","l4047","l4050","l4052","l4053","l4056","l4083","l4117","l4150","l4169","l4174","l4175","l4178","l4180","l4184","l4186","l4189","l4190","l4193","l4195","l4196","l4197","l4198","l4199","l4230","l4236","l4240","l4241","l4243","l4249","l4263","l4267","l4268","l4289","l4295","l4300","l4306","l4312","l4313","l4315","l4316","l4320","l4321","l4322","l4324","l4326","l4327","l4330","l4331","l4332","l4333","l4336","l4340","l4341","l4344","l4345","l4348","l4349","l4354","l4357","l4358","l4361","l4364","l4366","l4367","l4370","l4376","l4379","l4383","l4392","l4400","l4404","l4421","l4432","l4465","l4480","l4515","l4517","l4520","l4528","l4530","l4531","l4532","l4533","l4535","l4537","l4539","l4544","l4545","l4546","l4548","l4550","l4552","l4553","l4554","l4555","l4556","l4557","l4558","l4559","l4563","l4564","l4565","l4566","l4567","l4575","l4584","l4624","l4666","l4683","l4688","l4722","l4761","l4768","l4773","l4783","l4788","l4810","l4814","l4840","l4853","l4859","l4888","l4894","l4896","l4899","l4915","l4924","l4925","l4928","l4931","l4955","l4982","l5006","l5011","l5035","l5058","l5075","l5084","l5129","l5134","l5139","l5146","l5160","l5174","l5192","l5201","l5207","l5219","l5229","l5243","l5258","l5263","l5304","l5329","l5337","l5378","l5379","l5382","l5392","l5398","l5412","l5416","l5422","l5523","l5533","l5548","l5557","l5563","l5572","l5583","l5593","l5601","l5613","l5639","l5647","l5670","l5673","l5681","l5689","l5702","l5709","l5722","l5729","l5737","l5752","l5809","l5810","l5816","l5822","l5827","l5828","l5839","l5850","l5861","l5884","l5910","l5917","l5943","l5949","l5955","l5960","l5963","l5965","l5985","l5991","l5993","l5998","l6005","l6015","l6018","l6045","l6064","l6077","l6101","l6102","l6113","l6118","l6126","l6127","l6129","l6139","l6141","l6154","l6158","l6159","l6161","l6170","l6178","l6182","l6187","l6214","l6222","l6242","l6245","l6253","l6278","l6281","l6289","l6291","l6294","l6298","l6299","l6301","l6304","l6306","l6308","l6318","l6347","l6354","l6357","l6358","l6372","l6377","l6402","l6419","l6422","l6424","l6479","l6484","l6489","l6494","l6504","l6506","l6508","l6514","l6516","l6520","l6525","l6530","l6550","l6560","l6568","l6572","l6588","l6590","l6594","l6596","l6609","l6616","l6617","l6618","l6620","l6635","l6653","l6655","l6669","l6671","l6702","l6722","l6745","l6765","l6774","l6786","l6816","l6832","l6842","l6855","l6867","l6874","l6877","l6879","l6885","l6887","l6890","l6919","l6922","l6924","l6931","l6972","l6985","l6987","l6990","l6998","l7009","l7019","l7045","l7058","l7067","l7114","l7115","l7116","l7119","l7121","l7125","l7126","l7166","l7169","l7172","l7227","l7235","l7238","l7244","l7254","l7269","l7274","l7296","l7310","l7337","l7343","l7379","l7385","l7387","l7439","l7441","l7453","l7455","l7456","l7457","l7458","l7461","l7462","l7463","l7466","l7493","l7519","l7524","l7526","l7552","l7583","l7585","l7588","l7589","l7597","l7645","l7698","l7705","l7745","l7768","l7778","l7782","l7815","l7828","l7839","l7840","l7849","l7852","l7853","l7855","l7856","l7858","l7859","l7861","l7865","l7875","l7882","l7895","l7903","l7907","l7908","l7915","l7942","l7973","l7982","l7999","l8000","l8003","l8004","l8005","l8020","l8030","l8031","l8032","l8037","l8038","l8040","l8041","l8044","l8046","l8049","l8054","l8060","l8063","l8068","l8069","l8077","l8085","l8113","l8125","l8132","l8133","l8134","l8135","l8136","l8154","l8156","l8158","l8159","l8162","l8163","l8164","l8165","l8166","l8168","l8169","l8170","l8171","l8172","l8176","l8189","l8202","l8220","l8224","l8231","l8232","l8233","l8237","l8238","l8239","l8252","l8275","l8276","l8278","l8280","l8282","l8283","l8285","l8286","l8287","l8289","l8331","l8363","l8373","l8378","l8382","l8390","l8401","l8402","l8405","l8407","l8408","l8422","l8449","l8539","l8562","l8585","l8586","l8605","l8608","l8618","l8619","l8620","l8621","l8641","l8642","l8656","l8688","l8737","l8764","l8766","l8769","l8770","l8774","l8783","l8784","l8785","l8787","l8804","l8808","l8823"]},{"id":"c017","kind":"lab","titles":{"id":"Alat Ukur, Dispenser Pipet, Suntikan","en":"Measuring equipment, pipette dispensers and syringes","ms":"Alat ukur, pendispens pipet dan picagari","fr":"Instruments de mesure, distributeurs de pipettes et seringues","es":"Instrumentos de medida, dispensadores de pipetas y jeringas"},"keys":["l1008","l1012","l1013","l1030","l1043","l1061","l1065","l1071","l1076","l1078","l1080","l1081","l1095","l1096","l1100","l1108","l1112","l1115","l1118","l1127","l1128","l1129","l1130","l1135","l1145","l1149","l1151","l1154","l1162","l1170","l1180","l1183","l1204","l1211","l1221","l1232","l1242","l1243","l1251","l1258","l1268","l1277","l1294","l1403","l1410","l1425","l1432","l1444","l1455","l1456","l1460","l1474","l1476","l1502","l1519","l1532","l1541","l1546","l1567","l1573","l1574","l1576","l1579","l1583","l1585","l1587","l1590","l1592","l1593","l1597","l1604","l1608","l1612","l1620","l1636","l1669","l1673","l1674","l1678","l1680","l1709","l1713","l1715","l1720","l1744","l1748","l1755","l1790","l1811","l1831","l1878","l1881","l1902","l1905","l1908","l1936","l1945","l1950","l1953","l1964","l1992","l2032","l2099","l2105","l2131","l2134","l2139","l2156","l2162","l2172","l2179","l2248","l2253","l2260","l2262","l2270","l2272","l2329","l2338","l2361","l2364","l2365","l2366","l2383","l2393","l2432","l2439","l2484","l2490","l2540","l2553","l2563","l2568","l2595","l2632","l2658","l2662","l2724","l2763","l2781","l2871","l2880","l2881","l2924","l2934","l2938","l2951","l2954","l2957","l2959","l2960","l2962","l3034","l3043","l3067","l3070","l3082","l3088","l3095","l3108","l3164","l3210","l3214","l3215","l3217","l3221","l3222","l3223","l3227","l3230","l3235","l3301","l3302","l3309","l3319","l3331","l3334","l3337","l3354","l3445","l3471","l3516","l3517","l3520","l3523","l3540","l3544","l3554","l3555","l3560","l3563","l3564","l3572","l3579","l3621","l3638","l3691","l3714","l3732","l3755","l3760","l3768","l3776","l3778","l3781","l3783","l3785","l3787","l3789","l3790","l3791","l3800","l3803","l3807","l3820","l3910","l3925","l3937","l3940","l3941","l3945","l3970","l3982","l4018","l4034","l4082","l4086","l4111","l4128","l4130","l4133","l4140","l4157","l4158","l4159","l4161","l4162","l4164","l4167","l4168","l4176","l4183","l4229","l4253","l4259","l4271","l4309","l4373","l4396","l4405","l4412","l4425","l4456","l4467","l4492","l4498","l4512","l4513","l4518","l4523","l4529","l4607","l4621","l4667","l4697","l4711","l4715","l4737","l4819","l4844","l4912","l4913","l4916","l4933","l4949","l4973","l5020","l5078","l5086","l5089","l5094","l5149","l5177","l5208","l5210","l5250","l5257","l5260","l5265","l5266","l5283","l5290","l5306","l5339","l5356","l5395","l5405","l5545","l5554","l5559","l5565","l5575","l5604","l5640","l5653","l5657","l5683","l5699","l5725","l5745","l5844","l5870","l5951","l5994","l6002","l6010","l6016","l6059","l6085","l6109","l6147","l6208","l6225","l6248","l6257","l6288","l6296","l6317","l6396","l6416","l6427","l6432","l6463","l6469","l6470","l6483","l6492","l6512","l6527","l6534","l6561","l6578","l6647","l6690","l6701","l6708","l6725","l6744","l6755","l6758","l6821","l6823","l6827","l6828","l6840","l6854","l6860","l6872","l6918","l6970","l7048","l7052","l7071","l7107","l7108","l7111","l7112","l7124","l7178","l7197","l7198","l7241","l7259","l7261","l7262","l7266","l7272","l7279","l7301","l7335","l7349","l7363","l7406","l7408","l7446","l7452","l7475","l7503","l7521","l7522","l7523","l7525","l7527","l7560","l7562","l7573","l7579","l7601","l7611","l7613","l7623","l7637","l7648","l7654","l7669","l7680","l7681","l7693","l7694","l7701","l7702","l7706","l7707","l7712","l7741","l7742","l7765","l7775","l7808","l7812","l7823","l7833","l7841","l7843","l7854","l7883","l7904","l7911","l7914","l7933","l7935","l7944","l7962","l7968","l7969","l7975","l7977","l7978","l7980","l7981","l8008","l8015","l8017","l8022","l8029","l8043","l8072","l8073","l8074","l8089","l8093","l8106","l8110","l8111","l8142","l8143","l8147","l8148","l8157","l8198","l8201","l8215","l8228","l8234","l8235","l8251","l8253","l8326","l8342","l8348","l8350","l8353","l8370","l8376","l8380","l8384","l8444","l8452","l8470","l8500","l8502","l8515","l8533","l8560","l8606","l8607","l8609","l8610","l8611","l8612","l8634","l8644","l8653","l8664","l8697","l8773","l8780","l8782","l8809","l8810","l8811"]},{"id":"c018","kind":"lab","titles":{"id":"Perlengkapan Laboratorium Penelitian","en":"Research laboratory supplies","ms":"Kelengkapan makmal penyelidikan","fr":"Fournitures de laboratoire de recherche","es":"Material de laboratorio de investigación"},"keys":["l1015","l1016","l1021","l1023","l1024","l1029","l1033","l1035","l1045","l1050","l1051","l1055","l1069","l1070","l1072","l1085","l1097","l1099","l1110","l1111","l1113","l1131","l1134","l1137","l1138","l1139","l1140","l1142","l1143","l1148","l1150","l1152","l1153","l1158","l1164","l1165","l1169","l1178","l1179","l1184","l1190","l1195","l1198","l1210","l1219","l1220","l1253","l1254","l1271","l1281","l1282","l1283","l1290","l1291","l1292","l1293","l1295","l1303","l1307","l1308","l1310","l1316","l1318","l1320","l1322","l1324","l1326","l1327","l1329","l1331","l1335","l1336","l1337","l1338","l1339","l1343","l1344","l1345","l1346","l1347","l1350","l1351","l1352","l1354","l1355","l1356","l1357","l1360","l1361","l1362","l1364","l1365","l1366","l1367","l1368","l1370","l1386","l1391","l1395","l1423","l1434","l1438","l1440","l1443","l1448","l1450","l1491","l1513","l1514","l1524","l1537","l1544","l1545","l1549","l1552","l1553","l1556","l1558","l1561","l1562","l1563","l1566","l1568","l1572","l1595","l1610","l1615","l1628","l1632","l1634","l1642","l1644","l1650","l1651","l1652","l1654","l1655","l1656","l1657","l1658","l1664","l1675","l1700","l1705","l1708","l1712","l1718","l1727","l1736","l1743","l1750","l1768","l1773","l1781","l1782","l1784","l1786","l1791","l1808","l1809","l1813","l1824","l1826","l1830","l1832","l1834","l1835","l1838","l1840","l1847","l1848","l1853","l1854","l1855","l1856","l1861","l1863","l1864","l1867","l1868","l1869","l1871","l1876","l1883","l1884","l1886","l1888","l1891","l1893","l1895","l1896","l1899","l1904","l1907","l1910","l1912","l1916","l1917","l1919","l1920","l1921","l1922","l1927","l1940","l1941","l1946","l1947","l1955","l1972","l1979","l1980","l1984","l1986","l1996","l1998","l1999","l2003","l2004","l2005","l2007","l2009","l2010","l2012","l2013","l2014","l2016","l2017","l2020","l2024","l2027","l2028","l2029","l2030","l2033","l2038","l2040","l2041","l2045","l2047","l2052","l2054","l2056","l2057","l2058","l2062","l2065","l2066","l2067","l2071","l2073","l2074","l2078","l2082","l2083","l2091","l2092","l2094","l2101","l2102","l2104","l2107","l2115","l2117","l2119","l2124","l2125","l2126","l2128","l2142","l2145","l2147","l2148","l2151","l2152","l2153","l2155","l2157","l2159","l2161","l2171","l2175","l2176","l2177","l2178","l2180","l2181","l2182","l2187","l2188","l2192","l2194","l2195","l2196","l2197","l2198","l2201","l2203","l2204","l2205","l2206","l2207","l2211","l2213","l2216","l2218","l2219","l2227","l2231","l2237","l2241","l2245","l2247","l2249","l2250","l2271","l2281","l2284","l2285","l2286","l2291","l2297","l2299","l2300","l2303","l2306","l2309","l2311","l2314","l2316","l2317","l2318","l2321","l2323","l2326","l2330","l2331","l2333","l2335","l2336","l2337","l2339","l2344","l2346","l2355","l2357","l2363","l2368","l2375","l2378","l2391","l2392","l2397","l2398","l2399","l2402","l2406","l2408","l2410","l2413","l2414","l2416","l2419","l2421","l2422","l2423","l2425","l2427","l2428","l2430","l2453","l2455","l2458","l2461","l2466","l2471","l2473","l2478","l2482","l2486","l2497","l2501","l2502","l2504","l2506","l2507","l2509","l2510","l2513","l2514","l2515","l2516","l2517","l2518","l2519","l2520","l2521","l2522","l2523","l2524","l2525","l2526","l2528","l2529","l2541","l2544","l2546","l2550","l2554","l2556","l2558","l2560","l2565","l2570","l2571","l2572","l2574","l2575","l2586","l2592","l2596","l2607","l2610","l2613","l2622","l2628","l2633","l2636","l2638","l2640","l2643","l2649","l2652","l2655","l2657","l2659","l2661","l2663","l2664","l2666","l2669","l2673","l2686","l2688","l2690","l2691","l2696","l2705","l2706","l2707","l2709","l2716","l2720","l2721","l2722","l2723","l2727","l2730","l2731","l2732","l2738","l2740","l2741","l2742","l2743","l2744","l2745","l2747","l2751","l2756","l2757","l2759","l2760","l2764","l2766","l2767","l2770","l2782","l2784","l2789","l2790","l2791","l2797","l2801","l2805","l2806","l2809","l2810","l2811","l2815","l2819","l2827","l2832","l2834","l2835","l2836","l2846","l2847","l2851","l2855","l2857","l2858","l2869","l2874","l2882","l2883","l2884","l2885","l2886","l2887","l2888","l2890","l2891","l2892","l2893","l2894","l2895","l2897","l2898","l2899","l2900","l2902","l2909","l2914","l2915","l2917","l2920","l2921","l2926","l2928","l2930","l2931","l2935","l2939","l2942","l2944","l2946","l2967","l2972","l2977","l2983","l2985","l2986","l2989","l2991","l3006","l3007","l3008","l3011","l3014","l3016","l3018","l3019","l3020","l3021","l3024","l3031","l3038","l3041","l3045","l3046","l3047","l3049","l3050","l3052","l3057","l3060","l3061","l3066","l3071","l3074","l3075","l3076","l3077","l3078","l3083","l3086","l3087","l3089","l3091","l3096","l3099","l3103","l3105","l3110","l3112","l3115","l3118","l3120","l3123","l3124","l3125","l3128","l3129","l3132","l3134","l3139","l3141","l3142","l3144","l3145","l3147","l3148","l3150","l3154","l3155","l3158","l3159","l3161","l3162","l3163","l3168","l3170","l3171","l3174","l3175","l3176","l3177","l3179","l3181","l3183","l3186","l3188","l3191","l3193","l3196","l3201","l3216","l3229","l3234","l3243","l3260","l3268","l3270","l3279","l3280","l3282","l3285","l3288","l3290","l3291","l3294","l3295","l3297","l3299","l3307","l3311","l3312","l3314","l3321","l3332","l3342","l3349","l3351","l3353","l3360","l3364","l3365","l3366","l3367","l3371","l3373","l3377","l3379","l3380","l3381","l3383","l3387","l3389","l3391","l3396","l3406","l3410","l3416","l3419","l3421","l3425","l3426","l3427","l3428","l3429","l3431","l3433","l3434","l3440","l3441","l3442","l3446","l3447","l3450","l3452","l3454","l3455","l3459","l3460","l3461","l3463","l3465","l3466","l3467","l3470","l3472","l3473","l3483","l3493","l3495","l3514","l3525","l3526","l3527","l3529","l3530","l3532","l3533","l3535","l3536","l3537","l3538","l3539","l3541","l3547","l3548","l3550","l3551","l3552","l3553","l3565","l3574","l3576","l3581","l3582","l3585","l3589","l3591","l3593","l3595","l3598","l3600","l3601","l3602","l3603","l3608","l3611","l3614","l3620","l3622","l3624","l3628","l3630","l3634","l3635","l3640","l3641","l3646","l3649","l3650","l3653","l3657","l3658","l3659","l3661","l3662","l3663","l3664","l3665","l3666","l3667","l3669","l3673","l3675","l3677","l3678","l3679","l3681","l3682","l3683","l3684","l3686","l3693","l3694","l3695","l3698","l3699","l3700","l3704","l3708","l3710","l3715","l3718","l3720","l3721","l3727","l3728","l3731","l3735","l3737","l3738","l3740","l3741","l3743","l3745","l3746","l3747","l3750","l3752","l3762","l3769","l3770","l3775","l3795","l3797","l3799","l3802","l3804","l3809","l3810","l3816","l3827","l3832","l3835","l3841","l3843","l3847","l3849","l3852","l3864","l3866","l3869","l3876","l3877","l3878","l3881","l3882","l3883","l3885","l3886","l3887","l3891","l3892","l3893","l3894","l3895","l3896","l3897","l3901","l3902","l3904","l3906","l3907","l3908","l3911","l3912","l3915","l3916","l3917","l3918","l3921","l3927","l3931","l3932","l3934","l3938","l3950","l3955","l3956","l3958","l3962","l3963","l3971","l3977","l3979","l3983","l3986","l3992","l3997","l4001","l4004","l4010","l4036","l4039","l4042","l4045","l4049","l4051","l4055","l4058","l4059","l4062","l4069","l4071","l4072","l4075","l4079","l4080","l4081","l4085","l4087","l4089","l4090","l4091","l4092","l4094","l4096","l4098","l4100","l4106","l4112","l4116","l4118","l4119","l4122","l4123","l4124","l4125","l4129","l4134","l4144","l4151","l4153","l4173","l4177","l4182","l4187","l4200","l4201","l4202","l4203","l4204","l4205","l4206","l4207","l4208","l4209","l4210","l4211","l4212","l4213","l4214","l4215","l4216","l4217","l4218","l4219","l4220","l4221","l4222","l4223","l4224","l4225","l4226","l4252","l4257","l4260","l4262","l4265","l4270","l4276","l4282","l4287","l4299","l4303","l4311","l4314","l4317","l4319","l4323","l4325","l4334","l4335","l4338","l4343","l4346","l4350","l4355","l4359","l4362","l4365","l4368","l4371","l4372","l4374","l4378","l4384","l4391","l4416","l4420","l4427","l4430","l4431","l4434","l4439","l4440","l4441","l4443","l4444","l4446","l4447","l4450","l4451","l4454","l4455","l4457","l4469","l4473","l4491","l4493","l4500","l4524","l4525","l4536","l4538","l4541","l4547","l4549","l4551","l4560","l4574","l4579","l4583","l4594","l4595","l4625","l4626","l4627","l4628","l4629","l4630","l4631","l4632","l4633","l4634","l4635","l4636","l4637","l4638","l4639","l4640","l4641","l4642","l4643","l4644","l4645","l4646","l4647","l4648","l4649","l4650","l4651","l4652","l4653","l4654","l4655","l4659","l4661","l4662","l4668","l4673","l4675","l4677","l4679","l4680","l4685","l4692","l4694","l4701","l4706","l4707","l4709","l4733","l4760","l4766","l4770","l4772","l4782","l4797","l4802","l4806","l4822","l4830","l4836","l4843","l4845","l4846","l4848","l4878","l4898","l4903","l4907","l4921","l4930","l4934","l4935","l4937","l4939","l4943","l4946","l4948","l4951","l4952","l4953","l4954","l4956","l4957","l4958","l4960","l4961","l4963","l4964","l4968","l4969","l4972","l4974","l4975","l4976","l4977","l4979","l4980","l4983","l4984","l5001","l5012","l5013","l5014","l5015","l5016","l5019","l5021","l5022","l5023","l5024","l5025","l5026","l5027","l5028","l5029","l5030","l5031","l5032","l5033","l5034","l5039","l5040","l5045","l5048","l5049","l5055","l5056","l5061","l5063","l5064","l5065","l5066","l5067","l5068","l5069","l5070","l5082","l5088","l5090","l5091","l5092","l5098","l5099","l5101","l5102","l5103","l5105","l5107","l5108","l5109","l5110","l5111","l5113","l5115","l5117","l5119","l5121","l5124","l5125","l5126","l5127","l5128","l5145","l5167","l5170","l5178","l5181","l5185","l5186","l5190","l5191","l5193","l5195","l5198","l5199","l5200","l5217","l5226","l5234","l5237","l5241","l5254","l5256","l5259","l5267","l5271","l5274","l5276","l5277","l5280","l5281","l5284","l5285","l5286","l5287","l5288","l5289","l5291","l5303","l5311","l5336","l5340","l5351","l5368","l5371","l5375","l5376","l5383","l5391","l5402","l5404","l5410","l5421","l5426","l5427","l5428","l5429","l5430","l5431","l5432","l5433","l5434","l5435","l5436","l5437","l5438","l5439","l5440","l5441","l5442","l5443","l5444","l5445","l5447","l5448","l5449","l5450","l5452","l5454","l5455","l5456","l5459","l5461","l5462","l5463","l5464","l5465","l5466","l5467","l5468","l5469","l5470","l5471","l5472","l5473","l5474","l5475","l5476","l5477","l5478","l5479","l5480","l5481","l5482","l5483","l5484","l5485","l5486","l5487","l5488","l5489","l5490","l5491","l5492","l5493","l5494","l5495","l5496","l5497","l5498","l5499","l5500","l5501","l5502","l5503","l5504","l5513","l5515","l5518","l5524","l5532","l5543","l5551","l5562","l5578","l5582","l5588","l5592","l5594","l5600","l5609","l5616","l5617","l5618","l5619","l5623","l5624","l5625","l5630","l5638","l5646","l5655","l5656","l5658","l5664","l5688","l5698","l5715","l5719","l5721","l5740","l5743","l5748","l5751","l5755","l5756","l5757","l5758","l5759","l5760","l5761","l5762","l5763","l5764","l5765","l5766","l5767","l5768","l5769","l5770","l5771","l5772","l5773","l5774","l5775","l5776","l5777","l5778","l5779","l5780","l5781","l5782","l5783","l5784","l5785","l5786","l5787","l5788","l5789","l5790","l5791","l5792","l5793","l5795","l5796","l5797","l5798","l5799","l5800","l5801","l5802","l5803","l5804","l5805","l5806","l5807","l5820","l5821","l5829","l5852","l5862","l5866","l5872","l5873","l5889","l5894","l5896","l5897","l5900","l5918","l5919","l5920","l5921","l5922","l5923","l5924","l5925","l5926","l5927","l5928","l5929","l5930","l5931","l5932","l5933","l5934","l5935","l5936","l5937","l5938","l5939","l5944","l5950","l5954","l5957","l5962","l5964","l5968","l5973","l5975","l5982","l5984","l5987","l5996","l5997","l6000","l6006","l6013","l6025","l6028","l6034","l6038","l6043","l6047","l6048","l6049","l6050","l6051","l6052","l6053","l6054","l6055","l6056","l6060","l6061","l6063","l6065","l6066","l6068","l6074","l6075","l6076","l6078","l6079","l6080","l6081","l6083","l6086","l6094","l6107","l6117","l6122","l6124","l6128","l6131","l6136","l6137","l6140","l6142","l6146","l6155","l6160","l6198","l6221","l6229","l6230","l6231","l6232","l6233","l6234","l6235","l6236","l6237","l6238","l6241","l6243","l6244","l6249","l6254","l6255","l6258","l6263","l6265","l6266","l6269","l6271","l6274","l6277","l6283","l6286","l6295","l6297","l6303","l6310","l6313","l6314","l6316","l6320","l6324","l6328","l6333","l6334","l6344","l6345","l6350","l6352","l6370","l6401","l6406","l6407","l6408","l6409","l6410","l6411","l6412","l6421","l6426","l6428","l6430","l6433","l6434","l6436","l6437","l6445","l6448","l6450","l6451","l6452","l6453","l6454","l6455","l6456","l6457","l6458","l6459","l6460","l6465","l6466","l6471","l6473","l6478","l6488","l6493","l6497","l6500","l6502","l6503","l6505","l6507","l6509","l6511","l6513","l6519","l6522","l6524","l6528","l6529","l6532","l6535","l6536","l6537","l6539","l6540","l6543","l6545","l6547","l6549","l6559","l6563","l6567","l6587","l6605","l6608","l6614","l6619","l6622","l6623","l6629","l6632","l6636","l6652","l6656","l6659","l6660","l6664","l6666","l6667","l6668","l6673","l6675","l6680","l6681","l6682","l6683","l6684","l6685","l6696","l6697","l6698","l6705","l6707","l6709","l6710","l6712","l6718","l6727","l6730","l6731","l6734","l6735","l6737","l6740","l6746","l6750","l6753","l6767","l6779","l6780","l6812","l6813","l6814","l6815","l6817","l6833","l6836","l6845","l6849","l6850","l6851","l6864","l6869","l6873","l6875","l6876","l6878","l6880","l6882","l6883","l6884","l6886","l6889","l6892","l6894","l6895","l6897","l6898","l6899","l6900","l6901","l6903","l6904","l6906","l6908","l6909","l6910","l6913","l6914","l6921","l6928","l6929","l6942","l6943","l6944","l6945","l6949","l6950","l6953","l6955","l6956","l6968","l6984","l6988","l6994","l6995","l6996","l6997","l7000","l7001","l7002","l7003","l7008","l7013","l7015","l7017","l7021","l7022","l7023","l7024","l7025","l7026","l7028","l7030","l7037","l7049","l7056","l7061","l7065","l7066","l7069","l7073","l7074","l7075","l7079","l7080","l7081","l7082","l7084","l7090","l7091","l7092","l7093","l7094","l7099","l7100","l7103","l7104","l7106","l7117","l7120","l7123","l7129","l7130","l7131","l7132","l7133","l7135","l7143","l7148","l7150","l7151","l7154","l7155","l7156","l7157","l7158","l7163","l7177","l7185","l7190","l7192","l7193","l7195","l7196","l7199","l7202","l7206","l7209","l7210","l7212","l7213","l7214","l7216","l7217","l7222","l7223","l7224","l7226","l7228","l7230","l7231","l7233","l7234","l7236","l7237","l7240","l7242","l7243","l7251","l7260","l7264","l7265","l7267","l7271","l7280","l7283","l7290","l7292","l7293","l7295","l7298","l7302","l7303","l7316","l7317","l7318","l7320","l7321","l7323","l7326","l7328","l7330","l7336","l7338","l7342","l7353","l7354","l7355","l7356","l7357","l7358","l7359","l7360","l7377","l7378","l7380","l7391","l7401","l7405","l7409","l7415","l7416","l7419","l7420","l7426","l7429","l7434","l7436","l7445","l7451","l7473","l7477","l7478","l7479","l7480","l7481","l7482","l7483","l7484","l7491","l7498","l7499","l7500","l7501","l7505","l7511","l7512","l7514","l7516","l7518","l7556","l7557","l7558","l7559","l7565","l7600","l7607","l7618","l7626","l7628","l7630","l7632","l7636","l7639","l7650","l7657","l7662","l7664","l7665","l7667","l7668","l7687","l7689","l7692","l7696","l7700","l7722","l7733","l7734","l7735","l7737","l7738","l7739","l7740","l7749","l7753","l7754","l7755","l7756","l7757","l7758","l7759","l7760","l7761","l7762","l7763","l7766","l7772","l7774","l7777","l7790","l7793","l7796","l7798","l7806","l7809","l7810","l7813","l7814","l7825","l7831","l7835","l7836","l7837","l7838","l7842","l7844","l7847","l7848","l7860","l7863","l7866","l7869","l7881","l7888","l7889","l7898","l7899","l7901","l7905","l7906","l7909","l7910","l7916","l7917","l7921","l7931","l7934","l7936","l7938","l7940","l7949","l7951","l7959","l7964","l7970","l7974","l7976","l7983","l7985","l7986","l7987","l7988","l7989","l7990","l7992","l7994","l7996","l8001","l8010","l8011","l8012","l8014","l8023","l8024","l8025","l8026","l8027","l8028","l8033","l8035","l8036","l8048","l8052","l8055","l8057","l8064","l8065","l8070","l8076","l8078","l8084","l8088","l8091","l8094","l8097","l8099","l8100","l8101","l8104","l8139","l8141","l8144","l8145","l8146","l8149","l8151","l8153","l8161","l8167","l8173","l8174","l8175","l8178","l8191","l8193","l8200","l8203","l8204","l8206","l8208","l8209","l8230","l8248","l8249","l8250","l8254","l8256","l8260","l8261","l8262","l8263","l8264","l8265","l8266","l8267","l8268","l8269","l8273","l8274","l8277","l8281","l8292","l8293","l8294","l8295","l8297","l8301","l8302","l8303","l8306","l8307","l8323","l8324","l8325","l8333","l8334","l8335","l8337","l8340","l8355","l8368","l8383","l8386","l8387","l8388","l8389","l8391","l8394","l8395","l8396","l8397","l8400","l8403","l8404","l8406","l8415","l8421","l8443","l8445","l8453","l8454","l8455","l8456","l8457","l8458","l8459","l8460","l8461","l8467","l8469","l8472","l8473","l8474","l8475","l8476","l8477","l8478","l8479","l8480","l8481","l8497","l8503","l8522","l8534","l8536","l8555","l8557","l8558","l8563","l8587","l8590","l8592","l8615","l8616","l8617","l8624","l8625","l8626","l8627","l8628","l8629","l8630","l8631","l8632","l8633","l8636","l8640","l8643","l8646","l8647","l8648","l8649","l8650","l8651","l8652","l8661","l8701","l8709","l8717","l8721","l8727","l8728","l8730","l8732","l8734","l8735","l8736","l8739","l8741","l8749","l8751","l8759","l8760","l8761","l8762","l8772","l8776","l8779","l8786","l8788","l8789","l8792","l8795","l8800","l8803","l8805","l8806","l8807","l8814","l8815","l8816","l8817","l8818","l8819","l8820","l8822","l8824","l8826","l8830","l8831"]},{"id":"c019","kind":"lab","titles":{"id":"Penyimpanan, Peralatan, Fasilitas Laboratorium","en":"Storage, equipment and laboratory facilities","ms":"Penyimpanan, peralatan dan kemudahan makmal","fr":"Rangement, équipement et installations de laboratoire","es":"Almacenamiento, equipos e instalaciones de laboratorio"},"keys":["l1018","l1032","l1066","l1086","l1087","l1089","l1091","l1101","l1102","l1103","l1105","l1117","l1122","l1132","l1187","l1191","l1201","l1238","l1240","l1247","l1248","l1259","l1261","l1266","l1278","l1289","l1304","l1323","l1333","l1340","l1349","l1353","l1359","l1381","l1382","l1388","l1392","l1393","l1399","l1401","l1406","l1409","l1411","l1414","l1419","l1420","l1501","l1507","l1538","l1565","l1580","l1584","l1586","l1599","l1617","l1638","l1663","l1687","l1688","l1693","l1696","l1703","l1729","l1749","l1752","l1777","l1785","l1789","l1796","l1798","l1799","l1803","l1806","l1816","l1829","l1849","l1887","l1889","l1890","l1911","l1913","l1918","l1925","l1931","l1959","l1971","l2002","l2008","l2018","l2031","l2036","l2037","l2059","l2079","l2085","l2106","l2109","l2132","l2135","l2167","l2190","l2199","l2210","l2226","l2236","l2256","l2259","l2269","l2274","l2304","l2307","l2328","l2332","l2360","l2394","l2400","l2404","l2434","l2465","l2503","l2536","l2578","l2590","l2593","l2625","l2626","l2637","l2644","l2648","l2674","l2683","l2697","l2702","l2711","l2729","l2733","l2739","l2748","l2754","l2765","l2769","l2792","l2794","l2837","l2859","l2889","l2911","l2979","l3022","l3056","l3080","l3093","l3102","l3111","l3136","l3137","l3152","l3166","l3182","l3184","l3187","l3189","l3245","l3286","l3287","l3289","l3305","l3328","l3338","l3350","l3375","l3384","l3392","l3412","l3496","l3508","l3509","l3534","l3542","l3569","l3609","l3615","l3644","l3647","l3651","l3674","l3689","l3733","l3736","l3739","l3764","l3772","l3779","l3796","l3808","l3813","l3814","l3817","l3819","l3822","l3823","l3828","l3834","l3840","l3851","l3933","l3966","l3999","l4061","l4066","l4068","l4097","l4101","l4104","l4113","l4121","l4131","l4132","l4135","l4136","l4138","l4142","l4160","l4245","l4285","l4305","l4353","l4356","l4360","l4387","l4388","l4397","l4408","l4437","l4448","l4449","l4462","l4486","l4503","l4504","l4505","l4514","l4527","l4573","l4596","l4604","l4605","l4612","l4669","l4676","l4682","l4687","l4698","l4703","l4712","l4718","l4721","l4730","l4731","l4740","l4744","l4749","l4762","l4765","l4787","l4793","l4796","l4801","l4805","l4809","l4821","l4829","l4835","l4839","l4847","l4867","l4893","l4902","l4914","l4923","l4936","l4950","l4971","l5004","l5005","l5053","l5059","l5076","l5141","l5144","l5162","l5172","l5184","l5197","l5206","l5225","l5233","l5249","l5278","l5302","l5319","l5327","l5335","l5341","l5354","l5362","l5366","l5367","l5370","l5390","l5397","l5409","l5420","l5512","l5522","l5528","l5531","l5542","l5550","l5556","l5631","l5633","l5635","l5637","l5645","l5651","l5654","l5663","l5675","l5679","l5700","l5711","l5713","l5744","l5818","l5824","l5826","l5835","l5843","l5847","l5848","l5854","l5859","l5863","l5871","l5877","l5883","l5887","l5890","l5891","l5906","l5945","l5953","l6003","l6012","l6035","l6040","l6070","l6088","l6095","l6148","l6153","l6156","l6168","l6176","l6180","l6202","l6209","l6217","l6228","l6246","l6262","l6285","l6300","l6302","l6309","l6319","l6321","l6337","l6340","l6367","l6385","l6399","l6468","l6551","l6571","l6593","l6595","l6603","l6610","l6615","l6621","l6651","l6658","l6662","l6663","l6665","l6670","l6679","l6687","l6704","l6760","l6764","l6768","l6770","l6776","l6782","l6809","l6810","l6826","l6831","l6835","l6846","l6853","l6857","l6870","l6881","l6915","l6917","l6920","l6934","l6964","l6989","l6991","l7020","l7032","l7041","l7053","l7057","l7063","l7070","l7078","l7086","l7087","l7088","l7089","l7141","l7142","l7176","l7181","l7201","l7204","l7221","l7232","l7245","l7246","l7263","l7273","l7277","l7281","l7287","l7322","l7324","l7327","l7339","l7341","l7346","l7348","l7376","l7383","l7384","l7399","l7400","l7404","l7413","l7433","l7454","l7459","l7460","l7464","l7468","l7474","l7487","l7488","l7496","l7539","l7540","l7541","l7542","l7543","l7544","l7545","l7546","l7547","l7548","l7549","l7550","l7551","l7568","l7605","l7610","l7614","l7624","l7629","l7633","l7663","l7675","l7704","l7718","l7720","l7724","l7725","l7726","l7727","l7728","l7729","l7730","l7731","l7744","l7783","l7784","l7792","l7795","l7801","l7816","l7819","l7824","l7826","l7878","l7879","l7920","l7923","l7926","l7930","l7946","l7947","l7979","l8006","l8080","l8103","l8114","l8130","l8152","l8160","l8179","l8183","l8226","l8284","l8320","l8321","l8322","l8357","l8362","l8377","l8381","l8410","l8412","l8504","l8509","l8517","l8528","l8532","l8556","l8559","l8561","l8593","l8613","l8638","l8691","l8753","l8754","l8763","l8797"]},{"id":"c020","kind":"lab","titles":{"id":"Pengaduk, Penghancur, Pencampur","en":"Stirring, grinding and mixing","ms":"Pengacauan, pengisaran dan pencampuran","fr":"Agitation, broyage et mélange","es":"Agitación, trituración y mezcla"},"keys":["l1020","l1026","l1042","l1048","l1052","l1064","l1075","l1136","l1141","l1159","l1177","l1215","l1256","l1284","l1287","l1348","l1363","l1369","l1375","l1378","l1379","l1384","l1385","l1404","l1408","l1412","l1418","l1421","l1424","l1426","l1430","l1431","l1435","l1437","l1446","l1452","l1454","l1458","l1469","l1479","l1485","l1508","l1554","l1559","l1570","l1600","l1630","l1661","l1666","l1668","l1671","l1698","l1699","l1706","l1711","l1754","l1780","l1794","l1805","l1807","l1823","l1825","l1839","l1841","l1852","l1857","l1870","l1872","l1874","l1877","l1885","l1892","l1897","l1914","l1924","l1928","l1930","l1934","l1938","l1943","l1952","l1956","l1963","l1991","l2000","l2001","l2011","l2022","l2023","l2025","l2080","l2095","l2097","l2100","l2127","l2129","l2133","l2137","l2141","l2143","l2149","l2160","l2166","l2168","l2191","l2200","l2202","l2208","l2209","l2214","l2215","l2221","l2242","l2255","l2266","l2276","l2280","l2293","l2353","l2369","l2437","l2440","l2444","l2481","l2585","l2587","l2588","l2589","l2591","l2675","l2717","l2750","l2761","l2777","l2820","l2825","l2839","l2861","l2901","l2916","l2923","l2933","l2940","l2984","l3010","l3023","l3029","l3035","l3058","l3068","l3114","l3135","l3138","l3140","l3190","l3208","l3213","l3231","l3293","l3296","l3298","l3304","l3348","l3355","l3356","l3357","l3358","l3386","l3430","l3448","l3475","l3491","l3494","l3543","l3545","l3546","l3549","l3558","l3559","l3561","l3566","l3568","l3571","l3575","l3577","l3578","l3583","l3584","l3586","l3588","l3592","l3610","l3617","l3625","l3627","l3633","l3636","l3652","l3761","l3774","l3826","l3830","l3831","l3836","l3848","l3850","l3860","l3867","l3871","l3874","l3889","l3903","l3919","l3922","l3936","l3969","l3975","l3978","l4007","l4008","l4011","l4014","l4021","l4070","l4074","l4077","l4145","l4163","l4171","l4228","l4232","l4233","l4239","l4244","l4248","l4251","l4275","l4281","l4291","l4297","l4302","l4310","l4329","l4390","l4399","l4402","l4403","l4415","l4436","l4442","l4471","l4485","l4490","l4495","l4497","l4499","l4506","l4507","l4508","l4509","l4510","l4511","l4606","l4670","l4695","l4699","l4702","l4710","l4732","l4735","l4736","l4739","l4751","l4755","l4776","l4781","l4786","l4792","l4808","l4813","l4816","l4828","l4834","l4851","l4856","l4866","l4881","l4885","l4892","l4906","l4987","l5000","l5042","l5043","l5077","l5138","l5142","l5143","l5150","l5176","l5187","l5194","l5212","l5216","l5232","l5255","l5262","l5268","l5269","l5279","l5301","l5310","l5316","l5326","l5346","l5350","l5361","l5369","l5374","l5380","l5387","l5401","l5408","l5414","l5419","l5509","l5529","l5541","l5547","l5549","l5561","l5567","l5571","l5581","l5587","l5591","l5597","l5612","l5620","l5621","l5622","l5648","l5678","l5684","l5686","l5690","l5696","l5703","l5720","l5724","l5731","l5738","l5747","l5812","l5813","l5823","l5830","l5838","l5841","l5865","l5882","l5901","l5903","l5948","l5952","l5978","l5981","l5990","l5992","l5995","l6009","l6026","l6071","l6072","l6084","l6089","l6090","l6091","l6092","l6098","l6100","l6111","l6112","l6120","l6121","l6123","l6144","l6162","l6171","l6186","l6194","l6196","l6203","l6223","l6272","l6343","l6369","l6393","l6405","l6464","l6477","l6481","l6487","l6499","l6538","l6553","l6556","l6558","l6566","l6585","l6586","l6602","l6626","l6677","l6716","l6724","l6759","l6778","l6789","l6802","l6808","l6820","l6830","l6843","l6844","l6926","l6980","l6983","l7005","l7097","l7118","l7138","l7145","l7161","l7167","l7175","l7179","l7182","l7218","l7258","l7286","l7299","l7311","l7313","l7314","l7325","l7329","l7332","l7333","l7372","l7392","l7394","l7402","l7440","l7465","l7476","l7502","l7504","l7507","l7520","l7534","l7566","l7567","l7581","l7596","l7599","l7604","l7625","l7627","l7631","l7634","l7635","l7640","l7672","l7686","l7709","l7721","l7746","l7767","l7773","l7776","l7780","l7781","l7787","l7788","l7789","l7797","l7829","l7845","l7886","l7902","l7925","l7929","l7941","l7953","l7956","l7963","l8021","l8066","l8071","l8115","l8116","l8124","l8129","l8131","l8140","l8182","l8188","l8192","l8195","l8308","l8309","l8310","l8311","l8312","l8313","l8314","l8315","l8316","l8317","l8318","l8319","l8336","l8351","l8372","l8411","l8448","l8451","l8506","l8525","l8529","l8530","l8553","l8554","l8589","l8639","l8666","l8668","l8702","l8708","l8711","l8713","l8716","l8744","l8746","l8771","l8777"]},{"id":"c021","kind":"lab","titles":{"id":"Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan","en":"Cleaning, sterilization, sanitation and waste disposal","ms":"Pembersihan, pensterilan, sanitasi dan pelupusan sisa","fr":"Nettoyage, stérilisation, assainissement et élimination des déchets","es":"Limpieza, esterilización, saneamiento y eliminación de residuos"},"keys":["l1027","l1181","l1269","l1272","l1372","l1445","l1453","l1464","l1467","l1472","l1494","l1601","l1635","l1707","l1719","l1767","l1860","l1894","l1923","l1948","l1966","l2068","l2169","l2279","l2288","l2289","l2292","l2358","l2442","l2599","l2601","l2689","l2922","l2988","l3284","l3324","l3345","l3352","l3480","l3599","l3605","l3842","l3853","l3868","l3973","l4067","l4242","l4347","l4352","l4460","l4521","l4586","l4603","l4609","l4855","l4861","l4873","l4877","l4884","l4891","l4897","l4901","l4910","l4986","l4990","l5017","l5038","l5046","l5073","l5079","l5189","l5253","l5261","l5626","l5692","l5707","l5718","l5730","l5735","l5749","l5916","l6096","l6097","l6204","l6205","l6311","l6384","l6404","l6630","l6642","l6689","l6706","l6773","l6819","l6825","l6893","l6936","l6963","l6971","l7011","l7040","l7043","l7149","l7170","l7180","l7257","l7297","l7352","l7397","l7449","l7471","l7561","l7644","l7708","l7710","l7719","l7785","l7786","l7864","l7867","l7913","l8053","l8128","l8181","l8190","l8229","l8245","l8343","l8468","l8496","l8508","l8588","l8715","l8828"]},{"id":"c022","kind":"lab","titles":{"id":"Meja, Lemari Area Bersih","en":"Tables and cabinets for clean areas","ms":"Meja dan kabinet untuk kawasan bersih","fr":"Tables et armoires pour zones propres","es":"Mesas y armarios para zonas limpias"},"keys":["l1028","l1034","l1038","l1047","l1059","l1107","l1216","l1246","l1262","l1285","l1288","l1441","l1451","l1503","l1509","l1510","l1512","l1515","l1548","l1643","l1653","l1665","l1704","l1717","l1723","l1728","l1732","l1733","l1735","l1737","l1738","l1746","l1774","l1822","l1836","l1843","l1846","l1862","l1985","l1990","l1995","l2043","l2055","l2061","l2069","l2070","l2090","l2108","l2110","l2111","l2164","l2223","l2258","l2275","l2287","l2372","l2377","l2380","l2418","l2429","l2431","l2460","l2463","l2468","l2475","l2534","l2564","l2566","l2603","l2612","l2614","l2624","l2645","l2692","l2704","l2943","l2948","l3032","l3063","l3079","l3121","l3192","l3219","l3224","l3225","l3330","l3333","l3335","l3370","l3376","l3385","l3399","l3435","l3451","l3482","l3484","l3485","l3499","l3507","l3511","l3519","l3597","l3623","l3626","l3631","l3672","l3742","l3744","l3806","l3857","l3863","l3873","l3875","l3879","l3952","l3988","l3990","l4102","l4105","l4107","l4139","l4264","l4273","l4279","l4284","l4290","l4293","l4301","l4304","l4363","l4382","l4406","l4414","l4453","l4468","l4484","l4570","l4578","l4585","l4592","l4611","l4614","l4618","l4720","l4725","l4726","l4729","l4743","l4754","l4758","l4759","l4774","l4804","l4820","l4826","l4833","l4842","l4865","l4890","l4900","l4942","l4959","l4994","l5074","l5132","l5136","l5137","l5153","l5154","l5165","l5169","l5171","l5175","l5196","l5215","l5221","l5224","l5230","l5236","l5240","l5242","l5248","l5299","l5308","l5314","l5317","l5324","l5333","l5344","l5353","l5360","l5385","l5389","l5396","l5400","l5406","l5417","l5425","l5505","l5521","l5527","l5530","l5540","l5555","l5576","l5580","l5596","l5605","l5607","l5644","l5649","l5667","l5674","l5676","l5695","l5697","l5710","l5733","l5741","l5833","l5851","l5856","l5864","l5876","l5879","l5886","l5899","l5902","l5908","l5941","l5946","l6004","l6008","l6011","l6022","l6032","l6103","l6115","l6134","l6143","l6150","l6179","l6181","l6183","l6184","l6193","l6197","l6210","l6239","l6261","l6264","l6275","l6276","l6282","l6312","l6315","l6322","l6323","l6326","l6330","l6332","l6356","l6362","l6366","l6368","l6374","l6382","l6415","l6417","l6474","l6562","l6583","l6592","l6604","l6628","l6633","l6719","l6721","l6729","l6749","l6754","l6757","l6763","l6766","l6769","l6771","l6781","l6785","l6788","l6863","l6896","l6902","l6905","l6930","l6941","l6960","l6982","l7004","l7006","l7010","l7038","l7077","l7083","l7096","l7140","l7152","l7153","l7184","l7249","l7270","l7282","l7288","l7291","l7365","l7368","l7390","l7395","l7403","l7407","l7418","l7423","l7425","l7486","l7495","l7553","l7564","l7584","l7593","l7595","l7615","l7616","l7617","l7666","l7671","l7677","l7764","l7794","l7800","l7802","l7868","l7871","l7874","l7877","l7890","l7891","l7919","l7950","l7954","l8013","l8051","l8059","l8082","l8120","l8236","l8364","l8366","l8379","l8416","l8495","l8531","l8601","l8622","l8657","l8659","l8663","l8692","l8704","l8729","l8798","l8799","l8813","l8821","l8825","l8827","l8829"]},{"id":"c023","kind":"lab","titles":{"id":"Fraksinasi, Separasi, Ekstraksi, Filtrasi","en":"Fractionation, separation, extraction and filtration","ms":"Pemeringkatan, pemisahan, pengekstrakan dan penurasan","fr":"Fractionnement, séparation, extraction et filtration","es":"Fraccionamiento, separación, extracción y filtración"},"keys":["l1031","l1036","l1062","l1067","l1109","l1121","l1200","l1264","l1267","l1270","l1273","l1358","l1390","l1398","l1407","l1428","l1475","l1478","l1480","l1484","l1488","l1493","l1506","l1521","l1522","l1525","l1528","l1531","l1535","l1542","l1543","l1547","l1551","l1564","l1569","l1607","l1648","l1660","l1667","l1670","l1683","l1684","l1716","l1742","l1745","l1747","l1763","l1764","l1778","l1783","l1787","l1788","l1793","l1812","l1845","l1865","l1875","l1879","l1882","l1898","l1929","l1935","l1960","l1961","l1962","l1973","l1974","l1975","l1978","l1994","l2035","l2039","l2044","l2053","l2060","l2063","l2076","l2077","l2084","l2089","l2093","l2096","l2103","l2114","l2116","l2122","l2136","l2140","l2154","l2220","l2225","l2228","l2238","l2254","l2264","l2278","l2283","l2294","l2295","l2298","l2315","l2322","l2325","l2362","l2385","l2386","l2412","l2426","l2438","l2443","l2446","l2448","l2449","l2462","l2467","l2480","l2532","l2535","l2538","l2543","l2545","l2548","l2549","l2608","l2617","l2620","l2623","l2627","l2650","l2653","l2654","l2672","l2677","l2694","l2752","l2768","l2772","l2788","l2795","l2796","l2813","l2814","l2824","l2829","l2840","l2844","l2850","l2852","l2853","l2864","l2870","l2873","l2877","l2906","l2908","l2910","l2925","l2929","l2949","l2956","l2974","l2992","l2999","l3003","l3015","l3025","l3026","l3040","l3044","l3062","l3122","l3157","l3180","l3205","l3212","l3232","l3233","l3236","l3237","l3239","l3240","l3246","l3248","l3250","l3251","l3254","l3256","l3262","l3267","l3269","l3300","l3306","l3346","l3372","l3388","l3394","l3405","l3414","l3443","l3458","l3469","l3486","l3487","l3488","l3492","l3504","l3506","l3515","l3522","l3632","l3639","l3671","l3690","l3697","l3701","l3722","l3753","l3757","l3763","l3765","l3773","l3793","l3794","l3801","l3825","l3829","l3858","l3859","l3870","l3884","l3905","l3913","l3923","l3942","l3944","l3954","l3959","l3974","l3985","l3993","l3996","l4000","l4002","l4003","l4005","l4012","l4029","l4035","l4040","l4060","l4108","l4115","l4143","l4147","l4148","l4149","l4227","l4235","l4237","l4254","l4255","l4256","l4258","l4266","l4272","l4296","l4328","l4375","l4386","l4389","l4401","l4413","l4458","l4488","l4489","l4516","l4519","l4534","l4540","l4591","l4617","l4657","l4672","l4704","l4750","l4795","l4800","l4812","l4860","l4869","l4883","l4918","l4922","l4926","l4944","l4962","l4970","l4985","l4997","l5052","l5158","l5247","l5251","l5264","l5270","l5273","l5298","l5313","l5332","l5343","l5536","l5560","l5570","l5650","l5660","l5811","l5855","l5875","l5878","l5885","l5911","l6023","l6057","l6073","l6087","l6164","l6174","l6177","l6200","l6220","l6226","l6247","l6273","l6287","l6391","l6398","l6414","l6541","l6548","l6565","l6576","l6599","l6613","l6624","l6625","l6639","l6654","l6699","l6700","l6733","l6739","l6741","l6751","l6756","l6761","l6798","l6806","l6824","l6841","l6847","l6852","l6865","l6871","l6907","l6911","l6925","l6927","l6932","l6937","l6939","l6951","l6967","l7029","l7033","l7035","l7042","l7047","l7054","l7055","l7060","l7068","l7102","l7186","l7187","l7189","l7194","l7203","l7229","l7252","l7255","l7284","l7315","l7350","l7361","l7364","l7374","l7381","l7386","l7388","l7422","l7431","l7432","l7444","l7448","l7467","l7472","l7508","l7513","l7530","l7576","l7592","l7602","l7603","l7609","l7620","l7621","l7622","l7638","l7642","l7656","l7660","l7688","l7690","l7691","l7699","l7711","l7743","l7779","l7791","l7805","l7807","l7811","l7827","l7846","l7876","l7894","l7928","l7932","l7939","l7943","l7966","l7967","l7971","l7972","l7995","l7997","l8002","l8034","l8045","l8056","l8061","l8062","l8090","l8092","l8107","l8127","l8137","l8194","l8197","l8210","l8213","l8242","l8290","l8291","l8338","l8341","l8352","l8359","l8392","l8393","l8398","l8399","l8420","l8425","l8450","l8462","l8463","l8471","l8512","l8516","l8519","l8537","l8595","l8637","l8654","l8655","l8660","l8689","l8690","l8698","l8705","l8707","l8710","l8724","l8731","l8743","l8745","l8790","l8794","l8801","l8802"]},{"id":"c024","kind":"lab","titles":{"id":"Bioteknologi","en":"Biotechnology","ms":"Bioteknologi","fr":"Biotechnologie","es":"Biotecnología"},"keys":["l1049","l1058","l1161","l1182","l1207","l1209","l1231","l1389","l1400","l1402","l1405","l1413","l1415","l1422","l1427","l1433","l1439","l1449","l1482","l1504","l1530","l1555","l1557","l1560","l1577","l1578","l1627","l1633","l1647","l1676","l1701","l1722","l1724","l1726","l1734","l1739","l1751","l1756","l1757","l1760","l1815","l1842","l1880","l1900","l1903","l1906","l1977","l1981","l1982","l1983","l1997","l2015","l2019","l2046","l2048","l2088","l2112","l2120","l2130","l2138","l2144","l2150","l2163","l2189","l2239","l2243","l2246","l2324","l2327","l2334","l2340","l2341","l2343","l2345","l2349","l2350","l2354","l2356","l2359","l2450","l2456","l2469","l2557","l2561","l2567","l2630","l2656","l2681","l2713","l2715","l2725","l2728","l2755","l2762","l2773","l2776","l2778","l2800","l2821","l2826","l2854","l2867","l2872","l2875","l2876","l2878","l2907","l2913","l2952","l2953","l2958","l2961","l3000","l3001","l3002","l3033","l3051","l3085","l3143","l3156","l3165","l3200","l3202","l3204","l3206","l3220","l3249","l3273","l3320","l3361","l3397","l3401","l3407","l3437","l3497","l3498","l3500","l3512","l3557","l3567","l3606","l3612","l3642","l3645","l3648","l3670","l3676","l3707","l3711","l3712","l3713","l3724","l3726","l3729","l3748","l3749","l3751","l3759","l3777","l3780","l3782","l3798","l3833","l3837","l3846","l3856","l3861","l3862","l3898","l3899","l3930","l3957","l3961","l3984","l3998","l4009","l4015","l4019","l4025","l4027","l4030","l4044","l4046","l4048","l4054","l4076","l4078","l4110","l4114","l4120","l4126","l4127","l4152","l4155","l4156","l4166","l4170","l4179","l4181","l4188","l4191","l4192","l4194","l4238","l4278","l4308","l4369","l4426","l4429","l4477","l4483","l4494","l4502","l4522","l4543","l4561","l4562","l4577","l4590","l4598","l4665","l4671","l4674","l4678","l4708","l4719","l4728","l4868","l4875","l4882","l4909","l4917","l4927","l4929","l4945","l4967","l4988","l4996","l4999","l5002","l5036","l5044","l5047","l5130","l5205","l5209","l5246","l5292","l5307","l5312","l5323","l5331","l5342","l5348","l5359","l5386","l5399","l5424","l5627","l5641","l5669","l5694","l5712","l5726","l5834","l5837","l5842","l5892","l5907","l6021","l6135","l6165","l6211","l6224","l6252","l6307","l6336","l6341","l6349","l6403","l6413","l6461","l6542","l6611","l6641","l6648","l6661","l6732","l6738","l6742","l6804","l6822","l6868","l6916","l6933","l6952","l6973","l6992","l7007","l7012","l7014","l7016","l7039","l7062","l7064","l7098","l7101","l7109","l7110","l7113","l7122","l7127","l7128","l7159","l7191","l7200","l7205","l7207","l7208","l7220","l7268","l7289","l7307","l7334","l7340","l7367","l7424","l7427","l7430","l7437","l7515","l7528","l7533","l7571","l7574","l7580","l7647","l7649","l7658","l7659","l7661","l7683","l7697","l7769","l7799","l7832","l7850","l7884","l7896","l7918","l7927","l7998","l8007","l8019","l8039","l8083","l8096","l8123","l8150","l8217","l8223","l8240","l8241","l8271","l8279","l8327","l8328","l8339","l8354","l8361","l8367","l8424","l8447","l8464","l8513","l8518","l8521","l8526","l8527","l8535","l8538","l8564","l8598","l8599","l8600","l8665","l8687","l8693","l8696","l8700","l8712","l8719","l8733","l8747","l8793","l8812"]},{"id":"c025","kind":"lab","titles":{"id":"Peralatan Analisa Lingkungan","en":"Environmental analysis equipment","ms":"Peralatan analisis alam sekitar","fr":"Matériel d’analyse environnementale","es":"Equipos de análisis ambiental"},"keys":["l1077","l1168","l1175","l1286","l1300","l1371","l1377","l1394","l1396","l1436","l1468","l1473","l1481","l1498","l1536","l1571","l1575","l1581","l1588","l1594","l1598","l1605","l1679","l1682","l1690","l1761","l1771","l1818","l1819","l1844","l1859","l1915","l1944","l1949","l1954","l1958","l2021","l2050","l2072","l2075","l2165","l2193","l2222","l2235","l2252","l2267","l2268","l2302","l2310","l2384","l2415","l2417","l2420","l2433","l2436","l2464","l2472","l2476","l2491","l2533","l2559","l2562","l2577","l2582","l2631","l2646","l2647","l2670","l2699","l2700","l2710","l2718","l2734","l2746","l2786","l2793","l2802","l2803","l2808","l2812","l2848","l2860","l2903","l2904","l2905","l2918","l2945","l2947","l2971","l2993","l2996","l3072","l3106","l3107","l3109","l3116","l3126","l3130","l3133","l3149","l3178","l3185","l3197","l3244","l3281","l3283","l3315","l3316","l3317","l3318","l3322","l3325","l3329","l3368","l3382","l3393","l3400","l3436","l3439","l3453","l3456","l3489","l3510","l3531","l3668","l3687","l3688","l3692","l3709","l3716","l3730","l3734","l3792","l3805","l3811","l3815","l3821","l3844","l3872","l3914","l3926","l3994","l3995","l4006","l4063","l4093","l4095","l4099","l4109","l4146","l4172","l4231","l4246","l4261","l4318","l4351","l4377","l4380","l4381","l4385","l4438","l4445","l4463","l4472","l4479","l4496","l4501","l4572","l4587","l4616","l4656","l4664","l4713","l4714","l4857","l4871","l4886","l4895","l4919","l4932","l4938","l4940","l4947","l4965","l4966","l4978","l4995","l5037","l5041","l5051","l5062","l5072","l5202","l5203","l5204","l5272","l5275","l5629","l5632","l5634","l5662","l5665","l5668","l5693","l5704","l5708","l5714","l5739","l5904","l5914","l6067","l6138","l6199","l6206","l6240","l6251","l6268","l6305","l6327","l6381","l6467","l6472","l6544","l6644","l6657","l6672","l6674","l6686","l6688","l6703","l6747","l6834","l6848","l6856","l6859","l6862","l6912","l6923","l6946","l6954","l6958","l6959","l6974","l6981","l6986","l7018","l7050","l7059","l7076","l7085","l7095","l7160","l7162","l7188","l7219","l7225","l7248","l7250","l7275","l7278","l7285","l7294","l7304","l7319","l7393","l7396","l7428","l7435","l7509","l7655","l7695","l7714","l7723","l7736","l7830","l7851","l7892","l7893","l7900","l7912","l7984","l7993","l8058","l8075","l8081","l8086","l8087","l8102","l8105","l8138","l8155","l8177","l8180","l8184","l8270","l8272","l8304","l8305","l8329","l8414","l8446","l8501","l8582","l8583","l8614","l8694","l8695","l8720","l8755","l8791"]},{"id":"c026","kind":"lab","titles":{"id":"Pemanas, Pendingin, Kotak Pendingin","en":"Heating, cooling and insulated boxes","ms":"Pemanasan, penyejukan dan kotak berpenebat","fr":"Chauffage, refroidissement et glacières","es":"Calefacción, refrigeración y cajas isotérmicas"},"keys":["l1090","l1098","l1160","l1166","l1193","l1202","l1206","l1214","l1233","l1237","l1239","l1276","l1373","l1374","l1376","l1387","l1416","l1461","l1465","l1466","l1483","l1486","l1487","l1489","l1492","l1495","l1497","l1500","l1505","l1517","l1520","l1526","l1533","l1613","l1621","l1639","l1677","l1685","l1691","l1694","l1697","l1721","l1731","l1740","l1770","l1792","l1797","l1801","l1817","l1833","l1851","l1942","l1967","l1970","l1988","l2034","l2042","l2081","l2087","l2098","l2212","l2217","l2229","l2230","l2261","l2273","l2277","l2319","l2371","l2376","l2424","l2441","l2445","l2447","l2451","l2452","l2454","l2459","l2470","l2530","l2580","l2594","l2600","l2602","l2605","l2611","l2693","l2695","l2719","l2771","l2838","l2849","l2865","l2896","l2919","l2936","l2937","l2941","l2995","l3013","l3017","l3036","l3037","l3081","l3098","l3101","l3131","l3207","l3211","l3218","l3303","l3310","l3323","l3326","l3327","l3359","l3369","l3374","l3378","l3395","l3398","l3415","l3432","l3449","l3468","l3478","l3479","l3481","l3503","l3505","l3513","l3556","l3590","l3594","l3604","l3607","l3613","l3616","l3618","l3619","l3643","l3654","l3655","l3771","l3812","l3838","l3845","l3865","l3880","l3888","l3890","l3900","l3920","l3929","l3947","l3972","l3981","l4033","l4037","l4064","l4065","l4103","l4137","l4141","l4154","l4185","l4247","l4250","l4274","l4280","l4393","l4394","l4395","l4398","l4407","l4419","l4452","l4459","l4470","l4478","l4481","l4482","l4542","l4571","l4581","l4593","l4599","l4602","l4608","l4622","l4663","l4681","l4684","l4686","l4690","l4691","l4696","l4700","l4705","l4717","l4723","l4724","l4727","l4734","l4738","l4748","l4780","l4791","l4827","l4849","l4870","l4872","l4876","l4880","l4993","l4998","l5003","l5009","l5010","l5050","l5155","l5159","l5166","l5179","l5180","l5211","l5213","l5231","l5244","l5300","l5309","l5315","l5318","l5325","l5334","l5345","l5349","l5357","l5365","l5373","l5407","l5413","l5418","l5506","l5514","l5517","l5537","l5546","l5566","l5577","l5586","l5590","l5599","l5608","l5611","l5636","l5642","l5661","l5666","l5671","l5691","l5717","l5723","l5727","l5734","l5736","l5742","l5753","l5846","l5858","l5860","l5893","l5895","l5912","l5913","l5947","l5956","l5970","l5977","l6007","l6017","l6019","l6024","l6027","l6037","l6058","l6062","l6082","l6093","l6099","l6110","l6119","l6145","l6151","l6227","l6250","l6267","l6270","l6335","l6338","l6348","l6363","l6365","l6380","l6383","l6389","l6394","l6395","l6397","l6418","l6476","l6552","l6557","l6570","l6573","l6579","l6584","l6600","l6612","l6634","l6713","l6723","l6736","l6762","l6772","l6787","l6801","l6858","l6861","l6866","l6947","l6969","l6979","l6993","l7031","l7046","l7051","l7136","l7171","l7174","l7276","l7300","l7345","l7351","l7362","l7369","l7371","l7375","l7382","l7398","l7410","l7412","l7414","l7417","l7447","l7450","l7469","l7517","l7563","l7572","l7575","l7590","l7606","l7641","l7646","l7652","l7684","l7685","l7747","l7771","l7822","l7872","l7880","l7885","l7887","l7945","l7948","l7952","l7955","l7961","l7991","l8016","l8018","l8067","l8079","l8243","l8244","l8247","l8288","l8296","l8332","l8345","l8385","l8423","l8465","l8510","l8511","l8635","l8714","l8722","l8723","l8725","l8742","l8748","l8752","l8756","l8757","l8781","l8796"]},{"id":"c027","kind":"lab","titles":{"id":"Uji Air, Tanah","en":"Water and soil testing","ms":"Pengujian air dan tanah","fr":"Analyse de l’eau et des sols","es":"Análisis de aguas y suelos"},"keys":["l1265","l1298","l1299","l1302","l1305","l1309","l1311","l1313","l1314","l1315","l1317","l1319","l1325","l1328","l1330","l1334","l1341","l1342","l1429","l1511","l1516","l1518","l1523","l1529","l1606","l1618","l1624","l1659","l1730","l1753","l1759","l1821","l1828","l1850","l1858","l1939","l2006","l2026","l2051","l2086","l2173","l2174","l2185","l2186","l2224","l2296","l2308","l2320","l2352","l2477","l2487","l2489","l2494","l2496","l2498","l2499","l2500","l2505","l2508","l2511","l2512","l2531","l2537","l2539","l2584","l2597","l2609","l2618","l2619","l2621","l2634","l2635","l2639","l2641","l2642","l2651","l2682","l2736","l2737","l2749","l2753","l2856","l2863","l2879","l2912","l3048","l3054","l3084","l3160","l3226","l3278","l3336","l3457","l3476","l3490","l3518","l3521","l3528","l3685","l3706","l3839","l3909","l3924","l3928","l3960","l3964","l3968","l3980","l3987","l3991","l4057","l4084","l4088","l4269","l4337","l4424","l4428","l4464","l4526","l4589","l4597","l4601","l4610","l4613","l4658","l4660","l4689","l4693","l4716","l4852","l4941","l4981","l4989","l4992","l5054","l5057","l5060","l5214","l5218","l5227","l5238","l5282","l5628","l5652","l5716","l5732","l5819","l5825","l5905","l5909","l6014","l6069","l6216","l6325","l6331","l6339","l6371","l6376","l6378","l6387","l6462","l6546","l6627","l6631","l6711","l6743","l6748","l6829","l6938","l6940","l6948","l6957","l6999","l7027","l7044","l7072","l7105","l7134","l7144","l7146","l7147","l7211","l7215","l7239","l7331","l7347","l7470","l7510","l7554","l7555","l7651","l7653","l7713","l7715","l7732","l7770","l7857","l7870","l7873","l7897","l7924","l7937","l8009","l8042","l8047","l8050","l8095","l8098","l8121","l8199","l8205","l8207","l8211","l8298","l8299","l8300","l8466","l8488","l8489","l8490","l8491","l8499","l8505","l8540","l8591","l8699","l8718","l8758","l8775"]},{"id":"c028","kind":"lab","titles":{"id":"Pemurnian Air, Produk Terkait","en":"Water purification and related products","ms":"Penulenan air dan produk berkaitan","fr":"Purification de l’eau et produits associés","es":"Purificación de agua y productos relacionados"},"keys":["l1312","l1321","l1332","l1380","l1383","l1447","l1457","l1459","l1462","l1490","l1623","l1702","l1932","l1937","l1965","l1987","l2064","l2240","l2244","l2290","l2367","l2479","l2527","l2684","l2687","l2868","l2978","l3073","l3117","l3119","l3292","l3308","l3313","l3390","l3596","l3784","l3854","l3855","l4017","l4073","l4165","l4234","l4339","l4342","l4433","l4435","l4461","l4600","l4615","l4619","l4623","l4850","l4920","l5018","l5071","l5188","l5222","l5659","l5728","l5746","l5750","l5881","l6213","l6390","l6638","l6645","l6649","l6650","l6676","l6752","l6818","l6837","l6888","l6891","l6965","l6977","l7034","l7036","l7256","l7421","l7443","l7497","l7506","l7643","l7703","l7716","l7717","l7862","l8118","l8330","l8409","l8413","l8417","l8419","l8584","l8623","l8686","l8778"]},{"id":"c029","kind":"lab","titles":{"id":"Alat dan Perlengkapan Laboratorium","en":"Laboratory instruments and supplies","ms":"Peralatan dan kelengkapan makmal","fr":"Instruments et fournitures de laboratoire","es":"Instrumentos y suministros de laboratorio"},"keys":["l8246","l8426","l8427","l8428","l8429","l8430","l8431","l8432","l8433","l8434","l8435","l8436","l8437","l8438","l8439","l8440","l8441","l8442","l8541","l8542","l8543","l8544","l8545","l8546","l8547","l8548","l8549","l8550","l8551","l8552","l8565","l8566","l8567","l8568","l8569","l8570","l8571","l8572","l8573","l8574","l8575","l8576","l8577","l8578","l8579","l8580","l8581","l8670","l8671","l8672","l8673","l8674","l8675","l8676","l8677","l8678","l8679","l8680","l8681","l8682","l8683","l8684","l8685"]},{"id":"c030","kind":"perfume","titles":{"id":"Vial sampel","en":"Sample vial","ms":"Vial sampel","fr":"Échantillon en fiole","es":"Vial de muestra"},"keys":["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10","p20","p23","p26","p27","p35","p74","p110","p120","p122","p123","p126","p142","p143","p144","p145","p146","p147","p148","p149","p150","p167","p182","p185","p186","p187","p189","p207","p208","p5190","p5192","p5198","p5204","p5205","p5214","p5217","p5218","p5219","p5220","p5221","p5222","p5223","p5224","p5226","p5227","p5233","p5234","p5238","p5240","p5243","p5248","p5300","p5304","p5305","p5306","p5307","p5308","p5375","p5380","p5382","p5383","p5393","p5405","p5406","p5407","p5408","p5413","p5419","p5422","p5424","p5428","p5432","p5439","p5444","p5448","p5452","p5456","p5462","p5466","p5482","p5496","p5497","p5498","p5499","p5500","p5501","p5502","p5503","p5504","p5505","p5516","p5526","p5527","p5528","p5531","p5535","p5572","p5579","p5587","p5590","p5594","p5716","p5741","p5743","p5746","p5748","p5750","p5752","p5754","p5756","p5758","p5760","p5762","p5764","p5765","p5767","p5769","p5771","p5773","p5775","p5777","p5778","p5811","p5812","p5813","p5814","p5815","p5816","p5817","p5818","p5819","p5820","p5821","p5822","p5823","p5824","p5825","p5826","p5827","p5828","p5829","p5830","p5831","p5832","p5833","p5834","p5840","p5843","p5845","p5847","p5852","p5853","p5854","p5855","p5856","p5857","p5858","p5859","p5860","p5861","p5862","p5863","p5864","p5865","p5866","p5867","p5868","p5869","p5870","p5871","p5982","p6023","p6026","p6036","p6068","p6070","p6090","p6091","p6092","p6110","p6267","p6277","p6340","p6423","p6494","p6658","p6836","p6868","p6942","p6943","p6944","p6945","p6946","p6947","p6948","p6949","p6950","p6951","p6952","p6953","p6954","p6955","p6956","p6957","p6958","p6959","p6960","p6995","p7014","p7015","p7016","p7017","p7018","p7019","p7020","p7021","p7022","p7023","p7024","p7025","p7026","p7027","p7028","p7029","p7030","p7031","p7032","p7041","p7042","p7043","p7044","p7046","p7047","p7048","p7053","p7060","p7062","p7065","p7107","p7186","p7203","p7210","p7211","p7212","p7213","p7214","p7215","p7218","p7289","p7290","p7295","p7331","p7332","p7333","p7334","p7335","p7336","p7337","p7338","p7343","p7344","p7345","p7346","p7347","p7348","p7349","p7350","p7351","p7352","p7353","p7354","p7355","p7356","p7357","p7358","p7359","p7360","p7361","p7362","p7363","p7364","p7365","p7366","p7367","p7368","p7369","p7370","p7371","p7372","p7373","p7374","p7375","p7376","p7378","p7379","p7395","p7396","p7397","p7398","p7490","p7926","p7927","p7936","p7968","p7995","p8117","p8170","p8260","p8266","p8347","p8893","p8894","p8895","p8979","p9090","p9091","p9122"]},{"id":"c031","kind":"perfume","titles":{"id":"Semprotan tubuh","en":"Body mist","ms":"Semburan badan","fr":"Brume corporelle","es":"Bruma corporal"},"keys":["p11","p5731","p5732","p5733","p5734","p5735","p5736","p6171","p6172"]},{"id":"c032","kind":"perfume","titles":{"id":"Aksesori parfum","en":"Fragrance accessory","ms":"Aksesori wangian","fr":"Accessoire de parfumerie","es":"Accesorio de perfumería"},"keys":["p12","p8211"]},{"id":"c033","kind":"perfume","titles":{"id":"Tester","en":"Tester","ms":"Penguji wangian","fr":"Testeur","es":"Probador"},"keys":["p13","p14","p17","p24","p28","p29","p30","p32","p33","p37","p38","p41","p43","p49","p57","p65","p67","p68","p76","p78","p81","p82","p83","p88","p92","p94","p96","p97","p99","p100","p101","p102","p103","p105","p106","p109","p111","p112","p113","p114","p118","p121","p134","p135","p136","p139","p140","p141","p154","p155","p156","p157","p159","p161","p162","p177","p178","p179","p194","p195","p197","p206","p209","p210","p211","p213","p216","p218","p222","p223","p224","p5193","p5194","p5196","p5197","p5199","p5202","p5206","p5208","p5209","p5210","p5211","p5212","p5213","p5225","p5228","p5229","p5230","p5231","p5232","p5239","p5241","p5244","p5246","p5249","p5250","p5251","p5252","p5253","p5255","p5256","p5257","p5258","p5262","p5263","p5264","p5265","p5267","p5268","p5269","p5270","p5271","p5272","p5273","p5274","p5275","p5276","p5277","p5278","p5282","p5285","p5286","p5287","p5288","p5291","p5292","p5294","p5299","p5302","p5303","p5314","p5319","p5320","p5365","p5373","p5376","p5378","p5381","p5384","p5389","p5391","p5394","p5402","p5403","p5409","p5410","p5411","p5412","p5414","p5418","p5421","p5426","p5433","p5436","p5437","p5441","p5443","p5450","p5455","p5464","p5467","p5469","p5470","p5471","p5472","p5473","p5474","p5476","p5477","p5478","p5479","p5480","p5481","p5484","p5486","p5488","p5489","p5490","p5491","p5492","p5493","p5494","p5495","p5506","p5507","p5508","p5513","p5515","p5517","p5518","p5519","p5520","p5521","p5522","p5523","p5525","p5529","p5530","p5532","p5534","p5536","p5537","p5538","p5541","p5542","p5543","p5544","p5545","p5546","p5547","p5548","p5549","p5550","p5551","p5552","p5553","p5554","p5555","p5556","p5558","p5559","p5560","p5562","p5563","p5564","p5565","p5566","p5567","p5568","p5570","p5573","p5574","p5575","p5576","p5577","p5578","p5580","p5581","p5582","p5584","p5585","p5586","p5588","p5589","p5595","p5597","p5598","p5599","p5600","p5601","p5604","p5607","p5608","p5611","p5613","p5641","p5642","p5643","p5644","p5645","p5646","p5648","p5649","p5650","p5651","p5653","p5654","p5655","p5656","p5659","p5660","p5662","p5663","p5664","p5665","p5666","p5667","p5668","p5669","p5670","p5672","p5673","p5674","p5675","p5676","p5678","p5679","p5680","p5681","p5682","p5683","p5684","p5685","p5687","p5688","p5689","p5690","p5691","p5692","p5693","p5695","p5703","p5705","p5707","p5708","p5709","p5710","p5712","p5713","p5714","p5715","p5721","p5722","p5723","p5724","p5725","p5779","p5781","p5785","p5786","p5787","p5789","p5790","p5791","p5792","p5793","p5794","p5795","p5796","p5797","p5798","p5799","p5800","p5801","p5802","p5803","p5805","p5806","p5807","p5808","p5809","p5810","p5835","p5836","p5837","p5838","p5839","p5841","p5842","p5848","p5849","p5850","p5851","p5872","p5873","p5875","p5878","p5888","p5986","p5988","p5990","p5994","p5999","p6000","p6001","p6003","p6004","p6006","p6007","p6008","p6009","p6011","p6013","p6014","p6016","p6017","p6018","p6019","p6020","p6021","p6022","p6024","p6025","p6030","p6032","p6034","p6037","p6038","p6039","p6040","p6041","p6042","p6043","p6044","p6045","p6046","p6047","p6064","p6069","p6071","p6073","p6075","p6077","p6078","p6079","p6080","p6081","p6084","p6085","p6086","p6087","p6089","p6102","p6104","p6106","p6107","p6111","p6112","p6113","p6115","p6116","p6121","p6128","p6142","p6145","p6148","p6152","p6153","p6154","p6157","p6158","p6160","p6161","p6163","p6164","p6169","p6170","p6175","p6178","p6179","p6180","p6190","p6191","p6192","p6194","p6195","p6202","p6205","p6207","p6209","p6211","p6214","p6215","p6216","p6218","p6220","p6223","p6226","p6235","p6236","p6237","p6238","p6240","p6241","p6244","p6250","p6252","p6253","p6254","p6255","p6256","p6257","p6259","p6261","p6262","p6263","p6268","p6270","p6271","p6273","p6274","p6276","p6283","p6286","p6293","p6295","p6296","p6299","p6301","p6303","p6305","p6308","p6310","p6312","p6313","p6314","p6315","p6316","p6322","p6323","p6324","p6325","p6326","p6327","p6329","p6330","p6333","p6337","p6350","p6352","p6355","p6357","p6360","p6362","p6364","p6373","p6376","p6377","p6380","p6382","p6383","p6398","p6400","p6401","p6402","p6405","p6406","p6407","p6409","p6410","p6419","p6422","p6425","p6426","p6428","p6429","p6431","p6452","p6458","p6460","p6461","p6463","p6465","p6466","p6469","p6471","p6472","p6473","p6474","p6475","p6476","p6479","p6482","p6485","p6486","p6489","p6491","p6498","p6504","p6508","p6511","p6512","p6514","p6516","p6518","p6521","p6522","p6523","p6527","p6536","p6537","p6538","p6543","p6546","p6548","p6549","p6550","p6551","p6552","p6553","p6555","p6556","p6557","p6558","p6559","p6562","p6563","p6564","p6565","p6566","p6567","p6570","p6571","p6572","p6573","p6580","p6582","p6583","p6584","p6585","p6586","p6587","p6589","p6603","p6605","p6606","p6609","p6612","p6614","p6621","p6627","p6628","p6629","p6633","p6635","p6636","p6637","p6638","p6639","p6640","p6641","p6642","p6643","p6645","p6646","p6648","p6652","p6653","p6654","p6659","p6660","p6667","p6669","p6671","p6672","p6673","p6676","p6686","p6691","p6692","p6693","p6694","p6698","p6714","p6715","p6717","p6719","p6720","p6723","p6727","p6728","p6729","p6730","p6731","p6732","p6735","p6736","p6749","p6752","p6753","p6755","p6758","p6762","p6763","p6764","p6767","p6768","p6769","p6772","p6776","p6777","p6779","p6780","p6795","p6799","p6800","p6803","p6804","p6806","p6819","p6821","p6823","p6825","p6828","p6832","p6833","p6834","p6835","p6839","p6840","p6841","p6844","p6845","p6853","p6854","p6856","p6858","p6861","p6865","p6880","p6881","p6882","p6887","p6891","p6895","p6896","p6897","p6898","p6899","p6901","p6902","p6903","p6904","p6905","p6906","p6907","p6924","p6928","p6932","p6933","p6937","p6938","p6939","p6941","p6962","p6963","p6966","p6968","p6970","p6972","p6975","p6979","p6981","p6983","p6984","p6987","p6988","p6989","p6994","p6996","p6997","p6999","p7000","p7002","p7003","p7004","p7005","p7006","p7007","p7008","p7009","p7010","p7011","p7012","p7036","p7049","p7051","p7052","p7054","p7055","p7057","p7058","p7059","p7061","p7106","p7108","p7109","p7110","p7111","p7112","p7117","p7119","p7125","p7127","p7129","p7137","p7138","p7140","p7142","p7143","p7145","p7166","p7171","p7175","p7178","p7181","p7185","p7196","p7199","p7200","p7201","p7202","p7205","p7208","p7209","p7216","p7217","p7219","p7220","p7221","p7222","p7223","p7281","p7284","p7294","p7296","p7306","p7309","p7312","p7313","p7314","p7315","p7318","p7321","p7322","p7324","p7326","p7329","p7330","p7340","p7342","p7377","p7380","p7381","p7382","p7383","p7384","p7385","p7386","p7387","p7388","p7389","p7390","p7391","p7392","p7393","p7394","p7408","p7410","p7411","p7469","p7470","p7482","p7486","p7493","p7494","p7514","p7563","p7903","p7904","p7906","p7907","p7909","p7912","p7913","p7914","p7915","p7916","p7918","p7919","p7922","p7924","p7925","p7930","p7933","p7945","p7952","p7955","p7957","p7959","p7964","p8020","p8033","p8040","p8042","p8043","p8044","p8050","p8059","p8062","p8064","p8065","p8079","p8081","p8101","p8102","p8103","p8104","p8106","p8107","p8108","p8109","p8112","p8120","p8121","p8122","p8123","p8125","p8126","p8127","p8129","p8131","p8150","p8152","p8158","p8167","p8168","p8169","p8172","p8173","p8174","p8175","p8176","p8177","p8192","p8195","p8206","p8208","p8225","p8229","p8265","p8267","p8269","p8274","p8297","p8300","p8305","p8314","p8316","p8320","p8322","p8326","p8332","p8335","p8340","p8346","p8348","p8349","p8356","p8357","p8359","p8369","p8381","p8385","p8404","p8405","p8415","p8419","p8423","p8426","p8432","p8433","p8438","p8441","p8448","p8449","p8454","p8456","p8457","p8461","p8466","p8476","p8477","p8480","p8490","p8505","p8523","p8526","p8528","p8529","p8552","p8553","p8559","p8563","p8568","p8570","p8572","p8574","p8576","p8582","p8588","p8591","p8595","p8603","p8607","p8612","p8628","p8631","p8640","p8649","p8663","p8667","p8671","p8673","p8682","p8683","p8684","p8686","p8702","p8705","p8706","p8707","p8742","p8752","p8753","p8754","p8756","p8774","p8787","p8810","p8812","p8820","p8824","p8833","p8834","p8835","p8837","p8838","p8841","p8859","p8928","p8931","p8938","p8943","p8944","p8947","p8965","p8967","p8988","p8996","p9001","p9007","p9034","p9037","p9045","p9046","p9047","p9073","p9081","p9086","p9089","p9094","p9113","p9187","p9190","p9194","p9210","p9213","p9214","p9222"]},{"id":"c034","kind":"perfume","titles":{"id":"Botol reguler","en":"Regular bottle","ms":"Botol biasa","fr":"Flacon standard","es":"Frasco estándar"},"keys":["p15","p18","p19","p22","p25","p31","p34","p40","p46","p62","p63","p64","p66","p79","p80","p84","p86","p87","p89","p90","p98","p104","p108","p117","p125","p127","p129","p131","p138","p151","p152","p158","p160","p170","p171","p174","p175","p184","p191","p199","p200","p202","p203","p204","p212","p214","p215","p219","p225","p5191","p5200","p5201","p5203","p5207","p5235","p5236","p5237","p5242","p5245","p5259","p5260","p5261","p5279","p5280","p5281","p5283","p5290","p5293","p5295","p5296","p5297","p5298","p5301","p5309","p5310","p5311","p5312","p5313","p5366","p5367","p5368","p5369","p5370","p5372","p5388","p5390","p5395","p5396","p5397","p5398","p5399","p5417","p5427","p5430","p5431","p5440","p5442","p5445","p5447","p5454","p5458","p5463","p5475","p5485","p5509","p5510","p5511","p5512","p5514","p5539","p5540","p5557","p5561","p5571","p5583","p5591","p5592","p5593","p5596","p5602","p5606","p5610","p5612","p5614","p5615","p5616","p5617","p5618","p5619","p5620","p5621","p5622","p5623","p5624","p5625","p5626","p5627","p5628","p5629","p5630","p5631","p5632","p5633","p5634","p5635","p5636","p5637","p5638","p5639","p5640","p5647","p5652","p5657","p5658","p5677","p5696","p5697","p5698","p5699","p5700","p5701","p5702","p5711","p5726","p5729","p5737","p5738","p5740","p5780","p5782","p5783","p5784","p5788","p5804","p5874","p5876","p5879","p5880","p5881","p5883","p5884","p5885","p5886","p5887","p5889","p5890","p5983","p5995","p5996","p5997","p6010","p6012","p6015","p6048","p6049","p6050","p6051","p6052","p6066","p6072","p6083","p6094","p6095","p6096","p6097","p6098","p6099","p6100","p6101","p6103","p6105","p6108","p6109","p6114","p6117","p6118","p6119","p6120","p6122","p6127","p6129","p6130","p6131","p6132","p6133","p6134","p6135","p6136","p6137","p6138","p6139","p6140","p6141","p6143","p6144","p6146","p6147","p6149","p6150","p6151","p6155","p6156","p6159","p6162","p6165","p6166","p6167","p6168","p6173","p6176","p6177","p6181","p6182","p6183","p6184","p6185","p6186","p6187","p6188","p6189","p6193","p6196","p6197","p6199","p6200","p6201","p6203","p6204","p6206","p6208","p6210","p6212","p6213","p6217","p6219","p6221","p6222","p6224","p6225","p6227","p6228","p6229","p6230","p6231","p6232","p6233","p6234","p6239","p6242","p6243","p6245","p6246","p6247","p6248","p6249","p6251","p6258","p6260","p6264","p6265","p6266","p6272","p6275","p6278","p6279","p6280","p6281","p6282","p6284","p6285","p6287","p6288","p6289","p6290","p6291","p6292","p6297","p6298","p6300","p6302","p6304","p6306","p6307","p6309","p6311","p6317","p6318","p6319","p6320","p6321","p6328","p6331","p6334","p6335","p6336","p6338","p6339","p6349","p6351","p6353","p6354","p6356","p6358","p6359","p6361","p6363","p6365","p6366","p6367","p6368","p6369","p6370","p6371","p6372","p6374","p6375","p6378","p6379","p6381","p6384","p6385","p6386","p6387","p6388","p6389","p6390","p6391","p6392","p6393","p6394","p6395","p6396","p6397","p6399","p6404","p6408","p6411","p6412","p6413","p6415","p6416","p6417","p6418","p6420","p6421","p6424","p6427","p6430","p6432","p6433","p6434","p6435","p6436","p6437","p6438","p6439","p6440","p6441","p6442","p6443","p6444","p6445","p6446","p6447","p6448","p6449","p6450","p6451","p6453","p6454","p6455","p6456","p6459","p6462","p6464","p6467","p6468","p6470","p6477","p6478","p6480","p6481","p6483","p6484","p6487","p6488","p6490","p6492","p6493","p6495","p6496","p6497","p6499","p6500","p6501","p6502","p6503","p6505","p6506","p6507","p6509","p6510","p6513","p6515","p6517","p6519","p6520","p6524","p6525","p6526","p6528","p6529","p6530","p6531","p6532","p6533","p6534","p6539","p6540","p6541","p6542","p6544","p6545","p6547","p6554","p6560","p6561","p6568","p6569","p6574","p6575","p6576","p6577","p6578","p6579","p6581","p6588","p6590","p6591","p6592","p6593","p6594","p6595","p6596","p6597","p6598","p6599","p6600","p6601","p6602","p6604","p6607","p6608","p6610","p6611","p6613","p6615","p6616","p6617","p6618","p6619","p6620","p6622","p6623","p6624","p6625","p6626","p6630","p6634","p6644","p6647","p6649","p6650","p6651","p6655","p6656","p6657","p6661","p6662","p6663","p6664","p6665","p6666","p6668","p6670","p6674","p6675","p6677","p6678","p6679","p6680","p6681","p6682","p6683","p6684","p6685","p6687","p6688","p6689","p6690","p6695","p6696","p6697","p6699","p6700","p6701","p6702","p6703","p6709","p6710","p6711","p6712","p6713","p6716","p6718","p6721","p6722","p6724","p6725","p6726","p6733","p6734","p6737","p6738","p6739","p6740","p6741","p6742","p6743","p6744","p6745","p6746","p6747","p6748","p6750","p6751","p6754","p6756","p6757","p6759","p6760","p6761","p6765","p6766","p6770","p6771","p6773","p6774","p6775","p6778","p6781","p6782","p6783","p6784","p6786","p6787","p6788","p6789","p6790","p6791","p6792","p6793","p6794","p6796","p6797","p6798","p6801","p6802","p6805","p6807","p6808","p6809","p6810","p6811","p6812","p6813","p6814","p6815","p6816","p6817","p6818","p6820","p6822","p6824","p6826","p6827","p6829","p6830","p6831","p6837","p6838","p6842","p6843","p6846","p6847","p6848","p6849","p6850","p6851","p6852","p6855","p6857","p6859","p6860","p6862","p6866","p6867","p6869","p6870","p6871","p6872","p6873","p6874","p6875","p6876","p6877","p6878","p6879","p6883","p6884","p6885","p6886","p6888","p6889","p6890","p6892","p6893","p6894","p6900","p6908","p6909","p6910","p6911","p6912","p6913","p6914","p6915","p6916","p6917","p6918","p6919","p6920","p6921","p6922","p6923","p6925","p6926","p6927","p6929","p6930","p6931","p6934","p6935","p6936","p6940","p6961","p6964","p6965","p6967","p6969","p6971","p6973","p6974","p6978","p6980","p6982","p6985","p6986","p6990","p6991","p6992","p6993","p6998","p7001","p7013","p7033","p7034","p7035","p7038","p7039","p7040","p7050","p7063","p7064","p7066","p7067","p7068","p7069","p7070","p7071","p7072","p7073","p7074","p7075","p7076","p7077","p7078","p7079","p7080","p7081","p7082","p7083","p7084","p7085","p7086","p7087","p7088","p7089","p7090","p7091","p7092","p7093","p7094","p7095","p7096","p7097","p7098","p7099","p7100","p7101","p7102","p7103","p7104","p7105","p7113","p7114","p7115","p7116","p7118","p7120","p7121","p7122","p7123","p7124","p7126","p7128","p7130","p7131","p7132","p7133","p7134","p7135","p7136","p7139","p7141","p7146","p7147","p7148","p7149","p7150","p7151","p7152","p7153","p7154","p7157","p7158","p7163","p7164","p7165","p7167","p7169","p7170","p7176","p7187","p7188","p7189","p7190","p7191","p7192","p7193","p7194","p7195","p7197","p7225","p7232","p7233","p7234","p7235","p7236","p7237","p7238","p7239","p7240","p7241","p7242","p7243","p7244","p7245","p7246","p7247","p7248","p7249","p7250","p7251","p7252","p7253","p7254","p7255","p7256","p7257","p7258","p7259","p7260","p7261","p7262","p7263","p7264","p7265","p7266","p7267","p7268","p7269","p7270","p7271","p7272","p7273","p7274","p7275","p7276","p7277","p7278","p7279","p7280","p7282","p7283","p7285","p7286","p7287","p7288","p7292","p7293","p7297","p7317","p7320","p7339","p7399","p7400","p7401","p7402","p7403","p7404","p7406","p7407","p7409","p7413","p7414","p7415","p7416","p7417","p7419","p7420","p7421","p7422","p7423","p7424","p7425","p7426","p7427","p7428","p7430","p7432","p7462","p7466","p7467","p7468","p7472","p7474","p7478","p7479","p7480","p7481","p7483","p7484","p7485","p7488","p7491","p7492","p7495","p7497","p7498","p7499","p7500","p7501","p7502","p7503","p7504","p7511","p7515","p7517","p7524","p7527","p7529","p7531","p7532","p7533","p7537","p7539","p7540","p7557","p7564","p7565","p7566","p7567","p7568","p7569","p7570","p7878","p7895","p7896","p7900","p7905","p7911","p7920","p7923","p7928","p7929","p7931","p7932","p7934","p7935","p7937","p7938","p7939","p7940","p7941","p7942","p7943","p7944","p7946","p7947","p7948","p7949","p7950","p7951","p7953","p7954","p7956","p7958","p7960","p7961","p7962","p7963","p7976","p7978","p7980","p7982","p7983","p7984","p7985","p7987","p7990","p7991","p7992","p7993","p7994","p7996","p7998","p7999","p8000","p8001","p8002","p8003","p8011","p8012","p8013","p8014","p8019","p8029","p8031","p8046","p8067","p8068","p8070","p8071","p8073","p8074","p8080","p8083","p8084","p8087","p8090","p8091","p8092","p8093","p8094","p8096","p8097","p8100","p8105","p8110","p8111","p8115","p8116","p8128","p8130","p8132","p8142","p8146","p8151","p8153","p8154","p8155","p8156","p8157","p8166","p8171","p8178","p8179","p8183","p8184","p8185","p8186","p8187","p8188","p8189","p8190","p8191","p8193","p8194","p8196","p8197","p8198","p8199","p8201","p8202","p8203","p8204","p8205","p8209","p8210","p8212","p8214","p8215","p8216","p8217","p8218","p8219","p8220","p8221","p8222","p8223","p8224","p8227","p8228","p8253","p8257","p8259","p8261","p8262","p8263","p8264","p8268","p8270","p8271","p8272","p8273","p8275","p8276","p8277","p8278","p8279","p8292","p8296","p8301","p8303","p8306","p8307","p8310","p8313","p8315","p8321","p8323","p8325","p8327","p8329","p8330","p8333","p8334","p8336","p8337","p8338","p8341","p8342","p8343","p8351","p8352","p8355","p8358","p8360","p8361","p8362","p8363","p8364","p8365","p8366","p8367","p8368","p8370","p8371","p8372","p8373","p8374","p8375","p8376","p8377","p8378","p8379","p8380","p8382","p8383","p8384","p8386","p8387","p8388","p8389","p8390","p8391","p8392","p8393","p8394","p8395","p8396","p8397","p8398","p8399","p8400","p8401","p8402","p8403","p8406","p8407","p8408","p8409","p8410","p8411","p8412","p8413","p8414","p8416","p8417","p8418","p8420","p8421","p8422","p8424","p8425","p8427","p8428","p8429","p8430","p8431","p8434","p8435","p8436","p8437","p8439","p8440","p8442","p8443","p8444","p8445","p8446","p8447","p8450","p8451","p8452","p8453","p8455","p8458","p8459","p8460","p8462","p8463","p8464","p8465","p8467","p8468","p8469","p8470","p8471","p8472","p8473","p8474","p8475","p8478","p8479","p8481","p8482","p8483","p8484","p8485","p8487","p8488","p8489","p8491","p8492","p8493","p8494","p8495","p8496","p8497","p8498","p8499","p8500","p8501","p8502","p8503","p8504","p8506","p8507","p8508","p8509","p8510","p8511","p8512","p8513","p8514","p8515","p8516","p8517","p8518","p8519","p8520","p8521","p8522","p8524","p8525","p8527","p8530","p8531","p8532","p8533","p8534","p8535","p8536","p8537","p8538","p8539","p8540","p8541","p8542","p8543","p8544","p8545","p8546","p8547","p8548","p8549","p8550","p8551","p8554","p8555","p8556","p8557","p8558","p8560","p8561","p8562","p8564","p8565","p8566","p8567","p8569","p8571","p8573","p8575","p8577","p8578","p8580","p8581","p8583","p8584","p8585","p8586","p8587","p8589","p8590","p8592","p8593","p8594","p8596","p8597","p8598","p8599","p8600","p8601","p8602","p8604","p8605","p8606","p8608","p8609","p8610","p8611","p8613","p8614","p8615","p8616","p8617","p8618","p8619","p8620","p8621","p8622","p8623","p8624","p8625","p8626","p8627","p8629","p8630","p8632","p8633","p8634","p8635","p8636","p8637","p8638","p8639","p8641","p8643","p8644","p8645","p8646","p8647","p8648","p8650","p8651","p8652","p8653","p8654","p8655","p8656","p8657","p8658","p8659","p8660","p8661","p8662","p8664","p8665","p8666","p8668","p8669","p8670","p8672","p8674","p8675","p8676","p8677","p8678","p8679","p8680","p8681","p8685","p8687","p8688","p8689","p8690","p8691","p8692","p8693","p8694","p8695","p8696","p8697","p8698","p8699","p8700","p8701","p8703","p8704","p8708","p8709","p8710","p8711","p8712","p8713","p8714","p8715","p8716","p8717","p8718","p8719","p8720","p8721","p8722","p8723","p8724","p8725","p8726","p8727","p8728","p8729","p8730","p8731","p8732","p8733","p8734","p8735","p8736","p8737","p8738","p8739","p8740","p8741","p8743","p8744","p8745","p8746","p8747","p8770","p8771","p8772","p8773","p8775","p8776","p8777","p8778","p8779","p8780","p8781","p8782","p8783","p8784","p8785","p8786","p8788","p8789","p8790","p8791","p8792","p8793","p8794","p8795","p8796","p8797","p8798","p8799","p8800","p8801","p8802","p8803","p8804","p8805","p8806","p8807","p8808","p8809","p8811","p8813","p8814","p8815","p8816","p8817","p8818","p8819","p8821","p8822","p8823","p8825","p8826","p8827","p8828","p8829","p8830","p8831","p8832","p8836","p8839","p8842","p8851","p8852","p8853","p8854","p8855","p8856","p8857","p8858","p8860","p8861","p8862","p8863","p8864","p8865","p8866","p8868","p8870","p8873","p8874","p8878","p8881","p8887","p8890","p8896","p8897","p8898","p8899","p8900","p8901","p8902","p8903","p8904","p8905","p8906","p8907","p8909","p8910","p8911","p8912","p8913","p8914","p8915","p8916","p8917","p8918","p8919","p8920","p8921","p8922","p8923","p8924","p8925","p8926","p8927","p8945","p8951","p8952","p8953","p8954","p8957","p8958","p8960","p8961","p8962","p8963","p8964","p8966","p8968","p8969","p8970","p8978","p8980","p8981","p8982","p8983","p8984","p8986","p8987","p8990","p8994","p8995","p8997","p8998","p8999","p9000","p9002","p9003","p9004","p9006","p9008","p9024","p9025","p9035","p9036","p9038","p9039","p9040","p9041","p9042","p9043","p9048","p9049","p9050","p9056","p9063","p9065","p9066","p9067","p9068","p9069","p9078","p9079","p9080","p9084","p9092","p9093","p9099","p9106","p9112","p9115","p9127","p9129","p9130","p9136","p9143","p9144","p9145","p9148","p9149","p9150","p9151","p9152","p9153","p9154","p9155","p9156","p9157","p9158","p9159","p9160","p9161","p9163","p9164","p9165","p9166","p9167","p9168","p9170","p9171","p9172","p9173","p9174","p9175","p9176","p9177","p9178","p9179","p9180","p9181","p9182","p9183","p9184","p9185","p9186","p9188","p9189","p9191","p9192","p9193","p9195","p9196","p9197","p9198","p9199","p9200","p9201","p9202","p9203","p9204","p9205","p9206","p9207","p9208","p9209","p9211","p9212","p9215","p9216","p9217","p9218","p9219","p9220","p9221","p9223","p9224","p9225","p9226","p9227","p9228"]},{"id":"c035","kind":"perfume","titles":{"id":"Miniatur","en":"Miniature","ms":"Miniatur","fr":"Miniature","es":"Miniatura"},"keys":["p16","p36","p42","p44","p45","p50","p51","p53","p55","p59","p73","p93","p115","p116","p119","p124","p130","p132","p153","p163","p165","p166","p168","p169","p172","p176","p180","p181","p183","p188","p190","p192","p193","p196","p5289","p5371","p5374","p5377","p5379","p5386","p5392","p5416","p5420","p5434","p5449","p5453","p5465","p5487","p5603","p5605","p5609","p5719","p5742","p5744","p5745","p5747","p5749","p5751","p5753","p5755","p5757","p5759","p5761","p5763","p5766","p5768","p5770","p5772","p5774","p5776","p5844","p5893","p5894","p5895","p5896","p5897","p5898","p5899","p5900","p5901","p5902","p5903","p5904","p5905","p5906","p5907","p5908","p5909","p5910","p5911","p5912","p5913","p5914","p5915","p5916","p5917","p5918","p5919","p5920","p5921","p5922","p5923","p5924","p5925","p5926","p5927","p5928","p5929","p5930","p5931","p5932","p5933","p5934","p5935","p5936","p5937","p5938","p5939","p5940","p5941","p5942","p5943","p5944","p5945","p5946","p5947","p5948","p5949","p5950","p5951","p5952","p5953","p5954","p5955","p5956","p5957","p5958","p5959","p5960","p5961","p5962","p5963","p5964","p5965","p5966","p5967","p5968","p5969","p5970","p5971","p5972","p5973","p5974","p5975","p5976","p5977","p5978","p5979","p5980","p5981","p5984","p5985","p5987","p5991","p5998","p6002","p6027","p6028","p6029","p6031","p6033","p6035","p6088","p6093","p6294","p6704","p6705","p6706","p6707","p6708","p7045","p7156","p7159","p7160","p7161","p7162","p7168","p7172","p7174","p7179","p7180","p7184","p7198","p7204","p7206","p7207","p7224","p7291","p7298","p7299","p7300","p7301","p7302","p7303","p7304","p7305","p7307","p7310","p7311","p7316","p7319","p7323","p7327","p7341","p7405","p7528","p7917","p8086","p8235","p8280","p8281","p8282","p8283","p8284","p8302","p8304","p8579","p9064"]},{"id":"c036","kind":"perfume","titles":{"id":"Segel rusak","en":"Damaged seal","ms":"Pengedap rosak","fr":"Scellé endommagé","es":"Precinto dañado"},"keys":["p21","p221"]},{"id":"c037","kind":"perfume","titles":{"id":"Set hadiah","en":"Gift set","ms":"Set hadiah","fr":"Coffret cadeau","es":"Estuche de regalo"},"keys":["p39","p47","p48","p52","p54","p56","p58","p60","p61","p69","p70","p71","p72","p107","p128","p133","p137","p164","p173","p198","p201","p205","p5195","p5215","p5216","p5247","p5254","p5266","p5284","p5321","p5322","p5323","p5324","p5325","p5326","p5327","p5328","p5329","p5330","p5331","p5332","p5333","p5334","p5335","p5336","p5337","p5338","p5339","p5340","p5341","p5342","p5343","p5344","p5345","p5346","p5347","p5348","p5349","p5350","p5351","p5352","p5353","p5354","p5355","p5356","p5357","p5358","p5359","p5360","p5361","p5362","p5363","p5364","p5385","p5387","p5400","p5404","p5415","p5423","p5425","p5429","p5435","p5438","p5446","p5451","p5459","p5460","p5524","p5533","p5569","p5661","p5671","p5686","p5694","p5706","p5717","p5718","p5720","p5846","p5877","p5882","p5891","p5892","p6005","p6065","p6067","p6076","p6198","p6403","p6414","p6457","p6535","p6785","p6863","p6864","p6976","p6977","p7037","p7056","p7144","p7155","p7173","p7177","p7182","p7183","p7226","p7227","p7228","p7229","p7230","p7231","p7325","p7328","p7412","p8004","p8005","p8006","p8007","p8008","p8009","p8047","p8072","p8098","p8099","p8148","p8207","p8486","p9101","p9102"]},{"id":"c038","kind":"perfume","titles":{"id":"Deodoran","en":"Deodorant","ms":"Deodoran","fr":"Déodorant","es":"Desodorante"},"keys":["p75","p77","p85","p91","p95","p217","p5318","p5401","p5457","p5461","p5468","p5483","p5704","p5730","p5989","p5992","p5993","p6174","p6332"]},{"id":"c039","kind":"perfume","titles":{"id":"Kotak rusak","en":"Damaged carton","ms":"Kotak rosak","fr":"Boîte endommagée","es":"Caja dañada"},"keys":["p220","p5739"]},{"id":"c040","kind":"perfume","titles":{"id":"Parfum dekant","en":"Decant","ms":"Wangian dekant","fr":"Décant de parfum","es":"Decant de perfume"},"keys":["p226","p227","p228","p229","p230","p231","p232","p233","p234","p235","p236","p237","p238","p239","p240","p241","p242","p243","p244","p245","p246","p247","p248","p249","p250","p251","p252","p253","p254","p255","p256","p257","p258","p259","p260","p261","p262","p263","p264","p265","p266","p267","p268","p269","p270","p271","p272","p273","p274","p275","p276","p277","p278","p279","p280","p281","p282","p283","p284","p285","p286","p287","p288","p289","p290","p291","p292","p293","p294","p295","p296","p297","p298","p299","p300","p301","p302","p303","p304","p305","p306","p307","p308","p309","p310","p311","p312","p313","p314","p315","p316","p317","p318","p319","p320","p321","p322","p323","p324","p325","p326","p327","p328","p329","p330","p331","p332","p333","p334","p335","p336","p337","p338","p339","p340","p341","p342","p343","p344","p345","p346","p347","p348","p349","p350","p351","p352","p353","p354","p355","p356","p357","p358","p359","p360","p361","p362","p363","p364","p365","p366","p367","p368","p369","p370","p371","p372","p373","p374","p375","p376","p377","p378","p379","p380","p381","p382","p383","p384","p385","p386","p387","p388","p389","p390","p391","p392","p393","p394","p395","p396","p397","p398","p399","p400","p401","p402","p403","p404","p405","p406","p407","p408","p409","p410","p411","p412","p413","p414","p415","p416","p417","p418","p419","p420","p421","p422","p423","p424","p425","p426","p427","p428","p429","p430","p431","p432","p433","p434","p435","p436","p437","p438","p439","p440","p441","p442","p443","p444","p445","p446","p447","p448","p449","p450","p451","p452","p453","p454","p455","p456","p457","p458","p459","p460","p461","p462","p463","p464","p465","p466","p467","p468","p469","p470","p471","p472","p473","p474","p475","p476","p477","p478","p479","p480","p481","p482","p483","p484","p485","p486","p487","p488","p489","p490","p491","p492","p493","p494","p495","p496","p497","p498","p499","p500","p501","p502","p503","p504","p505","p506","p507","p508","p509","p510","p511","p512","p513","p514","p515","p516","p517","p518","p519","p520","p521","p522","p523","p524","p525","p526","p527","p528","p529","p530","p531","p532","p533","p534","p535","p536","p537","p538","p539","p540","p541","p542","p543","p544","p545","p546","p547","p548","p549","p550","p551","p552","p553","p554","p555","p556","p557","p558","p559","p560","p561","p562","p563","p564","p565","p566","p567","p568","p569","p570","p571","p572","p573","p574","p575","p576","p577","p578","p579","p580","p581","p582","p583","p584","p585","p586","p587","p588","p589","p590","p591","p592","p593","p594","p595","p596","p597","p598","p599","p600","p601","p602","p603","p604","p605","p606","p607","p608","p609","p610","p611","p612","p613","p614","p615","p616","p617","p618","p619","p620","p621","p622","p623","p624","p625","p626","p627","p628","p629","p630","p631","p632","p633","p634","p635","p636","p637","p638","p639","p640","p641","p642","p643","p644","p645","p646","p647","p648","p649","p650","p651","p652","p653","p654","p655","p656","p657","p658","p659","p660","p661","p662","p663","p664","p665","p666","p667","p668","p669","p670","p671","p672","p673","p674","p675","p676","p677","p678","p679","p680","p681","p682","p683","p684","p685","p686","p687","p688","p689","p690","p691","p692","p693","p694","p695","p696","p697","p698","p699","p700","p701","p702","p703","p704","p705","p706","p707","p708","p709","p710","p711","p712","p713","p714","p715","p716","p717","p718","p719","p720","p721","p722","p723","p724","p725","p726","p727","p728","p729","p730","p731","p732","p733","p734","p735","p736","p737","p738","p739","p740","p741","p742","p743","p744","p745","p746","p747","p748","p749","p750","p751","p752","p753","p754","p755","p756","p757","p758","p759","p760","p761","p762","p763","p764","p765","p766","p767","p768","p769","p770","p771","p772","p773","p774","p775","p776","p777","p778","p779","p780","p781","p782","p783","p784","p785","p786","p787","p788","p789","p790","p791","p792","p793","p794","p795","p796","p797","p798","p799","p800","p801","p802","p803","p804","p805","p806","p807","p808","p809","p810","p811","p812","p813","p814","p815","p816","p817","p818","p819","p820","p821","p822","p823","p824","p825","p826","p827","p828","p829","p830","p831","p832","p833","p834","p835","p836","p837","p838","p839","p840","p841","p842","p843","p844","p845","p846","p847","p848","p849","p850","p851","p852","p853","p854","p855","p856","p857","p858","p859","p860","p861","p862","p863","p864","p865","p866","p867","p868","p869","p870","p871","p872","p873","p874","p875","p876","p877","p878","p879","p880","p881","p882","p883","p884","p885","p886","p887","p888","p889","p890","p891","p892","p893","p894","p895","p896","p897","p898","p899","p900","p901","p902","p903","p904","p905","p906","p907","p908","p909","p910","p911","p912","p913","p914","p915","p916","p917","p918","p919","p920","p921","p922","p923","p924","p925","p926","p927","p928","p929","p930","p931","p932","p933","p934","p935","p936","p937","p938","p939","p940","p941","p942","p943","p944","p945","p946","p947","p948","p949","p950","p951","p952","p953","p954","p955","p956","p957","p958","p959","p960","p961","p962","p963","p964","p965","p966","p967","p968","p969","p970","p971","p972","p973","p974","p975","p976","p977","p978","p979","p980","p981","p982","p983","p984","p985","p986","p987","p988","p989","p990","p991","p992","p993","p994","p995","p996","p997","p998","p999","p1000","p1001","p1002","p1003","p1004","p1005","p1006","p1007","p1008","p1009","p1010","p1011","p1012","p1013","p1014","p1015","p1016","p1017","p1018","p1019","p1020","p1021","p1022","p1023","p1024","p1025","p1026","p1027","p1028","p1029","p1030","p1031","p1032","p1033","p1034","p1035","p1036","p1037","p1038","p1039","p1040","p1041","p1042","p1043","p1044","p1045","p1046","p1047","p1048","p1049","p1050","p1051","p1052","p1053","p1054","p1055","p1056","p1057","p1058","p1059","p1060","p1061","p1062","p1063","p1064","p1065","p1066","p1067","p1068","p1069","p1070","p1071","p1072","p1073","p1074","p1075","p1076","p1077","p1078","p1079","p1080","p1081","p1082","p1083","p1084","p1085","p1086","p1087","p1088","p1089","p1090","p1091","p1092","p1093","p1094","p1095","p1096","p1097","p1098","p1099","p1100","p1101","p1102","p1103","p1104","p1105","p1106","p1107","p1108","p1109","p1110","p1111","p1112","p1113","p1114","p1115","p1116","p1117","p1118","p1119","p1120","p1121","p1122","p1123","p1124","p1125","p1126","p1127","p1128","p1129","p1130","p1131","p1132","p1133","p1134","p1135","p1136","p1137","p1138","p1139","p1140","p1141","p1142","p1143","p1144","p1145","p1146","p1147","p1148","p1149","p1150","p1151","p1152","p1153","p1154","p1155","p1156","p1157","p1158","p1159","p1160","p1161","p1162","p1163","p1164","p1165","p1166","p1167","p1168","p1169","p1170","p1171","p1172","p1173","p1174","p1175","p1176","p1177","p1178","p1179","p1180","p1181","p1182","p1183","p1184","p1185","p1186","p1187","p1188","p1189","p1190","p1191","p1192","p1193","p1194","p1195","p1196","p1197","p1198","p1199","p1200","p1201","p1202","p1203","p1204","p1205","p1206","p1207","p1208","p1209","p1210","p1211","p1212","p1213","p1214","p1215","p1216","p1217","p1218","p1219","p1220","p1221","p1222","p1223","p1224","p1225","p1226","p1227","p1228","p1229","p1230","p1231","p1232","p1233","p1234","p1235","p1236","p1237","p1238","p1239","p1240","p1241","p1242","p1243","p1244","p1245","p1246","p1247","p1248","p1249","p1250","p1251","p1252","p1253","p1254","p1255","p1256","p1257","p1258","p1259","p1260","p1261","p1262","p1263","p1264","p1265","p1266","p1267","p1268","p1269","p1270","p1271","p1272","p1273","p1274","p1275","p1276","p1277","p1278","p1279","p1280","p1281","p1282","p1283","p1284","p1285","p1286","p1287","p1288","p1289","p1290","p1291","p1292","p1293","p1294","p1295","p1296","p1297","p1298","p1299","p1300","p1301","p1302","p1303","p1304","p1305","p1306","p1307","p1308","p1309","p1310","p1311","p1312","p1313","p1314","p1315","p1316","p1317","p1318","p1319","p1320","p1321","p1322","p1323","p1324","p1325","p1326","p1327","p1328","p1329","p1330","p1331","p1332","p1333","p1334","p1335","p1336","p1337","p1338","p1339","p1340","p1341","p1342","p1343","p1344","p1345","p1346","p1347","p1348","p1349","p1350","p1351","p1352","p1353","p1354","p1355","p1356","p1357","p1358","p1359","p1360","p1361","p1362","p1363","p1364","p1365","p1366","p1367","p1368","p1369","p1370","p1371","p1372","p1373","p1374","p1375","p1376","p1377","p1378","p1379","p1380","p1381","p1382","p1383","p1384","p1385","p1386","p1387","p1388","p1389","p1390","p1391","p1392","p1393","p1394","p1395","p1396","p1397","p1398","p1399","p1400","p1401","p1402","p1403","p1404","p1405","p1406","p1407","p1408","p1409","p1410","p1411","p1412","p1413","p1414","p1415","p1416","p1417","p1418","p1419","p1420","p1421","p1422","p1423","p1424","p1425","p1426","p1427","p1428","p1429","p1430","p1431","p1432","p1433","p1434","p1435","p1436","p1437","p1438","p1439","p1440","p1441","p1442","p1443","p1444","p1445","p1446","p1447","p1448","p1449","p1450","p1451","p1452","p1453","p1454","p1455","p1456","p1457","p1458","p1459","p1460","p1461","p1462","p1463","p1464","p1465","p1466","p1467","p1468","p1469","p1470","p1471","p1472","p1473","p1474","p1475","p1476","p1477","p1478","p1479","p1480","p1481","p1482","p1483","p1484","p1485","p1486","p1487","p1488","p1489","p1490","p1491","p1492","p1493","p1494","p1495","p1496","p1497","p1498","p1499","p1500","p1501","p1502","p1503","p1504","p1505","p1506","p1507","p1508","p1509","p1510","p1511","p1512","p1513","p1514","p1515","p1516","p1517","p1518","p1519","p1520","p1521","p1522","p1523","p1524","p1525","p1526","p1527","p1528","p1529","p1530","p1531","p1532","p1533","p1534","p1535","p1536","p1537","p1538","p1539","p1540","p1541","p1542","p1543","p1544","p1545","p1546","p1547","p1548","p1549","p1550","p1551","p1552","p1553","p1554","p1555","p1556","p1557","p1558","p1559","p1560","p1561","p1562","p1563","p1564","p1565","p1566","p1567","p1568","p1569","p1570","p1571","p1572","p1573","p1574","p1575","p1576","p1577","p1578","p1579","p1580","p1581","p1582","p1583","p1584","p1585","p1586","p1587","p1588","p1589","p1590","p1591","p1592","p1593","p1594","p1595","p1596","p1597","p1598","p1599","p1600","p1601","p1602","p1603","p1604","p1605","p1606","p1607","p1608","p1609","p1610","p1611","p1612","p1613","p1614","p1615","p1616","p1617","p1618","p1619","p1620","p1621","p1622","p1623","p1624","p1625","p1626","p1627","p1628","p1629","p1630","p1631","p1632","p1633","p1634","p1635","p1636","p1637","p1638","p1639","p1640","p1641","p1642","p1643","p1644","p1645","p1646","p1647","p1648","p1649","p1650","p1651","p1652","p1653","p1654","p1655","p1656","p1657","p1658","p1659","p1660","p1661","p1662","p1663","p1664","p1665","p1666","p1667","p1668","p1669","p1670","p1671","p1672","p1673","p1674","p1675","p1676","p1677","p1678","p1679","p1680","p1681","p1682","p1683","p1684","p1685","p1686","p1687","p1688","p1689","p1690","p1691","p1692","p1693","p1694","p1695","p1696","p1697","p1698","p1699","p1700","p1701","p1702","p1703","p1704","p1705","p1706","p1707","p1708","p1709","p1710","p1711","p1712","p1713","p1714","p1715","p1716","p1717","p1718","p1719","p1720","p1721","p1722","p1723","p1724","p1725","p1726","p1727","p1728","p1729","p1730","p1731","p1732","p1733","p1734","p1735","p1736","p1737","p1738","p1739","p1740","p1741","p1742","p1743","p1744","p1745","p1746","p1747","p1748","p1749","p1750","p1751","p1752","p1753","p1754","p1755","p1756","p1757","p1758","p1759","p1760","p1761","p1762","p1763","p1764","p1765","p1766","p1767","p1768","p1769","p1770","p1771","p1772","p1773","p1774","p1775","p1776","p1777","p1778","p1779","p1780","p1781","p1782","p1783","p1784","p1785","p1786","p1787","p1788","p1789","p1790","p1791","p1792","p1793","p1794","p1795","p1796","p1797","p1798","p1799","p1800","p1801","p1802","p1803","p1804","p1805","p1806","p1807","p1808","p1809","p1810","p1811","p1812","p1813","p1814","p1815","p1816","p1817","p1818","p1819","p1820","p1821","p1822","p1823","p1824","p1825","p1826","p1827","p1828","p1829","p1830","p1831","p1832","p1833","p1834","p1835","p1836","p1837","p1838","p1839","p1840","p1841","p1842","p1843","p1844","p1845","p1846","p1847","p1848","p1849","p1850","p1851","p1852","p1853","p1854","p1855","p1856","p1857","p1858","p1859","p1860","p1861","p1862","p1863","p1864","p1865","p1866","p1867","p1868","p1869","p1870","p1871","p1872","p1873","p1874","p1875","p1876","p1877","p1878","p1879","p1880","p1881","p1882","p1883","p1884","p1885","p1886","p1887","p1888","p1889","p1890","p1891","p1892","p1893","p1894","p1895","p1896","p1897","p1898","p1899","p1900","p1901","p1902","p1903","p1904","p1905","p1906","p1907","p1908","p1909","p1910","p1911","p1912","p1913","p1914","p1915","p1916","p1917","p1918","p1919","p1920","p1921","p1922","p1923","p1924","p1925","p1926","p1927","p1928","p1929","p1930","p1931","p1932","p1933","p1934","p1935","p1936","p1937","p1938","p1939","p1940","p1941","p1942","p1943","p1944","p1945","p1946","p1947","p1948","p1949","p1950","p1951","p1952","p1953","p1954","p1955","p1956","p1957","p1958","p1959","p1960","p1961","p1962","p1963","p1964","p1965","p1966","p1967","p1968","p1969","p1970","p1971","p1972","p1973","p1974","p1975","p1976","p1977","p1978","p1979","p1980","p1981","p1982","p1983","p1984","p1985","p1986","p1987","p1988","p1989","p1990","p1991","p1992","p1993","p1994","p1995","p1996","p1997","p1998","p1999","p2000","p2001","p2002","p2003","p2004","p2005","p2006","p2007","p2008","p2009","p2010","p2011","p2012","p2013","p2014","p2015","p2016","p2017","p2018","p2019","p2020","p2021","p2022","p2023","p2024","p2025","p2026","p2027","p2028","p2029","p2030","p2031","p2032","p2033","p2034","p2035","p2036","p2037","p2038","p2039","p2040","p2041","p2042","p2043","p2044","p2045","p2046","p2047","p2048","p2049","p2050","p2051","p2052","p2053","p2054","p2055","p2056","p2057","p2058","p2059","p2060","p2061","p2062","p2063","p2064","p2065","p2066","p2067","p2068","p2069","p2070","p2071","p2072","p2073","p2074","p2075","p2076","p2077","p2078","p2079","p2080","p2081","p2082","p2083","p2084","p2085","p2086","p2087","p2088","p2089","p2090","p2091","p2092","p2093","p2094","p2095","p2096","p2097","p2098","p2099","p2100","p2101","p2102","p2103","p2104","p2105","p2106","p2107","p2108","p2109","p2110","p2111","p2112","p2113","p2114","p2115","p2116","p2117","p2118","p2119","p2120","p2121","p2122","p2123","p2124","p2125","p2126","p2127","p2128","p2129","p2130","p2131","p2132","p2133","p2134","p2135","p2136","p2137","p2138","p2139","p2140","p2141","p2142","p2143","p2144","p2145","p2146","p2147","p2148","p2149","p2150","p2151","p2152","p2153","p2154","p2155","p2156","p2157","p2158","p2159","p2160","p2161","p2162","p2163","p2164","p2165","p2166","p2167","p2168","p2169","p2170","p2171","p2172","p2173","p2174","p2175","p2176","p2177","p2178","p2179","p2180","p2181","p2182","p2183","p2184","p2185","p2186","p2187","p2188","p2189","p2190","p2191","p2192","p2193","p2194","p2195","p2196","p2197","p2198","p2199","p2200","p2201","p2202","p2203","p2204","p2205","p2206","p2207","p2208","p2209","p2210","p2211","p2212","p2213","p2214","p2215","p2216","p2217","p2218","p2219","p2220","p2221","p2222","p2223","p2224","p2225","p2226","p2227","p2228","p2229","p2230","p2231","p2232","p2233","p2234","p2235","p2236","p2237","p2238","p2239","p2240","p2241","p2242","p2243","p2244","p2245","p2246","p2247","p2248","p2249","p2250","p2251","p2252","p2253","p2254","p2255","p2256","p2257","p2258","p2259","p2260","p2261","p2262","p2263","p2264","p2265","p2266","p2267","p2268","p2269","p2270","p2271","p2272","p2273","p2274","p2275","p2276","p2277","p2278","p2279","p2280","p2281","p2282","p2283","p2284","p2285","p2286","p2287","p2288","p2289","p2290","p2291","p2292","p2293","p2294","p2295","p2296","p2297","p2298","p2299","p2300","p2301","p2302","p2303","p2304","p2305","p2306","p2307","p2308","p2309","p2310","p2311","p2312","p2313","p2314","p2315","p2316","p2317","p2318","p2319","p2320","p2321","p2322","p2323","p2324","p2325","p2326","p2327","p2328","p2329","p2330","p2331","p2332","p2333","p2334","p2335","p2336","p2337","p2338","p2339","p2340","p2341","p2342","p2343","p2344","p2345","p2346","p2347","p2348","p2349","p2350","p2351","p2352","p2353","p2354","p2355","p2356","p2357","p2358","p2359","p2360","p2361","p2362","p2363","p2364","p2365","p2366","p2367","p2368","p2369","p2370","p2371","p2372","p2373","p2374","p2375","p2376","p2377","p2378","p2379","p2380","p2381","p2382","p2383","p2384","p2385","p2386","p2387","p2388","p2389","p2390","p2391","p2392","p2393","p2394","p2395","p2396","p2397","p2398","p2399","p2400","p2401","p2402","p2403","p2404","p2405","p2406","p2407","p2408","p2409","p2410","p2411","p2412","p2413","p2414","p2415","p2416","p2417","p2418","p2419","p2420","p2421","p2422","p2423","p2424","p2425","p2426","p2427","p2428","p2429","p2430","p2431","p2432","p2433","p2434","p2435","p2436","p2437","p2438","p2439","p2440","p2441","p2442","p2443","p2444","p2445","p2446","p2447","p2448","p2449","p2450","p2451","p2452","p2453","p2454","p2455","p2456","p2457","p2458","p2459","p2460","p2461","p2462","p2463","p2464","p2465","p2466","p2467","p2468","p2469","p2470","p2471","p2472","p2473","p2474","p2475","p2476","p2477","p2478","p2479","p2480","p2481","p2482","p2483","p2484","p2485","p2486","p2487","p2488","p2489","p2490","p2491","p2492","p2493","p2494","p2495","p2496","p2497","p2498","p2499","p2500","p2501","p2502","p2503","p2504","p2505","p2506","p2507","p2508","p2509","p2510","p2511","p2512","p2513","p2514","p2515","p2516","p2517","p2518","p2519","p2520","p2521","p2522","p2523","p2524","p2525","p2526","p2527","p2528","p2529","p2530","p2531","p2532","p2533","p2534","p2535","p2536","p2537","p2538","p2539","p2540","p2541","p2542","p2543","p2544","p2545","p2546","p2547","p2548","p2549","p2550","p2551","p2552","p2553","p2554","p2555","p2556","p2557","p2558","p2559","p2560","p2561","p2562","p2563","p2564","p2565","p2566","p2567","p2568","p2569","p2570","p2571","p2572","p2573","p2574","p2575","p2576","p2577","p2578","p2579","p2580","p2581","p2582","p2583","p2584","p2585","p2586","p2587","p2588","p2589","p2590","p2591","p2592","p2593","p2594","p2595","p2596","p2597","p2598","p2599","p2600","p2601","p2602","p2603","p2604","p2605","p2606","p2607","p2608","p2609","p2610","p2611","p2612","p2613","p2614","p2615","p2616","p2617","p2618","p2619","p2620","p2621","p2622","p2623","p2624","p2625","p2626","p2627","p2628","p2629","p2630","p2631","p2632","p2633","p2634","p2635","p2636","p2637","p2638","p2639","p2640","p2641","p2642","p2643","p2644","p2645","p2646","p2647","p2648","p2649","p2650","p2651","p2652","p2653","p2654","p2655","p2656","p2657","p2658","p2659","p2660","p2661","p2662","p2663","p2664","p2665","p2666","p2667","p2668","p2669","p2670","p2671","p2672","p2673","p2674","p2675","p2676","p2677","p2678","p2679","p2680","p2681","p2682","p2683","p2684","p2685","p2686","p2687","p2688","p2689","p2690","p2691","p2692","p2693","p2694","p2695","p2696","p2697","p2698","p2699","p2700","p2701","p2702","p2703","p2704","p2705","p2706","p2707","p2708","p2709","p2710","p2711","p2712","p2713","p2714","p2715","p2716","p2717","p2718","p2719","p2720","p2721","p2722","p2723","p2724","p2725","p2726","p2727","p2728","p2729","p2730","p2731","p2732","p2733","p2734","p2735","p2736","p2737","p2738","p2739","p2740","p2741","p2742","p2743","p2744","p2745","p2746","p2747","p2748","p2749","p2750","p2751","p2752","p2753","p2754","p2755","p2756","p2757","p2758","p2759","p2760","p2761","p2762","p2763","p2764","p2765","p2766","p2767","p2768","p2769","p2770","p2771","p2772","p2773","p2774","p2775","p2776","p2777","p2778","p2779","p2780","p2781","p2782","p2783","p2784","p2785","p2786","p2787","p2788","p2789","p2790","p2791","p2792","p2793","p2794","p2795","p2796","p2797","p2798","p2799","p2800","p2801","p2802","p2803","p2804","p2805","p2806","p2807","p2808","p2809","p2810","p2811","p2812","p2813","p2814","p2815","p2816","p2817","p2818","p2819","p2820","p2821","p2822","p2823","p2824","p2825","p2826","p2827","p2828","p2829","p2830","p2831","p2832","p2833","p2834","p2835","p2836","p2837","p2838","p2839","p2840","p2841","p2842","p2843","p2844","p2845","p2846","p2847","p2848","p2849","p2850","p2851","p2852","p2853","p2854","p2855","p2856","p2857","p2858","p2859","p2860","p2861","p2862","p2863","p2864","p2865","p2866","p2867","p2868","p2869","p2870","p2871","p2872","p2873","p2874","p2875","p2876","p2877","p2878","p2879","p2880","p2881","p2882","p2883","p2884","p2885","p2886","p2887","p2888","p2889","p2890","p2891","p2892","p2893","p2894","p2895","p2896","p2897","p2898","p2899","p2900","p2901","p2902","p2903","p2904","p2905","p2906","p2907","p2908","p2909","p2910","p2911","p2912","p2913","p2914","p2915","p2916","p2917","p2918","p2919","p2920","p2921","p2922","p2923","p2924","p2925","p2926","p2927","p2928","p2929","p2930","p2931","p2932","p2933","p2934","p2935","p2936","p2937","p2938","p2939","p2940","p2941","p2942","p2943","p2944","p2945","p2946","p2947","p2948","p2949","p2950","p2951","p2952","p2953","p2954","p2955","p2956","p2957","p2958","p2959","p2960","p2961","p2962","p2963","p2964","p2965","p2966","p2967","p2968","p2969","p2970","p2971","p2972","p2973","p2974","p2975","p2976","p2977","p2978","p2979","p2980","p2981","p2982","p2983","p2984","p2985","p2986","p2987","p2988","p2989","p2990","p2991","p2992","p2993","p2994","p2995","p2996","p2997","p2998","p2999","p3000","p3001","p3002","p3003","p3004","p3005","p3006","p3007","p3008","p3009","p3010","p3011","p3012","p3013","p3014","p3015","p3016","p3017","p3018","p3019","p3020","p3021","p3022","p3023","p3024","p3025","p3026","p3027","p3028","p3029","p3030","p3031","p3032","p3033","p3034","p3035","p3036","p3037","p3038","p3039","p3040","p3041","p3042","p3043","p3044","p3045","p3046","p3047","p3048","p3049","p3050","p3051","p3052","p3053","p3054","p3055","p3056","p3057","p3058","p3059","p3060","p3061","p3062","p3063","p3064","p3065","p3066","p3067","p3068","p3069","p3070","p3071","p3072","p3073","p3074","p3075","p3076","p3077","p3078","p3079","p3080","p3081","p3082","p3083","p3084","p3085","p3086","p3087","p3088","p3089","p3090","p3091","p3092","p3093","p3094","p3095","p3096","p3097","p3098","p3099","p3100","p3101","p3102","p3103","p3104","p3105","p3106","p3107","p3108","p3109","p3110","p3111","p3112","p3113","p3114","p3115","p3116","p3117","p3118","p3119","p3120","p3121","p3122","p3123","p3124","p3125","p3126","p3127","p3128","p3129","p3130","p3131","p3132","p3133","p3134","p3135","p3136","p3137","p3138","p3139","p3140","p3141","p3142","p3143","p3144","p3145","p3146","p3147","p3148","p3149","p3150","p3151","p3152","p3153","p3154","p3155","p3156","p3157","p3158","p3159","p3160","p3161","p3162","p3163","p3164","p3165","p3166","p3167","p3168","p3169","p3170","p3171","p3172","p3173","p3174","p3175","p3176","p3177","p3178","p3179","p3180","p3181","p3182","p3183","p3184","p3185","p3186","p3187","p3188","p3189","p3190","p3191","p3192","p3193","p3194","p3195","p3196","p3197","p3198","p3199","p3200","p3201","p3202","p3203","p3204","p3205","p3206","p3207","p3208","p3209","p3210","p3211","p3212","p3213","p3214","p3215","p3216","p3217","p3218","p3219","p3220","p3221","p3222","p3223","p3224","p3225","p3226","p3227","p3228","p3229","p3230","p3231","p3232","p3233","p3234","p3235","p3236","p3237","p3238","p3239","p3240","p3241","p3242","p3243","p3244","p3245","p3246","p3247","p3248","p3249","p3250","p3251","p3252","p3253","p3254","p3255","p3256","p3257","p3258","p3259","p3260","p3261","p3262","p3263","p3264","p3265","p3266","p3267","p3268","p3269","p3270","p3271","p3272","p3273","p3274","p3275","p3276","p3277","p3278","p3279","p3280","p3281","p3282","p3283","p3284","p3285","p3286","p3287","p3288","p3289","p3290","p3291","p3292","p3293","p3294","p3295","p3296","p3297","p3298","p3299","p3300","p3301","p3302","p3303","p3304","p3305","p3306","p3307","p3308","p3309","p3310","p3311","p3312","p3313","p3314","p3315","p3316","p3317","p3318","p3319","p3320","p3321","p3322","p3323","p3324","p3325","p3326","p3327","p3328","p3329","p3330","p3331","p3332","p3333","p3334","p3335","p3336","p3337","p3338","p3339","p3340","p3341","p3342","p3343","p3344","p3345","p3346","p3347","p3348","p3349","p3350","p3351","p3352","p3353","p3354","p3355","p3356","p3357","p3358","p3359","p3360","p3361","p3362","p3363","p3364","p3365","p3366","p3367","p3368","p3369","p3370","p3371","p3372","p3373","p3374","p3375","p3376","p3377","p3378","p3379","p3380","p3381","p3382","p3383","p3384","p3385","p3386","p3387","p3388","p3389","p3390","p3391","p3392","p3393","p3394","p3395","p3396","p3397","p3398","p3399","p3400","p3401","p3402","p3403","p3404","p3405","p3406","p3407","p3408","p3409","p3410","p3411","p3412","p3413","p3414","p3415","p3416","p3417","p3418","p3419","p3420","p3421","p3422","p3423","p3424","p3425","p3426","p3427","p3428","p3429","p3430","p3431","p3432","p3433","p3434","p3435","p3436","p3437","p3438","p3439","p3440","p3441","p3442","p3443","p3444","p3445","p3446","p3447","p3448","p3449","p3450","p3451","p3452","p3453","p3454","p3455","p3456","p3457","p3458","p3459","p3460","p3461","p3462","p3463","p3464","p3465","p3466","p3467","p3468","p3469","p3470","p3471","p3472","p3473","p3474","p3475","p3476","p3477","p3478","p3479","p3480","p3481","p3482","p3483","p3484","p3485","p3486","p3487","p3488","p3489","p3490","p3491","p3492","p3493","p3494","p3495","p3496","p3497","p3498","p3499","p3500","p3501","p3502","p3503","p3504","p3505","p3506","p3507","p3508","p3509","p3510","p3511","p3512","p3513","p3514","p3515","p3516","p3517","p3518","p3519","p3520","p3521","p3522","p3523","p3524","p3525","p3526","p3527","p3528","p3529","p3530","p3531","p3532","p3533","p3534","p3535","p3536","p3537","p3538","p3539","p3540","p3541","p3542","p3543","p3544","p3545","p3546","p3547","p3548","p3549","p3550","p3551","p3552","p3553","p3554","p3555","p3556","p3557","p3558","p3559","p3560","p3561","p3562","p3563","p3564","p3565","p3566","p3567","p3568","p3569","p3570","p3571","p3572","p3573","p3574","p3575","p3576","p3577","p3578","p3579","p3580","p3581","p3582","p3583","p3584","p3585","p3586","p3587","p3588","p3589","p3590","p3591","p3592","p3593","p3594","p3595","p3596","p3597","p3598","p3599","p3600","p3601","p3602","p3603","p3604","p3605","p3606","p3607","p3608","p3609","p3610","p3611","p3612","p3613","p3614","p3615","p3616","p3617","p3618","p3619","p3620","p3621","p3622","p3623","p3624","p3625","p3626","p3627","p3628","p3629","p3630","p3631","p3632","p3633","p3634","p3635","p3636","p3637","p3638","p3639","p3640","p3641","p3642","p3643","p3644","p3645","p3646","p3647","p3648","p3649","p3650","p3651","p3652","p3653","p3654","p3655","p3656","p3657","p3658","p3659","p3660","p3661","p3662","p3663","p3664","p3665","p3666","p3667","p3668","p3669","p3670","p3671","p3672","p3673","p3674","p3675","p3676","p3677","p3678","p3679","p3680","p3681","p3682","p3683","p3684","p3685","p3686","p3687","p3688","p3689","p3690","p3691","p3692","p3693","p3694","p3695","p3696","p3697","p3698","p3699","p3700","p3701","p3702","p3703","p3704","p3705","p3706","p3707","p3708","p3709","p3710","p3711","p3712","p3713","p3714","p3715","p3716","p3717","p3718","p3719","p3720","p3721","p3722","p3723","p3724","p3725","p3726","p3727","p3728","p3729","p3730","p3731","p3732","p3733","p3734","p3735","p3736","p3737","p3738","p3739","p3740","p3741","p3742","p3743","p3744","p3745","p3746","p3747","p3748","p3749","p3750","p3751","p3752","p3753","p3754","p3755","p3756","p3757","p3758","p3759","p3760","p3761","p3762","p3763","p3764","p3765","p3766","p3767","p3768","p3769","p3770","p3771","p3772","p3773","p3774","p3775","p3776","p3777","p3778","p3779","p3780","p3781","p3782","p3783","p3784","p3785","p3786","p3787","p3788","p3789","p3790","p3791","p3792","p3793","p3794","p3795","p3796","p3797","p3798","p3799","p3800","p3801","p3802","p3803","p3804","p3805","p3806","p3807","p3808","p3809","p3810","p3811","p3812","p3813","p3814","p3815","p3816","p3817","p3818","p3819","p3820","p3821","p3822","p3823","p3824","p3825","p3826","p3827","p3828","p3829","p3830","p3831","p3832","p3833","p3834","p3835","p3836","p3837","p3838","p3839","p3840","p3841","p3842","p3843","p3844","p3845","p3846","p3847","p3848","p3849","p3850","p3851","p3852","p3853","p3854","p3855","p3856","p3857","p3858","p3859","p3860","p3861","p3862","p3863","p3864","p3865","p3866","p3867","p3868","p3869","p3870","p3871","p3872","p3873","p3874","p3875","p3876","p3877","p3878","p3879","p3880","p3881","p3882","p3883","p3884","p3885","p3886","p3887","p3888","p3889","p3890","p3891","p3892","p3893","p3894","p3895","p3896","p3897","p3898","p3899","p3900","p3901","p3902","p3903","p3904","p3905","p3906","p3907","p3908","p3909","p3910","p3911","p3912","p3913","p3914","p3915","p3916","p3917","p3918","p3919","p3920","p3921","p3922","p3923","p3924","p3925","p3926","p3927","p3928","p3929","p3930","p3931","p3932","p3933","p3934","p3935","p3936","p3937","p3938","p3939","p3940","p3941","p3942","p3943","p3944","p3945","p3946","p3947","p3948","p3949","p3950","p3951","p3952","p3953","p3954","p3955","p3956","p3957","p3958","p3959","p3960","p3961","p3962","p3963","p3964","p3965","p3966","p3967","p3968","p3969","p3970","p3971","p3972","p3973","p3974","p3975","p3976","p3977","p3978","p3979","p3980","p3981","p3982","p3983","p3984","p3985","p3986","p3987","p3988","p3989","p3990","p3991","p3992","p3993","p3994","p3995","p3996","p3997","p3998","p3999","p4000","p4001","p4002","p4003","p4004","p4005","p4006","p4007","p4008","p4009","p4010","p4011","p4012","p4013","p4014","p4015","p4016","p4017","p4018","p4019","p4020","p4021","p4022","p4023","p4024","p4025","p4026","p4027","p4028","p4029","p4030","p4031","p4032","p4033","p4034","p4035","p4036","p4037","p4038","p4039","p4040","p4041","p4042","p4043","p4044","p4045","p4046","p4047","p4048","p4049","p4050","p4051","p4052","p4053","p4054","p4055","p4056","p4057","p4058","p4059","p4060","p4061","p4062","p4063","p4064","p4065","p4066","p4067","p4068","p4069","p4070","p4071","p4072","p4073","p4074","p4075","p4076","p4077","p4078","p4079","p4080","p4081","p4082","p4083","p4084","p4085","p4086","p4087","p4088","p4089","p4090","p4091","p4092","p4093","p4094","p4095","p4096","p4097","p4098","p4099","p4100","p4101","p4102","p4103","p4104","p4105","p4106","p4107","p4108","p4109","p4110","p4111","p4112","p4113","p4114","p4115","p4116","p4117","p4118","p4119","p4120","p4121","p4122","p4123","p4124","p4125","p4126","p4127","p4128","p4129","p4130","p4131","p4132","p4133","p4134","p4135","p4136","p4137","p4138","p4139","p4140","p4141","p4142","p4143","p4144","p4145","p4146","p4147","p4148","p4149","p4150","p4151","p4152","p4153","p4154","p4155","p4156","p4157","p4158","p4159","p4160","p4161","p4162","p4163","p4164","p4165","p4166","p4167","p4168","p4169","p4170","p4171","p4172","p4173","p4174","p4175","p4176","p4177","p4178","p4179","p4180","p4181","p4182","p4183","p4184","p4185","p4186","p4187","p4188","p4189","p4190","p4191","p4192","p4193","p4194","p4195","p4196","p4197","p4198","p4199","p4200","p4201","p4202","p4203","p4204","p4205","p4206","p4207","p4208","p4209","p4210","p4211","p4212","p4213","p4214","p4215","p4216","p4217","p4218","p4219","p4220","p4221","p4222","p4223","p4224","p4225","p4226","p4227","p4228","p4229","p4230","p4231","p4232","p4233","p4234","p4235","p4236","p4237","p4238","p4239","p4240","p4241","p4242","p4243","p4244","p4245","p4246","p4247","p4248","p4249","p4250","p4251","p4252","p4253","p4254","p4255","p4256","p4257","p4258","p4259","p4260","p4261","p4262","p4263","p4264","p4265","p4266","p4267","p4268","p4269","p4270","p4271","p4272","p4273","p4274","p4275","p4276","p4277","p4278","p4279","p4280","p4281","p4282","p4283","p4284","p4285","p4286","p4287","p4288","p4289","p4290","p4291","p4292","p4293","p4294","p4295","p4296","p4297","p4298","p4299","p4300","p4301","p4302","p4303","p4304","p4305","p4306","p4307","p4308","p4309","p4310","p4311","p4312","p4313","p4314","p4315","p4316","p4317","p4318","p4319","p4320","p4321","p4322","p4323","p4324","p4325","p4326","p4327","p4328","p4329","p4330","p4331","p4332","p4333","p4334","p4335","p4336","p4337","p4338","p4339","p4340","p4341","p4342","p4343","p4344","p4345","p4346","p4347","p4348","p4349","p4350","p4351","p4352","p4353","p4354","p4355","p4356","p4357","p4358","p4359","p4360","p4361","p4362","p4363","p4364","p4365","p4366","p4367","p4368","p4369","p4370","p4371","p4372","p4373","p4374","p4375","p4376","p4377","p4378","p4379","p4380","p4381","p4382","p4383","p4384","p4385","p4386","p4387","p4388","p4389","p4390","p4391","p4392","p4393","p4394","p4395","p4396","p4397","p4398","p4399","p4400","p4401","p4402","p4403","p4404","p4405","p4406","p4407","p4408","p4409","p4410","p4411","p4412","p4413","p4414","p4415","p4416","p4417","p4418","p4419","p4420","p4421","p4422","p4423","p4424","p4425","p4426","p4427","p4428","p4429","p4430","p4431","p4432","p4433","p4434","p4435","p4436","p4437","p4438","p4439","p4440","p4441","p4442","p4443","p4444","p4445","p4446","p4447","p4448","p4449","p4450","p4451","p4452","p4453","p4454","p4455","p4456","p4457","p4458","p4459","p4460","p4461","p4462","p4463","p4464","p4465","p4466","p4467","p4468","p4469","p4470","p4471","p4472","p4473","p4474","p4475","p4476","p4477","p4478","p4479","p4480","p4481","p4482","p4483","p4484","p4485","p4486","p4487","p4488","p4489","p4490","p4491","p4492","p4493","p4494","p4495","p4496","p4497","p4498","p4499","p4500","p4501","p4502","p4503","p4504","p4505","p4506","p4507","p4508","p4509","p4510","p4511","p4512","p4513","p4514","p4515","p4516","p4517","p4518","p4519","p4520","p4521","p4522","p4523","p4524","p4525","p4526","p4527","p4528","p4529","p4530","p4531","p4532","p4533","p4534","p4535","p4536","p4537","p4538","p4539","p4540","p4541","p4542","p4543","p4544","p4545","p4546","p4547","p4548","p4549","p4550","p4551","p4552","p4553","p4554","p4555","p4556","p4557","p4558","p4559","p4560","p4561","p4562","p4563","p4564","p4565","p4566","p4567","p4568","p4569","p4570","p4571","p4572","p4573","p4574","p4575","p4576","p4577","p4578","p4579","p4580","p4581","p4582","p4583","p4584","p4585","p4586","p4587","p4588","p4589","p4590","p4591","p4592","p4593","p4594","p4595","p4596","p4597","p4598","p4599","p4600","p4601","p4602","p4603","p4604","p4605","p4606","p4607","p4608","p4609","p4610","p4611","p4612","p4613","p4614","p4615","p4616","p4617","p4618","p4619","p4620","p4621","p4622","p4623","p4624","p4625","p4626","p4627","p4628","p4629","p4630","p4631","p4632","p4633","p4634","p4635","p4636","p4637","p4638","p4639","p4640","p4641","p4642","p4643","p4644","p4645","p4646","p4647","p4648","p4649","p4650","p4651","p4652","p4653","p4654","p4655","p4656","p4657","p4658","p4659","p4660","p4661","p4662","p4663","p4664","p4665","p4666","p4667","p4668","p4669","p4670","p4671","p4672","p4673","p4674","p4675","p4676","p4677","p4678","p4679","p4680","p4681","p4682","p4683","p4684","p4685","p4686","p4687","p4688","p4689","p4690","p4691","p4692","p4693","p4694","p4695","p4696","p4697","p4698","p4699","p4700","p4701","p4702","p4703","p4704","p4705","p4706","p4707","p4708","p4709","p4710","p4711","p4712","p4713","p4714","p4715","p4716","p4717","p4718","p4719","p4720","p4721","p4722","p4723","p4724","p4725","p4726","p4727","p4728","p4729","p4730","p4731","p4732","p4733","p4734","p4735","p4736","p4737","p4738","p4739","p4740","p4741","p4742","p4743","p4744","p4745","p4746","p4747","p4748","p4749","p4750","p4751","p4752","p4753","p4754","p4755","p4756","p4757","p4758","p4759","p4760","p4761","p4762","p4763","p4764","p4765","p4766","p4767","p4768","p4769","p4770","p4771","p4772","p4773","p4774","p4775","p4776","p4777","p4778","p4779","p4780","p4781","p4782","p4783","p4784","p4785","p4786","p4787","p4788","p4789","p4790","p4791","p4792","p4793","p4794","p4795","p4796","p4797","p4798","p4799","p4800","p4801","p4802","p4803","p4804","p4805","p4806","p4807","p4808","p4809","p4810","p4811","p4812","p4813","p4814","p4815","p4816","p4817","p4818","p4819","p4820","p4821","p4822","p4823","p4824","p4825","p4826","p4827","p4828","p4829","p4830","p4831","p4832","p4833","p4834","p4835","p4836","p4837","p4838","p4839","p4840","p4841","p4842","p4843","p4844","p4845","p4846","p4847","p4848","p4849","p4850","p4851","p4852","p4853","p4854","p4855","p4856","p4857","p4858","p4859","p4860","p4861","p4862","p4863","p4864","p4865","p4866","p4867","p4868","p4869","p4870","p4871","p4872","p4873","p4874","p4875","p4876","p4877","p4878","p4879","p4880","p4881","p4882","p4883","p4884","p4885","p4886","p4887","p4888","p4889","p4890","p4891","p4892","p4893","p4894","p4895","p4896","p4897","p4898","p4899","p4900","p4901","p4902","p4903","p4904","p4905","p4906","p4907","p4908","p4909","p4910","p4911","p4912","p4913","p4914","p4915","p4916","p4917","p4918","p4919","p4920","p4921","p4922","p4923","p4924","p4925","p4926","p4927","p4928","p4929","p4930","p4931","p4932","p4933","p4934","p4935","p4936","p4937","p4938","p4939","p4940","p4941","p4942","p4943","p4944","p4945","p4946","p4947","p4948","p4949","p4950","p4951","p4952","p4953","p4954","p4955","p4956","p4957","p4958","p4959","p4960","p4961","p4962","p4963","p4964","p4965","p4966","p4967","p4968","p4969","p4970","p4971","p4972","p4973","p4974","p4975","p4976","p4977","p4978","p4979","p4980","p4981","p4982","p4983","p4984","p4985","p4986","p4987","p4988","p4989","p4990","p4991","p4992","p4993","p4994","p4995","p4996","p4997","p4998","p4999","p5000","p5001","p5002","p5003","p5004","p5005","p5006","p5007","p5008","p5009","p5010","p5011","p5012","p5013","p5014","p5015","p5016","p5017","p5018","p5019","p5020","p5021","p5022","p5023","p5024","p5025","p5026","p5027","p5028","p5029","p5030","p5031","p5032","p5033","p5034","p5035","p5036","p5037","p5038","p5039","p5040","p5041","p5042","p5043","p5044","p5045","p5046","p5047","p5048","p5049","p5050","p5051","p5052","p5053","p5054","p5055","p5056","p5057","p5058","p5059","p5060","p5061","p5062","p5063","p5064","p5065","p5066","p5067","p5068","p5069","p5070","p5071","p5072","p5073","p5074","p5075","p5076","p5077","p5078","p5079","p5080","p5081","p5082","p5083","p5084","p5085","p5086","p5087","p5088","p5089","p5090","p5091","p5092","p5093","p5094","p5095","p5096","p5097","p5098","p5099","p5100","p5101","p5102","p5103","p5104","p5105","p5106","p5107","p5108","p5109","p5110","p5111","p5112","p5113","p5114","p5115","p5116","p5117","p5118","p5119","p5120","p5121","p5122","p5123","p5124","p5125","p5126","p5127","p5128","p5129","p5130","p5131","p5132","p5133","p5134","p5135","p5136","p5137","p5138","p5139","p5140","p5141","p5142","p5143","p5144","p5145","p5146","p5147","p5148","p5149","p5150","p5151","p5152","p5153","p5154","p5155","p5156","p5157","p5158","p5159","p5160","p5161","p5162","p5163","p5164","p5165","p5166","p5167","p5168","p5169","p5170","p5171","p5172","p5173","p5174","p5175","p5176","p5177","p5178","p5179","p5180","p5181","p5182","p5183","p5184","p5185","p5186","p5187","p5188","p5189","p5315","p5316","p5317","p5727","p5728","p6053","p6054","p6055","p6056","p6057","p6058","p6059","p6060","p6061","p6062","p6063","p6082","p6123","p6124","p6125","p6126","p6341","p6342","p6343","p6344","p6345","p6346","p6347","p6348","p6631","p6632","p7308","p7418","p7571","p7572","p7573","p7574","p7575","p7576","p7577","p7578","p7579","p7580","p7581","p7582","p7583","p7584","p7585","p7586","p7587","p7588","p7589","p7590","p7591","p7592","p7593","p7594","p7595","p7596","p7597","p7598","p7599","p7600","p7601","p7602","p7603","p7604","p7605","p7606","p7607","p7608","p7609","p7610","p7611","p7612","p7613","p7614","p7615","p7616","p7617","p7618","p7619","p7620","p7621","p7622","p7623","p7624","p7625","p7626","p7627","p7628","p7629","p7630","p7631","p7632","p7633","p7634","p7635","p7636","p7637","p7638","p7639","p7640","p7641","p7642","p7643","p7644","p7645","p7646","p7647","p7648","p7649","p7650","p7651","p7652","p7653","p7654","p7655","p7656","p7657","p7658","p7659","p7660","p7661","p7662","p7663","p7664","p7665","p7666","p7667","p7668","p7669","p7670","p7671","p7672","p7673","p7674","p7675","p7676","p7677","p7678","p7679","p7680","p7681","p7682","p7683","p7684","p7685","p7686","p7687","p7688","p7689","p7690","p7691","p7692","p7693","p7694","p7695","p7696","p7697","p7698","p7699","p7700","p7701","p7702","p7703","p7704","p7705","p7706","p7707","p7708","p7709","p7710","p7711","p7712","p7713","p7714","p7715","p7716","p7717","p7718","p7719","p7720","p7721","p7722","p7723","p7724","p7725","p7726","p7727","p7728","p7729","p7730","p7731","p7732","p7733","p7734","p7735","p7736","p7737","p7738","p7739","p7740","p7741","p7742","p7743","p7744","p7745","p7746","p7747","p7748","p7749","p7750","p7751","p7752","p7753","p7754","p7755","p7756","p7757","p7758","p7759","p7760","p7761","p7762","p7763","p7764","p7765","p7766","p7767","p7768","p7769","p7770","p7771","p7772","p7773","p7774","p7775","p7776","p7777","p7778","p7779","p7780","p7781","p7782","p7783","p7784","p7785","p7786","p7787","p7788","p7789","p7790","p7791","p7792","p7793","p7794","p7795","p7796","p7797","p7798","p7799","p7800","p7801","p7802","p7803","p7804","p7805","p7806","p7807","p7808","p7809","p7810","p7811","p7812","p7813","p7814","p7815","p7816","p7817","p7818","p7819","p7820","p7821","p7822","p7823","p7824","p7825","p7826","p7827","p7828","p7829","p7830","p7831","p7832","p7833","p7834","p7835","p7836","p7837","p7838","p7839","p7840","p7841","p7842","p7843","p7844","p7845","p7846","p7847","p7848","p7849","p7850","p7851","p7852","p7853","p7854","p7855","p7856","p7857","p7858","p7859","p7860","p7861","p7862","p7863","p7864","p7865","p7866","p7867","p7868","p7869","p7870","p7871","p7872","p7873","p7874","p7875","p8124","p8318","p8642"]},{"id":"c041","kind":"perfume","titles":{"id":"Semprotan rambut","en":"Hair mist","ms":"Semburan rambut","fr":"Brume capillaire","es":"Bruma capilar"},"keys":["p6074","p6269","p8319"]},{"id":"c042","kind":"perfume","titles":{"id":"Parfum Timur Tengah","en":"Middle Eastern fragrance","ms":"Wangian Timur Tengah","fr":"Parfum du Moyen-Orient","es":"Perfume de Oriente Medio"},"keys":["p7429","p7431","p7433","p7975","p7977","p7979","p7981","p7986","p7988","p7989","p8180","p8213","p8748","p8761","p8763","p8764","p8765","p8766","p8767","p8959","p9162","p9169"]},{"id":"c043","kind":"perfume","titles":{"id":"Parfum lokal","en":"Local fragrance","ms":"Wangian tempatan","fr":"Parfum de la catégorie locale","es":"Perfume de categoría local"},"keys":["p7434","p7435","p7436","p7437","p7438","p7439","p7454","p7455","p7456","p7457","p7458","p7459","p7460","p7461","p7471","p7526","p7538","p7559","p7560","p7561","p7965","p7966","p7967","p7969","p7970","p7971","p7972","p7973","p7974","p8075","p8076","p8077","p8078","p8095","p8114","p8118","p8119","p8133","p8134","p8135","p8136","p8137","p8138","p8139","p8140","p8181","p8182","p8230","p8258","p8293","p8309","p8339","p8344","p8955","p8971","p8972","p8973","p8974","p8975","p8976","p8977","p8991","p9044","p9123"]},{"id":"c044","kind":"perfume","titles":{"id":"Parfum desainer","en":"Designer fragrance","ms":"Wangian pereka","fr":"Parfum de créateur","es":"Perfume de diseñador"},"keys":["p7440","p7441","p7442","p7443","p7444","p7445","p7446","p7447","p7448","p7449","p7450","p7451","p7452","p7453","p7463","p7464","p7465","p7473","p7475","p7476","p7477","p7487","p7489","p7496","p7505","p7506","p7507","p7508","p7509","p7510","p7512","p7513","p7516","p7518","p7519","p7520","p7521","p7522","p7523","p7525","p7530","p7534","p7535","p7536","p7562","p7876","p7877","p7879","p7880","p7881","p7882","p7883","p7884","p7885","p7886","p7887","p7888","p7889","p7890","p7891","p7892","p7893","p7894","p7897","p7908","p7910","p7921","p7997","p8010","p8015","p8016","p8017","p8018","p8021","p8022","p8023","p8024","p8025","p8026","p8027","p8028","p8030","p8032","p8034","p8035","p8036","p8037","p8038","p8039","p8041","p8045","p8048","p8049","p8051","p8052","p8053","p8054","p8055","p8056","p8057","p8058","p8060","p8061","p8063","p8066","p8069","p8082","p8085","p8088","p8089","p8113","p8141","p8143","p8144","p8145","p8147","p8149","p8226","p8254","p8255","p8256","p8294","p8295","p8298","p8299","p8311","p8312","p8317","p8324","p8345","p8350","p8353","p8354","p8749","p8750","p8751","p8755","p8757","p8758","p8759","p8760","p8762","p8769","p8840","p8843","p8844","p8845","p8846","p8847","p8848","p8849","p8850","p8908","p8929","p8930","p8932","p8933","p8934","p8935","p8936","p8937","p8939","p8940","p8941","p8942","p8946","p8948","p8949","p8950","p8956","p8985","p8989","p8992","p8993","p9020","p9021","p9022","p9026","p9028","p9032","p9033","p9051","p9052","p9053","p9054","p9055","p9057","p9058","p9059","p9060","p9061","p9062","p9070","p9071","p9072","p9074","p9075","p9076","p9077","p9082","p9083","p9085","p9087","p9088","p9124","p9125","p9126","p9128","p9131","p9132","p9133","p9134","p9135","p9137","p9138","p9139","p9140","p9141","p9142","p9146","p9147"]},{"id":"c045","kind":"perfume","titles":{"id":"Parfum niche","en":"Niche fragrance","ms":"Wangian khusus","fr":"Parfum de niche","es":"Perfume de nicho"},"keys":["p7541","p7542","p7543","p7544","p7545","p7546","p7547","p7548","p7549","p7550","p7551","p7552","p7553","p7554","p7555","p7556","p7558","p7898","p7899","p7901","p7902","p8231","p8232","p8233","p8234","p8236","p8237","p8238","p8239","p8240","p8241","p8242","p8243","p8244","p8245","p8246","p8247","p8248","p8249","p8250","p8251","p8252","p8308","p8328","p8331","p8867","p8869","p8871","p8872","p8875","p8876","p8877","p8879","p8880","p8882","p8883","p8884","p8885","p8886","p8888","p8889","p8891","p8892","p9005","p9009","p9010","p9011","p9012","p9013","p9014","p9015","p9016","p9017","p9018","p9019","p9023","p9027","p9029","p9030","p9031","p9095","p9096","p9097","p9098","p9100","p9103","p9104","p9105","p9107","p9108","p9109","p9110","p9111","p9114","p9116","p9117","p9118","p9119","p9120","p9121"]},{"id":"c046","kind":"perfume","titles":{"id":"Parfum mewah","en":"Luxury fragrance","ms":"Wangian mewah","fr":"Parfum de luxe","es":"Perfume de lujo"},"keys":["p8159","p8160","p8161","p8162","p8163","p8164","p8165"]},{"id":"c047","kind":"perfume","titles":{"id":"Parfum","en":"Fragrance","ms":"Wangian","fr":"Parfum","es":"Perfume"},"keys":["p8200"]},{"id":"c048","kind":"perfume","titles":{"id":"Parfum Miniso","en":"Miniso fragrance","ms":"Wangian Miniso","fr":"Parfum Miniso","es":"Perfume Miniso"},"keys":["p8285","p8286","p8287","p8288","p8289","p8290","p8291"]},{"id":"c049","kind":"perfume","titles":{"id":"Paket gabungan","en":"Bundle","ms":"Pakej gabungan","fr":"Lot","es":"Lote"},"keys":["p8768"]}];
+  const words = {"home":["Beranda","Home","Utama","Accueil","Inicio"],"hub":["Katalog produk","Product catalogue","Katalog produk","Catalogue des produits","Catálogo de productos"],"lab":["Laboratorium","Laboratory","Makmal","Laboratoire","Laboratorio"],"perfume":["Parfum","Fragrances","Minyak wangi","Parfums","Perfumes"],"find":["Cari di katalog","Search the catalogue","Cari dalam katalog","Rechercher dans le catalogue","Buscar en el catálogo"],"choose":["Pilih jenis produk untuk melihat daftar barang dan rinciannya.","Choose a product category to see the articles and their details.","Pilih jenis produk untuk melihat senarai barangan dan butirannya.","Choisissez une catégorie pour consulter les articles et leurs fiches.","Elige una categoría para consultar los artículos y sus fichas."],"page":["Halaman","Page","Halaman","Page","Página"],"ref":["Referensi","Reference","Rujukan","Référence","Referencia"],"category":["Kategori","Category","Kategori","Catégorie","Categoría"],"bottle":["Volume botol asal","Source bottle volume","Isi padu botol asal","Volume du flacon d’origine","Volumen del frasco original"],"reference":["Kode katalog","Catalogue code","Kod katalog","Code catalogue","Código del catálogo"],"ask":["Minta penawaran","Request a quotation","Minta sebut harga","Demander un devis","Solicitar presupuesto"],"awaiting":["Gambar produk menunggu publikasi.","The product image is awaiting publication.","Gambar produk menunggu penerbitan.","La photo du produit est en attente de publication.","La foto del producto está pendiente de publicación."],"check":["Identitas atau kecocokan gambar produk masih memerlukan pemeriksaan.","The identity or suitability of the product image still requires verification.","Identiti atau kesesuaian gambar produk masih memerlukan semakan.","L’identité du produit ou sa correspondance avec la photo reste à vérifier.","Aún se debe verificar la identidad del producto o su correspondencia con la foto."],"label":["Label pada gambar memerlukan koreksi.","The label in the image requires correction.","Label pada gambar memerlukan pembetulan.","L’étiquette visible sur la photo doit être corrigée.","La etiqueta que aparece en la foto requiere una corrección."],"items":["produk","products","produk","produits","productos"]};
+  const errors = ['Rincian katalog belum bisa dimuat.','The catalogue details could not be loaded.','Butiran katalog belum dapat dimuatkan.','La fiche du catalogue ne peut pas être chargée.','No se ha podido cargar la ficha del catálogo.'];
+  const lang = langs[0] || (languages.includes(document.documentElement.lang) ? document.documentElement.lang : 'id');
+  const languageIndex = languages.indexOf(lang);
+  const label = id => words[id][languageIndex];
+  const address = (name, value, locale = lang) => {
+    const url = new URL('sitemap.html',location.href);
+    url.searchParams.set(name,value);
+    if (locale !== 'id') url.searchParams.set('lang',locale);
+    return url.href;
+  };
+  const canonical = locale => address(key ? 'item':'daftar', key || listing, locale);
+  const topic = (group,page) => address('daftar',group.id+'-'+String(page).padStart(3,'0'));
+  const go = (file,locale = lang) => file+(locale==='id'?'':'?lang='+locale);
+  const el = (name,text) => {
+    const node = document.createElement(name);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const link = (text,href) => {const a=el('a',text); a.href=href; return a;};
+  const view = el('article');
+  view.id='catalog-workbook-view';
+  view.className='product-copy wrap';
+  view.lang=lang;
+  view.setAttribute('data-dirac-no-translate','');
+  view.setAttribute('translate','no');
+  view.setAttribute('itemscope','');
+  view.setAttribute('itemtype','https://schema.org/'+(key?'Product':'CollectionPage'));
+  const title = text => {const h=el('h1',text); h.setAttribute('itemprop','name'); view.append(h);};
+  const nav = el('nav');
+  languages.forEach((l,i)=>{
+    const a=link(native[i],canonical(l));
+    a.hreflang=l; a.lang=l;
+    if(l===lang) a.setAttribute('aria-current','page');
+    nav.append(a,' ');
+  });
+  view.append(nav);
+  const localFile = s => /^[a-z0-9][a-z0-9._-]{0,100}\.webp$/i.test(s || '');
+  function safeImage(value) {
+    if (!value) return '';
+    if (localFile(value)) return new URL(value,location.href).href;
+    let url;
+    try {url=new URL(value);} catch {return '';}
+    return url.protocol==='https:' && ['gtkeamanan-sketch.github.io','gtlivechat-cpu.github.io'].includes(url.hostname) &&
+      !url.username && !url.password && !url.port && !url.search && !url.hash &&
+      /^\/[a-z0-9]+\/[a-z0-9._-]+\.webp$/i.test(url.pathname) ? url.href : '';
+  }
+  function attachFallback(image,local) {
+    if (image.hasAttribute('data-catalog-image-ready')) return;
+    image.setAttribute('data-catalog-image-ready','');
+    const alternate=localFile(local)?new URL(local,location.href).href:'';
+    const missing=()=>{
+      if (alternate && image.src!==alternate) {
+        image.addEventListener('error',()=>{image.hidden=true;},{once:true});
+        image.src=alternate;
+      } else image.hidden=true;
+    };
+    if (image.complete && !image.naturalWidth && image.currentSrc) missing();
+    else image.addEventListener('error',missing,{once:true});
+  }
+  function display(record) {
+    const locales=globalThis.DiracProductLocales;
+    return record.kind==='lab'
+      ? locales.lab(record.name,record.source_name,record.visual,record.reference,record.category,record.key,lang)
+      : locales.perfume(record.name,record.format,record.volume,record.concentration,record.segment,record.key,lang,record.visual,record.status,record.visual_type);
+  }
+  function detail(record) {
+    const cp=display(record), name=cp.name.trim();
+    const group=groups.find(g=>g.keys.includes(record.key));
+    const crumb=el('nav');
+    crumb.append(link(label('hub'),address('daftar','produk')),' / ',link(group.titles[lang],topic(group,1+Math.floor(group.keys.indexOf(record.key)/100))));
+    view.append(crumb); title(name);
+    const photo=safeImage(record.image);
+    if (photo) {
+      const img=el('img'); img.width=640;img.height=360;img.decoding='async';
+      img.alt=cp.alt||name;img.setAttribute('itemprop','image');
+      attachFallback(img,record.image_local); img.src=photo; view.append(img);
+    }
+    const note=record.status==='Menunggu gambar'?'awaiting':record.status==='Gambar perlu koreksi label'?'label':(!photo&&record.kind==='perfume'?'check':'');
+    if (note) {const p=el('p',label(note));p.className='photo-note';view.append(p);}
+    const attrs=cp.facts.slice();
+    if(record.reference && !attrs.some(f=>f[1]===record.reference))attrs.push([label('ref'),record.reference,'']);
+    if(record.bottle_volume)attrs.push([label('bottle'),record.bottle_volume,'']);
+    const dl=el('dl');
+    for(const [k,v,field] of attrs) {
+      const line=el('div'),value=el('dd',v);
+      if(['sku','category'].includes(field))value.setAttribute('itemprop',field);
+      line.append(el('dt',k),value);dl.append(line);
+    }
+    const description=el('div');description.setAttribute('itemprop','description');
+    cp.description.forEach(text=>description.append(el('p',text)));
+    view.append(dl,description,link(label('ask'),go('kontak.html')));
+    return {title:name+' · '+(record.reference||record.key)+' · '+label(record.kind),summary:cp.summary+' · '+record.key.toUpperCase(),keywords:cp.keywords,image:photo,alt:cp.alt||name};
+  }
+  function hub() {
+    const crumb=el('nav');crumb.append(link(label('home'),go('index.html')));view.append(crumb);
+    title(label('hub'));view.append(el('p',label('choose')));
+    for(const kind of ['lab','perfume']){
+      const section=el('section'),ul=el('ul');
+      section.append(el('h2',label(kind)));
+      for(const group of groups.filter(g=>g.kind===kind)){
+        const li=el('li');li.append(link(group.titles[lang],topic(group,1)),' ('+group.keys.length+')');ul.append(li);
+      }
+      section.append(ul);view.append(section);
+    }
+    return {title:label('hub')+' · PT DINCORP INOVASI ASIA',summary:label('choose'),keywords:[label('lab'),label('perfume'),label('hub')].join(', ')};
+  }
+  async function topicView() {
+    const [code,p]=listing.split('-'),page=Number(p),group=groups.find(g=>g.id===code);
+    if(!group || page<1 || page>Math.ceil(group.keys.length/100)) return;
+    const total=Math.ceil(group.keys.length/100), slice=label('page')+' '+page+'/'+total;
+    const keys=group.keys.slice((page-1)*100,page*100);
+    const rows=await Promise.all(keys.map(k=>globalThis.DiracCatalogImport.product(k)));
+    const crumb=el('nav');crumb.append(link(label('hub'),address('daftar','produk')),' / '+label(group.kind));
+    view.append(crumb);title(group.titles[lang]);view.append(el('p',slice));
+    const ul=el('ul'),names=[];
+    for(const row of rows){
+      const name=display(row).name;names.push(name);
+      const li=el('li');li.append(link(name,address('item',row.key)));ul.append(li);
+    }
+    view.append(ul);
+    if (total>1){
+      const pages=el('nav');pages.setAttribute('aria-label',label('page'));
+      for(let n=1;n<=total;n++){
+        const a=link(String(n),topic(group,n));if(n===page)a.setAttribute('aria-current','page');pages.append(a,' ');
+      }
+      view.append(pages);
+    }
+    return {title:[group.titles[lang],label(group.kind),slice].join(' · '),summary:group.titles[lang]+' · '+label(group.kind)+'. '+slice+'. '+names.slice(0,3).join(' · '),keywords:[group.titles[lang],label(group.kind),label('hub')].join(', ')};
+  }
+  function metadata(m) {
+    document.documentElement.lang=lang;
+    document.title=m.title;
+    for(const rel of ['canonical',...languages,'x-default']){
+      const primary=rel==='canonical',selector=primary?'link[rel=canonical]':'link[rel=alternate][hreflang="'+rel+'"]';
+      const node=document.head.querySelector(selector)||el('link');
+      node.rel=primary?'canonical':'alternate';
+      if(!primary)node.hreflang=rel;
+      node.href=canonical(primary?lang:rel==='x-default'?'id':rel);
+      if(!node.parentNode)document.head.append(node);
+    }
+    const ogLocale=['id_ID','en_US','ms_MY','fr_FR','es_ES'][languageIndex];
+    const tags={'description':m.summary,'keywords':m.keywords,'og:title':m.title,'og:description':m.summary,'og:url':canonical(lang),'og:locale':ogLocale,'og:type':key?'product':'website','og:image':m.image,'og:image:alt':m.alt,'twitter:card':m.image?'summary_large_image':'summary','twitter:title':m.title,'twitter:description':m.summary,'twitter:image':m.image,'twitter:image:alt':m.alt};
+    for(const [name,content] of Object.entries(tags)){
+      const attr=name.startsWith('og:')?'property':'name';
+      const node=document.head.querySelector('meta['+attr+'="'+name+'"]')||el('meta');
+      if(!content){node.remove();continue;}
+      node.setAttribute(attr,name);node.content=content;
+      if(!node.parentNode)document.head.append(node);
+    }
+    for(const p of ['og:image:width','og:image:height'])document.head.querySelector('meta[property="'+p+'"]')?.remove();
+    const inactiveData=document.getElementById('dirac-sitemap-structured-data');
+    if(inactiveData)inactiveData.type='application/json';
+  }
+  function installPanel() {
+    const legacy=document.querySelector('main');
+    if (!legacy) return;
+    legacy.hidden=true;legacy.setAttribute('data-catalog-legacy-view','');
+    legacy.setAttribute('inert','');legacy.setAttribute('aria-hidden','true');
+    for (const node of [legacy,...legacy.querySelectorAll('[itemscope],[itemtype],[itemprop],[itemid],[itemref]')]) {
+      for (const attribute of ['itemscope','itemtype','itemprop','itemid','itemref']) node.removeAttribute(attribute);
+    }
+    legacy.before(view);
+  }
+  function applyMetadata(info) {
+    metadata(info);
+    const ready=globalThis.SiteCoreI18nReady;
+    if(ready)Promise.resolve(ready).then(()=>globalThis.SiteCoreI18n?.settled?.()).then(()=>metadata(info)).catch(()=>{});
+  }
+  async function start() {
+    const rendered=document.getElementById('catalog-workbook-view');
+    if(rendered){
+      const image=rendered.querySelector('img[itemprop=image]');
+      const imageURL=image ? image.src : '';
+      if(image)attachFallback(image,(image.getAttribute('data-local')||'').split('/').pop());
+      if(rendered.dataset.title)applyMetadata({title:rendered.dataset.title,summary:rendered.dataset.summary,keywords:rendered.dataset.keywords,image:imageURL,alt:image?.alt});
+      return;
+    }
+    try {
+      let info;
+      if(key){const data=await globalThis.DiracCatalogImport.product(key);if(data)info=detail(data);}
+      else info=listing==='produk'?hub():await topicView();
+      if(!info)throw new Error('Missing catalogue record');
+      view.dataset.title=info.title;view.dataset.summary=info.summary;view.dataset.keywords=info.keywords;
+      installPanel();applyMetadata(info);
+    } catch {
+      view.append(el('p',errors[languageIndex]),link(label('hub'),address('daftar','produk')));
+      installPanel();
+    }
+  }
+  document.addEventListener('change',event=>{
+    const control=event.target;
+    if(control.id==='dirac-pref-language' && languages.includes(control.value) && control.value!==lang) {
+      const address=canonical(control.value);
+      Promise.resolve().then(()=>location.assign(address));
+    }
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+
+}
