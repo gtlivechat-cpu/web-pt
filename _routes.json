@@ -3,6 +3,8 @@
   "include": [
     "/robots.txt",
     "/sitemap.xml",
+    "/sitemap",
+    "/sitemap.html",
     "/berita-detail",
     "/berita-detail.html",
     "/produk",
@@ -18,7 +20,9 @@
     "/parfum-timur-tengah",
     "/parfum-timur-tengah.html",
     "/sitemap-*",
-    "/katalog-*"
+    "/katalog-*",
+    "/p/*",
+    "/peta/*"
   ],
   "exclude": [
     "/katalog-arunalab-2-data.json",
