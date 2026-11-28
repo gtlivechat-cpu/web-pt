@@ -4,6 +4,7 @@ const templatePrefix = /^---\r?\nlayout: null\r?\n---\r?\n\{%- assign o = site\.
 const languages = ['id', 'en', 'ms', 'fr', 'es'];
 const detailPage = /^\/(berita-detail|produk|laboratorium|parfum-(?:lokal|designer|niche|timur-tengah))(?:\.html)?$/;
 const resourceIntegrity = {
+  "tambahan-parfum.json": [1351714,"L00lAsVczma4u/wB/aNNcCQr5sru+s3YsOJHGbbqmNrs0pj8a9KKzePi/Yhx/eqcfKGV6Djpn+X3k8ziOEfvdQ=="],
   "katalog-arunalab-2-data.json": [1000920,"m5HtJcW5FQ5oqA3672ZCfpH8kDrZgQQp9Z/Vn8FPAuMgtWoaPfAgX9MXRzKxJFCdqFUMudtHx7hQwhLkrLQdzA=="],
   "katalog-arunalab-data.json": [979537,"5WullJUuigi92uiD/Kml/iS8xu1dZrKz1P/8kcV5oOxczH7BFwHTQ531KrTrgcUmI5HpLXdprT9lLNHu4i2Puw=="],
   "katalog-awanlab-2-data.json": [677025,"KtBjLwcHmwvWsYcQjI0fv1cI1G7D2bXP8DC4/tcXMRJNooEFBV8L0TyZKjsA+AdTi3Z7ykAHBqxKT2xp3736Sw=="],
@@ -7047,7 +7048,7 @@ function nativeSectionTemplate(source,lab,l){
   s=nativeAttr(s,'alt="Logo PT DINCORP INOVASI ASIA"',{src:'./favicon.png'});
   if(l!=='id')s=s.replace(/href="(kebijakan-transaksi|laboratorium|pengetahuan|berita|reseller-parfum)\.html(#[^"]*)?"/g,(_,page,anchor)=>'href="'+page+'.html?lang='+l+(anchor||'')+'"');
   if(lab){s=nativeAttr(s,'id="lab-workbook-photo-note"',{hidden:false});s=nativeField(s,'id="lab-workbook-photo-note"','~d.pictureNote~')}else{
-    s=s.replace(/(<p class="ptd-market-gallery-note">)/,()=>'<p class="ptd-market-gallery-note" role="note" data-native-photo-note>~d.pictureNote~</p>$1').replace('$1','<p class="ptd-market-gallery-note">');
+    s=s.replace(/(<p class="ptd-market-gallery-note">)/,'$1~d.photoStatus~');
   }
   s=nativeField(s,'id="dirac-detail-photo-email"','~d.emailText~');
   field('specs','data-detail-spec','~d.rows~');
@@ -7056,7 +7057,10 @@ function nativeSectionTemplate(source,lab,l){
   s=s.replace(/<a\b[^>]*\b(?:data-lab-detail-back|data-detail-back|data-lab-detail-all|data-detail-all)\b[^>]*>/g,a=>a.replace(/\bhref="[^"]*"/,'href="~d.back~"'));
   s=s.replace(/(<a href="index\.html")/,'<a href="~d.home~"');
   s=s.replace(/(<div class="ptd-market-related-grid"[^>]*>)<\/div>/,'$1~d.related~</div>');
-  s=s.replace(/(<\/footer>)/,'~d.switch~$1');
+  const familyTarget=lab?'laboratorium.html':'~d.family~';
+  const anchor=lab?'#katalog':'~d.listHash~';
+  s=s.replace(/<form class="ptd-market-detail-search"([^>]*)>/,(_,attrs)=>'<form class="ptd-market-detail-search"'+attrs+' action="./'+familyTarget+anchor+'" method="get">'+(l==='id'?'':'<input type="hidden" name="lang" value="'+l+'">'));
+  s=s.replace(/<input ([^>]*data-detail-search [^>]*)>/,'<input name="cari" $1>');
   return s;
 }
 function nativeInactiveMarkup(source) {
@@ -7078,11 +7082,15 @@ function nativeSplit(source,file){
   if(!tail||depth)throw Error('Invalid native product section');
   const headEnd=source.indexOf('</head>');if(headEnd<0||headEnd>m.index)throw Error('Invalid native catalogue header');
   const section=source.slice(m.index,tags.lastIndex);
-  const body=nativeInactiveMarkup(source.slice(headEnd,m.index)).replace(/<body\b[^>]*>/i,tag=>{
+  const remainder=source.slice(tags.lastIndex);
+  // The original laboratory client reparents its fixed product view directly before the site footer.
+  const boundary=lab?/<\/main>\s*(?=<footer class="site-footer"(?:\s|>))/.exec(remainder):null;
+  const offset=boundary?boundary.index+boundary[0].length:0;
+  const body=nativeInactiveMarkup(source.slice(headEnd,m.index)+remainder.slice(0,offset)).replace(/<body\b[^>]*>/i,tag=>{
     const classes=(lab?'lab-detail-open ':'')+'ptd-market-open';
     return /\bclass="/.test(tag)?tag.replace(/\bclass="([^"]*)"/,(_,v)=>'class="'+v+' '+classes+'"'):tag.slice(0,-1)+' class="'+classes+'">';
   });
-  return {head:source.slice(0,headEnd),body:nativeEncoder.encode(body),after:nativeEncoder.encode(nativeInactiveMarkup(source.slice(tags.lastIndex))),heads:new Map(),section:languages.map(l=>nativeSectionTemplate(section,lab,l))};
+  return {head:source.slice(0,headEnd),body:nativeEncoder.encode(body),after:nativeEncoder.encode(nativeInactiveMarkup(remainder.slice(offset))),heads:new Map(),section:languages.map(l=>nativeSectionTemplate(section,lab,l))};
 }
 function nativeTemplate(env,url,file){
   return async (request,asset)=>{
@@ -7111,6 +7119,218 @@ function nativeMetadata(shell,entry,l,url,canonical){
   }
   return out;
 }
+const nativeRelatedSourceGroups={"lab":[["katalog-laboratorium.json",0,[["",0,1,650,"/////////////////////////////////////////////wPw/7/g/+//gQL//9/4//f//////3H3////H77/////////////////////////Aw=="]]],["katalog-laboratorium-tambahan-01.json",0,[["",0,651,1050,""]]],["katalog-laboratorium-tambahan-02.json",0,[["",0,1051,1250,"/////////////////++7/lfu7HPv//zb/w=="]]],["katalog-laboratorium-tambahan-02b.json",0,[["",0,1251,1449,"/Z39/3z//37u9/+T53n/fXf/f75f9+/ebg=="]]],["katalog-laboratorium-tambahan-03.json",0,[["",0,1453,1650,"e++/2/7a//u9/78/+//9qzff9O/////3Pw=="]]],["katalog-laboratorium-tambahan-04.json",0,[["",0,1651,1900,"/////////////////////3///////////////////wM="]]],["katalog-laboratorium-tambahan-05.json",0,[["",0,1901,2150,"//////////+//////////////////////////////wM="]]],["katalog-laboratorium-hutanlab-01.json",0,[["",0,2151,2650,"m/O/9rzz3/b/93f2O2/ef9e/f1uT37v/j//7///3/fm3f++a/7/61+/ZP0++me+tvr/H//XNvh//r+v+P/8O"]]],["katalog-laboratorium-hutanlab-02.json",0,[["",0,2652,3135,"8y8/++//fa/Z+n71vkW///537/e3mz+1f/r/z//z7/d/3n/3bP37fn3T3ufc83/++fZrfP///X/n/71/DQ=="]]],["katalog-laboratorium-ombaklab.json",0,[["",0,3137,3344,"/3//p3/1/2ve7/f+ft/54r/+8qz99ffvfs8="]]],["katalog-laboratorium-mentarilab-01.json",0,[["",0,3346,3844,"70/7///vf//9634/8/4v/P/3/N33+9739n6s/5dv/t//7v/zTd8/b3/V/+/56z////z/s39//63+rw6ybu8H"]]],["katalog-laboratorium-mentarilab-02.json",0,[["",0,3845,4334,"5/27c+u//bfZ//vW//fj27///ln/z/3/f//92zuv/v/ue929899a/53+5z+/9v9f3/9v39/OTv/f7D3+/QM="]]],["katalog-laboratorium-langitlab-01.json",0,[["",0,4336,4835,"te6//dP//f3u/v+r/3/vj//39/6u6/V39bpS+f/7/+/97+f///u1+93r/b3b/3317/v3/e+/99vvrv9//38O"]]],["katalog-laboratorium-langitlab-02.json",0,[["",0,4836,5329,"//tHff3u1qXz/p///3Z/9/f9+97bruv/Z7+vPnffP/bV/+f/UzO+4+/5v995nen////c9///S9//v93f3S4="]]],["katalog-laboratorium-kayulab-01.json",0,[["",0,5330,5829,"9U7rf96Mydy97v/X93bfnf////9/3/uf093/Nf533tvvu/ZLfX3v/3/W37/eq/9r/Pr/+3f9/29u9fd//90P"]]],["katalog-laboratorium-kayulab-02.json",0,[["",0,5830,6322,"//33a3//v7v//73/Pn//V61f/b//b9//ve3/L/73vz/f/fX9X//6//+3/03/f3///sfv3+933/f77/6/chc="]]],["katalog-laboratorium-kapaslab-01.json",0,[["",0,6323,6822,"///3/+78+2p6/5uuh/ZnPne/7V/lY//3b3/73u/r7/+rf/v+Xf+nPu79ufL5//+d//tf903773/1///bfi4O"]]],["katalog-laboratorium-kapaslab-02.json",0,[["",0,6825,7311,"/+H7sr9fm38/+efqvt/t+H+x7+/Pff//tdd/9e/79/32/9/n9HPe///5/77d/e/f/v8/vfn/v///e/3tbw=="]]],["katalog-laboratorium-generated-01.json",0,[["",0,7312,7326,""]]],["katalog-laboratorium-generated-01.json",23923,[["",0,23924,24922,"MfXf7/1ry2/XnFbMiAH/OUzzw/VHigLKq+PnB/9z/H+/u42/N3ufuYd91n8gAX3/+FCp/90Rn+0wAHVEREQs4lfEftl44tf5v//9/36j67m/blD+tzV9JdIDMhD2IFPm+/znzxnvffPz89Vv/i8A+kS8/8cP5FdtCLDZ5no="]]],["katalog-laboratorium-generated-01.json",25923,[["",0,25923,26922,"+///+////////zVg+wbd/2cADHOcsuvffJH51PvB5gmu8OJHvFiJ/9Hf38Umvvj6/GflxmqDxPkn7fv2CwarNHAFyDq/4f/SpHeeufixPsAb6FMgTqvUzoCbrOf////3///v///HtrOEpn5wceyvFZkM/n/8T5r13t2f3/8="]]],["katalog-laboratorium-generated-01.json",26923,[["",0,26923,27922,"sx3wPkfgHoD5jxkwBro6BC7w/ye/DvUx//+X/0/rK/5/+gZgFzLkKEXgd/qECZ6H//6etfgdq77Tif/P//tj//rm10Pti8PLb5bldp+85l7/3r93/v//34///+///////7//+///Z3P9O2njf77jATzw//////////////0="]]],["katalog-laboratorium-generated-01.json",27923,[["",0,27923,28920,"//3///////////f//////f///////3/////X////////878//////////+PN/77/7//////////////3////////////f773//////////t//8cuGB+8BgDEeP/3/////////////////////////////////+FOmp/7zzE="]]],["katalog-laboratorium-generated-01.json",28923,[["",0,28926,29922,"//////////8////nb1//l+P/Pzy08P+/yv//////r62+Pqf1Uv+3/109vP/2Xf8//9/e8f1Qve2f9/1/q8hX/9NvzQQ6t/+d9//z//3//////////////////8171////+uf/u/xHJAGmN7r+e9elAAAAAwB839HuLvP/xI="]]],["katalog-laboratorium-generated-01.json",29923,[["",0,29923,30922,"/bO9SFH1HxIOGFyUcEMDhgECAAcwFPCd5w/zTIkNiOMghsAuA8JBEU4UAJ8DCqhoPkJsf2zcm/8//f//////////////3///f79xzf+n7Y5/3tbTZxsAH8mAA0jijGem3d/94Q/4EXD8vw6wvIfZiACoIoTR9/+4wK6F/P8="]]],["katalog-laboratorium-generated-01.json",30923,[["",0,30923,31922,"///+////////c0JNP/+P8H5DDZwkUYAgUjkOWwI3uAKzkQcCEEABR/FD/agtOIZkGv3AoX8m+737/f+/bxeSvg8dYq32S8Bc2N5rvyf77j5ZXw9/Qum/7122kE+c000wIAFOPABAIKwBFAEquTRSBI4ggj98AvwC+0ZQ0Mc="]]],["katalog-laboratorium-generated-01.json",31923,[["",0,31923,32922,"BwZ4RGcYWOMQ9isEwAwAMEYEsB+Y/99/fxeEcrNqLD1/9/8AEGIwRgSU2O4B4OMBdu97OgAAAMDk//0DiAMA/QUABACxADgCnyco/7/Kx67vTFnxP38kFNOADB2w/yFRGPj/kxSbP9VjudbO/z94RzsAwPgxRRpwBP3/3/8="]]],["katalog-laboratorium-generated-01.json",32923,[["",0,32923,33920,"////////bwBACxBGmE0Nj33nHpjfYHQnNP4RQnpLW////////0f+//////8/GIYhAvAAGDKAP+AiMw952L9cf/99GcOe/ulvf7pv+df/Din8//N79IIX/03NEObaujX+x/7/bx788GC7OAADt9v/39uKsG6GOyj4722eEyw="]]],["katalog-laboratorium-generated-01.json",33923,[["",0,33926,34921,"T4qQgiuum171/////2/d/18B+W7vp1P7////9SVKQCIihP38/23+/39AP/mXwA8aAowjUhihg/2+GURo87AXPBjkkC7F/xXsP/QGgPsAEClAuAk0KBhAJA2AAgxAgGMs98//iJd5AR7fGeBXmxk4v+PW/RcIAAIAAgEnEA8="]]],["katalog-laboratorium-generated-01.json",34923,[["",0,34924,35916,"VwviYzQDASwQBAIIPAb64J7+3QtAAov6OPyEAAGMaQwAAA6hqAEZoEQGwWQdb0UU5p+VqPSDKGdprKb/jvavw0Ag97m5h3D6k/6/uaxyRuX2bQst9O/7jrgqfyh+EIpuLPjWaQIBEBsSYJh4av/BYH8WaeP8Q55v/fth0AE="]]],["katalog-laboratorium-generated-01.json",35923,[["",0,35929,36922,"QQDssnP///7///////3z///9/39//v////////7/MJxnOyDk+cc0oP/p/5vfIX+EDAAB+H9/AJ7yvq/6/b+t+/w/vsn/356D9//////7fv51v//+fgmkC0UAgOyT3f7vffz+ucVvKB+anf+//+//c7+/H2Ln3//e/0uA/QI="]]],["katalog-laboratorium-generated-01.json",36923,[["",0,36923,37922,"3+7/fW+c/f3O2f+fn+A0/+cl4o9VzO99bWH/Oq+t5paHSyMSrCs9Zf3//798aHd//+8+z6f8fpcSEAIhh+cUvSoy/P0VkX1Q8f///////////////////////7//////v//////////7////////////3///9////+////c="]]],["katalog-laboratorium-generated-01.json",37923,[["",0,37923,38922,"//////////////////////////////////8vPCRA/XsEIz3yADQEWABkCBA5oiI6lOO3e1wlv/weWAwAAAA2QAkADAQAues+XMrE72f4ohWxCtBQEbALxZSIgqAHWUIKQFWI1BAMoF1FAaXdOAgS5wS86rj4uAiukMHQGeI="]]],["katalog-laboratorium-generated-01.json",38923,[["",0,38992,39922,"3/8v///+///7//9/40B4hrNKhIEQ/z2ueV08vs571HCaqRbdTqoAOfsf99Z79hCA/9/3/nfdcuvD4///5d/7//9//188n97//v//v+/+/933zie5teD/7wfr/3///////e3+/+///HxJ/x++69X/8P/7bvYF"]]],["katalog-laboratorium-generated-01.json",39923,[["",0,39923,40922,"/f//fc/tX3L+zX/vv3+o8tr/59/////tv/k/ZOn3+rb6sutv8S1v78F74vq646+PCsIlaQmuQTk6sP7/////v3///ps+Iv4PS+v38Op3r/t/7hK5x+vEUctusSE+nP//////+L4QAC7YLPf7+v3+9/9fvvbzJ+gK+P8/EPw="]]],["katalog-laboratorium-generated-01.json",40923,[["",0,40923,41921,"75Gl+8T/j+wB/69KX4j/+1MaOKBAXN6/XU/F2Oz51f+7Aejdpsn2v1mrdyxiTuaOQ/7////////+///n///////x/8////8//P///////v//P+31/u//d//vfh7bf/V+v9t/53/+/O+j+80bqL9/8z8xfv79PyNW//oRvnw="]]],["katalog-laboratorium-generated-01.json",41923,[["",0,41923,42908,"P93//9//////////3//////7W9+fbz/n///e3P1+4EwdCzromPs//5q/f/78G/4pAXTzAgDgBNieYJnP2/+PZuBxYH0E/Of9//39//+CCNW7Akj0ASAK7seHL2DfCjOQwMIX4P5XCAA37PHeDnL8/5Ptf7X/QwUAoMgUAg=="]]],["katalog-laboratorium-generated-01.json",42923,[["",0,42925,43922,"AaDz//////////5A4//vfxC+EP8H/oXuGL6L7P//r5n/1zKbKQDw+5sw///nv/+/f0CA/XrS15/9795v9VkCorpfy8yh+/+9+v/e/9vAhf3/Xk3+/////////////////////////////////////6+YZG5cU5iqCABDADw="]]],["katalog-laboratorium-generated-02.json",0,[["",0,7327,7726,"/////////////9////////////////////////////////////////////////////8="]]],["katalog-laboratorium-generated-03.json",0,[["",0,7727,8126,""]]],["katalog-laboratorium-generated-04.json",0,[["",0,8127,8526,"/////////////////////////////////+1y/+6/f9//vvP+f+33//9v3/3//39//P8="]]],["katalog-laboratorium-generated-05.json",0,[["",0,8528,8926,"6zV/r77f/Jon8v/c/vfQe17/z9//2/7fr3Ybf3/5j9zx9/Of5V/N/8rd///3383f12Y="]]],["katalog-laboratorium-generated-06.json",0,[["",0,8927,9326,"9/3vvv27Z/UbN381ee9c9n3vf/z//vdrft+b3/vzf/+vfr/7fv////e4//9vv/9/ev4="]]],["katalog-laboratorium-generated-07.json",0,[["",0,9327,9725,"/+/53/v6P3m7VvP5ln8/Of/+//3Ot39/eV//9v/+asyT/f5+d3/v7/+/f//6c9/vdX8="]]],["katalog-laboratorium-generated-08.json",0,[["",0,9727,10126,"+9+///e+f/ml///e7v3/++9v76/b1P3f//v/+3bS3kbWv97+/e/9ffn////z//bX370="]]],["katalog-laboratorium-generated-09.json",0,[["",0,10127,10526,"//v/7//3Xzff////vX//c77v2/v9//7///////////////////////////////////8="]]],["katalog-laboratorium-generated-10.json",0,[["",0,10527,10926,""]]],["katalog-laboratorium-generated-11.json",0,[["",0,10927,11326,"///////////////////////////////////////////////////////////////v398="]]],["katalog-laboratorium-generated-12.json",0,[["",0,11327,11726,"v9//fT7t33fv/9782/37/23/Xvd/ff9b9+f//+9vrf39v43el/fd/bvv3/331/nrvMc="]]],["katalog-laboratorium-generated-13.json",0,[["",0,11727,12126,"H/u1N/f//X/H3j233ZV53o1/+39v//t/+9/r/3ZH///v3/9L27/n/3dX/+7/u67vv8c="]]],["katalog-laboratorium-generated-14.json",0,[["",0,12127,12526,"995//+//ff97L5/fdbvY/75/9716/n/7fff7+/7//7c/vP+73/6r7/f3Vsyv6/+/2/0="]]],["katalog-laboratorium-generated-15.json",0,[["",0,12527,12925,"df2v+9v/9/vbt3v77//+jt/e/frn4f/7x/z7Xd9Of/f//d+nf/etvrr/+3/80u7/vX8="]]],["katalog-laboratorium-generated-16.json",0,[["",0,12928,13326,"////869tr6aX/////79fn1/el99//771/9Wf/7g/P33/7e6dtv/t//8t//X+e//5q38="]]],["katalog-laboratorium-generated-17.json",0,[["",0,13327,13723,"9/X3+t6/d/tvp+fm/59/P/97f9fz3//+X+///f/O/+x/v/v3L7utfi73///fvyv7/B4="]]],["katalog-laboratorium-generated-18.json",0,[["",0,13727,14126,"z//6/fjtfP/7eUX/v7Xv/mf/6Xl9276u/Z3/+q+v/99ub9/37r7vf/3rXudvY///+/o="]]],["katalog-laboratorium-generated-19.json",0,[["",0,14127,14526,"//573///+6f3vf+J7P/v/NKvP//9/1/t+v1/3+uXf1ff8t+7j/e9v+/7////v+/9f/8="]]],["katalog-laboratorium-generated-20.json",0,[["",0,14527,14926,"z7/P/+7379t/V/v/P6//zU+/r9/83e++7/n9Pv3/3v/rn///n/7a3///3+vNeXZ+77c="]]],["katalog-laboratorium-generated-21.json",0,[["",0,14927,15326,"X2694u/9+/9+v/+7v/edH/+3++/9/X9Xr+4v/v3+nrv+X/cf28b/Pv//z//v9//6//c="]]],["katalog-laboratorium-generated-22.json",0,[["",0,15327,15726,"3f/3Z+///7t/f/8W/v5/x/9/7U/y3//b/////9vb9/f2nvv+//9f9/n/+n4/v7//e+8="]]],["katalog-laboratorium-generated-23.json",0,[["",0,15728,16126,"t/+////B+aer///v/+//f2/+///3//t///3/Xdv/nrbvt/963vz/+///////v////38="]]],["katalog-laboratorium-generated-24.json",0,[["",0,16127,16526,"//7/ls9/3///++/t3//z/z/3X///07+9f/b/+v/v/t7/6f//7f/7Xv99+m713+72x/s="]]],["katalog-laboratorium-generated-25.json",0,[["",0,16527,16926,"//7t/t/vP//v/v2/79f+27t/f79/+33/T7///tZ/3J/+v9Pu33b1r7/3/s7/9/ez/f8="]]],["katalog-laboratorium-generated-26.json",0,[["",0,16927,17326,"f/9//7fu29//tT3td7f/913/r7297f/d/ss///9fov//T//9v//kdf1//f/vz3////8="]]],["katalog-laboratorium-generated-27.json",0,[["",0,17327,17726,"+/+//3/7+////6///78//3v/3fv9/3e/f+/3//6/eff3/X///+/+18//3//v++f/3f8="]]],["katalog-laboratorium-generated-28.json",0,[["",0,17727,18126,"//7v33+f+9vf7b//+n/3////3r////+///v/9/9///f//X9/vf/97d//////9///3d8="]]],["katalog-laboratorium-generated-29.json",0,[["",0,18127,18526,"////+/6/6//3+//////32/3/////////////////////////////////////////7/8="]]],["katalog-laboratorium-generated-30.json",0,[["",0,18527,18926,""]]],["katalog-laboratorium-generated-31.json",0,[["",0,18927,19326,"//////f///////////////////////////////////////////////////////////8="]]],["katalog-laboratorium-generated-32.json",0,[["",0,19327,19726,"///////////////////////////////////////////////Pl+T1/yl+57+38q7W8e8="]]],["katalog-laboratorium-generated-33.json",0,[["",0,19727,20126,"y//35//7f9L/Jcn+3/aEWe3//////////////////+3pihb4//8v/f////////////8="]]],["katalog-laboratorium-generated-34.json",0,[["",0,20127,20526,""]]],["katalog-laboratorium-generated-35.json",0,[["",0,20527,20926,""]]],["katalog-laboratorium-generated-36.json",0,[["",0,20927,21326,"//////////////vu//v//z2C//+rvnn9vwmw/9/51Oa7/fXZ/q/uX98pm/+5vjXtZ/k="]]],["katalog-laboratorium-generated-37.json",0,[["",0,21327,21726,"r+v2X/f2M3evZdP+T/bc/bl357v/Pry3Uuz9/Df/O/z/b2SXpmye/7c///f/ot2affo="]]],["katalog-laboratorium-generated-38.json",0,[["",0,21727,22125,"399mfzz5Ps//bv+sb8v+7f3/1//3/////+fnKl////da/v27//t/+/d9d//+x9+93ns="]]],["katalog-laboratorium-generated-39.json",0,[["",0,22127,22525,"/f//P/rm///L78ff37f//v//1v//7//T//vX9t//5b67f393/f/6u/7/W9u9/7/r/38="]]],["katalog-laboratorium-generated-40.json",0,[["",0,22527,22926,"u6//0f7/T1/u1/t/e/eN19f9x/+/+98f//20bf/ff/f/v8+fP///69u3/XrW//vu5/8="]]],["katalog-laboratorium-generated-41.json",0,[["",0,22927,23326,"u9/p/rf/1//v//9fNf3/3+9+tf/V5s7Nv//9vG3/h/9eMN/3u339vy6vL14pav3d//8="]]],["katalog-laboratorium-generated-42.json",0,[["",0,23327,23726,"d97r8rlP+R/Z/88f/57/6a/o7N/Nsnv/Hu577Wd3nzrv/n3+f3Mt3+9bv7P3T/6N/tk="]]],["katalog-laboratorium-generated-43.json",0,[["",0,23727,23922,"1f3M+nu8ves/5e7bif+/7/7++//7///+Dw=="]]],["import",0,[["",0,1,1500,""]]],["import",1,[["",0,1501,3000,""]]],["import",2,[["",0,3001,4500,""]]],["import",3,[["",0,4501,6000,""]]],["import",4,[["",0,6001,7500,""]]],["import",5,[["",0,7501,8831,""]]]],"perfume":[["katalog-parfum-lokal.json",0,[["",3,9,355,"IYBwA3kP837pvq5qwNv95QMACAAAAAAAAAAAAAAACJgBsCAAgAvQFQAqNQU="],["",4,1038,5948,"////////////////////////////////////////////////////////////f///////////////////////////////////9//////////////////////////////////////v//////7////3//9//f///v////7///////////////////////////////////////////////////////////////9/VjU8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKhwBFAYAwNRRJNIpb0ABBD6Di8CJBBJAgUAUoxImGCwG0Xs5sJtA5Dwhf//////////////////////////////////////////////////////////////////////3//////////////////////////////////////////////////v//////////////93//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8DAAAAQAAAEAgIggACAAAAAQAAAAEACAIAAFA="],["JAM",1,1,9,""],["JAM",2,10,99,""],["JAM",3,100,996,"9//////7///9///7/////3/////v//v///8fxSitN0mdUJzjkOCFFMBk48cFCIWygOEdlMD4ToIAhhpoMAiISnyMec6c2KigYHBCBQAAAAABEABACAAAAAAAAAAAAAAkQAAAAEAAAAIACAAAAAAAAAE="]]],["tambahan-parfum.json",0,[["PARFUM",1,1,9,""],["PARFUM",2,10,99,""],["PARFUM",3,100,999,"/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f///////w8="],["PARFUM",4,1000,1000,""]]],["import",0,[["",0,1,1500,"//f//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w8="]]],["import",1,[["",0,1501,3000,""]]],["import",2,[["",0,3001,4500,""]]],["import",3,[["",0,4501,6000,""]]],["import",4,[["",0,6001,7500,""]]],["import",5,[["",0,7501,9000,"/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7/////////////////////////////////////////////////////////////////////////////////////////////3/////////////////////////////////////w8="]]],["import",6,[["",0,9001,9228,""]]]]};
+const nativeRelatedTerms={"Timur Tengah":["Middle Eastern","Timur Tengah","Moyen-Orient","Oriente Medio"],"Alat":["Equipment","Alat","Équipement","Equipos"],"Parfum":["Perfume","Minyak Wangi","Parfum","Perfume"],"Designer":["Designer","Pereka","Créateur","Diseñador"],"Niche":["Niche","Niche","Niche","Nicho"],"Bahan":["Supplies","Bahan","Fournitures","Materiales"],"Lokal":["Local","Tempatan","Local","Local"]};
+const nativeJamCorrections=new Map([[142,0],[190,0],[319,0],[325,775],[331,0],[347,0],[355,0],[365,0],[372,0],[378,0],[389,802],[396,0],[407,0],[419,0],[432,0],[461,0],[478,0],[482,0],[488,0],[492,0],[501,0],[508,0],[511,0],[513,0],[514,0],[516,0],[517,0],[518,0],[521,0],[525,0],[526,0],[527,414],[532,0],[537,0],[539,0],[542,0],[544,0],[545,0],[549,0],[550,0],[551,0],[552,0],[553,0],[559,0],[560,0],[562,0],[563,139],[564,0],[565,48],[566,0],[570,0],[571,0],[572,0],[574,0],[576,0],[577,258],[579,0],[580,0],[581,0],[582,0],[583,0],[586,0],[592,0],[593,0],[595,0],[597,0],[598,0],[599,0],[601,0],[604,0],[606,0],[608,0],[609,0],[612,0],[614,0],[620,0],[625,0],[626,0],[629,0],[636,0],[644,0],[650,0],[654,0],[656,33],[657,0],[660,0],[665,442],[666,0],[668,0],[670,0],[671,0],[672,0],[674,0],[677,0],[678,0],[685,0],[687,0],[691,0],[692,0],[693,0],[695,0],[699,0],[701,0],[707,0],[708,0],[709,0],[713,0],[714,0],[715,0],[716,0],[717,0],[718,0],[719,0],[720,0],[721,0],[722,0],[723,0],[724,0],[726,0],[727,0],[729,0],[730,0],[732,0],[733,0],[734,0],[735,0],[736,0],[738,0],[739,0],[740,212],[743,0],[744,0],[745,0],[746,0],[747,0],[748,0],[749,0],[752,0],[753,0],[755,0],[756,0],[757,0],[758,0],[759,0],[760,0],[761,0],[763,0],[764,0],[767,0],[768,0],[769,0],[770,225],[771,0],[772,0],[775,294],[777,0],[779,0],[780,0],[781,0],[782,0],[783,0],[785,0],[786,0],[790,0],[791,0],[792,0],[795,0],[797,0],[798,0],[799,0],[800,0],[801,0],[802,0],[803,0],[804,0],[806,0],[807,0],[808,0],[810,0],[811,0],[812,0],[813,0],[814,0],[816,0],[818,0],[819,0],[823,0],[825,0],[826,0],[827,0],[828,0],[829,0],[831,0],[833,0],[834,0],[835,0],[838,0],[839,0],[840,0],[841,0],[843,0],[844,0],[845,0],[846,0],[847,0],[848,0],[849,0],[851,0],[853,0],[856,0],[857,0],[858,0],[861,0],[862,106],[865,0],[866,0],[867,0],[868,0],[869,0],[870,0],[871,0],[872,0],[873,0],[874,363],[876,0],[877,0],[878,0],[879,0],[880,0],[882,0],[883,0],[884,0],[885,0],[886,0],[887,0],[888,0],[890,0],[891,0],[892,0],[893,0],[894,0],[896,0],[898,0],[899,0],[900,0],[902,0],[903,0],[905,0],[907,0],[908,0],[909,0],[910,0],[913,0],[915,0],[917,0],[919,0],[920,0],[921,0],[922,0],[923,0],[925,401],[928,0],[929,0],[932,0],[934,0],[935,0],[936,0],[937,0],[938,0],[940,0],[941,0],[942,0],[944,0],[945,0],[946,0],[947,0],[948,0],[949,0],[950,0],[952,0],[954,0],[956,0],[958,0],[960,0],[962,0],[963,0],[964,0],[965,0],[966,0],[968,0],[969,0],[971,0],[972,0],[974,0],[978,0],[979,0],[980,0],[982,0],[983,0],[984,0],[985,0],[986,0],[987,0],[988,0],[989,0],[990,0],[991,0],[992,0],[993,0],[994,0],[995,0],[996,0],[997,0],[998,0]]);
+const nativePreviewWords={
+    id: ["FOTO PRODUK BELUM TERSEDIA", "Produk", "Minta foto terkini dan konfirmasi spesifikasi sebelum memesan."],
+    en: ["PRODUCT PHOTO UNAVAILABLE", "Product", "Ask for a recent photo and confirm the specifications before ordering."],
+    ms: ["FOTO PRODUK BELUM TERSEDIA", "Produk", "Minta foto terkini dan sahkan spesifikasi sebelum membuat pesanan."],
+    fr: ["PHOTO DU PRODUIT INDISPONIBLE", "Produit", "Demandez une photo récente et confirmez les caractéristiques avant de commander."],
+    es: ["FOTO DEL PRODUCTO NO DISPONIBLE", "Producto", "Pida una foto reciente y confirme las especificaciones antes de hacer el pedido."]
+  };
+const nativeRelatedPerfumeImage = (product) => {
+    const file = String(product && product.img || "").trim();
+    if (/^parfum(?:[1-9][0-9]{0,2}|1000)\.webp$/.test(file)) {
+      const source = String(product && product.imageUrl || "").trim();
+      const expected = "https://gtlivechat-cpu.github.io/imgpt7/" + file;
+      return source === expected ? source : "";
+    }
+    if (/^jam(?:[1-9][0-9]{0,2}|1000)\.webp$/.test(file)) {
+      const source = String(product && product.imageUrl || "").trim();
+      const imageBase = "https://gtlivechat-cpu.github.io/imgpt6/";
+      if (source !== imageBase + file) return "";
+      const replacement = nativeJamCorrections.get(Number(file.slice(3, -5)));
+      if (replacement === undefined) return source;
+      return replacement ? `${imageBase}jam${replacement}.webp` : "";
+    }
+    if (/^lampu(?:[1-9][0-9]{0,2}|1000)\.webp$/.test(file)) {
+      const source = String(product && product.imageUrl || "").trim();
+      const expected = "https://gtlivechat-cpu.github.io/imgpt5/" + file;
+      return source === expected ? source : "";
+    }
+    if (/^gelang(?:[1-9][0-9]{0,2}|1000)\.webp$/.test(file)) {
+      const source = String(product && product.imageUrl || "").trim();
+      const expected = "https://gtlivechat-cpu.github.io/imgpt4/" + file;
+      return source === expected ? source : "";
+    }
+    if (/^din(?:[1-9][0-9]{0,2}|1000)\.webp$/.test(file)) {
+      const source = String(product && product.imageUrl || "").trim();
+      const expected = "https://gtlivechat-cpu.github.io/imgpt3/" + file;
+      return source === expected ? source : "";
+    }
+    if (/^(?:sarung|tv)(?:[1-9][0-9]{0,2}|1000)\.webp$/.test(file)) {
+      const source = String(product && product.imageUrl || "").trim();
+      const expected = "https://gtkeamanan-sketch.github.io/" + (file.startsWith("tv") ? "img1/" : "imgdrc/") + file;
+      return source === expected ? source : "";
+    }
+    if (!product || product.imageGenerated !== true) return "";
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:webp|png|jpe?g)$/i.test(file)) return "";
+    
+    return "./" + file;
+  };
+
+const nativeRelatedGroups={};
+for(const [kind,sources] of Object.entries(nativeRelatedSourceGroups)){
+  let total=0;
+  nativeRelatedGroups[kind]=sources.map(([name,group,stored])=>{
+    const codes=stored.flatMap(([prefix,width,first,last,encoded])=>{
+      const mask=encoded?atob(encoded):'',entries=[];
+      for(let n=first;n<=last;n++){
+        const at=n-first;
+        if(!mask||(mask.charCodeAt(at>>3)&(1<<(at&7))))entries.push(width?prefix+String(n).padStart(width,'0'):n);
+      }
+      return entries;
+    });
+    total+=codes.length;
+    return {name,group,codes,end:total};
+  });
+}
+const nativeCardMoney=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0});
+function nativePick(length,count){
+  const swaps=new Map(),out=[];
+  for(let i=0;i<count;i++){
+    const j=i+Math.floor(Math.random()*(length-i));
+    out.push(swaps.get(j)??j);
+    swaps.set(j,swaps.get(i)??i);
+  }
+  return out;
+}
+function nativePhotoPreview(title,l){
+  const clean=String(title||nativePreviewWords[l][1]).replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,150);
+  const line=(label,y,size,color)=>'<text x="80" y="'+y+'" font-family="Arial,sans-serif" font-size="'+size+'" fill="'+color+'">'+escapeMarkup(label)+'</text>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#f7f4ec"/>'+line(nativePreviewWords[l][0],155,23,'#79613a')+line(clean.slice(0,48),275,31,'#12334d')+line(clean.slice(48,96),323,31,'#12334d')+line(clean.slice(96),371,31,'#12334d')+line(nativePreviewWords[l][2],520,23,'#52675e')+'</svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function nativeLegacyLabPicture(r){
+  if(r.imageStatus==='unmapped')return '';
+  const folder=String(r.imageFolder||'').toLowerCase(),file=r.imageFile||'';
+  if(/^[a-z0-9-]{1,48}$/.test(folder)&&new RegExp('^'+folder+'(?:[1-9]\\d{0,2}|1000)\\.webp$').test(file)){
+    const base=r.workbook&&folder==='cahayalab'?'https://gtkeamanan-sketch.github.io/cahayalab/':({jamlab:'https://gtlivechat-cpu.github.io/imgpt8/',kursilab:'https://hshshdjshsj.github.io/kursilab/',wifilab:'https://hshshdjshsj.github.io/wifi-lab/',tubelab:'https://hshshdjshsj.github.io/tubelab/'})[folder]||'https://gtdashboard737.github.io/'+folder+'/';
+    return base+file;
+  }
+  if(/^lab(?:[1-9]\d{0,2}|1000)\.webp$/.test(file))return 'https://gtlivechat-cpu.github.io/imglab/'+file;
+  return Number.isInteger(r.id)&&r.id>=1&&r.id<=650?'@lb'+r.id+'.webp':'';
+}
+const nativeCardDictionaries=["teks-laboratorium.json","teks-parfum-lokal.json","teks-parfum-designer.json","teks-parfum-timur-tengah.json","teks-parfum-niche.json","bahasa-pelengkap.json"];
+const nativeCardTranslationIndex={"lab":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"34":0,"35":0,"36":0,"37":0,"38":0,"39":0,"40":0,"41":0,"42":0,"43":0,"44":0,"45":0,"46":0,"47":0,"48":0,"49":0,"50":0,"51":0,"52":0,"53":0,"54":0,"55":0,"56":0,"57":0,"58":0,"59":0,"60":0,"61":0,"62":0,"63":0,"64":0,"65":0,"66":0,"67":0,"68":0,"69":0,"70":0,"71":0,"72":0,"73":0,"74":0,"75":0,"76":0,"77":0,"78":0,"79":0,"80":0,"81":0,"82":0,"83":0,"84":0,"85":0,"86":0,"87":0,"88":0,"89":0,"90":0,"91":0,"92":0,"93":0,"94":0,"95":0,"96":0,"97":0,"98":0,"99":0,"100":0,"101":0,"102":0,"103":0,"104":0,"105":0,"106":0,"107":0,"108":0,"109":0,"110":0,"111":0,"112":0,"113":0,"114":0,"115":0,"116":0,"117":0,"118":0,"119":0,"120":0,"121":0,"122":0,"123":0,"124":0,"125":0,"126":0,"127":0,"128":0,"129":0,"130":0,"131":0,"132":0,"133":0,"134":0,"135":0,"136":0,"137":0,"138":0,"139":0,"140":0,"141":0,"142":0,"143":0,"144":0,"145":0,"146":0,"147":0,"148":0,"149":0,"150":0,"151":0,"152":0,"153":0,"154":0,"155":0,"156":0,"157":0,"158":0,"159":0,"160":0,"161":0,"162":0,"163":0,"164":0,"165":0,"166":0,"167":0,"168":0,"169":0,"170":0,"171":0,"172":0,"173":0,"174":0,"175":0,"176":0,"177":0,"178":0,"179":0,"180":0,"181":0,"182":0,"183":0,"184":0,"185":0,"186":0,"187":0,"188":0,"189":0,"190":0,"191":0,"192":0,"193":0,"194":0,"195":0,"196":0,"197":0,"198":0,"199":0,"200":0,"201":0,"202":0,"203":0,"204":0,"205":0,"206":0,"207":0,"208":0,"209":0,"210":0,"211":0,"212":0,"213":0,"214":0,"215":0,"216":0,"217":0,"218":0,"219":0,"220":0,"221":0,"222":0,"223":0,"224":0,"225":0,"226":0,"227":0,"228":0,"229":0,"230":0,"231":0,"232":0,"233":0,"234":0,"235":0,"236":0,"237":0,"238":0,"239":0,"240":0,"241":0,"242":0,"243":0,"244":0,"245":0,"246":0,"247":0,"248":0,"249":0,"250":0,"251":0,"252":0,"253":0,"254":0,"255":0,"256":0,"257":0,"258":0,"259":0,"260":0,"261":0,"262":0,"263":0,"264":0,"265":0,"266":0,"267":0,"268":0,"269":0,"270":0,"271":0,"272":0,"273":0,"274":0,"285":0,"286":0,"287":0,"288":0,"289":0,"290":0,"291":0,"292":0,"293":0,"294":0,"295":0,"296":0,"297":0,"298":0,"299":0,"300":0,"301":0,"302":0,"304":0,"310":0,"311":0,"312":0,"313":0,"314":0,"315":0,"316":0,"317":0,"318":0,"319":0,"320":0,"321":0,"322":0,"323":0,"324":0,"329":0,"330":0,"331":0,"332":0,"333":0,"334":0,"335":0,"336":0,"337":0,"344":0,"346":0,"353":0,"354":0,"355":0,"356":0,"357":0,"358":0,"359":0,"360":0,"361":0,"363":0,"364":0,"365":0,"366":0,"367":0,"368":0,"369":0,"370":0,"372":0,"376":0,"380":0,"381":0,"382":0,"383":0,"384":0,"385":0,"386":0,"387":0,"388":0,"389":0,"390":0,"391":0,"392":0,"393":0,"394":0,"395":0,"397":0,"398":0,"399":0,"400":0,"401":0,"402":0,"403":0,"404":0,"405":0,"406":0,"407":0,"409":0,"411":0,"412":0,"413":0,"414":0,"415":0,"416":0,"417":0,"418":0,"419":0,"420":0,"421":0,"422":0,"423":0,"424":0,"425":0,"426":0,"427":0,"429":0,"431":0,"432":0,"433":0,"434":0,"435":0,"436":0,"437":0,"438":0,"439":0,"440":0,"441":0,"445":0,"446":0,"447":0,"449":0,"450":0,"451":0,"453":0,"454":0,"455":0,"456":0,"457":0,"458":0,"459":0,"460":0,"461":0,"462":0,"463":0,"464":0,"465":0,"466":0,"467":0,"468":0,"469":0,"470":0,"471":0,"472":0,"473":0,"474":0,"475":0,"476":0,"477":0,"478":0,"479":0,"480":0,"481":0,"482":0,"483":0,"484":0,"485":0,"491":0,"492":0,"493":0,"494":0,"496":0,"497":0,"498":0,"499":0,"500":0,"501":0,"502":0,"503":0,"504":0,"505":0,"507":0,"508":0,"509":0,"510":0,"511":0,"512":0,"513":0,"514":0,"515":0,"516":0,"517":0,"518":0,"519":0,"520":0,"521":0,"522":0,"523":0,"524":0,"525":0,"526":0,"527":0,"528":0,"529":0,"530":0,"531":0,"532":0,"533":0,"534":0,"535":0,"536":0,"537":0,"538":0,"539":0,"540":0,"541":0,"542":0,"543":0,"544":0,"547":0,"548":0,"549":0,"550":0,"551":0,"552":0,"554":0,"555":0,"556":0,"557":0,"558":0,"559":0,"561":0,"562":0,"563":0,"564":0,"566":0,"568":0,"571":0,"572":0,"573":0,"574":0,"582":0,"583":0,"584":0,"585":0,"586":0,"594":0,"595":0,"596":0,"597":0,"598":0,"599":0,"600":0,"601":0,"602":0,"603":0,"604":0,"919":0,"1116":0,"2043":5},"perfume":{"1634":1,"1887":1,"1930":1,"3499":1,"5075":1,"5102":1,"5203":1,"5208":1,"5230":1,"5333":1,"5439":1,"5457":1,"5624":1,"5649":1,"1645":2,"1654":2,"1662":2,"1685":2,"1721":2,"1722":2,"1733":2,"1760":2,"1870":2,"1877":2,"1879":2,"1942":2,"1997":2,"3443":2,"1710":3,"1834":3,"1688":5,"1751":5,"1816":5,"1952":5,"1961":5,"1967":5,"2972":5,"2983":5,"3080":5,"3116":5,"3139":5,"3158":5,"3218":5,"3275":5,"3284":5,"3294":5,"3383":5,"3434":5,"3569":5,"3576":5,"3592":5,"3600":5,"3745":5,"3781":5,"3785":5,"3802":5,"3926":5,"4095":5,"4833":5,"4841":5,"5074":5,"5077":5,"5079":5,"5082":5,"5241":5,"5248":5,"5314":5,"5461":5,"5467":5,"5647":5,"5663":5,"5692":5,"JAM19":5,"JAM38":5,"JAM219":5,"JAM247":5,"JAM252":5,"JAM269":5}};
+function nativeOldCard(r,kind,texts){
+  const lab=kind==='lab',key=String(lab?r.id:r.code);
+  const file=lab?'laboratorium.html':'parfum-'+({'Niche':'niche','Designer':'designer','Timur Tengah':'timur-tengah'}[r.category]||'lokal')+'.html';
+  const names=[],categories=[];
+  for(const [i,l] of languages.entries()){
+    const locale=lab&&r.workbook?workbookLocale(r,l):r.locales?.[l];
+    const translated=(str)=>i&&(texts.get(str)||nativeRelatedTerms[str])?.[i-1]||str;
+    names.push(locale?.title||(lab?laboratoryGlossTitle(r.descriptionMode==='localized_generated_v1'?r.title:translated(r.title),l,laboratoryGloss):translated(r.title)));
+    categories.push(locale?.category||translated(r.category));
+  }
+  let price=r.price;
+  if(r.descriptionMode==='localized_generated_v1'){
+    if(r.sourceProductId==='P108061217'&&r.title==='Disposable Cap'&&r.imageFile==='langitlab672.webp')price=363870;
+    if(r.sourceProductId==='P108212042'&&r.title==='PROSHARE Color Disposable Cap'&&r.imageFile==='kapaslab190.webp')price=531700;
+  }
+  return {key,file,names,categories,image:lab?nativeLegacyLabPicture(r):nativeRelatedPerfumeImage(r),price:price!=null&&price!==''&&Number.isFinite(Number(price))?nativeCardMoney.format(price):'',html:[]};
+}
+async function nativeLoadCards(env,origin,kind,source){
+  // Keep only a small verified sample per source in the isolate. Every eligible source and row can enter the next sample.
+  const codes=nativePick(source.codes.length,Math.min(24,source.codes.length)).map(i=>source.codes[i]);
+  if(source.name==='import'){
+    const rows=await compactRows(env,origin,codes.map(n=>(kind==='lab'?'l':'p')+n));
+    return rows.map(r=>{
+      const names=[],categories=[];
+      for(const l of languages){const local=compactLocale(r,l);names.push(local.name);categories.push(local.category)}
+      return {key:r.key,file:nativeCatalogFile(r.key),names,categories,image:compactImage(r.image),backup:compactImage(r.image_local),price:'',html:[]};
+    });
+  }
+  const wanted=new Set(codes),payload=await verifiedResource(env,origin,source.name);
+  let selected;
+  if(kind==='perfume'){
+    selected=[];
+    await visitArchive(source.name==='tambahan-parfum.json'?payload.products:payload,source.name==='tambahan-parfum.json'?'articles':'perfume',r=>{
+      if(wanted.has(String(r.code)))selected.push(r);
+      return selected.length===wanted.size;
+    },s=>{const m=/,"code":"([^"]+)"/.exec(s);return m&&wanted.has(m[1])});
+  }else if(source.group){
+    const packet=payload.find(r=>r.first===source.group),dict=payload.find(r=>r.workbookDictionary)?.workbookDictionary;
+    selected=(await unpackWorkbook(packet,dict)).filter(r=>wanted.has(r.id));
+  }else selected=payload.filter(r=>wanted.has(r.id));
+  if(selected.length!==wanted.size)throw Error('Missing recommendation records');
+  const wantedTerms=new Map(),texts=new Map();
+  if(kind==='lab'&&!laboratoryGloss&&selected.some(r=>!r.workbook&&r.title.endsWith(')'))){
+    const shard=await verifiedResource(env,origin,'katalog-laboratorium-generated-01.json');
+    laboratoryGloss=shard.find(row=>row.workbookDictionary)?.workbookDictionary?.gloss;
+  }
+  for(const r of selected){
+    if(r.workbook||r.descriptionMode==='localized_generated_v1')continue;
+    const id=kind==='lab'?r.id:r.code,name=nativeCardDictionaries[nativeCardTranslationIndex[kind][id]];
+    if(!name)continue;
+    if(!wantedTerms.has(name))wantedTerms.set(name,new Set());
+    wantedTerms.get(name).add(r.title);
+  }
+  for(const [name,words] of wantedTerms)for(const [term,values] of await lookupTranslations(env,origin,name,words))texts.set(term,values);
+  return selected.map(r=>nativeOldCard(r,kind,texts));
+}
+function nativeCardPool(env,origin,kind,source){
+  const now=Date.now();
+  if(source.pending&&source.expires>now)return source.pending;
+  const next=nativeLoadCards(env,origin,kind,source);
+  source.pending=next;source.expires=now+300000;
+  next.catch(()=>{if(source.pending===next){delete source.pending;delete source.expires}});
+  return next;
+}
+function nativeCard(item,l,url){
+  const i=languages.indexOf(l),dynamic=item.image.startsWith('@');
+  if(!dynamic&&item.html[i])return item.html[i];
+  const title=item.names[i],category=item.categories[i],lab=item.file==='laboratorium.html';
+  const path='./'+item.file+'?produk='+encodeURIComponent(item.key)+(l==='id'?'':'&lang='+l);
+  let photo=item.image;
+  if(dynamic){
+    const host=url.hostname.replace(/\.$/,'').toLowerCase(),parts=host.split('.');
+    const local=host==='localhost'||/^[\d.]+$/.test(host)||host.includes(':');
+    if(parts.length>2&&/^(?:auth|panel|order|shop|security|project|api|www|cs|dev|dev1|pt|cv|secure|parfum|domain|topup)$/.test(parts[0]))parts.shift();
+    photo=(local?'./':'https://pt.'+parts.join('.')+'/')+photo.slice(1);
+  }
+  const quote=lab?['Minta Penawaran','Request a Quote','Minta Sebut Harga','Demander un devis','Solicitar cotización'][i]:['Harga melalui penawaran','Price on request','Harga atas permintaan','Prix sur devis','Precio bajo consulta'][i];
+  const backup=item.backup&&item.backup!==photo?' data-local="'+escapeMarkup(item.backup)+'"':'';
+  const view=['Lihat detail','View details','Lihat butiran','Voir les détails','Ver detalles'][i];
+  const card='<a class="ptd-market-related-card" href="'+escapeMarkup(path)+'" aria-label="'+escapeMarkup(view+' '+title)+'" data-dirac-no-translate><div class="ptd-market-related-media"><img width="800" height="600" loading="lazy" decoding="async" alt="'+escapeMarkup(title)+'" data-preview-product-title="'+escapeMarkup(title)+'" src="'+escapeMarkup(photo||nativePhotoPreview(title,l))+'"'+backup+'></div><div class="ptd-market-related-copy"><p class="ptd-market-related-category">'+escapeMarkup(category)+'</p><strong>'+escapeMarkup(title)+'</strong><span class="ptd-market-related-price">'+escapeMarkup(item.price||quote)+'</span></div></a>';
+  if(!dynamic)item.html[i]=card;
+  return card;
+}
+async function nativeRelatedCards(env,url,r,l){
+  const groups=nativeRelatedGroups[r.kind],total=groups[groups.length-1].end;
+  const home=groups.find(g=>g.name==='import'&&g.group===Math.floor((Number(r.key.slice(1))-1)/1500));
+  const at=home.codes.indexOf(Number(r.key.slice(1))),omit=at<0?-1:home.end-home.codes.length+at;
+  const verifiedHome=compactVerified.get(compactHosts[r.kind][home.group]);
+  const jobs=new Map();
+  nativePick(total-(omit<0?0:1),16).forEach((index,order)=>{
+    const pos=omit>=0&&index>=omit?index+1:index;
+    const source=groups.find(g=>pos<g.end);
+    if(!jobs.has(source))jobs.set(source,[]);
+    jobs.get(source).push(order);
+  });
+  const cards=new Array(16),used=new Set([r.key]);
+  for(const [source,positions] of jobs){
+    try{
+      const pool=(await nativeCardPool(env,url.origin,r.kind,source)).filter(p=>p.key!==r.key);
+      const pick=nativePick(pool.length,positions.length);
+      positions.forEach((at,i)=>{const p=pool[pick[i]];cards[at]=nativeCard(p,l,url);used.add(p.key)});
+    }catch{/* A separate catalogue shard may be temporarily unavailable. */}
+  }
+  if(cards.includes(undefined)&&verifiedHome){
+    const current=await verifiedHome;
+    const reserve=current.records.filter(p=>!used.has(p.key)&&p.format!=='Aksesoris'&&p.format!=='Bundle'&&!/^botol decant parfum atomizer/i.test(p.name));
+    const missing=Array.from({length:16},(_,i)=>i).filter(i=>!cards[i]);
+    const pick=nativePick(reserve.length,Math.min(reserve.length,missing.length)),i=languages.indexOf(l);
+    pick.forEach((j,n)=>{
+      const p=reserve[j],local=compactLocale(p,l),names=[],categories=[];
+      names[i]=local.name;categories[i]=local.category;
+      cards[missing[n]]=nativeCard({key:p.key,file:nativeCatalogFile(p.key),names,categories,image:compactImage(p.image),backup:compactImage(p.image_local),price:'',html:[]},l,url);
+    });
+  }
+  return cards.join('');
+}
+
 function nativeFillTemplate(template,r,l,url,canonical,local,near){
   const arr=nativeProductFields[r.key]||[],d=nativeDetailModel(r,local,l,{brand:arr[0],catalog:arr[1],unit:arr[2]});
   const portal=nativePortalDestination(url.href);
@@ -7120,13 +7340,12 @@ function nativeFillTemplate(template,r,l,url,canonical,local,near){
   const pic=compactImage(r.image),alternative=compactImage(r.image_local);
   const linkPhoto='https://wa.me/6287892523968?text='+encodeURIComponent(d.photoText);
   const rows=d.facts.map(([key,val])=>'<tr><th scope="row">'+escapeMarkup(key)+'</th><td>'+escapeMarkup(val)+'</td></tr>').join('');
-  const related=near.map(z=>'<a class="ptd-market-related-card" href="'+escapeMarkup(nativeCatalogPath(z.key,l))+'"><strong>'+escapeMarkup(z.title)+'</strong><span>'+escapeMarkup(z.code)+'</span></a>').join('');
   const pictureNote=escapeMarkup(d.imageNote)+(email?' '+compactLink(email,'mailto:'+email):'')+' · '+compactLink('WhatsApp',linkPhoto,' target="_blank" rel="noopener noreferrer"');
   const safe=Object.fromEntries(Object.entries({title:d.title,alt:d.alt,category:d.category,code:d.code,quote:d.quote,status:d.status,short:d.short,auth:d.auth,key:r.key,home:'./index.html'+lf,back,itemid:canonical+'#product',emailText:email||nativeLabel('alamat email resmi situs ini',l),whatsapp:'https://wa.me/6287892523968?text='+encodeURIComponent(d.quoteText)}).map(([k,v])=>[k,escapeMarkup(v)]));
   safe.brand=d.confirmedBrand?'<span itemprop="brand">'+escapeMarkup(d.brand)+'</span>':escapeMarkup(d.brand);
-  safe.picture=pic?'src="'+escapeMarkup(pic)+'"'+(alternative&&alternative!==pic?' data-local="'+escapeMarkup(alternative)+'"':''):'hidden';
-  safe.pictureNote=pictureNote;safe.rows=rows;safe.description=d.description.map(p=>'<p>'+escapeMarkup(p)+'</p>').join('');
-  safe.related=related;safe.switch='<nav class="ptd-market-shell" aria-label="'+escapeMarkup(d.kind)+'"><label>'+({id:'Bahasa',en:'Language',ms:'Bahasa',fr:'Langue',es:'Idioma'}[l])+' <select data-native-detail-language>'+languages.map((v,i)=>'<option value="'+v+'"'+(v===l?' selected':'')+'>'+compactLabels[i]+'</option>').join('')+'</select></label><noscript>'+compactSelection('item',r.key,l)+'</noscript></nav>';
+  safe.picture=pic?'src="'+escapeMarkup(pic)+'"'+(alternative&&alternative!==pic?' data-local="'+escapeMarkup(alternative)+'"':''):'src="'+escapeMarkup(nativePhotoPreview(d.title,l))+'"';
+  safe.pictureNote=pictureNote;safe.photoStatus=(!pic||r.status==='Menunggu gambar'||r.status==='Gambar perlu koreksi label')?escapeMarkup(d.imageNote)+' ':'';safe.rows=rows;safe.description=d.description.map(p=>'<p>'+escapeMarkup(p)+'</p>').join('');
+  safe.related=near;safe.family=destination;safe.listHash='#katalog-produk-'+destination.slice(7,-5);
   safe.portal=portal?'href="'+escapeMarkup(portal)+'"':'role="link" aria-disabled="true" tabindex="0"';
   return template.replace(/~d\.([A-Za-z]+)~/g,(_,n)=>safe[n]??'');
 }
@@ -7150,11 +7369,7 @@ async function nativeResponse(request,env,url,key,l){
     out.set('Content-Language',l);
     if(request.method==='HEAD'){await asset.body.cancel();return new Response(null,{status:200,headers:out})}
     const shell=await nativeTemplate(env,url,file)(request,asset),local=compactLocale(row,l),canonical=compactAddress(url,'item',key,l).href;
-    const i=Number(key.slice(1)),topic=compactTopics.find(t=>t.kind===row.kind&&t.keys.includes(i));
-    const idx=topic?.keys.indexOf(i)??-1,members=topic?.keys||[];
-    const relatedKeys=[];
-    for(let n=1;n<Math.min(members.length,4);n++)relatedKeys.push(key[0]+members[(idx+n)%members.length]);
-    const near=(await compactRows(env,url.origin,relatedKeys)).map(r=>({key:r.key,title:compactLocale(r,l).name,code:r.reference||r.key.toUpperCase()}));
+    const near=await nativeRelatedCards(env,url,row,l);
     const article=nativeFillTemplate(shell.section[languages.indexOf(l)],row,l,url,canonical,local,near);
     const cat=nativeProductFields[key]||[];
     const keywords=[...new Set([...(local.keywords||'').split(',').map(x=>x.trim()),cat[0],row.reference].filter(Boolean))].join(', ');
