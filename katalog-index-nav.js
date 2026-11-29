@@ -5735,31 +5735,34 @@ const numberRx = Object.keys(quantities).sort((a,b)=>b.length-a.length).map(escR
 const picturedRx = new RegExp('\\b(?:('+numberRx+'|[1-9]\\d?)\\s+)?('+partRx+')\\b','gi');
 const attachedProperty = new RegExp('^\\s+(?:(?:berwarna|berbentuk)\\s+)?('+propertyRx+')\\b','i');
 const attachedPosition = /^(?:\s+(?:yang|terletak|berada|terpasang|tampak)){0,2}\s+(?:di|pada)\s+(?:(?:bagian|sisi|ujung)\s+)?(atas|bawah|kiri|kanan|depan|belakang|tengah|dalam|luar|samping)\b/i;
+let lastIllustrationCaption,lastIllustrationAnalysis;
 function labIllustration(caption, i) {
-  const source = norm(caption).replace(/\b(?:tanpa|tidak ada|tidak memiliki)\s+(?:(?:bagian|adanya)\s+)?[\w-]+/gi,' ');
-  const set = new Set(), details = [], matches = new Set();
-  for (const hit of source.matchAll(picturedRx)) {
-    const [token,quantity,noun] = hit;
-    const tag = partNames.get(noun)[i];
-    const num = quantities[quantity] || Number(quantity) || 0;
-    let tail = source.slice(hit.index+token.length), notes=[];
-    for (let n=0;n<4;n++) {
-      const p=attachedProperty.exec(tail);
-      if (!p) break;
-      notes.push(propertyNames.get(p[1])[i]); matches.add(p[1]);
-      tail=tail.slice(p[0].length);
+  if(caption!==lastIllustrationCaption||!lastIllustrationAnalysis){
+    const source = norm(caption).replace(/\b(?:tanpa|tidak ada|tidak memiliki)\s+(?:(?:bagian|adanya)\s+)?[\w-]+/gi,' ');
+    const set=new Set(),matches=new Set(),details=[];
+    for(const hit of source.matchAll(picturedRx)){
+      const [token,quantity,noun]=hit;
+      const num=quantities[quantity]||Number(quantity)||0;
+      let tail=source.slice(hit.index+token.length);const props=[];
+      for(let n=0;n<4;n++){
+        const p=attachedProperty.exec(tail);if(!p)break;
+        props.push(p[1]);matches.add(p[1]);tail=tail.slice(p[0].length);
+      }
+      const pos=attachedPosition.exec(tail)?.[1];
+      if(props.length||pos||num){set.add(noun);details.push({noun,props,pos,num});}
     }
-    const pos=attachedPosition.exec(tail);
-    if (pos) notes.push(visualLabels[1][i]+' '+positions[pos[1]][i]);
-    if (num) notes.unshift('×'+num);
-    if (notes.length) {
-      set.add(noun);
-      details.push(tag+' ('+[...new Set(notes)].join(', ')+')');
-    }
+    const excluded=[...set,...matches];
+    const tags=traitPatterns.filter(t=>t.pattern.test(source)&&!excluded.some(x=>t.pattern.test(x)));
+    lastIllustrationCaption=caption;lastIllustrationAnalysis={details,tags};
   }
-  const tags = traitPatterns.filter(t=>t.pattern.test(source) && ![...set,...matches].some(x=>t.pattern.test(x))).map(t=>t.text[i]);
-  const uniq = [...new Set(details)].slice(0,8);
-  const rest = [...new Set(tags)].slice(0,8);
+  const details=lastIllustrationAnalysis.details.map(({noun,props,pos,num})=>{
+    const notes=props.map(p=>propertyNames.get(p)[i]);
+    if(pos)notes.push(visualLabels[1][i]+' '+positions[pos][i]);
+    if(num)notes.unshift('×'+num);
+    return partNames.get(noun)[i]+' ('+[...new Set(notes)].join(', ')+')';
+  });
+  const uniq=[...new Set(details)].slice(0,8);
+  const rest=[...new Set(lastIllustrationAnalysis.tags.map(t=>t.text[i]))].slice(0,8);
   return {all:[...uniq,...rest],text:[uniq.length && visualLabels[2][i]+': '+uniq.join('; ')+'.',rest.length && visualLabels[0][i]+': '+rest.join(', ')+'.'].filter(Boolean).join(' ')};
 }
 
@@ -6046,6 +6049,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     const row = group.records[number%1500];
     return row?.key === key && row.kind === kind ? row : null;
   };
+  const preload = kind => Object.hasOwn(groups,kind) ? Promise.all(groups[kind].map((_,index)=>readGroup(kind,index))).catch(()=>null) : Promise.resolve(null);
   const merge = async (legacy,kind) => {
     if (!Object.prototype.hasOwnProperty.call(groups,kind)) throw new TypeError('Invalid catalogue');
     const parts = await Promise.all(groups[kind].map((_,index)=>readGroup(kind,index)));
@@ -6161,7 +6165,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       .sort((a,b)=>a.rank-b.rank).slice(0,16);
     grid.replaceChildren(...picks.map(({item})=>card(item,productPreviewSource,true)));
   };
-  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,path,labels,card,product,preview:productPreviewSource,fallbackRelated,relatedPerfumeText}),writable:false,configurable:false});
+  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,preload,path,labels,card,product,preview:productPreviewSource,fallbackRelated,relatedPerfumeText}),writable:false,configurable:false});
   document.addEventListener('DOMContentLoaded',updatedHub,{once:true});
   document.addEventListener('change',event=>{
     if (event.target.id==='dirac-pref-language') Promise.resolve().then(()=>globalThis.SiteCoreI18n?.settled?.()).then(updatedHub);
@@ -6171,16 +6175,19 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
 (() => {
   'use strict';
 
-  const normalize = value => String(value ?? '').replace(/[™℠®]/gu,'').normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const normalize = value => {
+    const raw=String(value??'');
+    if(!/[^\x00-\x7f]/.test(raw))return raw.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const folded=raw.replace(/[™℠®]/gu,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    return folded.replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  };
   const compact = text => text.replace(/ /g, '');
   const searchLanguages = ['id','en','ms','fr','es'];
-  const searchUnits = /\b(\d+(?:[.,]\d+)?)\s*(ml|milliliters?|millilitres?|mililitros?|mililiter|µl|μl|ul|mm|cm|mg|kg|g|liters?|litres?|liter|litro|l)\b/giu;
+  const searchUnits = /\b(\d+(?:[.,]\d+)?)\s*(ml|milliliters?|millilitres?|mililitros?|mililiter|µl|μl|ul|mm|cm|mg|kg|g|liters?|litres?|liter|litro|l)(?![\p{L}\p{N}_])/giu;
   const unitText = value => String(value ?? '').replace(searchUnits,(_,number,unit)=>number.replace(',','.')+' '+({milliliter:'ml',milliliters:'ml',millilitre:'ml',millilitres:'ml',mililitro:'ml',mililitros:'ml',mililiter:'ml','µl':'ul','μl':'ul',liter:'l',liters:'l',litre:'l',litres:'l',litro:'l'}[unit.toLowerCase()] || unit.toLowerCase()));
   const searchableText = value => normalize(unitText(value));
   // Quantities are indexed as a single additional term, so 5 ml cannot match 75 ml.
-  const quantityTerms = value => Array.from(unitText(value).matchAll(/\b(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)\b/giu),m=>m[1]+'@'+m[2].toLowerCase());
+  const quantityTerms = value => Array.from(unitText(value).matchAll(/\b(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase());
   const queryTerms = raw => {
     const terms = searchableText(raw).split(' ').filter(Boolean);
     return [...new Set(terms.concat(quantityTerms(raw)))];
@@ -6301,14 +6308,18 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   }
 
   function index(rows, productOf, getLanguage, legacyFields) {
-    const ids = new Map(), byNumber = new Map(), quickNames = new Map();
+    const ids = new Map(), byNumber = new Map(), quickNames = new Map(), rowNumbers=new Map(rows.map((row,i)=>[row,i]));
     for (const row of rows) {
       const product = productOf(row);
       const aliases = product.catalogSearch || [];
       const name = compact(normalize(product.catalogKey ? aliases[0] : product.title));
       if (name) {
-        add(quickNames,name,row);
-        if (product.catalogVisual) add(quickNames,name+compact(normalize(product.catalogVisual)),row);
+        const names=new Set([name,compact(searchableText(product.catalogKey ? aliases[0] : product.title))]);
+        for(const label of names)if(label)add(quickNames,label,row);
+        if (product.catalogVisual) {
+          const captions=new Set([name+compact(normalize(product.catalogVisual)),compact(searchableText(product.catalogKey ? aliases[0] : product.title))+compact(searchableText(product.catalogVisual))]);
+          for(const label of captions)add(quickNames,label,row);
+        }
       }
       const identifiers = new Set();
       for (const value of [product.catalogKey, String(product.id ?? ''), product.code, product.catalogNumber,
@@ -6328,24 +6339,54 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
 
     function documentFields(product, lang) {
       if (!product.catalogKey) {
-        const result=legacyFields ? legacyFields(product, lang) : {names:[product.title], text:[]};
+        const result=legacyFields ? legacyFields(product, lang, translate) : {names:[product.title], text:[]};
         const lab=product.category==='Alat'||product.category==='Bahan';
         const focus=[product.title,product.brand,product.size,product.concentration,product.category,product.workbookCaption,product.desc].filter(Boolean);
-        const aliases=lab?labAliases(focus.join(' ')):[];
-        return {names:result.names,text:result.text.concat(concentrationAliases(product.concentration),aliases),focus:[...result.names,...focus,...aliases]};
+        const aliases=lab?aliasesFor(focus.join(' ')):[];
+        return {names:result.names,text:result.text.concat(focus,concentrationAliases(product.concentration),aliases),focus:[...result.names,...focus,...(result.focus||[]),...aliases]};
       }
       const current = product.localize ? product.localize(lang) : product.catalogLocale?.() || {};
       const fields = locale => [locale.name || locale.title, locale.summary, locale.alt, locale.keywords, locale.category,
         ...(locale.description || []), ...(locale.facts || []).map(pair => pair.slice(0,2).join(' '))];
       const others = product.localize ? searchLanguages.filter(code=>code!==lang).map(code=>product.localize(code)) : [];
       const originalNames=product.catalogSearch || [];
-      const visual=product.catalogKey.startsWith('l')?labAliases([originalNames[0],product.catalogVisual].filter(Boolean).join(' ')):[];
+      const visual=product.catalogKey.startsWith('l')?aliasesFor([originalNames[0],product.catalogVisual].filter(Boolean).join(' ')):[];
       return {names:[current.name || current.title, ...originalNames, product.catalogKey,...others.map(locale=>locale.name || locale.title)],
         text:[product.catalogVisual, product.brand, product.size, product.ref, product.target, product.concentration, product.category,concentrationAliases(product.concentration), ...fields(current), ...others.flatMap(fields),...visual],
         focus:[...originalNames,current.name,current.summary,current.alt,...others.flatMap(locale=>[locale.name,locale.summary,locale.alt]),product.catalogVisual,...visual]};
     }
 
     const RowIndex = rows.length <= 65536 ? Uint16Array : Uint32Array;
+    // Search-only, bounded memoization. No persistence, network requests or authorization changes.
+    const textMemo=new Map(), aliasMemo=new Map(), translationMemo=new Map();
+    function termList(value) {
+      const raw=String(value??'');if(!raw)return [];
+      const saved=textMemo.get(raw);if(saved)return saved;
+      const units=unitText(raw);
+      const terms=[...new Set(normalize(units).split(' ').filter(Boolean).concat(Array.from(units.matchAll(/\b(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase())))];
+      if(raw.length<=1600){if(textMemo.size>=16000)textMemo.clear();textMemo.set(raw,terms);}
+      return terms;
+    }
+    function addText(terms,values) {
+      const distinct=new Set();
+      for(const value of values.flat(Infinity))if(value!==null&&value!==undefined&&value!==''){
+        for(const part of String(value).split(/\n+/))if(part)distinct.add(part);
+      }
+      for(const part of distinct)for(const term of termList(part))terms.add(term);
+    }
+    const translate=(value,code)=>{
+      if(!value||code==='id')return value;
+      const key=code+'\0'+value;
+      if(translationMemo.has(key))return translationMemo.get(key);
+      const translated=globalThis.SiteCoreI18n?.searchText?.(value,code)||value;
+      if(String(value).length<=1600){if(translationMemo.size>=16000)translationMemo.clear();translationMemo.set(key,translated);}
+      return translated;
+    };
+    const aliasesFor=value=>{
+      if(aliasMemo.has(value))return aliasMemo.get(value);
+      const aliases=labAliases(value);if(value.length<=600&&aliasMemo.size<6000)aliasMemo.set(value,aliases);
+      return aliases;
+    };
     function addIndex(table,word,index,Type=RowIndex) {
       const previous=table.get(word);
       if (previous === undefined) { table.set(word,index); return; }
@@ -6373,7 +6414,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     const yieldTurn = () => new Promise(resolve => setTimeout(resolve,0));
     function ready() {
       const language = getLanguage();
-      if (state && state.language === language) return state.promise;
+      if (state) return state.promise;
       const data = {language, labels:new Map(), words:new Map(), body:new Map(), focus:new Map(), names:[], grams:new Map(), labelNames:[]};
       state = data;
       data.promise = (async () => {
@@ -6384,27 +6425,26 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
           if (state !== data) return false;
           const fields = documentFields(productOf(rows[i]), language);
           const names = new Set(), terms = new Set();
-          for (const value of fields.names.concat(String(productOf(rows[i]).id ?? ''))) {
+          for (const value of new Set(fields.names.concat(String(productOf(rows[i]).id ?? '')))) {
             const text = searchableText(value);
             if (!text) continue;
             names.add(compact(text));
-            for (const word of text.split(' ').concat(quantityTerms(value))) terms.add(word);
+            for (const word of termList(value)) terms.add(word);
           }
           data.names[i] = compact(searchableText(fields.names[0]));
           for (const name of names) addIndex(data.labels, name, i);
           for (const term of terms) addIndex(data.words, term, i);
-          const bodyText = fields.text.filter(Boolean).join(' ');
-          const body = searchableText(bodyText);
-          for (const word of body.split(' ').concat(quantityTerms(bodyText))) if (word) terms.add(word);
+          addText(terms,fields.text);
           for (const term of terms) addIndex(data.body, term, i);
-          const focusText=fields.focus.filter(Boolean).join(' ');
-          for(const term of new Set(searchableText(focusText).split(' ').filter(Boolean)))addIndex(data.focus,term,i);
+          const focusTerms=new Set();addText(focusTerms,fields.focus);
+          for(const term of focusTerms)addIndex(data.focus,term,i);
           if (i % 32 === 31 && Date.now() >= stop) {
             await yieldTurn();
             stop = Date.now() + 12;
           }
         }
         data.labelNames=Array.from(data.labels.keys());
+        data.maxLabelLength=data.labelNames.reduce((max,label)=>Math.max(max,label.length),0);
         const LabelIndex=data.labelNames.length<=65536 ? Uint16Array : Uint32Array;
         for (let index=0;index<data.labelNames.length;index++) {
           const label=data.labelNames[index];
@@ -6429,6 +6469,10 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
           }
         }
         data.vocabulary=Array.from(data.body.keys()).sort();
+        data.wordLengths=new Map();data.labelLengths=new Map();
+        for(const word of data.words.keys())add(data.wordLengths,word.length,word);
+        for(const label of data.labelNames)add(data.labelLengths,label.length,label);
+        textMemo.clear();translationMemo.clear();aliasMemo.clear();
         data.complete=true;
         return true;
       })().catch(error => { if (state === data) state = null; throw error; });
@@ -6467,10 +6511,10 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       }
       return sorted[low] === index;
     }
-    function exact(raw) {
+    function exactPass(raw) {
       const matches = new Map(), text = searchableText(raw);
       if (!state?.complete || !text) return matches;
-      const query = compact(text), terms = queryTerms(raw);
+      const query = compact(text), terms = [...new Set(text.split(' ').concat(quantityTerms(raw)))];
       const sourceMatch = quickNames.get(query);
       if (sourceMatch) update(matches,sourceMatch,-5);
       const exactNames = state.labels.get(query);
@@ -6512,7 +6556,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       };
       if (query.length < 3) {
         for (const label of state.labelNames) scoreLabel(label);
-      } else {
+      } else if(query.length<=state.maxLabelLength) {
         let rare, minimum=Infinity;
         for (let i=0;i+2<query.length;i++) {
           const hits=state.grams.get(query.slice(i,i+3));
@@ -6524,10 +6568,18 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         else if (rare) for (const index of rare) scoreLabel(state.labelNames[index]);
       }
       for(const term of terms.filter(term=>term.includes('@'))){
-        const eligible=new Map(), hits=state.body.get(term);
-        if(hits!==undefined) scoreIndices(eligible,hits,0);
-        for(const row of matches.keys()) if(!eligible.has(row)) matches.delete(row);
+        const hits=state.body.get(term);
+        for(const row of matches.keys()){
+          const i=rowNumbers.get(row);
+          if(hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i)))matches.delete(row);
+        }
       }
+      return matches;
+    }
+    function exact(raw){
+      const matches=exactPass(raw);
+      const cleaned=String(raw).replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
+      if(cleaned!==String(raw))for(const [row,score] of exactPass(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
       return matches;
     }
     const connective=new Set('a an the of with and in on at by to for from is are as or its this that it has have into de du des le la les un une en au aux avec et dans sur par pour est sont se ce cette el los las del al con y o una unos unas para por que es son este esta su di ke dari dan atau yang dengan pada untuk dalam secara ini itu adalah ialah sebagai serta a la'.split(' '));
@@ -6565,14 +6617,61 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       for(const [i,score] of ranked.slice(0,100))if(score>=best*0.68)result.set(rows[i],20+(best-score));
       return result;
     }
+    const editMemo=new Map();
+    function oneEditWords(term) {
+      if(editMemo.has(term))return editMemo.get(term);
+      const result=new Set();
+      const keep=word=>{if(word!==term&&state.body.has(word))result.add(word);};
+      if(/^[a-z]{2,48}$/.test(term)){
+        const letters='abcdefghijklmnopqrstuvwxyz';
+        for(let i=0;i<=term.length;i++){
+          const left=term.slice(0,i),right=term.slice(i);
+          if(i<term.length){
+            keep(left+right.slice(1));
+            if(i+1<term.length)keep(left+right[1]+right[0]+right.slice(2));
+          }
+          for(const letter of letters){keep(left+letter+right);if(i<term.length)keep(left+letter+right.slice(1));}
+        }
+      }
+      const words=Array.from(result);if(editMemo.size<4096)editMemo.set(term,words);return words;
+    }
+    function repaired(terms) {
+      const matches=new Map();
+      const quantities=terms.filter(term=>term.includes('@'));
+      const plain=terms.filter(term=>!term.includes('@'));
+      const groups=plain.map(term=>({term,hits:state.body.get(term)}));
+      const size=hits=>typeof hits==='number'?1:hits?.length||0;
+      const contains=(hits,i)=>typeof hits==='number'?hits===i:!!hits&&includesRow(hits,i);
+      const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
+      // Strong anchors: any query with at most two damaged tokens must share at least one of three exact anchors.
+      const anchors=groups.filter(group=>group.hits!==undefined).sort((a,b)=>size(a.hits)-size(b.hits));
+      const candidates=new Set();
+      if(anchors.length>=3){for(const anchor of anchors.slice(0,3))visit(anchor.hits,i=>candidates.add(i));}
+      else {
+        for(const group of groups){visit(group.hits,i=>candidates.add(i));for(const word of oneEditWords(group.term))visit(state.body.get(word),i=>candidates.add(i));}
+      }
+      // Exact quantity constraints apply before any fuzzy score.
+      for(const i of candidates){
+        if(quantities.some(term=>!contains(state.body.get(term),i)))continue;
+        let errors=0,valid=true;
+        for(const group of groups){
+          if(contains(group.hits,i))continue;
+          if(++errors>2 || !oneEditWords(group.term).some(word=>contains(state.body.get(word),i))){valid=false;break;}
+        }
+        if(valid&&errors)matches.set(rows[i],errors);
+      }
+      return matches;
+    }
     function similar(raw) {
       const text = searchableText(raw), query = compact(text), matches = new Map();
       if (!state?.complete || !query) return matches;
-      if(query.length>256)return contextual(raw);
       const terms=queryTerms(raw);
-      for (const [label, hits] of state.labels) {
-        const d = distance(query, label, 10);
-        if (d <= 10) scoreIndices(matches, hits, d);
+      const corrected=repaired(terms);
+      if(corrected.size)return corrected;
+      if(query.length>256)return contextual(raw);
+      for(let length=Math.max(1,query.length-10);length<=query.length+10;length++)for(const label of state.labelLengths.get(length)||[]){
+        const d=distance(query,label,10);
+        if(d<=10)scoreIndices(matches,state.labels.get(label),d);
       }
       let shared;
       for (const part of terms) {
@@ -6580,9 +6679,9 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         const exactHits=state.body.get(part);
         if(exactHits!==undefined) scoreIndices(scores,exactHits,0);
         const limit = /[0-9]/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
-        if(limit) for (const [word,hits] of state.words) {
-          const d = distance(part, word, limit);
-          if (d <= limit) scoreIndices(scores,hits,d);
+        if(limit)for(let length=Math.max(1,part.length-limit);length<=part.length+limit;length++)for(const word of state.wordLengths.get(length)||[]){
+          const d=distance(part,word,limit);
+          if(d<=limit)scoreIndices(scores,state.words.get(word),d);
         }
         if (!shared) shared = scores;
         else for (const [row,previous] of shared) {
@@ -6607,7 +6706,34 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       }
       return matches.size ? matches : contextual(raw);
     }
-    const preview = raw => state?.complete && state.language === getLanguage() ? null : quickNames.get(compact(normalize(raw)));
+    function preview(raw) {
+      if(state?.complete)return null;
+      const source=String(raw??'');
+      const direct=quickNames.get(compact(normalize(source)));
+      if(direct)return direct;
+      // A bounded early result for name + description queries. Full index search still follows.
+      const cleaned=source.replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
+      const variants=cleaned===source?[source]:[source,cleaned];
+      const candidates=new Set();
+      for(const variant of variants){
+        const words=searchableText(variant).split(' ').slice(0,48);
+        let prefix='';
+        for(const word of words){
+          prefix+=word;
+          if(prefix.length>256)break;
+          const hits=quickNames.get(prefix);
+          if(hits)for(const row of hits){candidates.add(row);if(candidates.size>32)return null;}
+        }
+      }
+      if(!candidates.size)return null;
+      const queries=variants.map(queryTerms),verified=[];
+      for(const row of candidates){
+        const fields=documentFields(productOf(row),getLanguage()),terms=new Set();
+        addText(terms,fields.names);addText(terms,fields.text);
+        if(queries.some(query=>query.length&&query.every(term=>terms.has(term))))verified.push(row);
+      }
+      return verified.length?verified:null;
+    }
     return {ready, direct, byAssetNumber, exact, similar, preview};
   }
 
