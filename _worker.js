@@ -14,7 +14,7 @@ const resourceIntegrity = {
   "katalog-bayulab-2-data.json": [1020054,"wOoYK8BDhBG38M0KVWYwvr5ZDNzs50ypCWcEr8WYDVkSen1E0BxEJeTjatzlLZW4pkcKce+l02f96F3Y7pSWyw=="],
   "katalog-bayulab-data.json": [1034004,"hoDIy5+7AoXNnzOR9QvgjkOB6a1e+CEzvkmcbB53alGkHyTOhhjNhWSUVy+2Gy/XYbZf5k2H8ig3BDIL0fIlVw=="],
   "katalog-bumilab-2-data.json": [674293,"6q8TRfsHh4Fbh4FLBb3xghD321qFsh19G2/EYBrbd9hYvxstEzrd39yn/AJwot1br0iydECVKIfATKDBsq6KqQ=="],
-  "katalog-bumilab-data.json": [1319935,"Ujh1ww8n7D9LzcdXR63Ib5QhIT11wkN+L4ktrhFYwRXOSsH1kTUnXAxS5J3cyJmRS5Uh775Yo6UXIR4sX/ZdNg=="],
+  "katalog-bumilab-data.json": [1351519,"B7JkneXSYCCcNRxH02KUYBT0umxbeWEK0ZdMQtqTtmNlxciGF5h40Ef0Sy09VYVGr1/hN287jykKvZDKo+8M4g=="],
   "katalog-cahayalab-2-data.json": [690441,"oKkPh9Q+ZTxrOMJPm/D+zZwdYUeMfD9FXE+b/Vko6u2XuhYUGgLyenmWXFt8IGqSE+HyEApt9ybckHsMF21xoA=="],
   "katalog-cahayalab-data.json": [678701,"zFMrZpqr0OmDg5uesGT/XSQsr2Qz4lQmXDnxnM1NKSfP8OEI2w82vy/AAiOXAPN2YXuHouDl617jpNq7NtXywQ=="],
   "katalog-daunalab-2-data.json": [674037,"KeOr+RIahe5qyC8Uy4x6P26P8a/0jT5X8v+/Kyb/nANyMgAGXucBL+dxZUp09ioXJFFyRWqG644XDvUkBajlXg=="],
@@ -36,13 +36,13 @@ const resourceIntegrity = {
   "katalog-langitlab-data.json": [682757,"o9H3G+6k64IRg/t3WKBT0IwH/q4zs+F3GpK09P8NmnS5bWPTr/pZnbx5021G8B/oB/ertJe6aOPgN0A8+tWQFQ=="],
   "katalog-mentarilab-2-data.json": [673953,"Irwf0CUVfxT7HA14I7cgy7a2Y3XX9XJvDQ0gMQCiGDkHhnBmgMiJmzZqFQgV7NXqqpLq0+dAPtVa/CuJAUl+eA=="],
   "katalog-mentarilab-data.json": [677057,"c82aEpKdWP5Hyw8Dc0JRgFdIkXGwtPwsW+EVYtFzfYuKibnI4acBuMirjLw2A1r1hIpwvZPb/jlJrh7KF3HAcw=="],
-  "katalog-ombaklab-2-data.json": [1408431,"vCCtsiqE2gVplxAU/7g31nNIZfNBKXH++xI719Z6x8M6NNUiKBIBrLA6XVmOaiUbbFl+bp6+EbR2qNBnHtb8VQ=="],
-  "katalog-ombaklab-data.json": [1367434,"fWvqmOlwHuNl1UoNBUaMBKuUdxQxCQ48CrE9ruwtQD1Zk38fD8e3m5dIjsmp7QWy4ulEIAnzgQYQumToV5VOqQ=="],
+  "katalog-ombaklab-2-data.json": [1549243,"JvclryXHqFQVSKer9IMrK/1WKiAYXHFECJAfZMn7EvGyTgEt3rfYiCnjMBmtVTes+PYU+0fBdOV1hjFA0GsyDg=="],
+  "katalog-ombaklab-data.json": [1483618,"+Rq1WrZ1iCcEdmXYH4GxDayVEp5mGXSRKn8oMPknGAw1Z/irH5L3DLqPuACM41fpXYgPU0hFBQasjYeh3mRR2g=="],
   "katalog-parfum-data.json": [1099598,"DR44pyZIIOfXH+jiFwDGdwBLwq0GDWCsIMFxlFHCMxQfMPfWNjwl4qt3ONV+G3123iPc4TUPtLCn6DJF+L0r5Q=="],
-  "katalog-pijarlab-2-data.json": [1348455,"db4FfAmIn/L7sNeJ67I/7YcdNqgCj4TTSmP4Sj5YSDNR/MTH+Y0Vf1DqKG6mKfY8FUtXG/uF+WdVZaVnS1okkw=="],
+  "katalog-pijarlab-2-data.json": [1489361,"ckn1wQ+BQ5Gg5r7PGJ4gtwX2R92ZuV9ARZ2DL7ljk8m34iXf0v7rH4JIFiVrHruklrifwOxliz5QyEpT+qtZoQ=="],
   "katalog-pijarlab-data.json": [1050408,"dzdh8Je/Mw+yN6WiF7eKOqbYs6Lc4nOCVo4AKC/jKtilpEzhI5VDybTC5ea4kKZE2H7196lLIzPV77yRVi2FBw=="],
   "katalog-rantalab-2-data.json": [982686,"jOk7i4Py6vyq9lx8o7936WEqXRbLccIWB1WrqC16tIHQ/+CPbDwTT/ofiSy82QtoHNyHswvkEOWoV+2UFbyAvg=="],
-  "katalog-rantalab-data.json": [1210135,"/ZKgioxODS58AJRaihjzbE5PI3IoJ6Hb13yBhDGVrrIg9pvO7I7LGtKorzR50CqST8XiamuUx0BwOSs1MhDqhg=="],
+  "katalog-rantalab-data.json": [1348973,"qtbWjP3LSTdVjglNfGwAfrfHgf4y258hm2KCDVb9lqE0U6bfo0vmX44x6LKmUuIFpD+9ncC4mflx16DZoA9QVA=="],
   "katalog-tubelab-data.json": [1111650,"Y5/u08f1Nx7lon+y3+sSZC6boMZt3VXXLSkC2AdSWwzfIUeMX4NWu46v+alE8yyR5GfXPCRhI56yUskzA4sBuQ=="],
   "katalog-ularlab-2-data.json": [755953,"gWP0qTp2lrxbgDTkPK2ZHiHIDUrN5uSSrLsU/gA263Pohjw9PREH5ruqB+edKUyOSJqaB3FnBAt8TgSpDB4swA=="],
   "katalog-ularlab-data.json": [678141,"2w7layObZWZVuI6AoW0Af6lBcKVcYs8WznjJ1smMTwh71ENPjuk87xBXX0SdjxDDuQlqh9tLbjPqubFTcS6/BQ=="],
@@ -73,8 +73,8 @@ const resourceIntegrity = {
     "kqKJ4TJpGXQOnLM4TFDLMqdl0F5y14EWNDDYJ9nYBGD58lN0qJFAdyKdY9qGO+SztzMG91IPD64pKS5WDQgbVQ=="
   ],
   "bahasa-pelengkap.json": [
-    1785894,
-    "Jd/VaC0BRpYAnYdoo4YoB12FVQ3dIpP8CGlWxYlg1DwaklWBS+kcUQp1R7ias8fAmAIf3OfF4rZqfWoptJjErA=="
+    1790706,
+    "NlFg/3zWCFF61WKUTSzRfuWpxH/zUdOmN49qNPqK9NK/teftgSxjBULmv/rTfS6NExr3VCBa0fDnSc/Z/8S6pg=="
   ],
   "katalog-laboratorium-tambahan-01.json": [1889633, "MF8TW4nkb6e87HBzkEQ630sJjXjvQaj1hzmp2x8IAjMNPujBaWg94uWddOB8SRTQbjMOIXLEL1SztiuLTPREKA=="],
   "katalog-laboratorium-tambahan-02.json": [945225, "/88oUEsuEyVqeSmKyogr6gPeq3XpZxzizqXy4Bt4aZVHlNEJcVLNYS/B+oI3QBE090b8sl4Ky0OTdBrcI48Pqg=="],
@@ -7391,6 +7391,38 @@ function nativeDispatch(request,env,url){
   return nativeResponse(request,env,url,key,l);
 }
 
+/* Public listing metadata only. The existing product/detail dispatch is untouched. */
+const publicSeoPages = new Set(["laboratorium.html","parfum-designer.html","parfum-lokal.html","parfum-niche.html","parfum-timur-tengah.html","produk.html","sitemap.html","cara-mendirikan-pt.html","faq.html","index.html","kemitraan.html","layanan.html","pengetahuan.html","perbedaan-pt-dan-cv.html","portfolio.html","pt-perorangan.html","berita.html","brief-website.html","cara-mendirikan-cv.html","dukungan.html","info-loker.html","partner.html","top-up-game.html","biaya-beli-domain.html","kebijakan-editorial.html","panduan-reseller-parfum.html","tentang-kami.html","legalitas-perusahaan.html","parfum-murah-berkualitas.html","al-quran.html","direktur-founder.html","reseller-parfum.html","trust-center.html","berita-checklist-domain.html","berita-panduan-parfum.html","cara-memilih-parfum.html","jasa-pembuatan-website.html","jual-beli-domain.html","keamanan.html","berita-brief-website.html","cara-membuat-nib-oss.html","kebijakan-transaksi.html","sunnah-nabi.html","syarat-ketentuan.html","alat-file.html","dokumentasi-keamanan.html","kebijakan-privasi.html","kontak.html","pengaduan.html","transfer-domain.html","referensi-laboratorium-1-es.html","referensi-laboratorium-1-fr.html","referensi-laboratorium-2-es.html","referensi-laboratorium-2-fr.html","referensi-laboratorium-2.html","referensi-laboratorium-1-en.html","referensi-laboratorium-1-ms.html","referensi-laboratorium-1.html","referensi-laboratorium-2-en.html","referensi-laboratorium-2-ms.html","referensi-laboratorium-4.html","referensi-laboratorium-3-es.html","referensi-laboratorium-3-fr.html","referensi-laboratorium-3.html","referensi-laboratorium-4-en.html","referensi-laboratorium-4-es.html","referensi-laboratorium-4-fr.html","referensi-laboratorium-4-ms.html","referensi-laboratorium-3-en.html","referensi-laboratorium-3-ms.html"]);
+async function publicSeoAsset(request, env, url) {
+  const asset = await env.ASSETS.fetch(request);
+  if(request.method!=='GET'||asset.status!==200||!asset.body||!/text\/html/i.test(asset.headers.get('Content-Type')||'')||request.headers.has('Range'))return asset;
+  const file=url.pathname==='/'?'index.html':url.pathname.slice(1)+(url.pathname.endsWith('.html')?'':'.html');
+  if(!publicSeoPages.has(file)||[...url.searchParams.keys()].some(k=>k!=='lang'))return asset;
+  const choices=url.searchParams.getAll('lang');
+  if(choices.length>1||(choices.length&&!languages.includes(choices[0])))return asset;
+  const localized=choices[0]||'id',reference=/^referensi-laboratorium-/.test(file);
+  const source=await asset.text(),cut=source.indexOf('</head>');
+  const headers=new Headers(asset.headers);
+  for(const key of ['Content-Length','Content-Encoding','ETag','Last-Modified','Content-Range','Accept-Ranges','Digest','Content-Digest','Repr-Digest','Content-MD5'])headers.delete(key);
+  if(cut<0)return new Response(source,{status:200,headers});
+  const base=new URL(file==='index.html'?'/':'/'+file,url.origin);
+  const address=l=>{const dest=new URL(base);if(l!=='id'&&l!=='x-default')dest.searchParams.set('lang',l);return dest.href};
+  const tags=/<\!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>|<link\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
+  let foundCanonical=false;const foundLanguages=new Set();
+  const get=(tag,key)=>{const m=tag.match(new RegExp('\\s'+key+'=(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i'));return m?(m[1]??m[2]??m[3]):null};
+  let head=source.slice(0,cut).replace(tags,tag=>{
+    if(!/^<link\s/i.test(tag))return tag;
+    const rel=get(tag,'rel'),lang=get(tag,'hreflang'),href=get(tag,'href');
+    if(!href||!(rel==='canonical'||rel==='alternate'&&lang))return tag;
+    let target;try{target=new URL(href.replaceAll('&amp;','&'),url)}catch{return tag}
+    if(target.origin!==url.origin)return tag;
+    if(rel==='canonical'){foundCanonical=true;if(!reference)target=new URL(address(localized))}
+    else{foundLanguages.add(lang);if(!reference&&[...languages,'x-default'].includes(lang))target=new URL(address(lang))}
+    return tag.replace(/\shref=(?:"[^"]*"|'[^']*'|[^\s>]+)/i,' href="'+escapeMarkup(target.href)+'"');
+  });
+  if(!reference){if(!foundCanonical)head+='<link id="canonical" rel="canonical" href="'+escapeMarkup(address(localized))+'">';for(const l of [...languages,'x-default'])if(!foundLanguages.has(l))head+='<link rel="alternate" hreflang="'+l+'" href="'+escapeMarkup(address(l))+'">'}
+  return new Response(head+source.slice(cut),{status:200,headers});
+}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -7420,7 +7452,7 @@ export default {
     const catalogueSitemap = url.pathname.match(/^\/sitemap-(katalog-[a-z]+(?:-[1-9][0-9]?)?)\.xml$/)?.[1];
     if (!robots && url.pathname !== '/sitemap.xml' && !sitemapPath.test(url.pathname) &&
         !(catalogueSitemap && (catalogueSitemap === 'katalog-laboratorium' || Object.hasOwn(catalogueRoutes, catalogueSitemap)))) {
-      return env.ASSETS.fetch(request);
+      return publicSeoAsset(request, env, url);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
