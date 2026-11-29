@@ -1542,3 +1542,6 @@ body[data-catalog] .quick-contact-panel .icon-button{display:grid;place-items:ce
     scale: 1.025;
   }
 }
+
+/* Additional slow title-link feedback; independent of existing motion. */
+@media (prefers-reduced-motion:no-preference){body[data-catalog] .catalog-grid .card h2>a{ transition:text-underline-offset 1.45s ease; }body[data-catalog] .catalog-grid .card h2>a:hover,body[data-catalog] .catalog-grid .card h2>a:focus-visible{text-underline-offset:.35em}}

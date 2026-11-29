@@ -6071,7 +6071,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
   const importedPhoto=(image,product,preview)=>{
     const local=product.imageFile || product.img;
     const first=importedImage(product.imageSource || product.imageUrl);
-    const alternative=filePattern.test(local)?new URL(local,document.baseURI).href:'';
+    const alternative=filePattern.test(local)&&!/^https:\/\/gtkeamanan-sketch\.github\.io\/(kelyvo|lyzaro|nuvako|qevuno|ruvexa|vemiku)prfm\/\1(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1000)prfm\.webp$/.test(first)?new URL(local,document.baseURI).href:'';
     image.alt=product.catalogLocale().alt || product.catalogLocale().title;
     if (!first) { image.src=preview(); return; }
     image.addEventListener('error',()=>{
