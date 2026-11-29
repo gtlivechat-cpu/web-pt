@@ -6152,6 +6152,78 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     .replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const compact = text => text.replace(/ /g, '');
+  const searchLanguages = ['id','en','ms','fr','es'];
+  const searchUnits = /\b(\d+(?:[.,]\d+)?)\s*(ml|milliliters?|millilitres?|mililitros?|mililiter|µl|μl|ul|mm|cm|mg|kg|g|liters?|litres?|liter|litro|l)\b/giu;
+  const unitText = value => String(value ?? '').replace(searchUnits,(_,number,unit)=>number.replace(',','.')+' '+({milliliter:'ml',milliliters:'ml',millilitre:'ml',millilitres:'ml',mililitro:'ml',mililitros:'ml',mililiter:'ml','µl':'ul','μl':'ul',liter:'l',liters:'l',litre:'l',litres:'l',litro:'l'}[unit.toLowerCase()] || unit.toLowerCase()));
+  const searchableText = value => normalize(unitText(value));
+  // Quantities are indexed as a single additional term, so 5 ml cannot match 75 ml.
+  const quantityTerms = value => Array.from(unitText(value).matchAll(/\b(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)\b/giu),m=>m[1]+'@'+m[2].toLowerCase());
+  const queryTerms = raw => {
+    const terms = searchableText(raw).split(' ').filter(Boolean);
+    return [...new Set(terms.concat(quantityTerms(raw)))];
+  };
+  const concentrationAliases = value => {
+    const s=normalize(value);
+    if (/\b(?:edp|eau de parfum)\b/.test(s)) return 'EDP eau de parfum';
+    if (/\b(?:edt|eau de toilette)\b/.test(s)) return 'EDT eau de toilette';
+    if (/\b(?:edc|eau de cologne)\b/.test(s)) return 'EDC eau de cologne';
+    if (/\b(?:extrait|extracto|extrait de parfum)\b/.test(s)) return 'Extrait de parfum perfume extract extracto de perfume';
+    return '';
+  };
+  // Search-only lexical equivalents of actual Indonesian names/captions, not invented specifications.
+  const visualAliases = [
+    ['tutup|penutup','lid cover cap closure tudung penutup couvercle bouchon tapa cubierta'],
+    ['sumur','well wells telaga puits pocillo pozo'],
+    ['silikon','silicone silikon silicona'],
+    ['bersayat|sayatan|celah|belahan','slit pre slit sliced incision cut notch celah sayatan hirisan fente fendu fendue entaille incision incisión ranura corte hendido hendida ranurado ranurada cortado cortada'],
+    ['merah muda|merah jambu|pink','pink rose rosado rosa merah jambu'],
+    ['bening|jernih|transparan','clear transparent translucent jernih lutsinar transparent translucide transparente translúcido'],
+    ['kecil','small little tiny petite petit pequeño pequeña kecil'],
+    ['besar','large big grand grande grande besar'],
+    ['tengah','middle center centre central tengah milieu centro medio'],
+    ['di tengah|pada tengah','in the middle at the center di tengah au milieu au centre en el centro en medio'],
+    ['dengan','with a with avec un avec une con un con una dengan'],
+    ['bulat|bundar','round circular rond ronde redondo redonda bulat'],
+    ['persegi panjang','rectangular rectangle rectangulaire rectángulo rectangular segi empat tepat'],
+    ['persegi','square carré carrée cuadrado cuadrada segi empat'],
+    ['gelap','dark sombre oscuro oscura gelap'],
+    ['terang','bright light clair claire claro clara terang'],
+    ['hitam','black noir noire negro negra hitam'],
+    ['putih','white blanc blanche blanco blanca putih'],
+    ['biru','blue bleu bleue azul biru'],
+    ['hijau','green vert verte verde hijau'],
+    ['kuning','yellow jaune amarillo amarilla kuning'],
+    ['merah','red rouge rojo roja merah'],
+    ['abu abu|kelabu','gray grey gris kelabu'],
+    ['berlubang|lubang','hole perforated opening lubang trou perforé orificio perforado'],
+    ['bergaris|garis','line striped ribbed garis ligne rayé línea rayado'],
+    ['berulir|ulir','threaded screw thread ulir fileté roscado rosca'],
+    ['datar|pipih','flat plane plat plano plana rata'],
+    ['panjang','long length panjang longueur largo larga'],
+    ['pendek','short pendek court courte corto corta'],
+    ['ujung','tip end hujung pointe extrémité punta extremo'],
+    ['bagian|sisi','part side bahagian côté partie parte lado'],
+    ['pegangan|gagang','handle grip pemegang poignée mango asa'],
+    ['kaca','glass kaca verre vidrio'],
+    ['plastik','plastic plastique plástico plastik'],
+    ['logam','metal métallique metal logam'],
+    ['karet|getah','rubber getah caoutchouc caucho goma'],
+    ['baja tahan karat|stainless steel','stainless steel keluli tahan karat acier inoxydable acero inoxidable'],
+    ['melengkung|lengkung','curved bent melengkung courbé courbe curvado curva'],
+    ['halus','smooth fine halus lisse fin fino suave'],
+    ['kasar','rough coarse kasar rugueux rugosa áspero áspera'],
+    ['mengkilap|berkilau|kilap','shiny glossy berkilat brillant brillante brillante'],
+    ['dof|matte','matte matt kusam mat mate'],
+    ['berpasangan|sepasang','pair paired pasangan paire par'],
+    ['berlapis|lapisan','layer layered lapisan couche stratifié capa'],
+    ['berwarna|warna','colored colour color berwarna couleur color'],
+    ['vertikal|tegak','vertical upright menegak vertical vertical'],
+    ['horizontal|mendatar','horizontal mendatar horizontal horizontal']
+  ].map(([source,aliases])=>[new RegExp('(?:^| )(?:'+source+')(?: |$)','u'),aliases]);
+  const labAliases = value => {
+    const raw=normalize(value);
+    return visualAliases.filter(([pattern])=>pattern.test(raw)).map(([,aliases])=>aliases);
+  };
 
   // Banded optimal-string-alignment distance. A neighbouring transposition counts as one edit.
   function distance(left, right, limit) {
@@ -6223,13 +6295,18 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     }
 
     function documentFields(product, lang) {
-      if (!product.catalogKey) return legacyFields ? legacyFields(product, lang) : {names:[product.title], text:[]};
+      if (!product.catalogKey) {
+        const result=legacyFields ? legacyFields(product, lang) : {names:[product.title], text:[]};
+        return {names:result.names,text:result.text.concat(concentrationAliases(product.concentration),product.category==='Alat'||product.category==='Bahan'?labAliases([product.title,product.desc,product.workbookCaption].filter(Boolean).join(' ')):[])};
+      }
       const current = product.localize ? product.localize(lang) : product.catalogLocale?.() || {};
       const fields = locale => [locale.name || locale.title, locale.summary, locale.alt, locale.keywords, locale.category,
         ...(locale.description || []), ...(locale.facts || []).map(pair => pair.slice(0,2).join(' '))];
-      const original = lang !== 'id' && product.localize ? fields(product.localize('id')) : [];
-      return {names:[current.name || current.title, ...(product.catalogSearch || []), product.catalogKey],
-        text:[product.catalogVisual, product.brand, product.size, product.ref, product.target, ...fields(current), ...original]};
+      const others = product.localize ? searchLanguages.filter(code=>code!==lang).map(code=>product.localize(code)) : [];
+      const originalNames=product.catalogSearch || [];
+      const visual=product.catalogKey.startsWith('l')?labAliases([originalNames[0],product.catalogVisual].filter(Boolean).join(' ')):[];
+      return {names:[current.name || current.title, ...originalNames, product.catalogKey,...others.map(locale=>locale.name || locale.title)],
+        text:[product.catalogVisual, product.brand, product.size, product.ref, product.target, product.concentration, product.category,concentrationAliases(product.concentration), ...fields(current), ...others.flatMap(fields),...visual]};
     }
 
     const RowIndex = rows.length <= 65536 ? Uint16Array : Uint32Array;
@@ -6265,22 +6342,24 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       state = data;
       data.promise = (async () => {
         await globalThis.SiteCoreI18n?.settled?.();
+        await globalThis.SiteCoreI18n?.searchReady?.().catch(()=>{});
         let stop = Date.now() + 12;
         for (let i = 0; i < rows.length; i++) {
           if (state !== data) return false;
           const fields = documentFields(productOf(rows[i]), language);
           const names = new Set(), terms = new Set();
           for (const value of fields.names.concat(String(productOf(rows[i]).id ?? ''))) {
-            const text = normalize(value);
+            const text = searchableText(value);
             if (!text) continue;
             names.add(compact(text));
-            for (const word of text.split(' ')) terms.add(word);
+            for (const word of text.split(' ').concat(quantityTerms(value))) terms.add(word);
           }
-          data.names[i] = compact(normalize(fields.names[0]));
+          data.names[i] = compact(searchableText(fields.names[0]));
           for (const name of names) addIndex(data.labels, name, i);
           for (const term of terms) addIndex(data.words, term, i);
-          const body = normalize(fields.text.filter(Boolean).join(' '));
-          for (const word of body.split(' ')) if (word) terms.add(word);
+          const bodyText = fields.text.filter(Boolean).join(' ');
+          const body = searchableText(bodyText);
+          for (const word of body.split(' ').concat(quantityTerms(bodyText))) if (word) terms.add(word);
           for (const term of terms) addIndex(data.body, term, i);
           if (i % 32 === 31 && Date.now() >= stop) {
             await yieldTurn();
@@ -6351,9 +6430,9 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       return sorted[low] === index;
     }
     function exact(raw) {
-      const matches = new Map(), text = normalize(raw);
-      if (!state || !text) return matches;
-      const query = compact(text), terms = [...new Set(text.split(' '))];
+      const matches = new Map(), text = searchableText(raw);
+      if (!state?.complete || !text) return matches;
+      const query = compact(text), terms = queryTerms(raw);
       const sourceMatch = quickNames.get(query);
       if (sourceMatch) update(matches,sourceMatch,-5);
       const exactNames = state.labels.get(query);
@@ -6406,20 +6485,28 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
         if (typeof rare === 'number') scoreLabel(state.labelNames[rare]);
         else if (rare) for (const index of rare) scoreLabel(state.labelNames[index]);
       }
+      for(const term of terms.filter(term=>term.includes('@'))){
+        const eligible=new Map(), hits=state.body.get(term);
+        if(hits!==undefined) scoreIndices(eligible,hits,0);
+        for(const row of matches.keys()) if(!eligible.has(row)) matches.delete(row);
+      }
       return matches;
     }
     function similar(raw) {
-      const text = normalize(raw), query = compact(text), matches = new Map();
-      if (!state || !query || query.length > 256) return matches;
+      const text = searchableText(raw), query = compact(text), matches = new Map();
+      if (!state?.complete || !query || query.length > 256) return matches;
+      const terms=queryTerms(raw);
       for (const [label, hits] of state.labels) {
         const d = distance(query, label, 10);
         if (d <= 10) scoreIndices(matches, hits, d);
       }
       let shared;
-      for (const part of new Set(text.split(' '))) {
+      for (const part of terms) {
         const scores = new Map();
-        const limit = /^\d+$/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
-        for (const [word,hits] of state.words) {
+        const exactHits=state.body.get(part);
+        if(exactHits!==undefined) scoreIndices(scores,exactHits,0);
+        const limit = /[0-9]/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
+        if(limit) for (const [word,hits] of state.words) {
           const d = distance(part, word, limit);
           if (d <= limit) scoreIndices(scores,hits,d);
         }
@@ -6432,6 +6519,18 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
         if (!shared.size) break;
       }
       if (shared) for (const [row,score] of shared) update(matches,[row],score);
+      const quantities=terms.filter(term=>term.includes('@'));
+      if(quantities.length) {
+        const eligible=new Map();
+        const hits=state.body.get(quantities[0]);
+        if(hits!==undefined) scoreIndices(eligible,hits,0);
+        for(const row of matches.keys()) if(!eligible.has(row)) matches.delete(row);
+        if(quantities.length>1) for(const term of quantities.slice(1)){
+          const group=new Map(), postings=state.body.get(term);
+          if(postings!==undefined) scoreIndices(group,postings,0);
+          for(const row of matches.keys()) if(!group.has(row)) matches.delete(row);
+        }
+      }
       return matches;
     }
     const preview = raw => state?.complete && state.language === getLanguage() ? null : quickNames.get(compact(normalize(raw)));
