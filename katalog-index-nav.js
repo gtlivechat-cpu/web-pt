@@ -5926,7 +5926,30 @@ function getPerfume(name, format, volume, concentration, segment, key, lang, vis
   return { name:named, title:phrase([named,code]), summary:phrase([named,...details]), keywords:[named,...details,code].join(', '),
     alt:phrase([named,category,v]), description, facts, category, topic:category };
 }
-globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume});
+const searchLexNorm=value=>clean(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const searchLex=new Map();
+const addSearchLex=(source,values)=>{
+ const key=searchLexNorm(source);if(!key)return;
+ const terms=searchLex.get(key)||new Set();
+ for(const value of values)if(value)terms.add(value);
+ searchLex.set(key,terms);
+};
+for(const [source,values] of [...Object.entries(nouns),...Object.entries(specifics)])addSearchLex(source,values.slice(1));
+for(const [source,...values] of [...traits,...modifiers,...pictureObjects,...appearanceWords]){
+ addSearchLex(source,values);
+ for(const alias of splitAliases(source))if(alias.length>2)addSearchLex(alias,values);
+}
+for(const [source,values] of Object.entries(positions))addSearchLex(source,values);
+const maxSearchLexWords=Math.max(1,...Array.from(searchLex.keys(),key=>key.split(' ').length));
+const labSearchWords=value=>{
+ const words=searchLexNorm(value).split(' '), result=new Set();
+ for(let i=0;i<words.length;i++)for(let length=1;length<=maxSearchLexWords&&i+length<=words.length;length++){
+  const aliases=searchLex.get(words.slice(i,i+length).join(' '));
+  if(aliases)for(const alias of aliases)result.add(alias);
+ }
+ return Array.from(result);
+};
+globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,labSearchWords});
 
 })();
 
@@ -6218,11 +6241,20 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     ['berlapis|lapisan','layer layered lapisan couche stratifié capa'],
     ['berwarna|warna','colored colour color berwarna couleur color'],
     ['vertikal|tegak','vertical upright menegak vertical vertical'],
-    ['horizontal|mendatar','horizontal mendatar horizontal horizontal']
+    ['horizontal|mendatar','horizontal mendatar horizontal horizontal'],
+    ['rangka|bingkai','frame framework rack stand support rangka bingkai cadre châssis armature bastidor marco estructura'],
+    ['beroda|roda','wheel wheels wheeled caster casters castor castors beroda roda roulettes roues roulant ruedas rodante'],
+    ['ruang uji|kamar uji|bilik uji','test testing chamber chamber for testing ruang bilik ujian chambre essai test enceinte ensayo cámara pruebas prueba'],
+    ['terbuka','open opened terbuka ouvert ouverte abierto abierta'],
+    ['putar|berputar','swivel swiveling swivelling rotating rotation pivoting putar berpusing pivotant pivotante giratorio giratoria'],
+    ['bawah|di bawahnya','bottom underneath below beneath lower bawah di bawah dessous inférieur inférieure inferior debajo abajo'],
+    ['persegi','square rectangular persegi segi empat carré carrée cuadrado cuadrada'],
+    ['rangka logam','metal frame metallic framework rangka logam cadre métallique châssis métallique marco metálico estructura metálica'],
+    ['sayat|bersayat','slit sliced cut incision hirisan fente entaille incisión corte']
   ].map(([source,aliases])=>[new RegExp('(?:^| )(?:'+source+')(?: |$)','u'),aliases]);
   const labAliases = value => {
     const raw=normalize(value);
-    return visualAliases.filter(([pattern])=>pattern.test(raw)).map(([,aliases])=>aliases);
+    return visualAliases.filter(([pattern])=>pattern.test(raw)).map(([,aliases])=>aliases).concat(globalThis.DiracProductLocales?.labSearchWords?.(value)||[]);
   };
 
   // Banded optimal-string-alignment distance. A neighbouring transposition counts as one edit.
@@ -6297,7 +6329,10 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     function documentFields(product, lang) {
       if (!product.catalogKey) {
         const result=legacyFields ? legacyFields(product, lang) : {names:[product.title], text:[]};
-        return {names:result.names,text:result.text.concat(concentrationAliases(product.concentration),product.category==='Alat'||product.category==='Bahan'?labAliases([product.title,product.desc,product.workbookCaption].filter(Boolean).join(' ')):[])};
+        const lab=product.category==='Alat'||product.category==='Bahan';
+        const focus=[product.title,product.brand,product.size,product.concentration,product.category,product.workbookCaption,product.desc].filter(Boolean);
+        const aliases=lab?labAliases(focus.join(' ')):[];
+        return {names:result.names,text:result.text.concat(concentrationAliases(product.concentration),aliases),focus:[...result.names,...focus,...aliases]};
       }
       const current = product.localize ? product.localize(lang) : product.catalogLocale?.() || {};
       const fields = locale => [locale.name || locale.title, locale.summary, locale.alt, locale.keywords, locale.category,
@@ -6306,7 +6341,8 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       const originalNames=product.catalogSearch || [];
       const visual=product.catalogKey.startsWith('l')?labAliases([originalNames[0],product.catalogVisual].filter(Boolean).join(' ')):[];
       return {names:[current.name || current.title, ...originalNames, product.catalogKey,...others.map(locale=>locale.name || locale.title)],
-        text:[product.catalogVisual, product.brand, product.size, product.ref, product.target, product.concentration, product.category,concentrationAliases(product.concentration), ...fields(current), ...others.flatMap(fields),...visual]};
+        text:[product.catalogVisual, product.brand, product.size, product.ref, product.target, product.concentration, product.category,concentrationAliases(product.concentration), ...fields(current), ...others.flatMap(fields),...visual],
+        focus:[...originalNames,current.name,current.summary,current.alt,...others.flatMap(locale=>[locale.name,locale.summary,locale.alt]),product.catalogVisual,...visual]};
     }
 
     const RowIndex = rows.length <= 65536 ? Uint16Array : Uint32Array;
@@ -6338,7 +6374,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
     function ready() {
       const language = getLanguage();
       if (state && state.language === language) return state.promise;
-      const data = {language, labels:new Map(), words:new Map(), body:new Map(), names:[], grams:new Map(), labelNames:[]};
+      const data = {language, labels:new Map(), words:new Map(), body:new Map(), focus:new Map(), names:[], grams:new Map(), labelNames:[]};
       state = data;
       data.promise = (async () => {
         await globalThis.SiteCoreI18n?.settled?.();
@@ -6361,6 +6397,8 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
           const body = searchableText(bodyText);
           for (const word of body.split(' ').concat(quantityTerms(bodyText))) if (word) terms.add(word);
           for (const term of terms) addIndex(data.body, term, i);
+          const focusText=fields.focus.filter(Boolean).join(' ');
+          for(const term of new Set(searchableText(focusText).split(' ').filter(Boolean)))addIndex(data.focus,term,i);
           if (i % 32 === 31 && Date.now() >= stop) {
             await yieldTurn();
             stop = Date.now() + 12;
@@ -6379,7 +6417,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
             stop=Date.now()+12;
           }
         }
-        for (const table of [data.body,data.labels,data.words,data.grams]) {
+        for (const table of [data.body,data.labels,data.words,data.grams,data.focus]) {
           let count=0;
           for (const [word,hits] of table) {
             if (hits.used) table.set(word,hits.buffer.slice(0,hits.used));
@@ -6492,9 +6530,45 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
       }
       return matches;
     }
+    const connective=new Set('a an the of with and in on at by to for from is are as or its this that it has have into de du des le la les un une en au aux avec et dans sur par pour est sont se ce cette el los las del al con y o una unos unas para por que es son este esta su di ke dari dan atau yang dengan pada untuk dalam secara ini itu adalah ialah sebagai serta a la'.split(' '));
+    function contextual(raw) {
+      const result=new Map();if(!state?.complete)return result;
+      const original=queryTerms(raw), quantities=original.filter(term=>term.includes('@'));
+      const terms=original.filter(term=>term.length>=3&&!connective.has(term)&&!term.includes('@')&&!/^\d+$/.test(term)).slice(0,64);
+      if(terms.length<4)return result;
+      const focusScores=new Map(), bodyScores=new Map(), anchorScores=new Map(), focusCounts=new Map();
+      let possible=0;
+      const postingSize=hits=>typeof hits==='number'?1:hits?.length||0;
+      const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
+      for(const [order,term] of terms.entries()){
+        const focus=state.focus.get(term),body=state.body.get(term);
+        const weight=Math.log(1+rows.length/Math.max(1,postingSize(body)));
+        // Missing translation words do not eliminate a candidate, but still count against its coverage.
+        possible+=Math.min(weight,4);
+        const w=Math.min(weight,4);
+        visit(body,i=>bodyScores.set(i,(bodyScores.get(i)||0)+w));
+        visit(focus,i=>{
+          focusScores.set(i,(focusScores.get(i)||0)+w);
+          focusCounts.set(i,(focusCounts.get(i)||0)+1);
+          if(order<8)anchorScores.set(i,(anchorScores.get(i)||0)+w);
+        });
+      }
+      const ranked=[];
+      for(const [i,focus] of focusScores){
+        if((focusCounts.get(i)||0)<3 || (anchorScores.get(i)||0)<2 || (bodyScores.get(i)||0)<possible*0.48)continue;
+        if(quantities.some(term=>{const hit=state.body.get(term);return hit===undefined||(typeof hit==='number'?hit!==i:!includesRow(hit,i));}))continue;
+        const score=(bodyScores.get(i)||0)+focus*1.5+(anchorScores.get(i)||0)*0.75;
+        ranked.push([i,score]);
+      }
+      ranked.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+      const best=ranked[0]?.[1]||0;
+      for(const [i,score] of ranked.slice(0,100))if(score>=best*0.68)result.set(rows[i],20+(best-score));
+      return result;
+    }
     function similar(raw) {
       const text = searchableText(raw), query = compact(text), matches = new Map();
-      if (!state?.complete || !query || query.length > 256) return matches;
+      if (!state?.complete || !query) return matches;
+      if(query.length>256)return contextual(raw);
       const terms=queryTerms(raw);
       for (const [label, hits] of state.labels) {
         const d = distance(query, label, 10);
@@ -6531,7 +6605,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume})
           for(const row of matches.keys()) if(!group.has(row)) matches.delete(row);
         }
       }
-      return matches;
+      return matches.size ? matches : contextual(raw);
     }
     const preview = raw => state?.complete && state.language === getLanguage() ? null : quickNames.get(compact(normalize(raw)));
     return {ready, direct, byAssetNumber, exact, similar, preview};
