@@ -380,7 +380,7 @@
   }
 
   function normalize(value) {
-    return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase(language).replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
+    return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase(language).replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').replace(/\s+/g, ' ').trim();
   }
 
   const typoDistanceWithin = (left,right,limit) => {
@@ -437,16 +437,28 @@
   };
 
   let searchOrderChanged = false;
+  let searchGeneration = 0, fullSearchIndex;
 
-  function filterCards() {
+  async function filterCards() {
+    const generation=++searchGeneration;
     const query = normalize(search?.value.trim() || '');
+    if(query && !fullSearchIndex){
+      try {
+        const data=await rows();
+        if(generation!==searchGeneration)return;
+        fullSearchIndex=new Map(data.map(record=>[series+record.id,normalize(languages.flatMap(lang=>{
+          const entry=record.locales?.[lang];
+          return entry?[entry.name,entry.title,entry.summary,entry.category,entry.keywords,entry.alt,...(entry.facts||[]).flat(),...(entry.description||[])]:[];
+        }).filter(Boolean).join(' '))]));
+      } catch (_) { if(generation!==searchGeneration)return; }
+    }
     const terms = query.split(/\s+/);
     const cardGrid = catalog.querySelector('.catalog-grid');
     const matches = [];
     const candidates = [];
     for (const [key, card] of cards) {
       const name = normalize(card.name?.textContent ?? '');
-      const haystack = normalize(`${key} ${card.name?.textContent ?? ''} ${card.category?.textContent ?? ''} ${card.summary?.textContent ?? ''}`);
+      const haystack = normalize(`${key} ${card.name?.textContent ?? ''} ${card.category?.textContent ?? ''} ${card.summary?.textContent ?? ''} ${fullSearchIndex?.get(key) || ''}`);
       const exact = terms.every(term => haystack.includes(term));
       card.card.hidden = !exact;
       if (exact) matches.push(card);

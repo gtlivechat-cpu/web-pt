@@ -65,6 +65,7 @@
     .replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase(lang)
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -185,7 +186,8 @@
         });
       });
       if (!recordsValid) throw new Error('Catalogue search integrity validation failed');
-      return payload.records;
+      const replaced = globalThis.DiracCatalogReplaced;
+      return replaced ? payload.records.filter(record => !Object.hasOwn(replaced, series + record.id)) : payload.records;
     })().catch(error => {
       recordsPromise = null;
       throw error;
@@ -198,8 +200,10 @@
     const index = records.map(record => {
       const key = `${series}${record.id}`;
       const entry = record.locales[lang];
-      const searchable = [key, entry.name, entry.summary, entry.keywords,
-        ...entry.facts.flat(), ...entry.description].join(' ');
+      const searchable = [key, ...languages.flatMap(code=>{
+        const locale=record.locales[code];
+        return [locale.name,locale.title,locale.summary,locale.category,locale.keywords,locale.alt,...locale.facts.flat(),...locale.description];
+      })].filter(Boolean).join(' ');
       const normalized = normalize(searchable, lang);
       return {record, entry, normalized, compact: normalized.replace(/\s/g, '')};
     });
@@ -245,6 +249,7 @@
   async function performSearch() {
     const query = normalize(search.value, language());
     if (!query) {
+      renderVersion += 1;
       restoreList();
       return;
     }
