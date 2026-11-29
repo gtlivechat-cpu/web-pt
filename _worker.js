@@ -7074,6 +7074,9 @@ function nativeInactiveMarkup(source) {
   });
 }
 function nativeSplit(source,file){
+  const carrierStart=source.lastIndexOf('<template id="dirac-catalog-search-index" data-dirac-no-translate>');
+  const carrierEnd=source.lastIndexOf('</template>\n</body>\n</html>');
+  if(carrierStart>=0&&carrierEnd>carrierStart)source=source.slice(0,carrierStart)+source.slice(carrierEnd+12);
   const lab=file==='laboratorium.html',name=lab?'lab-detail':'ptd-market-detail';
   const pattern=new RegExp('<section\\b[^>]*\\bid="'+name+'"[^>]*>');
   const m=pattern.exec(source);if(!m)throw Error('Missing native product section');
@@ -7394,12 +7397,21 @@ function nativeDispatch(request,env,url){
 /* Public listing metadata only. The existing product/detail dispatch is untouched. */
 const publicSeoPages = new Set(["laboratorium.html","parfum-designer.html","parfum-lokal.html","parfum-niche.html","parfum-timur-tengah.html","produk.html","sitemap.html","cara-mendirikan-pt.html","faq.html","index.html","kemitraan.html","layanan.html","pengetahuan.html","perbedaan-pt-dan-cv.html","portfolio.html","pt-perorangan.html","berita.html","brief-website.html","cara-mendirikan-cv.html","dukungan.html","info-loker.html","partner.html","top-up-game.html","biaya-beli-domain.html","kebijakan-editorial.html","panduan-reseller-parfum.html","tentang-kami.html","legalitas-perusahaan.html","parfum-murah-berkualitas.html","al-quran.html","direktur-founder.html","reseller-parfum.html","trust-center.html","berita-checklist-domain.html","berita-panduan-parfum.html","cara-memilih-parfum.html","jasa-pembuatan-website.html","jual-beli-domain.html","keamanan.html","berita-brief-website.html","cara-membuat-nib-oss.html","kebijakan-transaksi.html","sunnah-nabi.html","syarat-ketentuan.html","alat-file.html","dokumentasi-keamanan.html","kebijakan-privasi.html","kontak.html","pengaduan.html","transfer-domain.html","referensi-laboratorium-1-es.html","referensi-laboratorium-1-fr.html","referensi-laboratorium-2-es.html","referensi-laboratorium-2-fr.html","referensi-laboratorium-2.html","referensi-laboratorium-1-en.html","referensi-laboratorium-1-ms.html","referensi-laboratorium-1.html","referensi-laboratorium-2-en.html","referensi-laboratorium-2-ms.html","referensi-laboratorium-4.html","referensi-laboratorium-3-es.html","referensi-laboratorium-3-fr.html","referensi-laboratorium-3.html","referensi-laboratorium-4-en.html","referensi-laboratorium-4-es.html","referensi-laboratorium-4-fr.html","referensi-laboratorium-4-ms.html","referensi-laboratorium-3-en.html","referensi-laboratorium-3-ms.html"]);
 async function publicSeoAsset(request, env, url) {
-  const asset = await env.ASSETS.fetch(request);
-  if(request.method!=='GET'||asset.status!==200||!asset.body||!/text\/html/i.test(asset.headers.get('Content-Type')||'')||request.headers.has('Range'))return asset;
+  let asset = await env.ASSETS.fetch(request);
   const file=url.pathname==='/'?'index.html':url.pathname.slice(1)+(url.pathname.endsWith('.html')?'':'.html');
-  if(!publicSeoPages.has(file)||[...url.searchParams.keys()].some(k=>k!=='lang'))return asset;
+  if(!publicSeoPages.has(file)||!['GET','HEAD'].includes(request.method)||request.headers.has('Range')||[...url.searchParams.keys()].some(k=>k!=='lang'))return asset;
   const choices=url.searchParams.getAll('lang');
   if(choices.length>1||(choices.length&&!languages.includes(choices[0])))return asset;
+  const location=asset.headers.get('Location');
+  if([301,302,307,308].includes(asset.status)&&location){
+    let destination;try{destination=new URL(location,url)}catch{return asset}
+    const cleanPath=file==='index.html'?'/':'/'+file.slice(0,-5);
+    if(destination.origin===url.origin&&destination.pathname===cleanPath&&!destination.username&&!destination.password&&!destination.hash&&(!destination.search||destination.search===url.search)){
+      await asset.body?.cancel().catch(()=>{});
+      asset=await env.ASSETS.fetch(new Request(destination,{method:request.method,headers:request.headers,redirect:'manual'}));
+    }
+  }
+  if(request.method!=='GET'||asset.status!==200||!asset.body||!/text\/html/i.test(asset.headers.get('Content-Type')||''))return asset;
   const localized=choices[0]||'id',reference=/^referensi-laboratorium-/.test(file);
   const source=await asset.text(),cut=source.indexOf('</head>');
   const headers=new Headers(asset.headers);

@@ -6183,11 +6183,154 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   };
   const compact = text => text.replace(/ /g, '');
   const searchLanguages = ['id','en','ms','fr','es'];
-  const searchUnits = /\b(\d+(?:[.,]\d+)?)\s*(ml|milliliters?|millilitres?|mililitros?|mililiter|µl|μl|ul|mm|cm|mg|kg|g|liters?|litres?|liter|litro|l)(?![\p{L}\p{N}_])/giu;
-  const unitText = value => String(value ?? '').replace(searchUnits,(_,number,unit)=>number.replace(',','.')+' '+({milliliter:'ml',milliliters:'ml',millilitre:'ml',millilitres:'ml',mililitro:'ml',mililitros:'ml',mililiter:'ml','µl':'ul','μl':'ul',liter:'l',liters:'l',litre:'l',litres:'l',litro:'l'}[unit.toLowerCase()] || unit.toLowerCase()));
+
+  // A release-pinned derivative of the existing, already-verified public catalogue.
+  // The original data/locale guards finish before this optional one-attempt shortcut.
+  const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081954,"compressedBytes":2924512,"stringCount":122410,"stringBytes":3166190,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582044,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297423,"runs":10048},"body":{"keys":42592,"entries":8247565,"runs":128086},"focus":{"keys":39234,"entries":689089,"runs":15494}},"sha512":"E3PZvGqntLY93iutU/EFBh1z/IlMKV7cYEyeGxaB3aTTm6HYv8DnZsCbbrp64nDU2iqpP8LXIjhodnGCRkHMKA==","rawSha512":"M/S1wk3jf5Iw2qa2W3BgwZdqRDO9BEWWnFul/Ai/XxLIZ8ZqW5YPZNUZBOcm7GO4jHxLXxbSjLshFvRkfc63Iw=="}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":14619,"sha512":"D82Wk6grvHwB5DfAYaSVGR8QcQqm0r9u3w2JdTdzpx4GaXVq3tMbP2ikQbHthlPjv5Rok3tQhVexaFAFhDDAow=="},"catalog":{"bytes":128265,"sha512":"XjBDJjZnhDdvQksENweM8b0ZAwWD2y5lKvHw0qA3yYHh2vWhkS7C0D5nkSLGSJASeBjJq/9KFEnH4LI7GgfSyw=="},"locale":{"bytes":75609,"sha512":"MW+SmeIzXoBt5+0bm5ontOwFEUb3UU9PbsA4ZcI0mpj+NK0GnyKj7mkyyRZM2t0I4PkjWsCm5eyjDFUSx5yDtA=="}},"parfum-lokal.html":{"json":{"bytes":4289,"sha512":"Nn3rFRM8qAqTurkOS1izPm2Z7DzNyfGh2U3/yjUC07O7bAlIE7jxrM69c58+0KH1QpaFVHqNtFOF9AgKEl0HnQ=="},"catalog":{"bytes":56850,"sha512":"8Nzt/pGNmetnhhr+eOmednro9lsvuHUQu4c4GNtlv+NvMq4Ft2t+HBzfQDf1e+Xonw8ef6OPayK2/0qP/TW4GA=="},"locale":{"bytes":83973,"sha512":"e1pFOPBhXLJigzbDp7e3RndZCthQuZwsJXXTP8I+6RPIFzzUZLuk27k+nfdWvJt67hoYJbFi/dohQN35u3wluw=="}},"parfum-designer.html":{"json":{"bytes":4905,"sha512":"ZR7gSUpvEZ8dDXj6F5xdsXz0xbe879oMaZ1qYh1OfW65hNstRkJ7S81jTHa9njuiEDdIRFjfuJTJdfciyBfBaw=="},"catalog":{"bytes":56853,"sha512":"QO7VZcV1N943Zl/kNEQsAwnKC/1XsXJfT5nrQITDFQa3VR8nh4hfJIJY0MOuusfLEjuntVC10VzjeiMFkPWjhQ=="},"locale":{"bytes":84175,"sha512":"DuUg2FazQKRrYm/BPby1tzqPu3g4G90EIBZ4/XeisNwD75H66qqe51asEjKU+ljE+K4Wev9rmqXn2bkf8QuftQ=="}},"parfum-niche.html":{"json":{"bytes":4893,"sha512":"n+vzTlFqFmpIPctf7bA3JYcxwQAYuqHwWEIro7It/C6noUyuUpHcVW/2ILDdsr/SLZZXbuXtJ+xlHjif4KXpTQ=="},"catalog":{"bytes":56850,"sha512":"Ug5KKJigtJh3BALDNzFtXwbMFiRHbZRpYSs1aB1+hJg014HkaXlM36Ue5XsSjg0TIUM1DEwhnJKRq6d9G2koeA=="},"locale":{"bytes":83961,"sha512":"jrEkw5i0Ed7MW5e2OrNg+JSc+U7lRDeV8J0oIx86obH+YUSBokTK91Sv/0+y37/npVKcaLW/y+CY6divvehPkw=="}},"parfum-timur-tengah.html":{"json":{"bytes":4921,"sha512":"XKkgWHezJlvb9sXAugZj7dxx97U8NtmIjGqqgZ4WUKjCDFdxQji8dH69GU/rvkC7960BoLx1cKHOmU9GY45Ywg=="},"catalog":{"bytes":56857,"sha512":"PYKxHRShGOfFt5/6iRS83z8MOzvqmz4U0fpTCBEqBs0elc9Cf0xruS714YX6YPYgmx7Qeab/LX++kN07dZ9wXA=="},"locale":{"bytes":85420,"sha512":"rjqjdq6Vh55WEPnMvdh/ZKKrokAGgLw/n9PfUGw2Mj4J+D6CEzs1r7+55UI0c9Q1p3n3vURcc0oiAvref2M6Kg=="}}};
+
+  async function searchIndexDigest(bytes) {
+    const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
+    return btoa(String.fromCharCode(...digest));
+  }
+  async function searchIndexBytes(stream,size,signal) {
+    if(!stream || !Number.isSafeInteger(size) || size<1)throw new TypeError('Invalid search index size');
+    const reader=stream.getReader(),bytes=new Uint8Array(size);
+    let used=0,complete=false;
+    try {
+      for(let chunk=0;chunk<=size;chunk++) {
+        if(signal.aborted)throw new TypeError('Search index request expired');
+        const {done,value}=await reader.read();
+        if(done) {
+          if(used!==size)throw new TypeError('Incomplete search index');
+          complete=true;
+          return bytes;
+        }
+        if(!(value instanceof Uint8Array) || !value.byteLength || value.byteLength>size-used)throw new TypeError('Invalid search index body');
+        bytes.set(value,used);used+=value.byteLength;
+      }
+      throw new TypeError('Invalid search index chunks');
+    } finally {
+      if(!complete)await reader.cancel().catch(()=>{});
+      reader.releaseLock();
+    }
+  }
+  async function loadSearchIndex(rows,productOf,language) {
+    let timer,controller;
+    try {
+      if(!globalThis.crypto?.subtle || typeof DecompressionStream!=='function' || typeof AbortController!=='function')return null;
+      const path=location.pathname;
+      if(!/^\/(?:laboratorium|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/.test(path))return null;
+      const page=path.split('/').filter(Boolean).pop().replace(/\.html$/,'')+'.html';
+      const seals=searchIndexSourceSeals[page],asset=searchIndexAssets[page==='laboratorium.html'?'lab':'perfume'];
+      if(!seals || rows.length!==asset.rows || !searchLanguages.includes(language))return null;
+      const scripts=Array.from(document.querySelectorAll('script'));
+      const matches=[
+        scripts.filter(node=>node.id==='dirac-external-json-runtime'),
+        scripts.filter(node=>page==='laboratorium.html'?node.id==='laboratorium-catalog-script':node.getAttribute('data-inline-source')==='catalog-marketplace-v4.js'),
+        scripts.filter(node=>(node.textContent||'').slice(0,200).includes('DIRAC preferences and editorial localization.'))
+      ];
+      if(matches.some(nodes=>nodes.length!==1))return null;
+      const encoder=new TextEncoder(),parts=['json','catalog','locale'];
+      const sourceChecks=await Promise.all(matches.map(async(nodes,i)=>{
+        const bytes=encoder.encode((nodes[0].textContent||'').replace(/\r\n?/g,'\n')),seal=seals[parts[i]];
+        return bytes.length===seal.bytes && await searchIndexDigest(bytes)===seal.sha512;
+      }));
+      if(sourceChecks.some(valid=>!valid))return null;
+      // Optional dictionary failures keep their original fallback and cannot activate this shortcut.
+      if(globalThis.SiteCoreI18n?.searchText?.('ATAS','fr')!=='TÊTE' || page!=='laboratorium.html' && globalThis.SiteCoreI18n?.searchText?.('Uniseks','fr')!=='Mixte')return null;
+      const carriers=document.querySelectorAll('template#dirac-catalog-search-index');
+      if(carriers.length!==1)return null;
+      const encoded=carriers[0].content?.textContent;
+      if(typeof encoded!=='string' || encoded.length!==4*Math.ceil(asset.compressedBytes/3))return null;
+      const binary=atob(encoded);
+      if(binary.length!==asset.compressedBytes)return null;
+      const compressed=new Uint8Array(binary.length);
+      for(let i=0;i<binary.length;i++)compressed[i]=binary.charCodeAt(i);
+      controller=new AbortController();
+      timer=setTimeout(()=>controller.abort(),30000);
+      if(await searchIndexDigest(compressed)!==asset.sha512)throw new TypeError('Search index integrity mismatch');
+      const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'),{signal:controller.signal});
+      const bytes=await searchIndexBytes(stream,asset.rawBytes,controller.signal);
+      if(await searchIndexDigest(bytes)!==asset.rawSha512)throw new TypeError('Search index content mismatch');
+      const keys=rows.map(row=>{const product=productOf(row);return product.catalogKey?'catalog:'+product.catalogKey:'legacy:'+String(product.id);});
+      return await decodeSearchIndex(bytes,keys,language,asset);
+    } catch {
+      return null;
+    } finally {
+      if(timer!==undefined)clearTimeout(timer);
+      controller?.abort();
+    }
+  }
+
+  async function decodeSearchIndex(bytes,rowKeys,language='id',limits){
+   let offset=0,nextYield=Date.now()+12;
+   const yieldIndex=async()=>{if(Date.now()>=nextYield){await new Promise(resolve=>setTimeout(resolve,0));nextYield=Date.now()+12;}};
+   const fail=()=>{throw new TypeError('Invalid search index');};
+   const uint=()=>{let value=0,factor=1;for(let i=0;i<5;i++){if(offset>=bytes.length)fail();const b=bytes[offset++];value+=(b&127)*factor;if(!(b&128)){if(value>0xffffffff||(i>0&&b===0))fail();return value;}factor*=128;}fail();};
+   const version=uint(),count=uint(),length=uint(),languageIndex=['id','en','ms','fr','es'].indexOf(language);
+   if(version!==2||!count||count>100000||!length||length>1000000||languageIndex<0||limits&&(limits.version!==version||limits.rows!==count||limits.stringCount!==length||limits.rawBytes!==bytes.length))fail();
+   const decoder=new TextDecoder('utf-8',{fatal:true}),strings=[];let previous=new Uint8Array(),stringBytes=0;
+   for(let i=0;i<length;i++){
+    const prefix=uint(),suffix=uint(),size=prefix+suffix;
+    if(prefix>previous.length||suffix>bytes.length-offset||size>(limits?.maxStringBytes||32768)||(stringBytes+=size)>(limits?.stringBytes||134217728))fail();
+    const next=new Uint8Array(size);next.set(previous.subarray(0,prefix));next.set(bytes.subarray(offset,offset+suffix),prefix);offset+=suffix;
+    const word=decoder.decode(next);if(i&&word<=strings[i-1])fail();strings.push(word);previous=next;if((i&255)===255)await yieldIndex();
+   }
+   if(limits&&stringBytes!==limits.stringBytes)fail();
+   const stringId=()=>{const id=uint();if(id>=strings.length)fail();return id;};
+   const keys=Array.from({length:count},()=>strings[stringId()]);
+   if(new Set(keys).size!==count)fail();
+   const currentKeys=rowKeys||keys;
+   if(currentKeys.length!==count||new Set(currentKeys).size!==count)fail();
+   const current=new Map(currentKeys.map((key,i)=>[key,i])),remap=new Uint32Array(count);let sameOrder=true;
+   for(let i=0;i<count;i++){const at=current.get(keys[i]);if(at===undefined)fail();remap[i]=at;if(at!==i)sameOrder=false;}
+   const sequenceCount=uint();if(sequenceCount>count*10||limits&&sequenceCount!==limits.sequenceCount)fail();
+   const sequences=[];let sequenceEntries=0;
+   for(let i=0;i<sequenceCount;i++){const size=uint();if(size>(limits?.maxSequenceLength||4096)||(sequenceEntries+=size)>(limits?.sequenceEntries||10000000))fail();const sequence=new Uint32Array(size);for(let j=0;j<size;j++)sequence[j]=stringId();sequences.push(sequence);if((i&255)===255)await yieldIndex();}
+   if(limits&&sequenceEntries!==limits.sequenceEntries)fail();
+   const rowNames=new Array(count),labelOrders=new Array(count),wordOrders=new Array(count);
+   for(let i=0;i<count;i++)for(let language=0;language<5;language++){
+    const name=stringId(),labels=uint(),words=uint();if(labels>=sequenceCount||words>=sequenceCount)fail();
+    if(language===languageIndex){const at=remap[i];rowNames[at]=strings[name];labelOrders[at]=sequences[labels];wordOrders[at]=sequences[words];}
+    if(language===4&&(i&255)===255)await yieldIndex();
+   }
+   const result={keys:currentKeys,names:rowNames},Type=count<=65536?Uint16Array:Uint32Array;
+   for(const key of ['labels','words','body','focus']){
+    const size=uint(),map=new Map();if(size>strings.length||limits&&size!==limits.stats[key].keys)fail();let entries=0;
+    for(let i=0;i<size;i++){
+     const word=strings[stringId()],length=uint();if(!length||length>count||map.has(word))fail();entries+=length;
+     const hits=new Type(length);let previous=-1;
+     for(let at=0;at<length;){const delta=uint();if(delta===0){const run=uint();if(run<3||run>length-at||previous+run>=count)fail();for(let j=0;j<run;j++)hits[at++]=remap[++previous];}else{previous+=delta;if(previous>=count)fail();hits[at++]=remap[previous];}}
+     if(!sameOrder&&length>1)hits.sort();map.set(word,length===1?hits[0]:hits);if((i&63)===63)await yieldIndex();
+    }
+    if(limits&&entries!==limits.stats[key].entries)fail();result[key]=map;
+   }
+   if(offset!==bytes.length)fail();
+   for(const [key,orders]of [['labels',labelOrders],['words',wordOrders]]){
+    const original=result[key],ordered=new Map();let orderedRows=0;
+    for(const order of orders){for(const id of order){const word=strings[id];if(!original.has(word))fail();if(!ordered.has(word))ordered.set(word,original.get(word));}if((++orderedRows&255)===0)await yieldIndex();}
+    if(ordered.size!==original.size)fail();result[key]=ordered;
+   }
+   const grams=new Map();let index=0;
+   for(const label of result.labels.keys()){
+    const distinct=new Set();for(let j=0;j+2<label.length;j++)distinct.add(label.slice(j,j+3));
+    for(const gram of distinct){const old=grams.get(gram);if(old===undefined)grams.set(gram,index);else if(typeof old==='number')grams.set(gram,[old,index]);else old.push(index);}index++;if((index&255)===0)await yieldIndex();
+   }
+   const LabelIndex=index<=65536?Uint16Array:Uint32Array;
+   let compacted=0;for(const [word,hits]of grams){if(typeof hits!=='number')grams.set(word,LabelIndex.from(hits));if((++compacted&255)===0)await yieldIndex();}result.grams=grams;
+   return result;
+  }
+
+  const searchUnits = /(?<!\d)(?<!\d[.,])(\d+(?:[.,]\d+)?)\s*(ml|milliliters?|millilitres?|mililitros?|mililiter|µl|μl|ul|mm|cm|mg|kg|g|liters?|litres?|liter|litro|l)(?![\p{L}\p{N}_])/giu;
+  const unitText = value => {
+    const raw=String(value ?? '');
+    const compatible=/[^\x00-\x7f]/.test(raw)?raw.replace(/[™℠®]/gu,'').normalize('NFKC'):raw;
+    return compatible.replace(searchUnits,(_,number,unit)=>number.replace(',','.')+' '+({milliliter:'ml',milliliters:'ml',millilitre:'ml',millilitres:'ml',mililitro:'ml',mililitros:'ml',mililiter:'ml','µl':'ul','μl':'ul',liter:'l',liters:'l',litre:'l',litres:'l',litro:'l'}[unit.toLowerCase()] || unit.toLowerCase()));
+  };
   const searchableText = value => normalize(unitText(value));
   // Quantities are indexed as a single additional term, so 5 ml cannot match 75 ml.
-  const quantityTerms = value => Array.from(unitText(value).matchAll(/\b(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase());
+  const quantityTerms = value => Array.from(unitText(value).matchAll(/(?<!\d)(?<!\d[.,])(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase());
   const queryTerms = raw => {
     const terms = searchableText(raw).split(' ').filter(Boolean);
     return [...new Set(terms.concat(quantityTerms(raw)))];
@@ -6363,7 +6506,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const raw=String(value??'');if(!raw)return [];
       const saved=textMemo.get(raw);if(saved)return saved;
       const units=unitText(raw);
-      const terms=[...new Set(normalize(units).split(' ').filter(Boolean).concat(Array.from(units.matchAll(/\b(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase())))];
+      const terms=[...new Set(normalize(units).split(' ').filter(Boolean).concat(Array.from(units.matchAll(/(?<!\d)(?<!\d[.,])(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase())))];
       if(raw.length<=1600){if(textMemo.size>=16000)textMemo.clear();textMemo.set(raw,terms);}
       return terms;
     }
@@ -6419,8 +6562,15 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       state = data;
       data.promise = (async () => {
         await globalThis.SiteCoreI18n?.settled?.();
-        await globalThis.SiteCoreI18n?.searchReady?.().catch(()=>{});
+        const localeReady=await globalThis.SiteCoreI18n?.searchReady?.().catch(()=>{});
+        const snapshot=Array.isArray(localeReady)&&localeReady[0]===true&&globalThis.SiteCoreI18n?.ready?.()===true?await loadSearchIndex(rows,productOf,language):null;
+        if (state !== data) return false;
+        if(snapshot) {
+          data.labels=snapshot.labels;data.words=snapshot.words;data.body=snapshot.body;
+          data.focus=snapshot.focus;data.names=snapshot.names;data.grams=snapshot.grams;
+        }
         let stop = Date.now() + 12;
+        if(!snapshot) {
         for (let i = 0; i < rows.length; i++) {
           if (state !== data) return false;
           const fields = documentFields(productOf(rows[i]), language);
@@ -6429,6 +6579,9 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
             const text = searchableText(value);
             if (!text) continue;
             names.add(compact(text));
+            const literal=normalize(value);
+            names.add(compact(literal));
+            for(const word of literal.split(' '))terms.add(word);
             for (const word of termList(value)) terms.add(word);
           }
           data.names[i] = compact(searchableText(fields.names[0]));
@@ -6443,8 +6596,10 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
             stop = Date.now() + 12;
           }
         }
+        }
         data.labelNames=Array.from(data.labels.keys());
         data.maxLabelLength=data.labelNames.reduce((max,label)=>Math.max(max,label.length),0);
+        if(!snapshot) {
         const LabelIndex=data.labelNames.length<=65536 ? Uint16Array : Uint32Array;
         for (let index=0;index<data.labelNames.length;index++) {
           const label=data.labelNames[index];
@@ -6467,6 +6622,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
               stop=Date.now()+12;
             }
           }
+        }
         }
         data.vocabulary=Array.from(data.body.keys()).sort();
         data.wordLengths=new Map();data.labelLengths=new Map();
@@ -6519,6 +6675,8 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       if (sourceMatch) update(matches,sourceMatch,-5);
       const exactNames = state.labels.get(query);
       if (exactNames !== undefined) scoreIndices(matches, exactNames, -6);
+      const literalNames = state.labels.get(compact(normalize(raw)));
+      if (literalNames !== undefined) scoreIndices(matches,literalNames,-6);
       const postings = terms.map(term => state.body.get(term));
       if (postings.every(list => list !== undefined)) {
         const count = list => typeof list === 'number' ? 1 : list.length;
@@ -6571,15 +6729,74 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         const hits=state.body.get(term);
         for(const row of matches.keys()){
           const i=rowNumbers.get(row);
-          if(hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i)))matches.delete(row);
+          if(hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i))){
+            // Joined model and volume digits are unambiguous only for the same complete name.
+            // Preserve decimal separators here: 7.5 ml must never become 75 ml.
+            const precise=value=>unitText(String(value??'').replace(/\s+/gu,'')).split(/(?<=\d)[.,](?=\d)/u).map(part=>compact(normalize(part))).join('.');
+            const sameName=matches.get(row)<=-5 && documentFields(productOf(row),state.language).names.some(name=>precise(name)===precise(raw));
+            if(!sameName)matches.delete(row);
+          }
         }
       }
       return matches;
+    }
+    const neighbourMemo=new Map();
+    function neighbouringNames(raw) {
+      const quantities=quantityTerms(raw), variants=new Set([compact(searchableText(raw)),compact(normalize(raw))]);
+      const key=[...variants,...quantities].join('\0');
+      if(neighbourMemo.has(key))return neighbourMemo.get(key);
+      const found=new Map();
+      const oneLetterEdit=(left,right)=>{
+        if(left===right||Math.abs(left.length-right.length)>1)return false;
+        let i=0;while(i<left.length&&left[i]===right[i])i++;
+        const letter=value=>/^\p{L}$/u.test(value||'');
+        if(left.length===right.length){
+          if(letter(left[i])&&letter(right[i])&&left.slice(i+1)===right.slice(i+1))return true;
+          return letter(left[i])&&letter(left[i+1])&&left[i]===right[i+1]&&left[i+1]===right[i]&&left.slice(i+2)===right.slice(i+2);
+        }
+        return left.length>right.length?letter(left[i])&&left.slice(i+1)===right.slice(i):letter(right[i])&&left.slice(i)===right.slice(i+1);
+      };
+      for(const query of variants){
+        const candidates=new Set();
+        if(query.length<9){
+          for(let size=Math.max(1,query.length-1);size<=query.length+1;size++)for(const label of state.labelLengths.get(size)||[])candidates.add(label);
+        }else{
+          const grams=[];
+          for(let i=0;i+2<query.length;i++){
+            const hits=state.grams.get(query.slice(i,i+3));
+            grams.push({i,hits,size:typeof hits==='number'?1:hits?.length||0});
+          }
+          grams.sort((a,b)=>a.size-b.size||a.i-b.i);
+          let selected=[];
+          for(const gram of grams)if(selected.every(other=>Math.abs(other.i-gram.i)>=3)){
+            selected.push(gram);if(selected.length===3)break;
+          }
+          if(selected.length<3)selected=[0,3,query.length-3].map(i=>({hits:state.grams.get(query.slice(i,i+3))}));
+          // One letter edit, including a transposition, cannot damage all three disjoint grams.
+          for(const {hits} of selected){
+            if(typeof hits==='number')candidates.add(state.labelNames[hits]);
+            else if(hits)for(const i of hits)candidates.add(state.labelNames[i]);
+          }
+        }
+        for(const label of candidates)if(oneLetterEdit(query,label))scoreIndices(found,state.labels.get(label),1);
+      }
+      for(const row of found.keys()){
+        const i=rowNumbers.get(row);
+        if(quantities.some(term=>{const hits=state.body.get(term);return hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i));}))found.delete(row);
+      }
+      if(found.size<=128){if(neighbourMemo.size>=256)neighbourMemo.delete(neighbourMemo.keys().next().value);neighbourMemo.set(key,found);}
+      return found;
     }
     function exact(raw){
       const matches=exactPass(raw);
       const cleaned=String(raw).replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
       if(cleaned!==String(raw))for(const [row,score] of exactPass(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
+      // Incidental body matches must not hide a product with a one-word spelling error.
+      if(matches.size && !Array.from(matches.values()).some(score=>score<=-5)) {
+        for(const [row,score] of repaired(queryTerms(cleaned)))if(score+2<(matches.get(row)??Infinity))matches.set(row,score+2);
+      }else if(matches.size){
+        for(const [row,score] of neighbouringNames(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
+      }
       return matches;
     }
     const connective=new Set('a an the of with and in on at by to for from is are as or its this that it has have into de du des le la les un une en au aux avec et dans sur par pour est sont se ce cette el los las del al con y o una unos unas para por que es son este esta su di ke dari dan atau yang dengan pada untuk dalam secara ini itu adalah ialah sebagai serta a la'.split(' '));
@@ -6622,15 +6839,15 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       if(editMemo.has(term))return editMemo.get(term);
       const result=new Set();
       const keep=word=>{if(word!==term&&state.body.has(word))result.add(word);};
-      if(/^[a-z]{2,48}$/.test(term)){
+      if(/^[a-z0-9]{2,48}$/.test(term)&&/[a-z]/.test(term)){
         const letters='abcdefghijklmnopqrstuvwxyz';
         for(let i=0;i<=term.length;i++){
-          const left=term.slice(0,i),right=term.slice(i);
-          if(i<term.length){
+          const left=term.slice(0,i),right=term.slice(i),letter=right[0]>='a'&&right[0]<='z';
+          if(letter){
             keep(left+right.slice(1));
-            if(i+1<term.length)keep(left+right[1]+right[0]+right.slice(2));
+            if(right[1]>='a'&&right[1]<='z')keep(left+right[1]+right[0]+right.slice(2));
           }
-          for(const letter of letters){keep(left+letter+right);if(i<term.length)keep(left+letter+right.slice(1));}
+          for(const replacement of letters){keep(left+replacement+right);if(letter)keep(left+replacement+right.slice(1));}
         }
       }
       const words=Array.from(result);if(editMemo.size<4096)editMemo.set(term,words);return words;
@@ -6640,6 +6857,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const quantities=terms.filter(term=>term.includes('@'));
       const plain=terms.filter(term=>!term.includes('@'));
       const groups=plain.map(term=>({term,hits:state.body.get(term)}));
+      const alternatives=group=>group.alternatives||(group.alternatives=oneEditWords(group.term));
       const size=hits=>typeof hits==='number'?1:hits?.length||0;
       const contains=(hits,i)=>typeof hits==='number'?hits===i:!!hits&&includesRow(hits,i);
       const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
@@ -6648,7 +6866,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const candidates=new Set();
       if(anchors.length>=3){for(const anchor of anchors.slice(0,3))visit(anchor.hits,i=>candidates.add(i));}
       else {
-        for(const group of groups){visit(group.hits,i=>candidates.add(i));for(const word of oneEditWords(group.term))visit(state.body.get(word),i=>candidates.add(i));}
+        for(const group of groups){visit(group.hits,i=>candidates.add(i));for(const word of alternatives(group))visit(state.body.get(word),i=>candidates.add(i));}
       }
       // Exact quantity constraints apply before any fuzzy score.
       for(const i of candidates){
@@ -6656,7 +6874,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         let errors=0,valid=true;
         for(const group of groups){
           if(contains(group.hits,i))continue;
-          if(++errors>2 || !oneEditWords(group.term).some(word=>contains(state.body.get(word),i))){valid=false;break;}
+          if(++errors>2 || !alternatives(group).some(word=>contains(state.body.get(word),i))){valid=false;break;}
         }
         if(valid&&errors)matches.set(rows[i],errors);
       }
