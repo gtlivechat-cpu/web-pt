@@ -6280,7 +6280,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
   const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081954,"compressedBytes":2924512,"stringCount":122410,"stringBytes":3166190,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582044,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297423,"runs":10048},"body":{"keys":42592,"entries":8247565,"runs":128086},"focus":{"keys":39234,"entries":689089,"runs":15494}},"sha512":"E3PZvGqntLY93iutU/EFBh1z/IlMKV7cYEyeGxaB3aTTm6HYv8DnZsCbbrp64nDU2iqpP8LXIjhodnGCRkHMKA==","rawSha512":"M/S1wk3jf5Iw2qa2W3BgwZdqRDO9BEWWnFul/Ai/XxLIZ8ZqW5YPZNUZBOcm7GO4jHxLXxbSjLshFvRkfc63Iw=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":14542,"sha512":"qvmOSV2B8GE1VVNK1VC0pvENIO2zUoR2JFPhP6U6tGhaVPrnEP7HBTcAD7G30w2IYfIVQ3xCHBc+wO+LYReX6g=="},"catalog":{"bytes":144420,"sha512":"daHuQwcpOgwRW2Bs4EqZSlTC4mrL43+r0/6Up6GPrFSttQIQGXXhvK9dgsb3n6ixE4+tvVMBts0C92uowUIk7w=="},"locale":{"bytes":75609,"sha512":"SKxON7J1oHll8+T3+UD08IRW8O7mdOV/bWU2fEJpKsAY+GSpCo8aOyCuHOxRSW0ZwB/ohV2bm9PgJ700bWYJZg=="}},"parfum-lokal.html":{"json":{"bytes":4211,"sha512":"Fvk6YeHfsIlGjQnKbt1nYvStDiqmoWQ4YlpndG5uG5RkCTTaBF3KTUrJm8SbtDwWMRHoWJaVDG3J0jDUQCfeNw=="},"catalog":{"bytes":57252,"sha512":"WSMJxgITPQ7blZ8aGHiI4k4aQPrcwUEvHg0D+vy6lOmilfTET5izPMwXgaW2uITlzSAmH9aiEFN+OnzhKL6tpA=="},"locale":{"bytes":83973,"sha512":"e1pFOPBhXLJigzbDp7e3RndZCthQuZwsJXXTP8I+6RPIFzzUZLuk27k+nfdWvJt67hoYJbFi/dohQN35u3wluw=="}},"parfum-designer.html":{"json":{"bytes":4827,"sha512":"MPFsVk4SvJ3ZSUtq6kJrQ2H9wG4f+n3BVQpmU49yjPcc2vE3DhLEZWp/mwWn7+7vHXmic2VsK+YEXZzOkKyCXg=="},"catalog":{"bytes":57255,"sha512":"zNdY/MixtbdbmWYghA+k9xXOdL2bxX7s7uMpLi88CegXvFdNp/1YEe7uuNl0zrN2pIIY8miv/jMUapz3m7kAyA=="},"locale":{"bytes":84175,"sha512":"DuUg2FazQKRrYm/BPby1tzqPu3g4G90EIBZ4/XeisNwD75H66qqe51asEjKU+ljE+K4Wev9rmqXn2bkf8QuftQ=="}},"parfum-niche.html":{"json":{"bytes":4815,"sha512":"BuVOXlDJZ3/eqEO21U8lGPD/BiFhQKb562DNy7H53tpb/mhfqWrqOrca9dSAzRbvq2Erx4yM6CowdCnsKfO5Ng=="},"catalog":{"bytes":57252,"sha512":"VfZi/bvcbiVhqhkNKjpDdhyS2lCVwVj3mL62dd/LU2HZb7G9ZOdKSexMi+9yJaczL75tKI3glgeFNaYEY+j+lA=="},"locale":{"bytes":83961,"sha512":"jrEkw5i0Ed7MW5e2OrNg+JSc+U7lRDeV8J0oIx86obH+YUSBokTK91Sv/0+y37/npVKcaLW/y+CY6divvehPkw=="}},"parfum-timur-tengah.html":{"json":{"bytes":4843,"sha512":"ztpELonCPs+oYxVck04Nx76l7i/btKWZ4vsTOqOYFHtHqYDeRB8yto5C/OVH671zli1vNnZgqLOhDPqe4oKkzw=="},"catalog":{"bytes":57259,"sha512":"Y5ZCpA4cW4jE+TNH7G/n1MJzGRPP3WIuSF2bP/7E3E4AjEcd4LrbWQv2TH4Hm/XE42X+q//D3UYZrtJfnQ+AAg=="},"locale":{"bytes":85420,"sha512":"rjqjdq6Vh55WEPnMvdh/ZKKrokAGgLw/n9PfUGw2Mj4J+D6CEzs1r7+55UI0c9Q1p3n3vURcc0oiAvref2M6Kg=="}}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":23770,"sha512":"BaiXZqjtHp7S6vFHbj38QxV9dEGmBKNu4kXJt/7kRkAyIphI94H5fVkAMuv2ApsyPOkP0XTAy8IN256Ihy96Iw=="},"catalog":{"bytes":144420,"sha512":"daHuQwcpOgwRW2Bs4EqZSlTC4mrL43+r0/6Up6GPrFSttQIQGXXhvK9dgsb3n6ixE4+tvVMBts0C92uowUIk7w=="},"locale":{"bytes":75609,"sha512":"SKxON7J1oHll8+T3+UD08IRW8O7mdOV/bWU2fEJpKsAY+GSpCo8aOyCuHOxRSW0ZwB/ohV2bm9PgJ700bWYJZg=="}},"parfum-lokal.html":{"json":{"bytes":4211,"sha512":"Fvk6YeHfsIlGjQnKbt1nYvStDiqmoWQ4YlpndG5uG5RkCTTaBF3KTUrJm8SbtDwWMRHoWJaVDG3J0jDUQCfeNw=="},"catalog":{"bytes":57252,"sha512":"WSMJxgITPQ7blZ8aGHiI4k4aQPrcwUEvHg0D+vy6lOmilfTET5izPMwXgaW2uITlzSAmH9aiEFN+OnzhKL6tpA=="},"locale":{"bytes":83973,"sha512":"e1pFOPBhXLJigzbDp7e3RndZCthQuZwsJXXTP8I+6RPIFzzUZLuk27k+nfdWvJt67hoYJbFi/dohQN35u3wluw=="}},"parfum-designer.html":{"json":{"bytes":4827,"sha512":"MPFsVk4SvJ3ZSUtq6kJrQ2H9wG4f+n3BVQpmU49yjPcc2vE3DhLEZWp/mwWn7+7vHXmic2VsK+YEXZzOkKyCXg=="},"catalog":{"bytes":57255,"sha512":"zNdY/MixtbdbmWYghA+k9xXOdL2bxX7s7uMpLi88CegXvFdNp/1YEe7uuNl0zrN2pIIY8miv/jMUapz3m7kAyA=="},"locale":{"bytes":84175,"sha512":"DuUg2FazQKRrYm/BPby1tzqPu3g4G90EIBZ4/XeisNwD75H66qqe51asEjKU+ljE+K4Wev9rmqXn2bkf8QuftQ=="}},"parfum-niche.html":{"json":{"bytes":4815,"sha512":"BuVOXlDJZ3/eqEO21U8lGPD/BiFhQKb562DNy7H53tpb/mhfqWrqOrca9dSAzRbvq2Erx4yM6CowdCnsKfO5Ng=="},"catalog":{"bytes":57252,"sha512":"VfZi/bvcbiVhqhkNKjpDdhyS2lCVwVj3mL62dd/LU2HZb7G9ZOdKSexMi+9yJaczL75tKI3glgeFNaYEY+j+lA=="},"locale":{"bytes":83961,"sha512":"jrEkw5i0Ed7MW5e2OrNg+JSc+U7lRDeV8J0oIx86obH+YUSBokTK91Sv/0+y37/npVKcaLW/y+CY6divvehPkw=="}},"parfum-timur-tengah.html":{"json":{"bytes":4843,"sha512":"ztpELonCPs+oYxVck04Nx76l7i/btKWZ4vsTOqOYFHtHqYDeRB8yto5C/OVH671zli1vNnZgqLOhDPqe4oKkzw=="},"catalog":{"bytes":57259,"sha512":"Y5ZCpA4cW4jE+TNH7G/n1MJzGRPP3WIuSF2bP/7E3E4AjEcd4LrbWQv2TH4Hm/XE42X+q//D3UYZrtJfnQ+AAg=="},"locale":{"bytes":85420,"sha512":"rjqjdq6Vh55WEPnMvdh/ZKKrokAGgLw/n9PfUGw2Mj4J+D6CEzs1r7+55UI0c9Q1p3n3vURcc0oiAvref2M6Kg=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -6307,6 +6307,31 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       if(!complete)await reader.cancel().catch(()=>{});
       reader.releaseLock();
     }
+  }
+  const searchIndexParts=Object.freeze({"lab":[["katalog-laboratorium-generated-35.json","BERUBAH_02",1898999,"tuOE6AL4sivnsSBhrk5x6xeJyER4AWv5iJNF4tNgzCJ319w7oVsCrVuHrWvnynV73kI2NFZLFLWrECnM9HQppw==",1348263,"tAVD0rTSF8p4YrtWi9VDO6/hTWqlydK+6Kd6Bm4wD+XRQ+bBVDSHDt7ZGNdLZaJz8mVPzIyzQLcEOkHbaGrs0A=="],["katalog-laboratorium-generated-32.json","BERUBAH_02",1898999,"wpkQuQFKB3Q8RsvfJhPYPnhm0QxDtPg6W+INAi14GUdniZnCuCa2q/eafvNGPa5wYl1R+nY69audwFQ3b9ETQw==",1326384,"3FiaY931PFlJ+pE5cAojkf+G1//U52hMsac6Q7DC6yO/24hvvJ0gutCy2dgk8L/EcuNUCRkFxez2SbC9veqM7w=="],["katalog-laboratorium-generated-23.json","BERUBAH_02",1898999,"7NlXtxL3IN4/0gKe3EG077bVpUrlgN+e6ovTfC/PZqIf1r5krcl4HLSPPnsMpgrCJrRNAutn62P8v0HsjBmmSw==",1313364,"0u3NmUaqcxFVtnZLzBswASyrwJA74OmGaQPoY60ulpFvuQEl7M9mHHQwlPPNgi03qYKeOOOQUMI7atozR3COxA=="],["katalog-laboratorium-generated-41.json","BERUBAH_03",1898999,"mxl/5760AEUETnnlg26PiClTMBjffaP55qq2gBqWqOfYcbU1dQiwHG580laebAsXUbBB+M+uCCu2omaoiJr2Jw==",1313127,"k8thmVd7rLFEGkcs2dPwwgN06rlqDINy9c9lv+O7seX0v8C0AMTtHYWAiQTy5WD56z7O8AVZxa2QqoWtEv7uxQ=="],["katalog-laboratorium-generated-43.json","BERUBAH_03",1898999,"diN+IGZ+3JrSZB7qQGoxQ0A0+SeWJokiALgb1g/+XghGtJrivn1qAuFKz4c+m5bHQIZWStXUdmnT4QLZyobOYA==",1311441,"uJmtsOkwZpj+FcA6J1FvJv1K4jNFAQFmBfalWQ4oFVjiTz521Dw3dyAcv6ajW9I6xyRJ4ftaSu4iLTMYPsmTGA=="],["katalog-laboratorium-generated-31.json","BERUBAH_02",1898999,"RVhGrCva7VVWBQTvRJ4hTtwlPUTxIt846TnPW2hEjiKxSss/YIst+xLA39DyOL85jxP51MouqgQjsToWaVhiqA==",1306248,"36AuhIFOCkpKQfDcVin8mMRlTAzBKLT9hzOO8bEuoMUjuna/A4qoZECrU3TVTZZbfpUqzA3WfMQwQB8wDqlapw=="],["katalog-laboratorium-generated-38.json","BERUBAH_02",1898999,"A+mjuqP1A7SN8eB7fs92HxmNpHhvKtGhUvs1byxLZ0pZBK4nVf4mhpIcosTwgLWaoFmTwfasmwnYLu1fYPF5kA==",1303734,"CT07vUziscSRAZoQnLupzMX/ISVc7ChDTaIA702XOJ9s/iC/n2SwlnJQh7ricwEVwC4WRrdISlOmXRH7lYr1tQ=="],["katalog-laboratorium-generated-22.json","BERUBAH_01",1130199,"S8bcmo+kGcxwsnIROanRjN4X0TcnjpgWT6k7gWzKbRaT9KnfDpVRTnSLqZZ/bkWPVpCTYooSHj7eJ1HvrFHoLA==",720884,"8pruPuLrZGzqX68Z/PdRhFTQvD7vHOliid0lrQWePVSN5C5KQggVQ3V2FDEil18JUqYzNf0H38O1jcZkhXjGHg=="]],"perfume":[["katalog-laboratorium-generated-28.json","BERUBAH_02",1898999,"9ciqoxtu2KqQajw6fLjQLYtmXCe5mV6h1VnGNU5qRQLO3s2v6UgBQhDnQn0GzcYoTLO3g3dNtHyUS/z1rB8tNw==",1296804,"2U77x66maPymUQoA4HFvLbQ2AQIrw9JxApktNhb1uPUD1Iw2ZyID5ZUepnw6Erxv9hGEcr0to2mpReNqhLxzxw=="],["katalog-laboratorium-generated-37.json","BERUBAH_02",1898999,"yW3HzJe6YsElTRQST7wm6P/RS3+RO9rfZCdlMMsu5/uqDXtMPs+sDPilbD1kH1h6t2bE32jndnyZDq87sYBpvA==",1296240,"up7e0pN4M9a66hSA8xfgpv+GZuvsc6W7BJYRO/egTZrjXHBvwKra+h0W6gfWZk+EuYckYfec+wXCleAkqSEL0A=="],["katalog-laboratorium-generated-24.json","BERUBAH_06",617423,"RkQ/xcY6jmccBcxilSotgk9mvn6NzMd1udv369ALStiNVdyk60RjUF3ThWGkrwksHENh3nVVhwpIWn9x/Vyi1Q==",331468,"TF8WDoAsq2jYJG+8hCwgUgDjHe9iMastYiMkBticJNDO42hiuOsR1KCgWtg/KHOU4c+yKSe5ec0h3hJTA81pww=="]]});
+  async function fetchSearchIndexParts(key,asset,signal){
+    const parts=searchIndexParts[key], result=new Uint8Array(asset.compressedBytes);
+    const batch=/^(?:BERUBAH|TIDAK_BERUBAH)_\d{2}$/.test(location.pathname.split('/').slice(-2,-1)[0]||'');
+    const chunks=await Promise.all(parts.map(async([name,folder,wireSize,wireHash,size,hash])=>{
+      const base=new URL(name,location.href), grouped=new URL((batch?'../':'')+folder+'/'+name,location.href);
+      const root=new URL((batch?'../':'')+name,location.href);
+      const request=async url=>{if(url.origin!==location.origin)throw new TypeError('Invalid search index origin');return fetch(url.href,{mode:'same-origin',credentials:'same-origin',redirect:'error',cache:'no-cache',integrity:'sha512-'+wireHash,signal});};
+      const primary=batch?root:base;let response,usedFallback=false;
+      try{response=await request(primary);}catch(error){if(signal.aborted||grouped.href===primary.href)throw error;usedFallback=true;response=await request(grouped);}
+      if(!usedFallback&&response.status===404&&grouped.href!==primary.href)response=await request(grouped);
+      if(response.status!==200||response.redirected||!response.body)throw new TypeError('Search index unavailable');
+      const wire=await searchIndexBytes(response.body,wireSize,signal);
+      if(await searchIndexDigest(wire)!==wireHash)throw new TypeError('Search index carrier integrity mismatch');
+      const envelope=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(wire)), encoded=envelope.searchIndexPart;
+      if(envelope.encoding!=='deflate-base64-v1'||typeof encoded!=='string'||encoded.length!==4*Math.ceil(size/3))throw new TypeError('Invalid search index carrier');
+      const binary=atob(encoded);
+      if(binary.length!==size)throw new TypeError('Search index part size mismatch');
+      const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+      if(await searchIndexDigest(bytes)!==hash)throw new TypeError('Search index part integrity mismatch');
+      return bytes;
+    }));
+    let offset=0;for(const bytes of chunks){if(bytes.length>result.length-offset)throw new TypeError('Search index part size mismatch');result.set(bytes,offset);offset+=bytes.length;}
+    if(offset!==result.length)throw new TypeError('Incomplete search index parts');return result;
   }
   async function loadSearchIndex(rows,productOf,language) {
     let timer,controller;
@@ -6335,13 +6360,17 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const carriers=document.querySelectorAll('template#dirac-catalog-search-index');
       if(carriers.length!==1)return null;
       const encoded=carriers[0].content?.textContent;
-      if(typeof encoded!=='string' || encoded.length!==4*Math.ceil(asset.compressedBytes/3))return null;
-      const binary=atob(encoded);
-      if(binary.length!==asset.compressedBytes)return null;
-      const compressed=new Uint8Array(binary.length);
-      for(let i=0;i<binary.length;i++)compressed[i]=binary.charCodeAt(i);
+      if(typeof encoded!=='string')return null;
       controller=new AbortController();
       timer=setTimeout(()=>controller.abort(),30000);
+      let compressed;
+      if(encoded.length===0){compressed=await fetchSearchIndexParts(page==='laboratorium.html'?'lab':'perfume',asset,controller.signal);}
+      else{
+        if(encoded.length!==4*Math.ceil(asset.compressedBytes/3))return null;
+        const binary=atob(encoded);
+        if(binary.length!==asset.compressedBytes)return null;
+        compressed=Uint8Array.from(binary,c=>c.charCodeAt(0));
+      }
       if(await searchIndexDigest(compressed)!==asset.sha512)throw new TypeError('Search index integrity mismatch');
       const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'),{signal:controller.signal});
       const bytes=await searchIndexBytes(stream,asset.rawBytes,controller.signal);

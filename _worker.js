@@ -194,21 +194,24 @@ async function visitArchive(value, format, visit, select) {
     consume(buffer.slice(0, -end.length));
   }
 }
+const packedResourceIntegrity = Object.freeze({"katalog-laboratorium-generated-16.json":[486634,"r84HdSPvfgbRN4hmTMS6ZqMxmi2P1aIOZ2VWOLsqhimRasHPK4GaIJjfLlmN7/DpvJ8uVSNAn2ArcuvCYQXRUw=="],"katalog-laboratorium-generated-39.json":[481494,"IkgoH5eLX6M1aIqFgpptHCFG8wJvEEmaES/xHybLI+uw4jC5CvD8ciF6l/5MoxHAAjbV8T2zKZT60+J795A06Q=="],"katalog-laboratorium-generated-08.json":[188602,"1LCIITxl3z+SDPf8sAXOCLfV0zzUGEKNt0TczMnn2rQyftXlwZr1m/XbUPyFeUn4Wsbnua0GL5tEDDDtbZzBBw=="],"katalog-laboratorium-generated-13.json":[202406,"vnwZ4L3ytw9Oy/s22cQr+qjghorcYPWLPjCQWPR4/dRSjV2OEc3skg3Shqc6G/5H4h2b9vyz15Y5eke4/vreIg=="],"katalog-laboratorium-generated-26.json":[189802,"DqqZ/M1wleWee6uA4fhF8MJajJTq97095vfurxOeeHyxhp1oYpu3CB0VN/VGovTR6ziC4JOKGf6S8GKNItZrRw=="],"katalog-laboratorium-generated-29.json":[176602,"mX38F5EzTRa2S9RRxxg/FRYs+vO+5ZTmXWUaQf6z8ikdo/AYxOEFd31qd7fIEtBTaVGbK7pfxlOIWiGeWlwWyQ=="],"katalog-laboratorium-generated-32.json":[1898999,"wpkQuQFKB3Q8RsvfJhPYPnhm0QxDtPg6W+INAi14GUdniZnCuCa2q/eafvNGPa5wYl1R+nY69audwFQ3b9ETQw=="],"katalog-laboratorium-generated-35.json":[1898999,"tuOE6AL4sivnsSBhrk5x6xeJyER4AWv5iJNF4tNgzCJ319w7oVsCrVuHrWvnynV73kI2NFZLFLWrECnM9HQppw=="],"katalog-laboratorium-generated-21.json":[188138,"bnST1tCKDv/T2szFQTL4nyBB+pw+/5sEL+LA+xxUGsfKQPmNbpKjAmPKyxgkB8HXIgxRm3Z6SB6Wa39voEbw9w=="],"katalog-laboratorium-generated-24.json":[617423,"RkQ/xcY6jmccBcxilSotgk9mvn6NzMd1udv369ALStiNVdyk60RjUF3ThWGkrwksHENh3nVVhwpIWn9x/Vyi1Q=="],"katalog-laboratorium-generated-31.json":[1898999,"RVhGrCva7VVWBQTvRJ4hTtwlPUTxIt846TnPW2hEjiKxSss/YIst+xLA39DyOL85jxP51MouqgQjsToWaVhiqA=="],"katalog-laboratorium-generated-38.json":[1898999,"A+mjuqP1A7SN8eB7fs92HxmNpHhvKtGhUvs1byxLZ0pZBK4nVf4mhpIcosTwgLWaoFmTwfasmwnYLu1fYPF5kA=="],"katalog-laboratorium-generated-27.json":[177358,"Mjuhv8fpulP9JLpmpJW5jm8BfDVaR66OVujNvIl3l4L2u2fd57Y/fsnLtT6xRFnHFMOA5N1UZO/jkEXsIpMJgw=="],"katalog-laboratorium-generated-28.json":[1898999,"9ciqoxtu2KqQajw6fLjQLYtmXCe5mV6h1VnGNU5qRQLO3s2v6UgBQhDnQn0GzcYoTLO3g3dNtHyUS/z1rB8tNw=="],"katalog-laboratorium-generated-36.json":[183182,"aM471XwVMuDkeajKCho/Y9uJLn4lwn/3U57mo8HfEImNUXvE/HlJLp88y4u3CNXNppW0axoKz4ULgZ5KhT7u2A=="],"katalog-laboratorium-generated-22.json":[1130199,"S8bcmo+kGcxwsnIROanRjN4X0TcnjpgWT6k7gWzKbRaT9KnfDpVRTnSLqZZ/bkWPVpCTYooSHj7eJ1HvrFHoLA=="],"katalog-laboratorium-generated-23.json":[1898999,"7NlXtxL3IN4/0gKe3EG077bVpUrlgN+e6ovTfC/PZqIf1r5krcl4HLSPPnsMpgrCJrRNAutn62P8v0HsjBmmSw=="],"katalog-laboratorium-generated-37.json":[1898999,"yW3HzJe6YsElTRQST7wm6P/RS3+RO9rfZCdlMMsu5/uqDXtMPs+sDPilbD1kH1h6t2bE32jndnyZDq87sYBpvA=="],"katalog-laboratorium-generated-41.json":[1898999,"mxl/5760AEUETnnlg26PiClTMBjffaP55qq2gBqWqOfYcbU1dQiwHG580laebAsXUbBB+M+uCCu2omaoiJr2Jw=="],"katalog-laboratorium-generated-42.json":[177046,"6EZ86GUcRy4cWgJJX2V1e9L3JburE7PoOPo4LDQheGJVNKPDgnRx4Rs8Uow9WXswg2QUcc+4OKqwjt7+i/+M/w=="],"katalog-laboratorium-generated-43.json":[1898999,"diN+IGZ+3JrSZB7qQGoxQ0A0+SeWJokiALgb1g/+XghGtJrivn1qAuFKz4c+m5bHQIZWStXUdmnT4QLZyobOYA=="]});
 const verifiedPackages = new Map();
 async function verifiedResource(env, origin, name) {
   if (!Object.hasOwn(resourceIntegrity, name)) throw new Error('Unknown public resource');
   if (verifiedPackages.has(name)) return verifiedPackages.get(name);
   const [size, digest] = resourceIntegrity[name];
+  const packed = Object.hasOwn(packedResourceIntegrity,name) ? packedResourceIntegrity[name] : null;
+  const [wireSize, wireDigest] = packed || [size, digest];
   const response = await env.ASSETS.fetch(new Request(new URL(name, origin), {redirect: 'error'}));
   if (response.status !== 200 || !response.body || response.redirected) throw new Error('Public resource unavailable');
-  const raw = new Uint8Array(size);
+  let raw = new Uint8Array(wireSize);
   const reader = response.body.getReader();
   let offset = 0;
   try {
     for (;;) {
       const {done, value} = await reader.read();
       if (done) break;
-      if (offset + value.byteLength > size) {
+      if (offset + value.byteLength > wireSize) {
         await reader.cancel();
         throw new Error('Invalid resource size');
       }
@@ -216,9 +219,26 @@ async function verifiedResource(env, origin, name) {
       offset += value.byteLength;
     }
   } finally { reader.releaseLock(); }
-  if (offset !== size) throw new Error('Incomplete public resource');
+  if (offset !== wireSize) throw new Error('Incomplete public resource');
   const sha = new Uint8Array(await crypto.subtle.digest('SHA-512', raw));
-  if (btoa(String.fromCharCode(...sha)) !== digest) throw new Error('Resource integrity check failed');
+  if (btoa(String.fromCharCode(...sha)) !== wireDigest) throw new Error('Resource integrity check failed');
+  if (packed) {
+    const envelope = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+    if (envelope.encoding !== 'deflate-base64-v1' || typeof envelope.data !== 'string') throw new Error('Invalid packed resource');
+    const binary = Uint8Array.from(atob(envelope.data), c => c.charCodeAt(0));
+    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream('deflate'));
+    const r = stream.getReader(), expanded = new Uint8Array(size); let used = 0, complete = false;
+    try {
+      for (let chunk=0;chunk<=size;chunk++) {
+        const {done,value} = await r.read();
+        if (done) { complete = used === size; break; }
+        if (!value.byteLength || value.byteLength > size-used) throw new Error('Invalid expanded resource size');
+        expanded.set(value,used); used += value.byteLength;
+      }
+    } finally { if (!complete) await r.cancel().catch(()=>{}); r.releaseLock(); }
+    if (!complete || btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',expanded)))) !== digest) throw new Error('Expanded resource integrity check failed');
+    raw = expanded;
+  }
   const payload = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(raw));
   // Keep only the compressed representation of reusable dictionaries.
   if (payload.encoding === 'deflate-base64-v1') verifiedPackages.set(name, payload);
