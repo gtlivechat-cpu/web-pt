@@ -212,6 +212,99 @@ if (document.querySelector('body[data-catalog]')) {
 })();
 
 }
+(() => {
+  'use strict';
+  if(!document.querySelector('body[data-catalog]')&&!/(?:^|\/)(?:laboratorium|produk|sitemap|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname))return;
+  const searchLanguages=['id','en','ms','fr','es'];
+  const compact=value=>value.replace(/ /g,'');
+  const searchableText=value=>String(value??'').replace(/[™℠®]/gu,'').normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').trim();
+  // Bit-parallel optimal-string-alignment distance. All comparisons are bounded
+  // by the caller's edit radius; adjacent letter swaps count as one operation.
+  function titleDistance(query, limit) {
+    const size=query.length, blocks=Math.ceil(size/32), top=1<<((size-1)&31);
+    if(!size)return word=>word.length;
+    if(blocks===1) {
+      const mask=new Int32Array(128), other=new Map();
+      for(let i=0;i<size;i++) {
+        const c=query.charCodeAt(i), bit=1<<i;
+        if(c<128)mask[c]|=bit;else other.set(c,(other.get(c)||0)|bit);
+      }
+      return word=>{
+        let positive=-1,negative=0,diagonal=0,previous=0,score=size;
+        for(let j=0;j<word.length;j++) {
+          const c=word.charCodeAt(j), match=c<128?mask[c]:other.get(c)||0;
+          const x=match|negative, swap=((~diagonal&match)<<1)&previous;
+          diagonal=(((x&positive)+positive)^positive)|x|swap;
+          const hp=negative|~(diagonal|positive), hn=diagonal&positive;
+          score+=Number((hp&top)!==0)-Number((hn&top)!==0);
+          if(score>limit+word.length-j-1)return Infinity;
+          const shifted=(hp<<1)|1;
+          positive=(hn<<1)|~(diagonal|shifted);negative=diagonal&shifted;previous=match;
+        }
+        return score;
+      };
+    }
+    const masks=new Map(),empty=new Int32Array(blocks);
+    for(let i=0;i<size;i++) {
+      const c=query.charCodeAt(i);
+      let mask=masks.get(c);
+      if(!mask)masks.set(c,mask=new Int32Array(blocks));
+      mask[i>>>5]|=1<<(i&31);
+    }
+    const pos=new Int32Array(blocks),neg=new Int32Array(blocks),diag=new Int32Array(blocks);
+    return word=>{
+      pos.fill(-1);neg.fill(0);diag.fill(0);
+      let previous=empty,score=size;
+      for(let j=0;j<word.length;j++){
+        const match=masks.get(word.charCodeAt(j))||empty;
+        let carry=0,positiveCarry=1,negativeCarry=0,swapCarry=0;
+        for(let block=0;block<blocks;block++){
+          const p=pos[block],n=neg[block],m=match[block],x=m|n;
+          const swaps=~diag[block]&m;
+          const sum=((x&p)>>>0)+(p>>>0)+carry;
+          carry=Number(sum>0xffffffff);
+          const d=((sum|0)^p)|x|(((swaps<<1)|swapCarry)&previous[block]);
+          swapCarry=swaps>>>31;diag[block]=d;
+          const hp=n|~(d|p),hn=d&p;
+          if(block===blocks-1)score+=Number((hp&top)!==0)-Number((hn&top)!==0);
+          const shifted=(hp<<1)|positiveCarry;
+          pos[block]=((hn<<1)|negativeCarry)|~(d|shifted);neg[block]=d&shifted;
+          positiveCarry=hp>>>31;negativeCarry=hn>>>31;
+        }
+        if(score>limit+word.length-j-1)return Infinity;
+        previous=match;
+      }
+      return score;
+    };
+  }
+
+  function seriesRecord(record, series) {
+    const key=series+record.id,names=new Set([compact(searchableText(key))]),body=new Set([key]);
+    for(const code of searchLanguages){
+      const item=record.locales?.[code];if(!item)continue;
+      for(const title of [item.name,item.title])if(title)names.add(compact(searchableText(title)));
+      for(const value of [item.name,item.title,item.summary,item.category,item.keywords,item.alt,...(item.facts||[]).flat(),...(item.description||[])])if(value)body.add(value);
+    }
+    return {key,names:Array.from(names),text:searchableText(Array.from(body).join(' '))};
+  }
+
+  function seriesTitleScorer(raw) {
+    const query=compact(searchableText(raw));
+    if(!query||query.length>4096)return ()=>Infinity;
+    const limit=10,evaluate=titleDistance(query,limit);
+    return names=>{
+      let best=Infinity;
+      for(const name of names){
+        if(query===name)return 0;
+        if(Math.abs(name.length-query.length)<=limit)best=Math.min(best,evaluate(name));
+      }
+      return best;
+    };
+  }
+
+  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer})});
+})();
+
 if (/(?:^|\/)(?:laboratorium|produk|sitemap|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname)) {
 const perfumeBoutiques = {"niche":[7541,7542,7543,7544,7545,7546,7547,7548,7549,7550,7551,7552,7553,7554,7555,7556,7558,7898,7899,7901,7902,8231,8232,8233,8234,8236,8237,8238,8239,8240,8241,8242,8243,8244,8245,8246,8247,8248,8249,8250,8251,8252,8308,8328,8331,8867,8869,8871,8872,8875,8876,8877,8879,8880,8882,8883,8884,8885,8886,8888,8889,8891,8892,9005,9009,9010,9011,9012,9013,9014,9015,9016,9017,9018,9019,9023,9027,9029,9030,9031,9095,9096,9097,9098,9100,9103,9104,9105,9107,9108,9109,9110,9111,9114,9116,9117,9118,9119,9120,9121],"lokal":[7434,7435,7436,7437,7438,7439,7454,7455,7456,7457,7458,7459,7460,7461,7471,7526,7538,7559,7560,7561,7965,7966,7967,7969,7970,7971,7972,7973,7974,8075,8076,8077,8078,8095,8114,8118,8119,8133,8134,8135,8136,8137,8138,8139,8140,8181,8182,8230,8258,8293,8309,8339,8344,8955,8971,8972,8973,8974,8975,8976,8977,8991,9044,9123],"timur-tengah":[7429,7431,7433,7975,7977,7979,7981,7986,7988,7989,8180,8213,8748,8761,8763,8764,8765,8766,8767,8959,9162,9169]};
 function nativeCatalogFile(key) {
@@ -6187,7 +6280,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
   const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081954,"compressedBytes":2924512,"stringCount":122410,"stringBytes":3166190,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582044,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297423,"runs":10048},"body":{"keys":42592,"entries":8247565,"runs":128086},"focus":{"keys":39234,"entries":689089,"runs":15494}},"sha512":"E3PZvGqntLY93iutU/EFBh1z/IlMKV7cYEyeGxaB3aTTm6HYv8DnZsCbbrp64nDU2iqpP8LXIjhodnGCRkHMKA==","rawSha512":"M/S1wk3jf5Iw2qa2W3BgwZdqRDO9BEWWnFul/Ai/XxLIZ8ZqW5YPZNUZBOcm7GO4jHxLXxbSjLshFvRkfc63Iw=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":14619,"sha512":"D82Wk6grvHwB5DfAYaSVGR8QcQqm0r9u3w2JdTdzpx4GaXVq3tMbP2ikQbHthlPjv5Rok3tQhVexaFAFhDDAow=="},"catalog":{"bytes":128265,"sha512":"XjBDJjZnhDdvQksENweM8b0ZAwWD2y5lKvHw0qA3yYHh2vWhkS7C0D5nkSLGSJASeBjJq/9KFEnH4LI7GgfSyw=="},"locale":{"bytes":75609,"sha512":"MW+SmeIzXoBt5+0bm5ontOwFEUb3UU9PbsA4ZcI0mpj+NK0GnyKj7mkyyRZM2t0I4PkjWsCm5eyjDFUSx5yDtA=="}},"parfum-lokal.html":{"json":{"bytes":4289,"sha512":"Nn3rFRM8qAqTurkOS1izPm2Z7DzNyfGh2U3/yjUC07O7bAlIE7jxrM69c58+0KH1QpaFVHqNtFOF9AgKEl0HnQ=="},"catalog":{"bytes":56850,"sha512":"8Nzt/pGNmetnhhr+eOmednro9lsvuHUQu4c4GNtlv+NvMq4Ft2t+HBzfQDf1e+Xonw8ef6OPayK2/0qP/TW4GA=="},"locale":{"bytes":83973,"sha512":"e1pFOPBhXLJigzbDp7e3RndZCthQuZwsJXXTP8I+6RPIFzzUZLuk27k+nfdWvJt67hoYJbFi/dohQN35u3wluw=="}},"parfum-designer.html":{"json":{"bytes":4905,"sha512":"ZR7gSUpvEZ8dDXj6F5xdsXz0xbe879oMaZ1qYh1OfW65hNstRkJ7S81jTHa9njuiEDdIRFjfuJTJdfciyBfBaw=="},"catalog":{"bytes":56853,"sha512":"QO7VZcV1N943Zl/kNEQsAwnKC/1XsXJfT5nrQITDFQa3VR8nh4hfJIJY0MOuusfLEjuntVC10VzjeiMFkPWjhQ=="},"locale":{"bytes":84175,"sha512":"DuUg2FazQKRrYm/BPby1tzqPu3g4G90EIBZ4/XeisNwD75H66qqe51asEjKU+ljE+K4Wev9rmqXn2bkf8QuftQ=="}},"parfum-niche.html":{"json":{"bytes":4893,"sha512":"n+vzTlFqFmpIPctf7bA3JYcxwQAYuqHwWEIro7It/C6noUyuUpHcVW/2ILDdsr/SLZZXbuXtJ+xlHjif4KXpTQ=="},"catalog":{"bytes":56850,"sha512":"Ug5KKJigtJh3BALDNzFtXwbMFiRHbZRpYSs1aB1+hJg014HkaXlM36Ue5XsSjg0TIUM1DEwhnJKRq6d9G2koeA=="},"locale":{"bytes":83961,"sha512":"jrEkw5i0Ed7MW5e2OrNg+JSc+U7lRDeV8J0oIx86obH+YUSBokTK91Sv/0+y37/npVKcaLW/y+CY6divvehPkw=="}},"parfum-timur-tengah.html":{"json":{"bytes":4921,"sha512":"XKkgWHezJlvb9sXAugZj7dxx97U8NtmIjGqqgZ4WUKjCDFdxQji8dH69GU/rvkC7960BoLx1cKHOmU9GY45Ywg=="},"catalog":{"bytes":56857,"sha512":"PYKxHRShGOfFt5/6iRS83z8MOzvqmz4U0fpTCBEqBs0elc9Cf0xruS714YX6YPYgmx7Qeab/LX++kN07dZ9wXA=="},"locale":{"bytes":85420,"sha512":"rjqjdq6Vh55WEPnMvdh/ZKKrokAGgLw/n9PfUGw2Mj4J+D6CEzs1r7+55UI0c9Q1p3n3vURcc0oiAvref2M6Kg=="}}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":14542,"sha512":"qvmOSV2B8GE1VVNK1VC0pvENIO2zUoR2JFPhP6U6tGhaVPrnEP7HBTcAD7G30w2IYfIVQ3xCHBc+wO+LYReX6g=="},"catalog":{"bytes":144420,"sha512":"daHuQwcpOgwRW2Bs4EqZSlTC4mrL43+r0/6Up6GPrFSttQIQGXXhvK9dgsb3n6ixE4+tvVMBts0C92uowUIk7w=="},"locale":{"bytes":75609,"sha512":"SKxON7J1oHll8+T3+UD08IRW8O7mdOV/bWU2fEJpKsAY+GSpCo8aOyCuHOxRSW0ZwB/ohV2bm9PgJ700bWYJZg=="}},"parfum-lokal.html":{"json":{"bytes":4211,"sha512":"Fvk6YeHfsIlGjQnKbt1nYvStDiqmoWQ4YlpndG5uG5RkCTTaBF3KTUrJm8SbtDwWMRHoWJaVDG3J0jDUQCfeNw=="},"catalog":{"bytes":57252,"sha512":"WSMJxgITPQ7blZ8aGHiI4k4aQPrcwUEvHg0D+vy6lOmilfTET5izPMwXgaW2uITlzSAmH9aiEFN+OnzhKL6tpA=="},"locale":{"bytes":83973,"sha512":"e1pFOPBhXLJigzbDp7e3RndZCthQuZwsJXXTP8I+6RPIFzzUZLuk27k+nfdWvJt67hoYJbFi/dohQN35u3wluw=="}},"parfum-designer.html":{"json":{"bytes":4827,"sha512":"MPFsVk4SvJ3ZSUtq6kJrQ2H9wG4f+n3BVQpmU49yjPcc2vE3DhLEZWp/mwWn7+7vHXmic2VsK+YEXZzOkKyCXg=="},"catalog":{"bytes":57255,"sha512":"zNdY/MixtbdbmWYghA+k9xXOdL2bxX7s7uMpLi88CegXvFdNp/1YEe7uuNl0zrN2pIIY8miv/jMUapz3m7kAyA=="},"locale":{"bytes":84175,"sha512":"DuUg2FazQKRrYm/BPby1tzqPu3g4G90EIBZ4/XeisNwD75H66qqe51asEjKU+ljE+K4Wev9rmqXn2bkf8QuftQ=="}},"parfum-niche.html":{"json":{"bytes":4815,"sha512":"BuVOXlDJZ3/eqEO21U8lGPD/BiFhQKb562DNy7H53tpb/mhfqWrqOrca9dSAzRbvq2Erx4yM6CowdCnsKfO5Ng=="},"catalog":{"bytes":57252,"sha512":"VfZi/bvcbiVhqhkNKjpDdhyS2lCVwVj3mL62dd/LU2HZb7G9ZOdKSexMi+9yJaczL75tKI3glgeFNaYEY+j+lA=="},"locale":{"bytes":83961,"sha512":"jrEkw5i0Ed7MW5e2OrNg+JSc+U7lRDeV8J0oIx86obH+YUSBokTK91Sv/0+y37/npVKcaLW/y+CY6divvehPkw=="}},"parfum-timur-tengah.html":{"json":{"bytes":4843,"sha512":"ztpELonCPs+oYxVck04Nx76l7i/btKWZ4vsTOqOYFHtHqYDeRB8yto5C/OVH671zli1vNnZgqLOhDPqe4oKkzw=="},"catalog":{"bytes":57259,"sha512":"Y5ZCpA4cW4jE+TNH7G/n1MJzGRPP3WIuSF2bP/7E3E4AjEcd4LrbWQv2TH4Hm/XE42X+q//D3UYZrtJfnQ+AAg=="},"locale":{"bytes":85420,"sha512":"rjqjdq6Vh55WEPnMvdh/ZKKrokAGgLw/n9PfUGw2Mj4J+D6CEzs1r7+55UI0c9Q1p3n3vURcc0oiAvref2M6Kg=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -6440,6 +6533,8 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     return prior[cols] <= limit ? prior[cols] : Infinity;
   }
 
+  const titleDistance=globalThis.DiracCatalogMatcher.titleDistance;
+
   function add(map, key, row) {
     const group = map.get(key);
     if (group) group.push(row);
@@ -6451,6 +6546,33 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   }
 
   function index(rows, productOf, getLanguage, legacyFields) {
+    const added=[], original=[];
+    for(const row of rows)(productOf(row).descriptionMode==='verified_product_v1'?added:original).push(row);
+    if(!added.length || !original.length)return indexGroup(rows,productOf,getLanguage,legacyFields);
+    const groups=[indexGroup(original,productOf,getLanguage,legacyFields),indexGroup(added,productOf,getLanguage,legacyFields)];
+    const combined=(method,query)=>{
+      const hits=new Map();
+      const missing=[];
+      for(const group of groups){
+        const result=group[method](query);
+        if(!result?.size)missing.push(group);
+        else for(const [row,score] of result)if(score<(hits.get(row)??Infinity))hits.set(row,score);
+      }
+      if(method==='exact' && hits.size && !Array.from(hits.values()).some(score=>score<=-5)){
+        for(const group of missing)for(const [row,score] of group.fuzzyTitles(query))hits.set(row,score);
+      }
+      return hits;
+    };
+    const lists=(method,query)=>{const hits=groups.flatMap(group=>group[method](query)||[]);return hits.length?hits:null;};
+    return {
+      ready:()=>Promise.all(groups.map(group=>group.ready())).then(results=>results.every(Boolean)),
+      direct:query=>lists('direct',query),preview:query=>lists('preview',query),
+      byAssetNumber:query=>{const result=combined('byAssetNumber',query);return result.size?result:null;},
+      exact:query=>combined('exact',query),similar:query=>combined('similar',query)
+    };
+  }
+
+  function indexGroup(rows, productOf, getLanguage, legacyFields) {
     const ids = new Map(), byNumber = new Map(), quickNames = new Map(), rowNumbers=new Map(rows.map((row,i)=>[row,i]));
     for (const row of rows) {
       const product = productOf(row);
@@ -6458,6 +6580,11 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const name = compact(normalize(product.catalogKey ? aliases[0] : product.title));
       if (name) {
         const names=new Set([name,compact(searchableText(product.catalogKey ? aliases[0] : product.title))]);
+        if(product.sourceName)names.add(compact(searchableText(product.sourceName)));
+        if(product.locales)for(const code of searchLanguages) {
+          const title=product.locales[code]?.title || product.locales[code]?.name;
+          if(title)names.add(compact(searchableText(title)));
+        }
         for(const label of names)if(label)add(quickNames,label,row);
         if (product.catalogVisual) {
           const captions=new Set([name+compact(normalize(product.catalogVisual)),compact(searchableText(product.catalogKey ? aliases[0] : product.title))+compact(searchableText(product.catalogVisual))]);
@@ -6470,7 +6597,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         if (typeof value !== 'string' || !value) continue;
         const id = compact(normalize(value.replace(/\.webp$/i, '')));
         if (/^[a-z0-9]+$/.test(id) && /\d/.test(id) && !/\s/.test(value)) identifiers.add(id);
-        const file = product.catalogKey && /^(.*?)(\d+)\.webp$/i.exec(value);
+        const file = (product.catalogKey || product.descriptionMode==='verified_product_v1') && /^(.*?)(\d+)\.webp$/i.exec(value);
         if (file) {
           let families = byNumber.get(file[2]);
           if (!families) byNumber.set(file[2], families = new Map());
@@ -6481,6 +6608,14 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     }
 
     function documentFields(product, lang) {
+      if(product.descriptionMode==='verified_product_v1') {
+        const locales=searchLanguages.map(code=>product.locales[code]);
+        const names=[product.locales[lang].title,product.title,product.sourceName,product.catalogNumber,product.internalSku,product.imageFile,...locales.map(entry=>entry.title)];
+        const focus=[product.brand, ...locales.flatMap(entry=>[entry.title,entry.category,entry.subcategory,entry.keywords,entry.summary])];
+        // Illustration descriptions are assembled only for a product detail view.
+        const text = product.unbrandedIllustration ? focus : [...focus,...locales.map(entry=>entry.description)];
+        return {names,text,focus};
+      }
       if (!product.catalogKey) {
         const result=legacyFields ? legacyFields(product, lang, translate) : {names:[product.title], text:[]};
         const lab=product.category==='Alat'||product.category==='Bahan';
@@ -6599,6 +6734,13 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         }
         data.labelNames=Array.from(data.labels.keys());
         data.maxLabelLength=data.labelNames.reduce((max,label)=>Math.max(max,label.length),0);
+        data.letterCounts=new Uint16Array(data.labelNames.length*8);
+        data.namedByLength=new Map();
+        for(let i=0;i<data.labelNames.length;i++){
+          const label=data.labelNames[i];add(data.namedByLength,label.length,i);
+          for(let c=0;c<label.length;c++)data.letterCounts[8*i+(label.charCodeAt(c)&7)]++;
+          if((i&1023)===1023 && Date.now()>=stop){await yieldTurn();stop=Date.now()+12;}
+        }
         if(!snapshot) {
         const LabelIndex=data.labelNames.length<=65536 ? Uint16Array : Uint32Array;
         for (let index=0;index<data.labelNames.length;index++) {
@@ -6647,7 +6789,9 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     }
     function byAssetNumber(raw) {
       const value = String(raw).trim().toLowerCase();
-      const file = /^([a-z\d]*?[a-z])([1-9]\d*)(\.webp)?$/.exec(value);
+      const suffix = /\.webp[^\p{L}\p{N}]*$/u;
+      const asset = suffix.test(value) ? compact(normalize(value.replace(suffix, ''))) + '.webp' : value;
+      const file = /^([a-z\d]*?[a-z])([1-9]\d*)(\.webp)?$/.exec(asset);
       if (!file || !(file[3] || file[1].includes('lab') || file[1].includes('prfm'))) return null;
       const families = byNumber.get(file[2]);
       if (!families) return null;
@@ -6740,6 +6884,67 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       }
       return matches;
     }
+    // Each letter edit can destroy at most four distinct trigrams (one adjacent swap).
+    // Length and character-count differences bound edits before scoring the remaining labels.
+    const fuzzyTitleMemo=new Map();
+    function fuzzyTitles(raw) {
+      const canonical=compact(searchableText(raw)),literal=compact(normalize(raw)),quantities=quantityTerms(raw);
+      const found=fuzzyTitleForm(canonical,quantities);
+      if(literal===canonical)return found;
+      const merged=new Map(found);
+      for(const [row,score] of fuzzyTitleForm(literal,quantities))if(score<(merged.get(row)??Infinity))merged.set(row,score);
+      return merged;
+    }
+    function fuzzyTitleForm(query,quantities) {
+      const cacheKey=query+'|'+quantities.join('|');
+      if(fuzzyTitleMemo.has(cacheKey))return fuzzyTitleMemo.get(cacheKey);
+      const result=new Map();
+      if(!query || query.length>state.maxLabelLength+10 || !state?.complete)return result;
+      const radius=10, evaluate=titleDistance(query,radius), queryCounts=new Uint16Array(8);
+      for(let i=0;i<query.length;i++)queryCounts[query.charCodeAt(i)&7]++;
+      const eligible=quantities.map(term=>state.body.get(term));
+      if(eligible.some(hits=>hits===undefined))return result;
+      const visit=i=>{
+        const label=state.labelNames[i], lengthDiff=Math.abs(label.length-query.length);
+        if(lengthDiff>radius)return;
+        let difference=0;
+        for(let k=0;k<8;k++)difference+=Math.abs(queryCounts[k]-state.letterCounts[i*8+k]);
+        if(difference+lengthDiff>2*radius)return;
+        const score=evaluate(label);
+        if(score>radius)return;
+        const hits=state.labels.get(label);
+        const accept=row=>{
+          if(eligible.every(list=>typeof list==='number'?list===row:includesRow(list,row))){
+            const product=rows[row],cost=score+2;
+            if(cost<(result.get(product)??Infinity))result.set(product,cost);
+          }
+        };
+        if(typeof hits==='number')accept(hits);else for(const row of hits)accept(row);
+      };
+      const grams=new Set();
+      for(let i=0;i+2<query.length;i++)grams.add(query.slice(i,i+3));
+      const threshold=grams.size-4*radius;
+      if(threshold>0){
+        const votes=new Uint16Array(state.labelNames.length),touched=[];
+        for(const gram of grams){
+          const hits=state.grams.get(gram);
+          const vote=i=>{if(votes[i]++===0)touched.push(i);};
+          if(typeof hits==='number')vote(hits);else if(hits)for(const i of hits)vote(i);
+        }
+        for(const i of touched)if(votes[i]>=threshold)visit(i);
+      }else{
+        for(let n=Math.max(1,query.length-radius);n<=query.length+radius;n++){
+          const indices=state.namedByLength.get(n);
+          if(indices)for(const i of indices)visit(i);
+        }
+      }
+      if(result.size<=512){
+        if(fuzzyTitleMemo.size>=256)fuzzyTitleMemo.delete(fuzzyTitleMemo.keys().next().value);
+        fuzzyTitleMemo.set(cacheKey,result);
+      }
+      return result;
+    }
+
     const neighbourMemo=new Map();
     function neighbouringNames(raw) {
       const quantities=quantityTerms(raw), variants=new Set([compact(searchableText(raw)),compact(normalize(raw))]);
@@ -6794,6 +6999,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       // Incidental body matches must not hide a product with a one-word spelling error.
       if(matches.size && !Array.from(matches.values()).some(score=>score<=-5)) {
         for(const [row,score] of repaired(queryTerms(cleaned)))if(score+2<(matches.get(row)??Infinity))matches.set(row,score+2);
+        for(const [row,score] of fuzzyTitles(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
       }else if(matches.size){
         for(const [row,score] of neighbouringNames(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
       }
@@ -6885,21 +7091,21 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       if (!state?.complete || !query) return matches;
       const terms=queryTerms(raw);
       const corrected=repaired(terms);
-      if(corrected.size)return corrected;
-      if(query.length>256)return contextual(raw);
-      for(let length=Math.max(1,query.length-10);length<=query.length+10;length++)for(const label of state.labelLengths.get(length)||[]){
-        const d=distance(query,label,10);
-        if(d<=10)scoreIndices(matches,state.labels.get(label),d);
-      }
+      if(query.length>state.maxLabelLength+10)return corrected.size?corrected:contextual(raw);
+      for(const [row,score] of fuzzyTitles(raw))matches.set(row,score);
+      if(corrected.size){for(const [row,score] of corrected)update(matches,[row],score);return matches;}
       let shared;
       for (const part of terms) {
         const scores = new Map();
         const exactHits=state.body.get(part);
         if(exactHits!==undefined) scoreIndices(scores,exactHits,0);
         const limit = /[0-9]/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
-        if(limit)for(let length=Math.max(1,part.length-limit);length<=part.length+limit;length++)for(const word of state.wordLengths.get(length)||[]){
-          const d=distance(part,word,limit);
-          if(d<=limit)scoreIndices(scores,state.words.get(word),d);
+        if(limit){
+          const evaluate=titleDistance(part,limit);
+          for(let length=Math.max(1,part.length-limit);length<=part.length+limit;length++)for(const word of state.wordLengths.get(length)||[]){
+            const d=evaluate(word);
+            if(d<=limit)scoreIndices(scores,state.words.get(word),d);
+          }
         }
         if (!shared) shared = scores;
         else for (const [row,previous] of shared) {
@@ -6952,7 +7158,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       }
       return verified.length?verified:null;
     }
-    return {ready, direct, byAssetNumber, exact, similar, preview};
+    return {ready, direct, byAssetNumber, exact, similar, preview, fuzzyTitles};
   }
 
   const searchField = '#lab-search,[data-market-search]';

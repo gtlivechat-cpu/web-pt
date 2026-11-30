@@ -132,7 +132,7 @@ const resourceIntegrity = {
     "/2uKInuasfK8sOUE7ruv4dwL6bhBQQYSUoYD+8SxHTsmOS1rsUIlXsb0ykYcQyhHRzZFWLswtX+5OoEoXewD0w==",
     "AiRDaACAxqkAHowwP0JgAAAAAAA0KMA/wF/gAwIAAEDwDwAA8P//fwD+j38QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAeESgU4CaK5wlQuQSIKgaCCGgIRYhBoxmQWsmSIX2mARMhBGoKMAghMHpAZACrSuBwcHaYiCWyhKwJJkIAAAAAAAAAAAAAAAAAAAA8P////////////////////////8HAAAAAAAAAAAAAADw/v////////////////////////////////////////////////////8fAw=="
   ],
-  "katalog-laboratorium-generated-02.json": [1606722,"I+dJHUyL5Ehn7xhXFG9ID7o3utY/NalGBMMYt/nBGUxIfCNffki4v3exGR1Gp5HxKKYyKvU+xZ8iPTzBIJbs8A=="],  "katalog-laboratorium-generated-03.json": [1686124,"SWbcYotr5P3fpzLDxLEJ70XdLWjC6kOaLMG4Vfv+62fWSm3BMNfzhm0XKeCMlbqGWzQO05ZUlNGbLQtEqLkhrQ=="],  "katalog-laboratorium-generated-04.json": [1645990,"MUtK2NkntEp7W7fZIU+/nLyXyLXwtjqoZbrJmJxv1a+rcW+CLfke+9MvFM1FWyP7KBrOXCd6Tf5qGKxB6WA3cQ=="],  "katalog-laboratorium-generated-05.json": [1550149,"mGQY3gSQoChHBT44265UWQLZB3HwUMEqagzU02tpG5f5Pq4GE1RM00p6VN3bhneLDz/5nBNBV03k+Aa/+urPsw=="],  "katalog-laboratorium-generated-06.json": [1549551,"bcAbDv3wNkqJTQR5+ya9Etn+Xk5OgSdi4rA19H601dC8m3aPyiHUbFYeagJE9Q5uGzCiVE+OeCIZWPtulraB4A=="],  "katalog-laboratorium-generated-07.json": [1548821,"la7ebZX0pL3afCzmkE4P1tRxiOML3iSH8V8kMWdYY4s58CeJL7vYyPLk87usFHirNY06j00QgaHWpdbejJqycQ=="],  "katalog-laboratorium-generated-08.json": [1545330,"h0Bs79B3ePmrNyaE0af/M+/83af9BgTntCWClz3nBl+xjoz3VsRBV0/ctn4BqFiOv7+wRW2XwCAUaRhkfIMtzA=="],  "katalog-laboratorium-generated-09.json": [1637388,"tQ7mxkeJCM3ozk6dytUfImkojcOluUQdZVnm5BHqinofHrgMibUNGBKshA+KC45hwan2U3bT1UUChBoyjpkqrQ=="],  "katalog-laboratorium-generated-10.json": [1715000,"x55F0Q1rNIEbHn57xA8yttgmH4vwT49KGgfD97lnphRoG0zBHFpFZ7mojwmvRY7bVg/u1E+fO/t2CBOmQpEWWQ=="],  "katalog-laboratorium-generated-11.json": [1721432,"97X4tG4csRXIZPmT61VqaxUfgbepHPgKXgc8WZXKHkY92ncnEAB9YsEL7+pXidX2NuLQ1Tn7BNF5EMJSyFifbg=="],  "katalog-laboratorium-generated-12.json": [1546612,"7dFUd7fD3T5KQYGCqH32RWD1YGejgrPluV/OYFDkDVEz3p8Fjy2IRFFZVMubyQKHrIxFsOuhYioafRTZiczEzw=="],  "katalog-laboratorium-generated-13.json": [1545905,"DyjOXPhbzmUDiQttujAqjOiLP6ItxcsHk5yC6OMEMicLFpGF9SASWix7SnxnUcHce/pqy72viLpya5Dadb2QDA=="],  "katalog-laboratorium-generated-14.json": [1560248,"vM/90dLFYUKeL+qZKYgAXi4iPJXrwO4RHPQhJOuuo6RYopgc9lM9JOafpwv8zfrTXntflZLY1AxXQynRrWAbKA=="],  "katalog-laboratorium-generated-15.json": [1560075,"PFJUbnp4fr5dN9zTGipLjwLw4y5hX07IfXUElpdHWGghcn1jpF2Tm8NKrdEn2TIoeyWEN8zk+vTNTzT9tvjmmQ=="],  "katalog-laboratorium-generated-16.json": [1553324,"bgT2dQiOljZSul5mLYGYrClgVWqtF8RTpITmscSSaasK6PJ4CrqiKtVPdapDH78T9Od66T+nCqFhgrv4MUj80A=="],  "katalog-laboratorium-generated-17.json": [1554933,"9UP5Ng5O+zU0k2JQqrSSCkj7qr9uXusJAwpBmGGl7autg6ftHoxJFKjd+AiE1rRcx9WDvEa3ZK+jz7hARCvNtg=="],  "katalog-laboratorium-generated-18.json": [1553669,"L7uwuaD463RImYSIgWY1Bt4lEautk6w6K5bDuYFAxr/Y3ZfBvKwaVDh44cW6/yxhg03/FXlqSsJ9HDP/kRun0w=="],  "katalog-laboratorium-generated-19.json": [1555174,"j7+wCB3c2xeb5pp09JD1WEv+jt80ASbRa/iG3HoQSLC0Vu8ScqQIE1fxSyTbLdlaLn+d3syeWLmIK0+2jxzwvQ=="],  "katalog-laboratorium-generated-20.json": [1552562,"Z1nW8pQN42GLVDjFe+Jc+FEAworoVaGIvPZMM3rz6YSzAd61HVvUpXo1BHObzLu2/rIzaBGnDiWs8XqPToIH8Q=="],  "katalog-laboratorium-generated-21.json": [1521876,"QXPVDb63pi0gGwArj8pxHG4qMw93joHCZFzmY1AEcZlkjYM+QjlggPp7UuYISRCjFguGanEUQ++XNGnzbgl2tQ=="],  "katalog-laboratorium-generated-22.json": [1378717,"rQq1049pKcCBtN0h6rYeXO6mQ+jRkGzxgtWFQ4JObKskRv389h4TYrLWY9jpUCOCSEAyT+7F12KShljwm/upuA=="],  "katalog-laboratorium-generated-23.json": [1386032,"v0JUj1cRdKzzRfoi7dOw7kTqSg0ox1v7QsprbLeMaaEJFHw/8rJMXslOj2QXV5RNPq98jIjRvMDWZ/KIDkIXmA=="],  "katalog-laboratorium-generated-24.json": [1508434,"vNAPNTNArVGMfbI+mnXeSwIEQMoBTLv1HmCTYTb5Ai910ClbqYOZTdVEQHAbpLOeryKnqLtFYKPHKNNGSNYM6g=="],  "katalog-laboratorium-generated-25.json": [1559853,"dhxDyTZg4jsOlF/jcXwgX0nX/CDavEuyWOxZYVU4wMAbhld2HczMjL8darEc7/4xiH2Kn/Uu9TfbELOJQ86jKw=="],  "katalog-laboratorium-generated-26.json": [1532481,"TBXuSUPV5JVzFbv5vVt28btuWX2brpoCJgpiHmKSi274nXngwC/ddsZ2i+h07TZy47dsfCSptGntnU7yU5TKHQ=="],  "katalog-laboratorium-generated-27.json": [1390648,"Gyrd/GPfHA877VMEcGgAtKwnNA0qT7fMsEBdoY9BNymRTkOiEmCWUnzEMInP0ieJsacOiXyNlUJTZVq4p4mpOA=="],  "katalog-laboratorium-generated-28.json": [1395085,"JuTnPlrcms6CZuOA2qvXNRbdgA9HwvQkOn4NcDIltTFN/dyTAqr5ODMDU2vRm0yXOsB6iUW2zOaZEcpwL2YRtQ=="],  "katalog-laboratorium-generated-29.json": [1543698,"cVyzIjd5VcD8mDHGrbgNLtH4iVhpcHwpz/wYueKlEWfqs5q+E+E7VMbHNRRuUFf79oBh2Q99o9Eui8vai+HAKA=="],  "katalog-laboratorium-generated-30.json": [1599524,"nk0FU/tOpGszruCwI81sJ2gatHfHoUdPbN5kANa6vBjw6l6wUkh/Ne+lmlVQFR/nGbBHCiWQW4pRkmljIj2R1g=="],  "katalog-laboratorium-generated-31.json": [1515248,"X+pOSs3aFIs4rZrq9acophAoEuwGcfOaqQWGsYflexxR8m13dTn8dnyqYcsoEsF/7mbxvdD7NaiEiKUKs95PFA=="],  "katalog-laboratorium-generated-32.json": [1522106,"PagRctTNrOZyOMimsOA0Oae2g2ea+3EFuac0Ieynzux8jEAIhuN2rqwaMEtR+2eDM89jEJA2VOvj3gM3aqOGVA=="],  "katalog-laboratorium-generated-33.json": [1571259,"Ae7a3qmhlqBSKdsTkyxi15aLBfQkjmYUhNCRuLfXdmP63C4GkbzqptJHVXb+8Dd36fY7Evp1ISpe6YHzudEaGw=="],  "katalog-laboratorium-generated-34.json": [1577920,"eKUH/1YoULfQmEzVnO3Rn+oWSpPqiQ0dlkUhGqROlUyzaY31bw8NyvtQxe3GI/NwuKwAig+l4AGWJws51Zsbgg=="],  "katalog-laboratorium-generated-35.json": [1542342,"jV74CTh5AlQFHHgAm8V/plRO4XYGJHVlrrTceZ+xCTIvvwgsyndEZlyJrjYGjnSf1HXjTj9rzEC8LzgtpVZyXA=="],  "katalog-laboratorium-generated-36.json": [1393229,"FXzKQklVw9JqHv7tiGNXJTyQWTpBSTvbE9SIgpLAEoLYrjszr/xLZWo0F9oL7p56a0DGGKYt0xfzV8/ovNTUhA=="],  "katalog-laboratorium-generated-37.json": [1362393,"F2PKrh0cUql+eJ7fYL4yYlOmCtczX/B9eWOrDVveRUDa+WHv0i8RpDfVKcen42lNYgkkUABXkz9y3YvfKxBAoQ=="],  "katalog-laboratorium-generated-38.json": [1455879,"4wzG/oAYjfKYgDdZprDppBn+l7HXwWw4tTGD+tazEA847qBPhd5xwbrVQHi9DVZeL3usIx0AFqwGXYRYwcfqLw=="],  "katalog-laboratorium-generated-39.json": [1553389,"D+ix+9gy22VLzS55VLnPWLbm1ZeWBtW9esMUrctDRrBA1JbWNdn6ABLIIeo2bBRGj2bDc+YtaEm04rXOVF93Jg=="],  "katalog-laboratorium-generated-40.json": [1546342,"GCQdr+9ObaY2X99UiAY5rEJdmvD+SxQ/UfE5891EQLgOUUP/xoBOGarjQbwNIybjs9BmwPuJXW4/eTfP1fWe3g=="],  "katalog-laboratorium-generated-41.json": [1389540,"tFzKbtTf3GVCFC6S7mhg6HXF+sJFf6pBTSBndXNDh0FuODPhjCJzPy7HcDGT0gePY0QpRQ4F5l4G+j+fBJLSdw=="],  "katalog-laboratorium-generated-42.json": [1368197,"HUgIS4JgktaZb5GWfe4513669vFz9Ud3II921aVl4opFREfua4kgaIMifGYmh+gr7qROFM+EucJIpNDZKRaS1g=="],  "katalog-laboratorium-generated-43.json": [680007,"VcHt/FI7E1Ie2rwhkX3wJ10NNLF2JwA1ChHtLYdGxAxbjBp/5EjheJ5nPwuxAPQvEyoPwPssQkHwKzGT9F8xyw=="],
+  "katalog-laboratorium-generated-02.json": [1606722,"I+dJHUyL5Ehn7xhXFG9ID7o3utY/NalGBMMYt/nBGUxIfCNffki4v3exGR1Gp5HxKKYyKvU+xZ8iPTzBIJbs8A=="],  "katalog-laboratorium-generated-03.json": [1686124,"SWbcYotr5P3fpzLDxLEJ70XdLWjC6kOaLMG4Vfv+62fWSm3BMNfzhm0XKeCMlbqGWzQO05ZUlNGbLQtEqLkhrQ=="],  "katalog-laboratorium-generated-04.json": [1645990,"MUtK2NkntEp7W7fZIU+/nLyXyLXwtjqoZbrJmJxv1a+rcW+CLfke+9MvFM1FWyP7KBrOXCd6Tf5qGKxB6WA3cQ=="],  "katalog-laboratorium-generated-05.json": [1867399,"04nO8sgTcxJpEgVs+moQwibmjBgx76pkQGUCUVjw/++osWmBDrhj88PmbM3Y6+CoKlzDHRGy38LiXt0uEhpgxQ=="],  "katalog-laboratorium-generated-06.json": [1867397,"ksxDjRmkm4oupD4p6Ds9LUmODV06DSOtmGOgouC9T6IxdJh2i02NPO6FgFZanjj0nf+gbfJPAmz7kYw8JBwsaQ=="],  "katalog-laboratorium-generated-07.json": [1858055,"FuNNnFPhG6aKJGBrwSTCGwK42TCRfgHwSv4GFXafa2zyTXdup4+zaY3g/SqTmMe5F6dmpsfUbjsKZ5nvY4Ycvw=="],  "katalog-laboratorium-generated-08.json": [1992868,"OMaMDuNpTWUtoP6SWxcorQRl/jq/VDZHPJ3V4fJxFs4WjC4xeRV4LKlNQ97Vuhd32pZ0hhgB8fWaDQ07TRsfmg=="],  "katalog-laboratorium-generated-09.json": [1637388,"tQ7mxkeJCM3ozk6dytUfImkojcOluUQdZVnm5BHqinofHrgMibUNGBKshA+KC45hwan2U3bT1UUChBoyjpkqrQ=="],  "katalog-laboratorium-generated-10.json": [1715000,"x55F0Q1rNIEbHn57xA8yttgmH4vwT49KGgfD97lnphRoG0zBHFpFZ7mojwmvRY7bVg/u1E+fO/t2CBOmQpEWWQ=="],  "katalog-laboratorium-generated-11.json": [1721432,"97X4tG4csRXIZPmT61VqaxUfgbepHPgKXgc8WZXKHkY92ncnEAB9YsEL7+pXidX2NuLQ1Tn7BNF5EMJSyFifbg=="],  "katalog-laboratorium-generated-12.json": [1857074,"tcNX4wcnC11WZOgWIPzqswckxCLhtXF1zBW3euqny24aFPUlruMemFhAFCBXVxel1vTakixYK6kAP32RuoMlbA=="],  "katalog-laboratorium-generated-13.json": [1992054,"f20WJMHneWuWl/23FJUJH2IueUx/WC2x10H1nivEHRqx93Zgonoynfbj4vV4ZfUV2P4KaBGyyM6Lrhw2ovuv5A=="],  "katalog-laboratorium-generated-14.json": [1893586,"fjKd8awzpBmyVMfxp3YoGaoW9Wd4YUvfGCAdwmF5MUY56sQdceqhECBciIqHsZzCUPOnhOZ1K/u7yGZKU7nBkw=="],  "katalog-laboratorium-generated-15.json": [1844545,"ol2m/MZdZUKJkwM6LXOMz3nY6XP6GLG09N1Q2EvAwd7t6GAG1r6usV1CDOEEG6x+DxFO9P7IX5pM/U7DuGxzCw=="],  "katalog-laboratorium-generated-16.json": [1908686,"S0bG42QpChHsjo/tQl0MShSu+ikZLlS4lqYV9jPZ1Z5x6HRWxhi/xq/wUi1mTjfGmGxSW3Lb5im34gjVrcsd1Q=="],  "katalog-laboratorium-generated-17.json": [1845407,"a5xIRxO5YWQWkGjDijh7gU3ZgtTSQ3i/uYra9V2Gkh4ae+WtfboQplRd7O2MQfId51b1N1YlJs7bF1c0t8PeQg=="],  "katalog-laboratorium-generated-18.json": [1894707,"oGaJJTd0BQGDumUfZBFJRz8jR06kHzD8XXipJzgK+T1MhX0YrwSfYhlVVNpNXeMuBHNmnOx7OIwPYTufpitO0w=="],  "katalog-laboratorium-generated-19.json": [1877780,"pdFrXP/K6AEuOEboLHlcgsTdd1pBMUa8IbIj3cRDABZ0zAn51xiCIOsxXAu6Rro6WrXPA37RpXgHbkgCtLg/tA=="],  "katalog-laboratorium-generated-20.json": [1869620,"7Jo2k600dZ/W2nJaNP2zr4ChYtok+aq2p7p88wS5zAy8Q1CvKqccCz3huv3v7dJaOsiafWkaZCUn9mxvQCcqjg=="],  "katalog-laboratorium-generated-21.json": [1994635,"osa+VaWaVwDStRNylR6ChzSbeSKqL3Kr9UYSAHVYDLmA8xc7gzl2dXfVj5VKshdWJeU0LPBMQF77MUtyccfa/w=="],  "katalog-laboratorium-generated-22.json": [1999005,"iYbcaWwJ56T1s9FMOaPJdWsJ9iOeVuzom7E4e0No8FATa1+P3vd8TiacBds5QGvsMxdSjA9/fnh7OB1yUvzITw=="],  "katalog-laboratorium-generated-23.json": [1999763,"Jb2yY78vETu2U0rUXKbhxpDTpZpTTup2t+dpD1y/M3Og+I/sQFsyfciqIy3QeWfEpRYcFPv0X8Kg79c1MAcwiA=="],  "katalog-laboratorium-generated-24.json": [1994115,"nDMVDRaIVq9gvE12+MYi5gQts+SkdOj9HqOpT97ixzUmTxPpSVUVnOvrTL8MS5SPDzBYIowwxDa810wh05YwTg=="],  "katalog-laboratorium-generated-25.json": [1889679,"oWpd9oiHkzFBjj22AbYyL+ThKBfBcfEoa/M3OHRJ4TbujLtKpIwHc99PSncjYu95wZ7qg4YSPQ2pa0GuHita8Q=="],  "katalog-laboratorium-generated-26.json": [1999952,"Ca3kZXZhlATfbjPFdO3ZGsZwkl67mb1CvYlGk7m/eL8UNmuhYlcMNcNrY+fuBxWUtn5qTk2kRWMjyEVdt6UWag=="],  "katalog-laboratorium-generated-27.json": [1992731,"xIEQ1YiRTAiWEoQvE4IAmD5BBrbUASApIjROXl0Hl5MiRecNg0yIir6M5eYrYgQl5z1PIYH/9hEOXnjNKbdZaA=="],  "katalog-laboratorium-generated-28.json": [1999258,"ePru3wPEnDLabKonn1zVyXLOZMijhepTXFfs/sjyuWULmsUR0WzE5yBvnGfSGoyGpi/5sVidDw2toYHBhlUn6A=="],  "katalog-laboratorium-generated-29.json": [1998851,"1VpspR1mirV3DmOIac0LpGH2W2wkMSUOlDfSvLfc29RYK+0vRM2+721alD5scXVNNssDw99NNLdlHIk+m7yFzQ=="],  "katalog-laboratorium-generated-30.json": [1599524,"nk0FU/tOpGszruCwI81sJ2gatHfHoUdPbN5kANa6vBjw6l6wUkh/Ne+lmlVQFR/nGbBHCiWQW4pRkmljIj2R1g=="],  "katalog-laboratorium-generated-31.json": [1994718,"setD5WoEYjktzM7ASyJwhV94Y5y/eIelt+igDyo3HD3T3C76FbQVLRVlh5tJC4JOX34TgrYbCyhPJ0wKPRHTuA=="],  "katalog-laboratorium-generated-32.json": [1996785,"KgJmGPiL+ItMSgxUITgfPssmz+MhRIwNVBrdaCHZHbfAQl0QCTdfCE+5KUvyMdz+kPbZKz1GDTZ0hab0bUvkVw=="],  "katalog-laboratorium-generated-33.json": [1846813,"7ml07SfaiXUNMS0nMcqjPQ4i2nUXvfAnPc1T0oibsQA9NyLOiUHUE1/SbpggAzvCYcjlF11QlpGwj10fxktoXA=="],  "katalog-laboratorium-generated-34.json": [1577920,"eKUH/1YoULfQmEzVnO3Rn+oWSpPqiQ0dlkUhGqROlUyzaY31bw8NyvtQxe3GI/NwuKwAig+l4AGWJws51Zsbgg=="],  "katalog-laboratorium-generated-35.json": [1995116,"Qq2hnqmz84TdUJN2bl2NRY4vB//E4TxBaCNx9dta/GUi4JDdu2jAjyvMIq03ue5XPgMnAKDYqjJmeMHFvNOu1g=="],  "katalog-laboratorium-generated-36.json": [1997154,"EOPCBaZ0hVaw5rvHBEPLU7nrBXbpgDzBRFAwadKZuB3ClBB0GjnPWfDtW0Qb+hHoZq2Y90Gx9OfvBPCQR4wIaw=="],  "katalog-laboratorium-generated-37.json": [1997375,"ijfTQqK6L9MzL9PR5AGf2Gpow2TDH5jKs0v2Y6KAbsiGOwDwG0O81XPdGy75OOYp1KfcvGN8VdNu1Da9/LSVtQ=="],  "katalog-laboratorium-generated-38.json": [1996004,"soNWzKFtKaI1nFQUa7StgTKyqr/ws0KGEofyHtt/UGChsNedd+VM62/kPCBo1eOPulkBYo37GajMcWswOXMX0A=="],  "katalog-laboratorium-generated-39.json": [1908703,"YH/rvy/M0a2t7UufTrm932xRylyVikN+pS7bWKx710gj+dgwsgfidf4Ovec0nj7UNvIJmGCPFSPtocPySNqv7w=="],  "katalog-laboratorium-generated-40.json": [1606987,"7iNpnVjejLfL2Wbyib1w+duckwH8CNJOdgZQGk3J+W3Wth6Z5X0Wua/jN9wUA2PrXbpOyHXuFNSsQH9KP1WgXw=="],  "katalog-laboratorium-generated-41.json": [1994661,"WTmwJxKN35ZLxojgcpUGlA+W+ETojI6UC56QKUiWJ573kHkg5alMEAVjDGcB/manyRjs/KHdAvrhlsEvoZCDbg=="],  "katalog-laboratorium-generated-42.json": [1995861,"PyI0lZT+2lgcYU/GOxmljwXXBy/PsjG2LAGGW4S8zKdDwSyapt+KPtxVpvHWJjEpi1EWA+nYEvqlmZ958vexTA=="],  "katalog-laboratorium-generated-43.json": [1993962,"Lc8KuV9ild43n5Q4u7VXglOF+P1pq26eN3u+i1gEkXXcG8MUBruRbLH/Omb9R+VY0Nq9/BSMKONW2ST3Q6i9OQ=="],
 };
 
 // Only compact, verified public records survive the current request. No URL,
@@ -264,7 +264,7 @@ function generatedLabPreview(item, lang, locale, title) {
   return copy[lang]||copy.id;
 }
 
-const workbookTopics = {"alat-gelas-resin-wadah-logam":{"labels":["Alat Gelas, Resin, Wadah Logam","Glassware, resin products and metal containers","Radas kaca, produk resin dan bekas logam","Verrerie, articles en résine et récipients métalliques","Material de vidrio, artículos de resina y recipientes metálicos"],"count":2298},"bioteknologi":{"labels":["Bioteknologi","Biotechnology","Bioteknologi","Biotechnologie","Biotecnología"],"count":874},"perlengkapan-penelitian":{"labels":["Perlengkapan Laboratorium Penelitian","Research laboratory supplies","Kelengkapan makmal penyelidikan","Fournitures de laboratoire de recherche","Suministros para laboratorios de investigación"],"count":3207},"alat-ukur-pipet-suntikan":{"labels":["Alat Ukur, Dispenser Pipet, Suntikan","Measuring instruments, pipette dispensers and syringes","Alat pengukur, dispenser pipet dan picagari","Instruments de mesure, distributeurs pour pipettes et seringues","Instrumentos de medición, dispensadores para pipetas y jeringas"],"count":1212},"fraksinasi-separasi-ekstraksi-filtrasi":{"labels":["Fraksinasi, Separasi, Ekstraksi, Filtrasi","Fractionation, separation, extraction and filtration","Pemeringkatan, pemisahan, pengekstrakan dan penurasan","Fractionnement, séparation, extraction et filtration","Fraccionamiento, separación, extracción y filtración"],"count":1437},"meja-lemari-area-bersih":{"labels":["Meja, Lemari Area Bersih","Clean area benches and cabinets","Meja dan kabinet kawasan bersih","Paillasses et armoires pour zones propres","Mesas y armarios para zonas limpias"],"count":137},"pemanas-pendingin":{"labels":["Pemanas, Pendingin, Kotak Pendingin","Heating, cooling and insulated boxes","Pemanasan, penyejukan dan kotak penyejuk","Chauffage, refroidissement et glacières","Calefacción, refrigeración y neveras portátiles"],"count":467},"pembersihan-sterilisasi-sanitasi":{"labels":["Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan","Cleaning, sterilization, sanitation and waste disposal","Pembersihan, pensterilan, sanitasi dan pelupusan sisa","Nettoyage, stérilisation, assainissement et gestion des déchets","Limpieza, esterilización, saneamiento y gestión de residuos"],"count":168},"pemurnian-air":{"labels":["Pemurnian Air, Produk Terkait","Water purification and related supplies","Penulenan air dan bekalan berkaitan","Purification de l’eau et fournitures associées","Purificación del agua y suministros relacionados"],"count":135},"pengaduk-penghancur-pencampur":{"labels":["Pengaduk, Penghancur, Pencampur","Stirrers, grinders and mixers","Pengacau, pengisar dan pencampur","Agitateurs, broyeurs et mélangeurs","Agitadores, trituradoras y mezcladores"],"count":532},"penyimpanan-fasilitas":{"labels":["Penyimpanan, Peralatan, Fasilitas Laboratorium","Laboratory storage, equipment and facilities","Penyimpanan, peralatan dan kemudahan makmal","Rangement, équipements et installations de laboratoire","Almacenamiento, equipos e instalaciones de laboratorio"],"count":245},"peralatan-analisa-lingkungan":{"labels":["Peralatan Analisa Lingkungan","Environmental analysis equipment","Peralatan analisis alam sekitar","Équipements d’analyse environnementale","Equipos de análisis ambiental"],"count":293},"perlengkapan-lain":{"labels":["Tidak tercantum pada jalur gambar","Other laboratory supplies","Kelengkapan makmal lain","Autres fournitures de laboratoire","Otros suministros de laboratorio"],"count":854},"uji-air-tanah":{"labels":["Uji Air, Tanah","Water and soil testing","Pengujian air dan tanah","Analyses de l’eau et du sol","Análisis de agua y suelo"],"count":345},"alat-ukur-lingkungan":{"labels":["Alat Ukur Lingkungan","Environmental measuring instruments","Alat pengukuran alam sekitar","Instruments de mesure environnementale","Instrumentos de medición ambiental"],"count":1,"previousId":3517}};
+const workbookTopics = {"alat-gelas-resin-wadah-logam":{"labels":["Alat Gelas, Resin, Wadah Logam","Glassware, resin products and metal containers","Radas kaca, produk resin dan bekas logam","Verrerie, articles en résine et récipients métalliques","Material de vidrio, artículos de resina y recipientes metálicos"],"count":2298},"bioteknologi":{"labels":["Bioteknologi","Biotechnology","Bioteknologi","Biotechnologie","Biotecnología"],"count":874},"perlengkapan-penelitian":{"labels":["Perlengkapan Laboratorium Penelitian","Research laboratory supplies","Kelengkapan makmal penyelidikan","Fournitures de laboratoire de recherche","Suministros para laboratorios de investigación"],"count":3207},"alat-ukur-pipet-suntikan":{"labels":["Alat Ukur, Dispenser Pipet, Suntikan","Measuring instruments, pipette dispensers and syringes","Alat pengukur, dispenser pipet dan picagari","Instruments de mesure, distributeurs pour pipettes et seringues","Instrumentos de medición, dispensadores para pipetas y jeringas"],"count":1212},"fraksinasi-separasi-ekstraksi-filtrasi":{"labels":["Fraksinasi, Separasi, Ekstraksi, Filtrasi","Fractionation, separation, extraction and filtration","Pemeringkatan, pemisahan, pengekstrakan dan penurasan","Fractionnement, séparation, extraction et filtration","Fraccionamiento, separación, extracción y filtración"],"count":1437},"meja-lemari-area-bersih":{"labels":["Meja, Lemari Area Bersih","Clean area benches and cabinets","Meja dan kabinet kawasan bersih","Paillasses et armoires pour zones propres","Mesas y armarios para zonas limpias"],"count":137},"pemanas-pendingin":{"labels":["Pemanas, Pendingin, Kotak Pendingin","Heating, cooling and insulated boxes","Pemanasan, penyejukan dan kotak penyejuk","Chauffage, refroidissement et glacières","Calefacción, refrigeración y neveras portátiles"],"count":467},"pembersihan-sterilisasi-sanitasi":{"labels":["Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan","Cleaning, sterilization, sanitation and waste disposal","Pembersihan, pensterilan, sanitasi dan pelupusan sisa","Nettoyage, stérilisation, assainissement et gestion des déchets","Limpieza, esterilización, saneamiento y gestión de residuos"],"count":168},"pemurnian-air":{"labels":["Pemurnian Air, Produk Terkait","Water purification and related supplies","Penulenan air dan bekalan berkaitan","Purification de l’eau et fournitures associées","Purificación del agua y suministros relacionados"],"count":135},"pengaduk-penghancur-pencampur":{"labels":["Pengaduk, Penghancur, Pencampur","Stirrers, grinders and mixers","Pengacau, pengisar dan pencampur","Agitateurs, broyeurs et mélangeurs","Agitadores, trituradoras y mezcladores"],"count":532},"penyimpanan-fasilitas":{"labels":["Penyimpanan, Peralatan, Fasilitas Laboratorium","Laboratory storage, equipment and facilities","Penyimpanan, peralatan dan kemudahan makmal","Rangement, équipements et installations de laboratoire","Almacenamiento, equipos e instalaciones de laboratorio"],"count":245},"peralatan-analisa-lingkungan":{"labels":["Peralatan Analisa Lingkungan","Environmental analysis equipment","Peralatan analisis alam sekitar","Équipements d’analyse environnementale","Equipos de análisis ambiental"],"count":293},"perlengkapan-lain":{"labels":["Tidak tercantum pada jalur gambar","Other laboratory supplies","Kelengkapan makmal lain","Autres fournitures de laboratoire","Otros suministros de laboratorio"],"count":854},"uji-air-tanah":{"labels":["Uji Air, Tanah","Water and soil testing","Pengujian air dan tanah","Analyses de l’eau et du sol","Análisis de agua y suelo"],"count":345},"alat-ukur-lingkungan":{"labels":["Alat Ukur Lingkungan","Environmental measuring instruments","Alat pengukuran alam sekitar","Instruments de mesure environnementale","Instrumentos de medición ambiental"],"count":1,"previousId":3517},"biologix":{"labels":["Produk laboratorium Biologix","Biologix laboratory products","Produk makmal Biologix","Produits de laboratoire Biologix","Productos de laboratorio Biologix"],"count":635},"himedia":{"labels":["Produk laboratorium HiMedia","HiMedia laboratory products","Produk makmal HiMedia","Produits de laboratoire HiMedia","Productos de laboratorio HiMedia"],"count":593}};
 const workbookTopicLanguages = ['id','en','ms','fr','es'];
 function workbookTopicText(slug, lang) {
   const group = workbookTopics[slug];
@@ -361,7 +361,7 @@ function workbookLocale(product, lang) {
     }
   };
 }
-const workbookTopicExamples = {"alat-gelas-resin-wadah-logam":[[23924,"P110037152"],[39283,"P113001422"],[40878,"P101568317"]],"bioteknologi":[[27902,"P111026481"],[28357,"P103489612"],[41550,"P106446326"]],"perlengkapan-penelitian":[[33135,"P111045389"],[36089,"P104684038"],[43587,"P117163395"]],"alat-ukur-pipet-suntikan":[[26492,"P110968524"],[27467,"P110401074"],[41316,"P103181482"]],"fraksinasi-separasi-ekstraksi-filtrasi":[[28580,"P111053467"],[29488,"P105887012"],[42161,"P108215960"]],"meja-lemari-area-bersih":[[29731,"P108003639"],[29875,"P108108387"],[29980,"P117148475"]],"pemanas-pendingin":[[29983,"P102255753"],[30450,"P111079261"],[42215,"P117145034"]],"pembersihan-sterilisasi-sanitasi":[[30783,"P108116748"],[30934,"P106278947"],[42235,"P115879182"]],"pemurnian-air":[[31013,"P104693391"],[31157,"P110233853"],[42307,"P115855827"]],"pengaduk-penghancur-pencampur":[[31194,"P110995324"],[31654,"P111728923"],[42449,"P104805394"]],"penyimpanan-fasilitas":[[32151,"P106460168"],[32430,"P106262122"],[42461,"P115874789"]],"peralatan-analisa-lingkungan":[[32687,"P117752658"],[32934,"P108117668"],[42505,"P102231449"]],"perlengkapan-lain":[[37514,"P117118252"],[37941,"P117175132"],[43822,"P113127252"]],"uji-air-tanah":[[38136,"P111002320"],[38563,"P111780561"],[43922,"P106649428"]],"alat-ukur-lingkungan":[[3517,"P106085329"]]};
+const workbookTopicExamples = {"alat-gelas-resin-wadah-logam":[[23924,"P110037152"],[39283,"P113001422"],[40878,"P101568317"]],"bioteknologi":[[27902,"P111026481"],[28357,"P103489612"],[41550,"P106446326"]],"perlengkapan-penelitian":[[33135,"P111045389"],[36089,"P104684038"],[43587,"P117163395"]],"alat-ukur-pipet-suntikan":[[26492,"P110968524"],[27467,"P110401074"],[41316,"P103181482"]],"fraksinasi-separasi-ekstraksi-filtrasi":[[28580,"P111053467"],[29488,"P105887012"],[42161,"P108215960"]],"meja-lemari-area-bersih":[[29731,"P108003639"],[29875,"P108108387"],[29980,"P117148475"]],"pemanas-pendingin":[[29983,"P102255753"],[30450,"P111079261"],[42215,"P117145034"]],"pembersihan-sterilisasi-sanitasi":[[30783,"P108116748"],[30934,"P106278947"],[42235,"P115879182"]],"pemurnian-air":[[31013,"P104693391"],[31157,"P110233853"],[42307,"P115855827"]],"pengaduk-penghancur-pencampur":[[31194,"P110995324"],[31654,"P111728923"],[42449,"P104805394"]],"penyimpanan-fasilitas":[[32151,"P106460168"],[32430,"P106262122"],[42461,"P115874789"]],"peralatan-analisa-lingkungan":[[32687,"P117752658"],[32934,"P108117668"],[42505,"P102231449"]],"perlengkapan-lain":[[37514,"P117118252"],[37941,"P117175132"],[43822,"P113127252"]],"uji-air-tanah":[[38136,"P111002320"],[38563,"P111780561"],[43922,"P106649428"]],"alat-ukur-lingkungan":[[3517,"P106085329"]],"biologix":[[43923,"01-2000"],[43924,"01-2306"],[43925,"01-5101"],[43926,"01-7301"],[43927,"01-8001"],[43928,"01-9001"],[43929,"01-BD103EX"],[43930,"01-MP611"],[43931,"01-MP8111"],[43932,"01-MP9111"],[43933,"01-SPS1001"],[43934,"02-000C"],[43935,"02-1022"],[43936,"02-2096"],[43937,"02-9010"],[43938,"03-6210"],[43939,"04-0008U"],[43940,"04-0008US"],[43941,"04-0015U"],[43942,"04-0015US"],[43943,"04-0030U"],[43944,"04-0030US"],[43945,"04-0060U"],[43946,"04-0060US"],[43947,"04-0100U"],[43948,"04-0100US"],[43949,"04-0125U"],[43950,"04-0125US"],[43951,"04-0250U"],[43952,"04-0500U"],[43953,"04-1008U"],[43954,"04-1008US"],[43955,"04-1015U"],[43956,"04-1015US"],[43957,"04-1030U"],[43958,"04-1030US"],[43959,"04-1060U"],[43960,"04-1060US"],[43961,"04-1100U"],[43962,"04-1100US"],[43963,"04-1125U"],[43964,"04-1125US"],[43965,"04-1250U"],[43966,"04-1250US"],[43967,"04-1500U"],[43968,"04-2008S"],[43969,"04-2008U"],[43970,"04-2015S"],[43971,"04-2015U"],[43972,"04-2030S"],[43973,"04-2030U"],[43974,"04-2060S"],[43975,"04-2060U"],[43976,"04-2100S"],[43977,"04-2100U"],[43978,"04-2125S"],[43979,"04-2125U"],[43980,"04-2250S"],[43981,"04-2250U"],[43982,"04-2500S"],[43983,"04-2500U"],[43984,"04-3008S"],[43985,"04-3008U"],[43986,"04-3015S"],[43987,"04-3015U"],[43988,"04-3030S"],[43989,"04-3030U"],[43990,"04-3060S"],[43991,"04-3060U"],[43992,"04-3100S"],[43993,"04-3100U"],[43994,"04-3125S"],[43995,"04-3125U"],[43996,"04-3250S"],[43997,"04-3250U"],[43998,"04-3500S"],[43999,"04-3500U"],[44000,"04-N0004U"],[44001,"04-N0008U"],[44002,"04-N0015U"],[44003,"04-N0030U"],[44004,"04-N0060U"],[44005,"04-N0100U"],[44006,"04-N0125U"],[44007,"04-N0250U"],[44008,"04-N0500U"],[44009,"04-N1000U"],[44010,"04-N1004U"],[44011,"04-N1008U"],[44012,"04-N1015U"],[44013,"04-N1030U"],[44014,"04-N1060U"],[44015,"04-N1100U"],[44016,"04-N1125U"],[44017,"04-N1250U"],[44018,"04-N1500U"],[44019,"04-N2004U"],[44020,"04-N2008U"],[44021,"04-N2015U"],[44022,"04-N2030U"],[44023,"04-N2060U"],[44024,"04-N2100U"],[44025,"04-N2125U"],[44026,"04-N2250U"],[44027,"04-N2500U"],[44028,"04-N3004U"],[44029,"04-N3008U"],[44030,"04-N3015U"],[44031,"04-N3030U"],[44032,"04-N3060U"],[44033,"04-N3100U"],[44034,"04-N3125U"],[44035,"04-N3250U"],[44036,"04-N3500U"],[44037,"06-0110"],[44038,"06-0125"],[44039,"06-0250"],[44040,"06-0500"],[44041,"07-0110"],[44042,"07-0125"],[44043,"07-0220"],[44044,"07-0250"],[44045,"07-0330"],[44046,"07-0500"],[44047,"07-0550"],[44048,"07-1110"],[44049,"07-1125"],[44050,"07-1220"],[44051,"07-1250"],[44052,"07-1330"],[44053,"07-1500"],[44054,"07-1550"],[44055,"07-2101"],[44056,"07-2110"],[44057,"07-2125"],[44058,"07-2220"],[44059,"07-2250"],[44060,"07-2330"],[44061,"07-2500"],[44062,"07-3035"],[44063,"07-3035S"],[44064,"07-3035SNT"],[44065,"07-3060"],[44066,"07-3060S"],[44067,"07-3060SNT"],[44068,"07-3100"],[44069,"07-3100S"],[44070,"07-3100SNT"],[44071,"07-3110"],[44072,"07-3125"],[44073,"07-3150"],[44074,"07-3150S"],[44075,"07-3150SNT"],[44076,"07-3220"],[44077,"07-3250"],[44078,"07-3500"],[44079,"07-5001"],[44080,"07-5002"],[44081,"07-5005"],[44082,"07-5010"],[44083,"07-5025"],[44084,"07-5050"],[44085,"07-6006"],[44086,"07-6006S"],[44087,"07-6006SNT"],[44088,"07-6012"],[44089,"07-6012S"],[44090,"07-6012SNT"],[44091,"07-6024"],[44092,"07-6024S"],[44093,"07-8025"],[44094,"08-CA3022R"],[44095,"08-CA3045R"],[44096,"08-PES1322R"],[44097,"08-PES2522R"],[44098,"08-PES3022R"],[44099,"08-PES3322M"],[44100,"08-PES3322S"],[44101,"08-PES3345M"],[44102,"08-PES3345S"],[44103,"08-PTFEB3022R"],[44104,"10-0152"],[44105,"10-0501"],[44106,"10-0502"],[44107,"10-0815"],[44108,"10-0850"],[44109,"10-9052-RO"],[44110,"11-009807B"],[44111,"11-CA0222"],[44112,"11-CAL960345"],[44113,"11-MCE24722"],[44114,"11-MCE24745"],[44115,"11-MCEL24722S"],[44116,"11-NYL0222"],[44117,"11-NYL24722"],[44118,"11-NYL24722S"],[44119,"11-PESL1522"],[44120,"11-PESL24722"],[44121,"12-1275"],[44122,"12-1299"],[44123,"12-1300"],[44124,"12-1300T"],[44125,"12-1399"],[44126,"12-2275"],[44127,"18-AMD0011"],[44128,"18-CN4722WI"],[44129,"18-CN4745WI"],[44130,"18-MCE4722WI"],[44131,"18-MCE4745BI"],[44132,"18-MCE4745WI"],[44133,"20-1100ES"],[44134,"20-1100TS"],[44135,"20-5000ES"],[44136,"20-5000TS"],[44137,"21-1100ES"],[44138,"21-1100TS"],[44139,"21-5000ES"],[44140,"21-5000TS"],[44141,"22-1100ES"],[44142,"25-0051"],[44143,"25-0052"],[44144,"25-1025"],[44145,"25-1100"],[44146,"25-1202"],[44147,"35-6050"],[44148,"35106"],[44149,"35506"],[44150,"51-0500"],[44151,"51-05010"],[44152,"51-0502"],[44153,"51-0505"],[44154,"51-0510"],[44155,"51-0515"],[44156,"51-0520"],[44157,"51-0531"],[44158,"51-0535"],[44159,"51-0535G"],[44160,"51-0545"],[44161,"51-0805"],[44162,"51-0810"],[44163,"51-0815"],[44164,"51-0820"],[44165,"51-0825"],[44166,"51-0835"],[44167,"51-0X210"],[44168,"51-17720"],[44169,"51-17725"],[44170,"51-17730"],[44171,"51-22720"],[44172,"51-22730"],[44173,"60-0008"],[44174,"60-0016"],[44175,"60-0082"],[44176,"60-0182"],[44177,"60-0282"],[44178,"60-0382"],[44179,"60-0482"],[44180,"60-2056W"],[44181,"61-0010"],[44182,"61-0011"],[44183,"61-0012"],[44184,"61-0025"],[44185,"61-0030"],[44186,"61-0031"],[44187,"61-0040"],[44188,"61-0041"],[44189,"61-0060"],[44190,"61-0061"],[44191,"61-0071"],[44192,"61-0081"],[44193,"61-0110"],[44194,"61-0121"],[44195,"61-0125"],[44196,"61-0130"],[44197,"61-0145"],[44198,"61-0301"],[44199,"61-0302"],[44200,"61-0304"],[44201,"61-0401"],[44202,"62-0003"],[44203,"62-0010"],[44204,"65-0001"],[44205,"66-1501"],[44206,"66-1515"],[44207,"66-1560"],[44208,"66-1701"],[44209,"66-2110"],[44210,"66-2125"],[44211,"66-2250"],[44212,"66-2500"],[44213,"66-3500"],[44214,"70-1180"],[44215,"70-1250"],[44216,"70-2180"],[44217,"700225"],[44218,"7201"],[44219,"80-0015"],[44220,"80-0020"],[44221,"80-0020C"],[44222,"80-0050C"],[44223,"80-0050R"],[44224,"80-0500"],[44225,"80-1500"],[44226,"80-1500-S"],[44227,"80-1501"],[44228,"80-1502"],[44229,"81-0000"],[44230,"81-0001"],[44231,"81-0002"],[44232,"81-0003"],[44233,"81-0004"],[44234,"81-0006"],[44235,"81-0055"],[44236,"81-0056"],[44237,"81-0154"],[44238,"81-0155"],[44239,"81-0204"],[44240,"81-0205"],[44241,"81-7055"],[44242,"81-7056"],[44243,"81-7154"],[44244,"81-7155"],[44245,"81-7204"],[44246,"81-7205"],[44247,"81-8154"],[44248,"81-8204"],[44249,"88-3200"],[44250,"88-3201"],[44251,"88-3202"],[44252,"88-3203"],[44253,"88-3204"],[44254,"88-3205"],[44255,"88-3207"],[44256,"88-3210"],[44257,"88-3211"],[44258,"88-3212"],[44259,"88-3213"],[44260,"88-3214"],[44261,"88-3215"],[44262,"88-3217"],[44263,"88-3500"],[44264,"88-3501"],[44265,"88-3502"],[44266,"88-3503"],[44267,"88-3504"],[44268,"88-3505"],[44269,"88-3507"],[44270,"88-4033"],[44271,"88-4053"],[44272,"88-4083"],[44273,"88-4103"],[44274,"88-5041"],[44275,"88-5042"],[44276,"88-5043"],[44277,"88-5045"],[44278,"88-5081"],[44279,"88-5082"],[44280,"88-5083"],[44281,"88-5085"],[44282,"88-5101-F"],[44283,"88-5101-R"],[44284,"88-5102-F"],[44285,"88-5102-R"],[44286,"88-5103-F"],[44287,"88-5103-R"],[44288,"88-5105-F"],[44289,"88-5105-R"],[44290,"88-5141"],[44291,"88-5142"],[44292,"88-5143"],[44293,"88-5145"],[44294,"88-5201-F"],[44295,"88-5201-R"],[44296,"88-5202-F"],[44297,"88-5202-R"],[44298,"88-5203-F"],[44299,"88-5203-R"],[44300,"88-5205-F"],[44301,"88-5205-R"],[44302,"88-5501-F"],[44303,"88-5501-R"],[44304,"88-5502-F"],[44305,"88-5502-R"],[44306,"88-5503-F"],[44307,"88-5503-R"],[44308,"88-5505-F"],[44309,"88-5505-R"],[44310,"88-6000"],[44311,"88-6001"],[44312,"88-6002"],[44313,"88-6003"],[44314,"88-6004"],[44315,"88-6005"],[44316,"88-6050"],[44317,"88-6051"],[44318,"88-6052"],[44319,"88-6053"],[44320,"88-6055"],[44321,"88-6057"],[44322,"88-6100"],[44323,"88-6101"],[44324,"88-6102"],[44325,"88-6103"],[44326,"88-6104"],[44327,"88-6107"],[44328,"88-6150"],[44329,"88-6151"],[44330,"88-6152"],[44331,"88-6153"],[44332,"88-6154"],[44333,"88-6200"],[44334,"88-6201"],[44335,"88-6202"],[44336,"88-6203"],[44337,"88-6205"],[44338,"88-6207"],[44339,"88-6210"],[44340,"88-6211"],[44341,"88-6212"],[44342,"88-6213"],[44343,"88-6214"],[44344,"88-6217"],[44345,"88-6500"],[44346,"88-6501"],[44347,"88-6502"],[44348,"88-6503"],[44349,"88-6507"],[44350,"88-9050"],[44351,"88-9051"],[44352,"88-9052"],[44353,"88-9053"],[44354,"88-9054"],[44355,"88-9055"],[44356,"88-9057"],[44357,"88-9100"],[44358,"88-9101"],[44359,"88-9102"],[44360,"88-9103"],[44361,"88-9104"],[44362,"88-9105"],[44363,"88-9107"],[44364,"88-9150"],[44365,"88-9151"],[44366,"88-9152"],[44367,"88-9153"],[44368,"88-9154"],[44369,"88-9155"],[44370,"88-9157"],[44371,"88-9200"],[44372,"88-9201"],[44373,"88-9202"],[44374,"88-9203"],[44375,"88-9204"],[44376,"88-9205"],[44377,"88-9207"],[44378,"88-9210"],[44379,"88-9211"],[44380,"88-9212"],[44381,"88-9213"],[44382,"88-9214"],[44383,"88-9215"],[44384,"88-9217"],[44385,"88-9500"],[44386,"88-9501"],[44387,"88-9502"],[44388,"88-9503"],[44389,"88-9504"],[44390,"88-9505"],[44391,"88-9507"],[44392,"90-3200B"],[44393,"90-3200W"],[44394,"90-7218"],[44395,"90-9009"],[44396,"90-9025"],[44397,"90-9081"],[44398,"90-9100"],[44399,"90-9200"],[44400,"93-0050"],[44401,"93-0100"],[44402,"93-0250"],[44403,"93-0400"],[44404,"93-0800"],[44405,"93-1000"],[44406,"96-7216"],[44407,"98-0113"],[44408,"98-0200"],[44409,"98-0213"],[44410,"98-0313"],[44411,"98-1213"],[44412,"AA21-0030S"],[44413,"AA23-0030S"],[44414,"AA23-0250S"],[44415,"AB23-0020S"],[44416,"AB23-0050S"],[44417,"AB23-0250S"],[44418,"AH23-0050CS"],[44419,"AH23-0050S"],[44420,"AH23-0300CS"],[44421,"AH23-0300S"],[44422,"BLF-PES50100SB"],[44423,"BLG-COE001"],[44424,"BLG-COE002"],[44425,"BLG-COE003"],[44426,"BLG-COE004"],[44427,"BLG-COE005"],[44428,"BLG-COE006"],[44429,"BLG-COE008"],[44430,"BLG-COE009"],[44431,"BLG-COE010"],[44432,"BLG-IND003"],[44433,"BLG-IND004"],[44434,"BLG-IND005"],[44435,"BLG-IND006"],[44436,"BLG-IND007"],[44437,"BLG-IND009"],[44438,"BLG-IND010"],[44439,"BLG-LAB001"],[44440,"BLG-LAB004"],[44441,"BLG-LAB006"],[44442,"BLG-LAB007"],[44443,"BLG-LAB008"],[44444,"BLG-LAB009"],[44445,"BLG-MED006"],[44446,"BLG-MED007"],[44447,"BLG-MED009"],[44448,"BLG-OFF001"],[44449,"BLG-OFF004"],[44450,"BLG-OFF005"],[44451,"BLG-OFF006"],[44452,"BLG-OFF007"],[44453,"BLG-OFF008"],[44454,"BLG-OFF010"],[44455,"CKD-V035S013"],[44456,"CKF-150W128"],[44457,"CKF-25L100"],[44458,"CKF-25L300RF"],[44459,"CKS-0101"],[44460,"CKS-4008"],[44461,"CKS-5048"],[44462,"DK-3000GR"],[44463,"DK-31023"],[44464,"DK-31023CK"],[44465,"DK-31023N"],[44466,"FP-0001"],[44467,"LM-CN047022L"],[44468,"LM-CN047045L"],[44469,"LM-FPTFE025045B"],[44470,"Mini SmartCART"],[44471,"R21-0020"],[44472,"R23-0020"],[44473,"R23-0021"],[44474,"R23-0200"],[44475,"R23-0201"],[44476,"R23-0300"],[44477,"R23-0301"],[44478,"R23-1000"],[44479,"R23-1200"],[44480,"WB-FW400"],[44481,"BG250018"],[44482,"BG250034"],[44483,"BG250038"],[44484,"BG250039"],[44485,"BG250040"],[44486,"BG250050"],[44487,"BG250074"],[44488,"BIO2500002"],[44489,"BIO2500003"],[44490,"BIO2500004"],[44491,"BIO2500006"],[44492,"BIO2500008"],[44493,"BIO2500013"],[44494,"BIO2500014"],[44495,"BIO2500015"],[44496,"BIO2500016"],[44497,"BIO2500017"],[44498,"BIO2500022"],[44499,"BIO2500023"],[44500,"BIO2500024"],[44501,"BIO2500025"],[44502,"BIO2500028"],[44503,"BIO2500029"],[44504,"BIO2500041"],[44505,"BIO2500042"],[44506,"BIO2500043"],[44507,"BIO2500047"],[44508,"BIO2500048"],[44509,"BIO2500049"],[44510,"BIO2500053"],[44511,"BIO2500055"],[44512,"BIO2500057"],[44513,"BIO2500061"],[44514,"BIO2500062"],[44515,"BIO2500063"],[44516,"BIO2500064"],[44517,"BIO2500065"],[44518,"BIO2500066"],[44519,"BIO2500067"],[44520,"BIO2500068"],[44521,"BIO2500070"],[44522,"BIO2500071"],[44523,"BIO2500072"],[44524,"BIO2500073"],[44525,"BIO2500076"],[44526,"BIO2500077"],[44527,"BIO2500078"],[44528,"BIO2500079"],[44529,"BIO2500080"],[44530,"BIO2500081"],[44531,"BIO2500088"],[44532,"BIO2500089"],[44533,"BIO2500090"],[44534,"BIO2500092"],[44535,"BIO2500093"],[44536,"BIO2500094"],[44537,"BIO2500095"],[44538,"BIO2500096"],[44539,"BIO2500098"],[44540,"BIO2500102"],[44541,"BIO2500109"],[44542,"BIO2500110"],[44543,"BIO2500111"],[44544,"BIO2500115"],[44545,"BIO2500116"],[44546,"BIO2500126"],[44547,"BIO2500127"],[44548,"BIO2500129"],[44549,"BIO2500131"],[44550,"BIO2500132"],[44551,"BIO2500133"],[44552,"BIO2500134"],[44553,"BIO2500135"],[44554,"BIO2500136"],[44555,"BIO2500139"],[44556,"BIO2500140"],[44557,"BIO2500142"]],"himedia":[[44558,"BG001-10X50NO"],[44559,"BG001-5X50NO"],[44560,"BG002-10X50NO"],[44561,"BG003-10X50NO"],[44562,"BG004-10X50NO"],[44563,"BG004-5X50NO"],[44564,"BG005-10X50NO"],[44565,"BG005-5X50NO"],[44566,"BG006-10X50NO"],[44567,"BG006-5X50NO"],[44568,"BG007-10X50NO"],[44569,"BG007-5X50NO"],[44570,"BG008-5X50NO"],[44571,"BG009-10X50NO"],[44572,"BG009-5X50NO"],[44573,"BG010-10X50NO"],[44574,"BG010-5X50NO"],[44575,"CG144-5X1NO"],[44576,"CG145-5X1NO"],[44577,"CG146-5X1NO"],[44578,"CG147-5X1NO"],[44579,"CG149-5X1NO"],[44580,"CG159-1X1000NO"],[44581,"CG248-1X100NO"],[44582,"CG249-1X100NO"],[44583,"CG252-1X100NO"],[44584,"CG253-1X100NO"],[44585,"CG254-1X100NO"],[44586,"CG256-1X100NO"],[44587,"CG258-1X100NO"],[44588,"CG271-1X100NO"],[44589,"CG272-1X100NO"],[44590,"CG274-100X1NO"],[44591,"CG276-1X100NO"],[44592,"CG277-1X100NO"],[44593,"CG279-1X100NO"],[44594,"CG284-1X1000NO"],[44595,"CG287-1X10NO"],[44596,"CG288-1X10NO"],[44597,"CG289-1X10NO"],[44598,"CG295-1X5NO"],[44599,"CG296-1X5NO"],[44600,"CG297-1X5NO"],[44601,"CG298-1X5NO"],[44602,"CG300-1X5NO"],[44603,"CG305-1X1000NO"],[44604,"CG306-1X1000NO"],[44605,"CG307-1X500NO"],[44606,"CG318-1X1000NO"],[44607,"CG319-1X1000NO"],[44608,"CO004-1X10NO"],[44609,"CO004-1X20NO"],[44610,"CO006-1NO"],[44611,"CO006-1X2NO"],[44612,"CO007-1X10NO"],[44613,"CO011-1X20NO"],[44614,"CO011-1X5NO"],[44615,"CO028-1X20NO"],[44616,"CO028-1X5NO"],[44617,"CO157-1NO"],[44618,"CO157-1X2NO"],[44619,"CO234-1X2NO"],[44620,"CO253-100NO"],[44621,"CO253-50NO"],[44622,"CO281-1NO"],[44623,"GW050-10X50NO"],[44624,"GW051-10X50NO"],[44625,"GW054-10X50NO"],[44626,"GW088-1X10NO"],[44627,"GW089-1PK"],[44628,"GW091-1PK"],[44629,"GW092-1PK"],[44630,"GW094-1PK"],[44631,"GW095-1PK"],[44632,"GW096-1PK"],[44633,"GW097-1PK"],[44634,"GW098-1PK"],[44635,"GW116-1NO"],[44636,"GW117-1NO"],[44637,"GW118-1NO"],[44638,"GW119-1NO"],[44639,"GW119A-1NO"],[44640,"GW120-1NO"],[44641,"GW120A-1NO"],[44642,"GW121-1NO"],[44643,"GW122-1NO"],[44644,"GW123-1NO"],[44645,"GW124-1NO"],[44646,"GW125-1NO"],[44647,"GW126-1NO"],[44648,"GW127-1NO"],[44649,"GW128-1NO"],[44650,"GW129-1NO"],[44651,"GW162-1X100NO"],[44652,"GW163-1X100NO"],[44653,"GW171-1NO"],[44654,"GW174-1NO"],[44655,"GW175-1NO"],[44656,"GW180-1NO"],[44657,"GW182-1NO"],[44658,"GW183-1NO"],[44659,"GW184-1NO"],[44660,"GW188-1NO"],[44661,"GW190-1NO"],[44662,"GW194-1NO"],[44663,"GW230-1NO"],[44664,"GW243-1NO"],[44665,"HGAP012-1NO"],[44666,"HGCB001-5KG"],[44667,"HGCC001-5KG"],[44668,"HGCS001-5KG"],[44669,"HGDB001-10NO"],[44670,"HGDWC003-1NO"],[44671,"HGDWC005-1NO"],[44672,"HGEC001-200NO"],[44673,"HGEC001-20NO"],[44674,"HGEC002-200NO"],[44675,"HGFP001-100NO"],[44676,"HGFP002-100NO"],[44677,"HGGB002-10NO"],[44678,"HGGB002-1NO"],[44679,"HGGB002-5NO"],[44680,"HGHN015-1NO"],[44681,"HGLC001-1L"],[44682,"HGLD004-1NO"],[44683,"HGNF001-1M"],[44684,"HGNF002-3M"],[44685,"HGNP001-1000NO"],[44686,"HGNP001-100NO"],[44687,"HGNP001-10NO"],[44688,"HGPM020-1NO"],[44689,"HGPM025-1NO"],[44690,"HGPM035-1NO"],[44691,"HGPM045-1NO"],[44692,"HGPM055-1NO"],[44693,"HGSB001-1NO"],[44694,"HGSB002-1NO"],[44695,"HGTR001-50M"],[44696,"HGTR002-50M"],[44697,"HGVN018-1NO"],[44698,"HGVS001-100NO"],[44699,"HGVS001-10NO"],[44700,"HGVS002-100NO"],[44701,"HGWM003-50Sqm"],[44702,"LA003-1X50NO"],[44703,"LA006-100NO"],[44704,"LA006-50NO"],[44705,"LA007-100NO"],[44706,"LA017-1NO"],[44707,"LA017-5NO"],[44708,"LA018-1NO"],[44709,"LA018-5NO"],[44710,"LA021-10X10NO"],[44711,"LA022-10X10NO"],[44712,"LA026-1NO"],[44713,"LA027-1NO"],[44714,"LA039-1X24NO"],[44715,"LA039-1X8NO"],[44716,"LA040-1X24NO"],[44717,"LA040-1X8NO"],[44718,"LA057-1NO"],[44719,"LA066-1NO"],[44720,"LA066A-1NO"],[44721,"LA1002-1NO"],[44722,"LA1002S-1NO"],[44723,"LA1003-10NO"],[44724,"LA1017-1NO"],[44725,"LA1018-1NO"],[44726,"LA1018-5NO"],[44727,"LA1048-5NO"],[44728,"LA1049-10NO"],[44729,"LA1049-20NO"],[44730,"LA1051-1X100NO"],[44731,"LA1057-1X100NO"],[44732,"LA1061-100NO"],[44733,"LA1062-100NO"],[44734,"LA1063-100NO"],[44735,"LA1064-100NO"],[44736,"LA1065-100NO"],[44737,"LA1070H-1NO"],[44738,"LA1072-1NO"],[44739,"LA1078-1X100NO"],[44740,"LA1084-1NO"],[44741,"LA1085-1NO"],[44742,"LA1092-1X5NO"],[44743,"LA1093-1X5NO"],[44744,"LA1094-1X6NO"],[44745,"LA1095-1X6NO"],[44746,"LA1098D-1NO"],[44747,"LA1100-1NO"],[44748,"LA1101-1NO"],[44749,"LA1102-1NO"],[44750,"LA1103-1NO"],[44751,"LA1105-1NO"],[44752,"LA1106-1NO"],[44753,"LA228-1X100NO"],[44754,"LA229-1X100NO"],[44755,"LA232-1X10NO"],[44756,"LA271-1X500NO"],[44757,"LA275-1NO"],[44758,"LA276A-1NO"],[44759,"LA277-1NO"],[44760,"LA277S-1NO"],[44761,"LA288-1X500NO"],[44762,"LA311-1NO"],[44763,"LA312-1PK"],[44764,"LA328-1PK"],[44765,"LA330-1PK"],[44766,"LA483-10NO"],[44767,"LA517-1NO"],[44768,"LA518-1NO"],[44769,"LA521-10X100G"],[44770,"LA521-10X450G"],[44771,"LA522-1NO"],[44772,"LA522A-1NO"],[44773,"LA522B-1NO"],[44774,"LA522F-1NO"],[44775,"LA522H-1NO"],[44776,"LA522I-1NO"],[44777,"LA599-1NO"],[44778,"LA600-1NO"],[44779,"LA604-1NO"],[44780,"LA606-1NO"],[44781,"LA607-1NO"],[44782,"LA608-1NO"],[44783,"LA611-1NO"],[44784,"LA612-1NO"],[44785,"LA613-1NO"],[44786,"LA614-1NO"],[44787,"LA615-1NO"],[44788,"LA616-1NO"],[44789,"LA617-1NO"],[44790,"LA619-1NO"],[44791,"LA632-1NO"],[44792,"LA636-1NO"],[44793,"LA636A-1NO"],[44794,"LA636B-1NO"],[44795,"LA636D-1NO"],[44796,"LA636E-1NO"],[44797,"LA636F-1NO"],[44798,"LA637A-1NO"],[44799,"LA637B-1NO"],[44800,"LA637C-1NO"],[44801,"LA637D-1NO"],[44802,"LA659-1NO"],[44803,"LA660BL-1NO"],[44804,"LA660D-1NO"],[44805,"LA660L-1NO"],[44806,"LA663A-1NO"],[44807,"LA663C-1NO"],[44808,"LA663D-1NO"],[44809,"LA663E-1NO"],[44810,"LA697-1NO"],[44811,"LA697A-1NO"],[44812,"LA697B-1NO"],[44813,"LA699-1NO"],[44814,"LA700-1NO"],[44815,"LA701-1NO"],[44816,"LA702-1NO"],[44817,"LA703-1NO"],[44818,"LA704-1NO"],[44819,"LA705-1NO"],[44820,"LA706-2NO"],[44821,"LA707-2NO"],[44822,"LA709-2NO"],[44823,"LA715-1NO"],[44824,"LA723-2NO"],[44825,"LA724B-1NO"],[44826,"LA724C-1NO"],[44827,"LA724E-1NO"],[44828,"LA724F-1NO"],[44829,"LA724G-1NO"],[44830,"LA729-1NO"],[44831,"LA731-1X50NO"],[44832,"LA735-1X50NO"],[44833,"LA737-5NO"],[44834,"LA774-1NO"],[44835,"LA792-1X10NO"],[44836,"LA808-100NO"],[44837,"LA809-100NO"],[44838,"LA832A-1NO"],[44839,"LA832B-1NO"],[44840,"LA860-1NO"],[44841,"LA860A-1NO"],[44842,"LA876-1X10NO"],[44843,"LA878-1NO"],[44844,"LA885-10X100NO"],[44845,"LA885-10X50NO"],[44846,"LA886-10X100NO"],[44847,"LA886-10X50NO"],[44848,"LA888-1X100NO"],[44849,"LA889-1NO"],[44850,"LA889S-1NO"],[44851,"LA890-1NO"],[44852,"LA890S-1NO"],[44853,"LA891-10X100NO"],[44854,"LA892-10X100NO"],[44855,"LA893-10X100NO"],[44856,"LA893-10X50NO"],[44857,"LA896-1NO"],[44858,"LA912-10X20NO"],[44859,"LA913-10X20NO"],[44860,"LA914-10X20NO"],[44861,"LA916-2X20NO"],[44862,"LA918-10X20NO"],[44863,"LA918-5X20NO"],[44864,"LA919-10X20NO"],[44865,"LA920-10X20NO"],[44866,"LA937B-10X1000NO"],[44867,"LA937B-1X1000NO"],[44868,"LA937BB-10X1000NO"],[44869,"LA937BB-1X1000NO"],[44870,"LA937G-10X1000NO"],[44871,"LA937G-1X1000NO"],[44872,"LA937M-10X6000NO"],[44873,"LA937M-1X6000NO"],[44874,"LA937MM-10X6000NO"],[44875,"LA937O-10X1000NO"],[44876,"LA937O-1X1000NO"],[44877,"LA937P-10X1000NO"],[44878,"LA937P-1X1000NO"],[44879,"LA937PP-10X1000NO"],[44880,"LA937R-10X1000NO"],[44881,"LA937R-1X1000NO"],[44882,"LA937W-10X1000NO"],[44883,"LA937Y-10X1000NO"],[44884,"LA937Y-1X1000NO"],[44885,"LA938B-10X1000NO"],[44886,"LA938B-1X1000NO"],[44887,"LA938G-10X1000NO"],[44888,"LA938G-1X1000NO"],[44889,"LA938R-10X1000NO"],[44890,"LA938R-1X1000NO"],[44891,"LA938W-10X1000NO"],[44892,"LA938W-1X1000NO"],[44893,"LA938Y-10X1000NO"],[44894,"LA939R-10X1000NO"],[44895,"LA939R-1X1000NO"],[44896,"LA939W-10X1000NO"],[44897,"LA939Y-10X1000NO"],[44898,"LA939Y-1X1000NO"],[44899,"LA946-1X10NO"],[44900,"LA946-1X1NO"],[44901,"LA952-1NO"],[44902,"LA953-1NO"],[44903,"LA954-1NO"],[44904,"LA955-1NO"],[44905,"LA956-1NO"],[44906,"LA976-1X5NO"],[44907,"LA977-1X5NO"],[44908,"LA994-1X10NO"],[44909,"LA995-1X10NO"],[44910,"LA996-1X10NO"],[44911,"LE001D-1NO"],[44912,"LE001E-1NO"],[44913,"LE005-2NO"],[44914,"LE011-10NO"],[44915,"MBF001-25NO"],[44916,"MBLA003-1X500NO"],[44917,"MBLA006-1X1000NO"],[44918,"PPW006-6No"],[44919,"PPW007-6NO"],[44920,"PW001-1X100NO"],[44921,"PW001-1X600NO"],[44922,"PW003-1X100NO"],[44923,"PW004-1X500NO"],[44924,"PW005-1X500NO"],[44925,"PW006-1X100NO"],[44926,"PW006-1X500NO"],[44927,"PW008-1X100NO"],[44928,"PW009-1X100NO"],[44929,"PW016S-10X10NO"],[44930,"PW016S-50X10NO"],[44931,"PW016T-1X100NO"],[44932,"PW016T-1X500NO"],[44933,"PW018-100NO"],[44934,"PW018-500NO"],[44935,"PW019-100NO"],[44936,"PW019-500NO"],[44937,"PW020-100NO"],[44938,"PW020-500NO"],[44939,"PW021-100NO"],[44940,"PW021-500NO"],[44941,"PW022-100NO"],[44942,"PW022-500NO"],[44943,"PW023-100NO"],[44944,"PW023-500NO"],[44945,"PW024-100NO"],[44946,"PW024-500NO"],[44947,"PW025-100NO"],[44948,"PW025-500NO"],[44949,"PW026-100NO"],[44950,"PW026-500NO"],[44951,"PW027-100NO"],[44952,"PW027-500NO"],[44953,"PW028-100NO"],[44954,"PW028-500NO"],[44955,"PW029-100NO"],[44956,"PW029-500NO"],[44957,"PW030-100NO"],[44958,"PW030-500NO"],[44959,"PW031-100NO"],[44960,"PW031-500NO"],[44961,"PW032-100NO"],[44962,"PW032-500NO"],[44963,"PW033-100NO"],[44964,"PW033-500NO"],[44965,"PW034-100NO"],[44966,"PW034-500NO"],[44967,"PW035-100NO"],[44968,"PW035-500NO"],[44969,"PW036-100NO"],[44970,"PW036-500NO"],[44971,"PW037-100NO"],[44972,"PW037-500NO"],[44973,"PW038-1000NO"],[44974,"PW038-250NO"],[44975,"PW038Y-1000NO"],[44976,"PW038Y-250NO"],[44977,"PW038Y-500NO"],[44978,"PW040-1000NO"],[44979,"PW040-250NO"],[44980,"PW041-1X100NO"],[44981,"PW042-1X500NO"],[44982,"PW043-1X500NO"],[44983,"PW045S-10X10NO"],[44984,"PW045S-50X10NO"],[44985,"PW045T-10X10NO"],[44986,"PW045T-5X100NO"],[44987,"PW047-1X100NO"],[44988,"PW047-5X100NO"],[44989,"PW048-1000NO"],[44990,"PW048-250NO"],[44991,"PW050-1X100NO"],[44992,"PW054-1X100NO"],[44993,"PW054-1X500NO"],[44994,"PW054A-10X10NO"],[44995,"PW055-250NO"],[44996,"PW055-500NO"],[44997,"PW056-250NO"],[44998,"PW056-500NO"],[44999,"PW056Y-250NO"],[45000,"PW056Y-500NO"],[45001,"PW057-1000NO"],[45002,"PW057-250NO"],[45003,"PW069-1X100NO"],[45004,"PW069A-1X100NO"],[45005,"PW099-5MT"],[45006,"PW100-5MT"],[45007,"PW101-5MT"],[45008,"PW102-2NO"],[45009,"PW104-2NO"],[45010,"PW105-2NO"],[45011,"PW107-5NO"],[45012,"PW1114-1X1000NO"],[45013,"PW1125-25NO"],[45014,"PW1129-1X100NO"],[45015,"PW1132V-10X10NO"],[45016,"PW1132V-60X10NO"],[45017,"PW1138-25NO"],[45018,"PW1144-1X50NO"],[45019,"PW1149-1X100NO"],[45020,"PW1149-1X50NO"],[45021,"PW1150-1X100NO"],[45022,"PW1150-1X25NO"],[45023,"PW1152-1X1000NO"],[45024,"PW1160-1X100NO"],[45025,"PW1160-1X50NO"],[45026,"PW1160G-1X100NO"],[45027,"PW1162-1X100NO"],[45028,"PW1171-1X100NO"],[45029,"PW1171-1X50NO"],[45030,"PW1172-1X100NO"],[45031,"PW1172-1X500NO"],[45032,"PW1173-10X10NO"],[45033,"PW1173-50X10NO"],[45034,"PW1174-1X500NO"],[45035,"PW1174-1X50NO"],[45036,"PW1176-1X100NO"],[45037,"PW1176-1X500NO"],[45038,"PW1177-10X10NO"],[45039,"PW1179-1X100NO"],[45040,"PW1179-5X100NO"],[45041,"PW1180-1X500NO"],[45042,"PW1180-1X50NO"],[45043,"PW1181-1X500NO"],[45044,"PW1181-1X50NO"],[45045,"PW1182-1X50NO"],[45046,"PW1202-5NO"],[45047,"PW1203-5NO"],[45048,"PW1204-1NO"],[45049,"PW1205-1NO"],[45050,"PW1207-1X100NO"],[45051,"PW1208-1X100NO"],[45052,"PW1211-1X100NO"],[45053,"PW1212-1X500NO"],[45054,"PW1212-1X50NO"],[45055,"PW1215-1X5NO"],[45056,"PW1217-1X50NO"],[45057,"PW1218-1X1000NO"],[45058,"PW1264-5X10NO"],[45059,"PW1277-1X100NO"],[45060,"PW1277-1X50NO"],[45061,"PW1279-1X100NO"],[45062,"PW1281-1X500NO"],[45063,"PW1286-100X1NO"],[45064,"PW1286-50X1no"],[45065,"PW1289-1X100NO"],[45066,"PW1291-1X1000NO"],[45067,"PW1292-1X1000NO"],[45068,"PW1293-1X1000NO"],[45069,"PW1294-1X1000NO"],[45070,"PW1295-1X1000NO"],[45071,"PW1296-1X1000NO"],[45072,"PW130-1X500NO"],[45073,"PW1306-100X1NO"],[45074,"PW1306-20X25NO"],[45075,"PW1306-4X25NO"],[45076,"PW1307-20X25NO"],[45077,"PW1308-20X25NO"],[45078,"PW1308-4X25NO"],[45079,"PW1309H-100X1NO"],[45080,"PW1309H-20X25NO"],[45081,"PW1309H-4X25NO"],[45082,"PW1327-1X100NO"],[45083,"PW1331-4X25NO"],[45084,"PW1334-20NO"],[45085,"PW1337-1X100NO"],[45086,"PW1337B-1X100NO"],[45087,"PW1337G-1X100NO"],[45088,"PW1346-1X100NO"],[45089,"PW1348-1X100NO"],[45090,"PW1349-1X100NO"],[45091,"PW1357-1X100NO"],[45092,"PW136-1X50NO"],[45093,"PW1369-20X25NO"],[45094,"PW137-1X10NO"],[45095,"PW1377-1X1000NO"],[45096,"PW1380-25X10NO"],[45097,"PW1406-25X10NO"],[45098,"PW1407-25X10NO"],[45099,"PW1415-1X100NO"],[45100,"PW1415-1X50NO"],[45101,"PW1420-1X100NO"],[45102,"PW1420-1X50NO"],[45103,"PW1429-500X1NO"],[45104,"PW1430-100X1NO"],[45105,"PW146-1X500NO"],[45106,"PW147-1X500NO"],[45107,"PW148-1X500NO"],[45108,"PW149-1X500NO"],[45109,"PW150-1X100NO"],[45110,"PW154-1X100NO"],[45111,"PW157-5NO"],[45112,"PW158-5NO"],[45113,"PW166-1NO"],[45114,"PW167-1NO"],[45115,"PW168-5NO"],[45116,"PW172-1NO"],[45117,"PW173-1NO"],[45118,"PW176-1NO"],[45119,"PW177A-10NO"],[45120,"PW276-1X500NO"],[45121,"PW290-1X100NO"],[45122,"PW291-1X100NO"],[45123,"PW292-1X100NO"],[45124,"PW353-100NO"],[45125,"PW354-1X100NO"],[45126,"PW358-20NO"],[45127,"PW359-10NO"],[45128,"SF193-10NO"],[45129,"SF196-1NO"],[45130,"SF201-1NO"],[45131,"SF215-1NO"],[45132,"SF237-1X100NO"],[45133,"SF239-1No"],[45134,"SF75-1NO"],[45135,"TCP031-1X12NO"],[45136,"TCP037-1x12NO"],[45137,"TCP066-50x1NO"],[45138,"TCP269-96NO"],[45139,"TCP270-96NO"],[45140,"TCP271-48NO"],[45141,"TCP272-12NO"],[45142,"TCP280-120NO"],[45143,"TCP281-120NO"],[45144,"TCP318-1000ML-12NO"],[45145,"TCP318-125ML-48NO"],[45146,"TCP318-250ML-48NO"],[45147,"TCP318-30ML-96NO"],[45148,"TCP318-500ML-24NO"],[45149,"TCP318-60ML-96NO"],[45150,"TCP328-50NO"]]};
 function workbookTopicPreview(slug, lang, href) {
   const {title,summary} = workbookTopicText(slug,lang);
   const suffix = lang === 'id' ? '' : '&amp;lang=' + lang;
@@ -396,9 +396,220 @@ async function readWorkbookRecord(payload, code, lang) {
   return {title,summary,code:product.internalSku,image,localized:true,keywords:local.keywords,productEntry:entry,alternateName:product.title,workbookNotice:local.notice,workbookGroup:topic};
 }
 
+const verifiedLabCache = new Map();
+async function verifiedLabRows(env, origin, name) {
+  let pending = verifiedLabCache.get(name);
+  if (!pending) {
+    pending = verifiedResource(env,origin,name).then(rows => new Map(
+      rows.filter(item => item.descriptionMode === 'verified_product_v1').map(item => [item.id,item])));
+    verifiedLabCache.set(name,pending);
+    if (verifiedLabCache.size > 2) verifiedLabCache.delete(verifiedLabCache.keys().next().value);
+  }
+  try { return await pending; }
+  catch (error) {
+    if (verifiedLabCache.get(name) === pending) verifiedLabCache.delete(name);
+    throw error;
+  }
+}
+/* Illustration rows only come from the same byte- and hash-verified resources as the rest of the catalogue. */
+const illustrationLabMin = 45151, illustrationLabMax = 53402, illustrationTopicPageSize = 200;
+const illustrationLabShards = [[45750,12],[46350,7],[46950,6],[47550,5],[48150,20],[48750,16],[49350,39],[49950,18],[50550,17],[51150,19],[51750,25],[52350,15],[52950,14],[53402,33]];
+async function unpackIllustrations(packet) {
+  if (!packet || packet.illustrationFormat !== 'deflate-base64-v1' ||
+      !Number.isSafeInteger(packet.first) || packet.first < 45151 ||
+      !Number.isSafeInteger(packet.count) || packet.count < 1 || packet.count > 600 ||
+      packet.first + packet.count > 53403 ||
+      !Number.isSafeInteger(packet.size) || packet.size < 2 || packet.size > 8388608 ||
+      typeof packet.data !== 'string' || packet.data.length > 600000) {
+    throw new Error('Invalid illustrated laboratory catalogue group');
+  }
+  const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(packet.data) :
+    Uint8Array.from(atob(packet.data), char => char.charCodeAt(0));
+  const output = new Uint8Array(packet.size);
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+  let offset = 0;
+  try {
+    for (;;) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      if (value.byteLength > output.length - offset) {
+        await reader.cancel();
+        throw new Error('Illustrated catalogue exceeds its declared size');
+      }
+      output.set(value,offset);
+      offset += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  if (offset !== output.length) throw new Error('Incomplete illustrated catalogue');
+  const decoded = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(output));
+  if (!Array.isArray(decoded) || decoded.length !== 2) throw new Error('Invalid illustrated catalogue');
+  const [pieces,rows] = decoded;
+  if (!Array.isArray(pieces) || pieces.length > 40000 ||
+      pieces.some(text => typeof text !== 'string' || !text.length || text.length > 6000) ||
+      !Array.isArray(rows) || rows.length !== packet.count) throw new Error('Invalid illustrated catalogue payload');
+  const languages = ['id','en','ms','fr','es'];
+  const equipment = ['Alat','Equipment','Peralatan','Matériel','Equipo'];
+  const filenames = new Set();
+  return rows.map((row,index) => {
+    if (!Array.isArray(row) || row.length !== 4) throw new Error('Invalid illustrated catalogue row');
+    const [imageFile,sourceName,illustrationKind,copy] = row;
+    const filename = typeof imageFile === 'string' &&
+      /^(buslab|motorlab|kabellab|raklab|lampulab|kacalab|pipetlab|organiserlab|alatujilab)(?:[1-9]\d{0,2}|1000)\.webp$/.exec(imageFile);
+    if (!filename || filenames.has(imageFile) || typeof sourceName !== 'string' || !sourceName.length ||
+        sourceName.length > 250 || typeof illustrationKind !== 'string' || !illustrationKind.length ||
+        illustrationKind.length > 100 || !Array.isArray(copy) || copy.length !== languages.length) {
+      throw new Error('Invalid illustrated catalogue identity');
+    }
+    filenames.add(imageFile);
+    const imageFolder = filename[1];
+    const locales = Object.fromEntries(copy.map((translation,i) => {
+      if (!Array.isArray(translation) || translation.length !== 4) throw new Error('Invalid illustrated catalogue locale');
+      const [title,summary,subcategory,indices] = translation;
+      if ([title,summary,subcategory].some(text => typeof text !== 'string' || !text.length || text.length > 600) ||
+          !Array.isArray(indices) || !indices.length || indices.length > 100 ||
+          indices.some(j => !Number.isSafeInteger(j) || j < 0 || j >= pieces.length)) {
+        throw new Error('Invalid illustrated catalogue description');
+      }
+      const length = indices.reduce((sum,j) => sum + pieces[j].length,0);
+      if (length < 1000 || length > 6000) throw new Error('Invalid illustrated catalogue description length');
+      return [languages[i],{
+        title,summary,subcategory,category:equipment[i],unit:'',
+        keywords:[title,subcategory,imageFile.slice(0,-5)].join(', '),
+        get description() { return indices.map(j => pieces[j]).join(''); }
+      }];
+    }));
+    return {
+      id:packet.first + index,
+      title:locales.id.title,desc:locales.id.summary,
+      category:'Alat',subcategory:locales.id.subcategory,brand:null,catalogNumber:null,internalSku:null,price:null,
+      sourceName,imageFile,imageFolder,imageUrl:'https://gtkeamanan-sketch.github.io/'+imageFolder+'/'+imageFile,
+      imageStatus:'ready',status:'active',descriptionMode:'verified_product_v1',aiIllustration:true,unbrandedIllustration:true,
+      illustrationKind,locales
+    };
+  });
+}
+const illustrationLabCache = new Map();
+function illustrationLabFile(id) {
+  if (id < illustrationLabMin || id > illustrationLabMax) return;
+  const range = illustrationLabShards.find(([last]) => id <= last);
+  if (range) return 'katalog-laboratorium-generated-' + String(range[1]).padStart(2,'0') + '.json';
+}
+async function illustrationLabRows(env, origin, name) {
+  let pending = illustrationLabCache.get(name);
+  if (!pending) {
+    pending = verifiedResource(env, origin, name).then(async resource => {
+      const packet = resource.find(value => value.illustrationFormat === 'deflate-base64-v1');
+      return unpackIllustrations(packet);
+    });
+    illustrationLabCache.set(name, pending);
+    if (illustrationLabCache.size > 2) illustrationLabCache.delete(illustrationLabCache.keys().next().value);
+  }
+  try { return await pending; }
+  catch (error) {
+    if (illustrationLabCache.get(name) === pending) illustrationLabCache.delete(name);
+    throw error;
+  }
+}
+async function illustrationLabRow(env, origin, name, number) {
+  const rows = await illustrationLabRows(env, origin, name);
+  const row = rows[number - rows[0]?.id];
+  if (row?.id === number) return row;
+}
+function illustrationRecord(item, lang) {
+  const local = item.locales[lang], i = languages.indexOf(lang);
+  const title = local.title, code = item.imageFile.slice(0, -5), summary = descriptionSnippet(local.summary);
+  const categoryLabel = ['Jenis peralatan','Equipment type','Jenis peralatan','Type de matériel','Tipo de equipo'][i];
+  const referenceLabel = ['Kode ilustrasi','Illustration reference','Kod ilustrasi','Référence de l’illustration','Código de ilustración'][i];
+  const facts = [[categoryLabel, local.subcategory || local.category, 'category'], [referenceLabel, code, '']];
+  const keywords = local.keywords;
+  return {title, summary, code, image:item.imageUrl, searchRef:item.imageFile, localized:true, keywords, verifiedPhoto:true,
+    illustratedProduct:true, workbookGroup:'ilustrasi-produk',
+    productEntry:{title:title + ' | ' + code + ' | PT DINCORP INOVASI ASIA', summary, alt:title,
+      facts, description:local.description.split(/\n\s*\n/), keywords}};
+}
+const illustrationTopicLabels = ['Ilustrasi produk laboratorium','Laboratory product illustrations','Ilustrasi produk makmal',
+  'Illustrations de produits de laboratoire','Ilustraciones de productos de laboratorio'];
+const illustrationTopicSummary = ['Koleksi ilustrasi peralatan dan perlengkapan laboratorium dengan keterangan tentang benda yang ditampilkan.',
+  'Illustrated laboratory equipment and supplies with descriptions of the objects shown.',
+  'Koleksi ilustrasi peralatan dan kelengkapan makmal dengan keterangan tentang benda yang dipaparkan.',
+  'Collection illustrée de matériel et de fournitures de laboratoire, avec une description des objets représentés.',
+  'Colección ilustrada de equipos y suministros de laboratorio con descripciones de los objetos mostrados.'];
+function illustrationTopicSearch(url) {
+  const values = url.searchParams.getAll('halaman');
+  if (!values.length) return 1;
+  if (values.length !== 1 || !/^[1-9]\d?$/.test(values[0])) return;
+  const number = Number(values[0]);
+  if (number <= Math.ceil((illustrationLabMax - illustrationLabMin + 1) / illustrationTopicPageSize)) return number;
+}
+function illustrationTopicHref(page, lang) {
+  return './laboratorium.html?topik=ilustrasi-produk' + (page > 1 ? '&amp;halaman=' + page : '') + (lang === 'id' ? '' : '&amp;lang=' + lang);
+}
+async function illustrationTopicRecord(env, origin, lang, page) {
+  const i = languages.indexOf(lang);
+  const pageLabel = ['Halaman','Page','Halaman','Page','Página'][i];
+  const previous = ['Sebelumnya','Previous','Sebelumnya','Précédente','Anterior'][i];
+  const next = ['Berikutnya','Next','Seterusnya','Suivante','Siguiente'][i];
+  const allPages = Math.ceil((illustrationLabMax - illustrationLabMin + 1) / illustrationTopicPageSize);
+  const title = illustrationTopicLabels[i] + (page === 1 ? '' : ' · ' + pageLabel + ' ' + page);
+  const summary = illustrationTopicSummary[i] + (page === 1 ? '' : ' ' + pageLabel + ' ' + page + ' / ' + allPages + '.');
+  const start = illustrationLabMin + (page - 1) * illustrationTopicPageSize;
+  const end = Math.min(start + illustrationTopicPageSize - 1, illustrationLabMax);
+  const references = [];
+  let currentFile, currentRows;
+  for (let id = start; id <= end; id++) {
+    const file = illustrationLabFile(id);
+    if (file !== currentFile) {
+      currentRows = await illustrationLabRows(env, origin, file);
+      currentFile = file;
+    }
+    const item = currentRows?.[id - currentRows[0]?.id];
+    if (item?.id !== id) throw new Error('Illustration topic row unavailable');
+    references.push('<li><a href="./laboratorium.html?produk=' + id + (lang === 'id' ? '' : '&amp;lang=' + lang) + '">' +
+      escapeMarkup(item.locales[lang].title) + '</a></li>');
+  }
+  const navigation = '<nav aria-label="' + pageLabel + '"><ul>' + (page > 1
+    ? '<li><a rel="prev" href="' + illustrationTopicHref(page - 1, lang) + '">' + previous + '</a></li>' : '') +
+    '<li>' + pageLabel + ' ' + page + ' / ' + allPages + '</li>' + (page < allPages
+    ? '<li><a rel="next" href="' + illustrationTopicHref(page + 1, lang) + '">' + next + '</a></li>' : '') + '</ul></nav>';
+  return {title, summary, localized:true, keywords:illustrationTopicLabels[i], illustrationTopicBody:
+    '<noscript><section lang="' + lang + '" itemscope itemtype="https://schema.org/CollectionPage"><h1 itemprop="name">' +
+    escapeMarkup(title) + '</h1><p itemprop="description">' + escapeMarkup(summary) + '</p>' + navigation + '<ul>' +
+    references.join('') + '</ul></section></noscript>'};
+}
+function verifiedLabRecord(item, lang) {
+  const local = item.locales[lang];
+  const i = languages.indexOf(lang);
+  const title = local.title, sku = item.internalSku, description = local.description;
+  const summary = descriptionSnippet(local.summary || description);
+  const group = item.brand.toLowerCase();
+  const facts = [
+    [['Merek','Brand','Jenama','Marque','Marca'][i],item.brand,'brand'],
+    item.catalogNumber
+      ? [['Nomor katalog','Catalogue number','Nombor katalog','Référence catalogue','Referencia de catálogo'][i],item.catalogNumber,'mpn']
+      : [['Kode pemasok','Vendor code','Kod pembekal','Code fournisseur','Código de proveedor'][i],sku,''],
+    [['Kategori','Category','Kategori','Catégorie','Categoría'][i],local.subcategory || local.category,'category']
+  ];
+  if (local.unit) facts.push([['Kemasan','Pack size','Saiz pek','Conditionnement','Presentación'][i],local.unit,'']);
+  const keywords = [...new Set([...(local.keywords || '').split(',').map(word=>word.trim()),item.sourceName].filter(Boolean))].join(', ');
+  return {title, summary, image:item.imageUrl, code:sku, brand:item.brand, searchRef:sku, alternateName:item.sourceName,
+    productEntry:{title:title + ' | ' + item.brand + ' ' + sku + ' | PT DINCORP INOVASI ASIA', summary, alt:title,
+      facts, description:description.split(/\n\s*\n/), keywords},
+    localized:true, keywords, workbookGroup:group, verifiedPhoto:item.aiIllustration===true};
+}
 async function readRecord(env, origin, name, code, lang = 'id') {
   const key = name + '\u0000' + code + '\u0000' + lang;
   if (resourceCache.has(key)) return resourceCache.get(key);
+  const number = Number(code);
+  if (number >= illustrationLabMin && number <= illustrationLabMax && name.startsWith('katalog-laboratorium-generated-')) {
+    const item = await illustrationLabRow(env, origin, name, number);
+    return item && illustrationRecord(item, lang);
+  }
+  if (number >= 43923 && number <= 45150 && name.startsWith('katalog-laboratorium-generated-')) {
+    const item = (await verifiedLabRows(env, origin, name)).get(number);
+    return item && verifiedLabRecord(item, lang);
+  }
   const payload = await verifiedResource(env, origin, name);
   let result;
   if (name === 'indeks-pengetahuan.json') {
@@ -559,11 +770,17 @@ async function detailTranslations(env, origin, page, record) {
 const labs = [[650,''], [1050,'-tambahan-01'], [1250,'-tambahan-02'], [1450,'-tambahan-02b'], [1650,'-tambahan-03'], [1900,'-tambahan-04'], [2150,'-tambahan-05'], [2650,'-hutanlab-01'], [3136,'-hutanlab-02'], [3344,'-ombaklab'], [3844,'-mentarilab-01'], [4335,'-mentarilab-02'], [4835,'-langitlab-01'], [5329,'-langitlab-02'], [5829,'-kayulab-01'], [6322,'-kayulab-02'], [6822,'-kapaslab-01'], [7311,'-kapaslab-02'], [7326,'-generated-01'], [7726,'-generated-02'], [8126,'-generated-03'], [8526,'-generated-04'], [8926,'-generated-05'], [9326,'-generated-06'], [9726,'-generated-07'], [10126,'-generated-08'], [10526,'-generated-09'], [10926,'-generated-10'], [11326,'-generated-11'], [11726,'-generated-12'], [12126,'-generated-13'], [12526,'-generated-14'], [12926,'-generated-15'], [13326,'-generated-16'], [13726,'-generated-17'], [14126,'-generated-18'], [14526,'-generated-19'], [14926,'-generated-20'], [15326,'-generated-21'], [15726,'-generated-22'], [16126,'-generated-23'], [16526,'-generated-24'], [16926,'-generated-25'], [17326,'-generated-26'], [17726,'-generated-27'], [18126,'-generated-28'], [18526,'-generated-29'], [18926,'-generated-30'], [19326,'-generated-31'], [19726,'-generated-32'], [20126,'-generated-33'], [20526,'-generated-34'], [20926,'-generated-35'], [21326,'-generated-36'], [21726,'-generated-37'], [22126,'-generated-38'], [22526,'-generated-39'], [22926,'-generated-40'], [23326,'-generated-41'], [23726,'-generated-42'], [23922,'-generated-43']];
 const dictionaryName = page => page === 'berita-detail' ? 'teks-berita-detail.json'
   : page === 'produk' ? 'bahasa-detail-produk.json' : page === 'laboratorium' ? 'teks-laboratorium.json' : 'bahasa-katalog-parfum.json';
+const verifiedLabShards = [[44064,43],[44135,37],[44206,42],[44275,22],[44342,23],[44410,41],[44476,27],[44540,36],[44607,28],[44669,38],[44725,24],[44780,31],[44834,21],[44886,32],[44939,26],[44991,35],[45042,29],[45092,8],[45143,13],[45150,40]];
 function identify(url, page) {
   const key = page === 'berita-detail' ? 'id' : page === 'produk' ? 'sku' : 'produk';
   if (!url.searchParams.has(key)) {
     const topics = url.searchParams.getAll('topik');
     const locales = url.searchParams.getAll('lang');
+    if (page === 'laboratorium' && topics.length === 1 && topics[0] === 'ilustrasi-produk' &&
+        locales.length <= 1 && (!locales.length || languages.includes(locales[0]))) {
+      const topicPage = illustrationTopicSearch(url);
+      if (topicPage) return {key:'topik',code:topics[0],lang:locales[0] || 'id',illustrationTopic:true,topicPage};
+    }
     if (page === 'laboratorium' && topics.length === 1 && Object.hasOwn(workbookTopics,topics[0]) &&
         locales.length <= 1 && (!locales.length || languages.includes(locales[0]))) {
       return {key:'topik',code:topics[0],lang:locales[0] || 'id',topic:true};
@@ -583,6 +800,11 @@ function identify(url, page) {
     const chunk = labs.find(([max]) => Number(code) <= max);
     if (chunk) name = 'katalog-laboratorium' + chunk[1] + '.json';
     else if (Number(code) <= 43922) name = 'katalog-laboratorium-generated-01.json';
+    else if (Number(code) >= illustrationLabMin) name = illustrationLabFile(Number(code));
+    else {
+      const range = verifiedLabShards.find(([last]) => Number(code) <= last);
+      if (range) name = 'katalog-laboratorium-generated-' + String(range[1]).padStart(2,'0') + '.json';
+    }
   }
   if (name) return {key, code, name, lang:locales[0] || 'id'};
 }
@@ -610,6 +832,7 @@ function renderPreview(source, url, page, detail, record, translations) {
   const qualified = record.productEntry?.title || title + ' | PT DINCORP INOVASI ASIA';
   const canonical = new URL('/' + (record.page || page) + '.html', url.origin);
   canonical.searchParams.set(key, code);
+  if (detail.illustrationTopic && detail.topicPage > 1) canonical.searchParams.set('halaman', String(detail.topicPage));
   const languageURL = language => {
     const address = new URL(canonical);
     if (language !== 'id' && language !== 'x-default') address.searchParams.set('lang', language);
@@ -621,23 +844,24 @@ function renderPreview(source, url, page, detail, record, translations) {
   const article = page === 'berita-detail';
   const date = /^\d{4}-\d{2}-\d{2}$/.test(record.date || '') ? record.date : '';
   const facts = article ? date : asText(record.code);
-  const productView = !article && !record.workbookTopic;
+  const productView = !article && !record.workbookTopic && !detail.illustrationTopic;
   const factualTerms = productView ? [...new Set([title, record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
   const description = record.productEntry?.summary || summary || [title, facts].filter(Boolean).join(' · ');
   const contactLabel = ['Hubungi tim di Sidoarjo', 'Contact the team in Sidoarjo', 'Hubungi pasukan di Sidoarjo', 'Contacter notre équipe à Sidoarjo', 'Contactar con el equipo en Sidoarjo'][languages.indexOf(lang)];
   const contact = '<p><a href="./kontak.html' + (lang === 'id' ? '' : '?lang=' + lang) + '">' + contactLabel + '</a></p>';
   const entry = record.productEntry;
   const fullDescription = entry ? '<div itemprop="description">' + entry.description.map(text => '<p>' + escapeMarkup(text) + '</p>').join('') + '</div>' : '';
-  const productFacts = entry ? '<dl>' + entry.facts.map(([label,value,property]) => '<dt>' + escapeMarkup(label) + '</dt><dd' + (['brand','category','size'].includes(property) ? ' itemprop="' + property + '"' : '') + '>' + escapeMarkup(value) + '</dd>').join('') + '</dl><link itemprop="url" href="' + href + '"><meta itemprop="keywords" content="' + escapeMarkup(entry.keywords) + '">' : '';
+  const productFacts = entry ? '<dl>' + entry.facts.map(([label,value,property]) => '<dt>' + escapeMarkup(label) + '</dt><dd' + ((['brand','category','size'].includes(property) || record.verifiedPhoto && property === 'mpn') ? ' itemprop="' + property + '"' : '') + '>' + escapeMarkup(value) + '</dd>').join('') + '</dl><link itemprop="url" href="' + href + '"><meta itemprop="keywords" content="' + escapeMarkup(entry.keywords) + '">' : '';
   const productImage = entry && record.image ? '<img itemprop="image" src="' + escapeMarkup(record.image) + '" alt="' + escapeMarkup(entry.alt) + '" width="640" height="360" loading="lazy">' : '';
   const alternateName = record.alternateName && record.alternateName !== title ? '<meta itemprop="alternateName" content="' + escapeMarkup(record.alternateName) + '">' : '';
   const workbookNote = record.workbookNotice ? '<aside role="note">' + escapeMarkup(record.workbookNotice) + '</aside>' : '';
-  const groupLink = record.workbookGroup ? '<p><a href="./laboratorium.html?topik=' + record.workbookGroup + (lang === 'id' ? '' : '&amp;lang=' + lang) + '#katalog">' + escapeMarkup(workbookTopicText(record.workbookGroup,lang).title) + '</a></p>' : '';
-  const preview = record.workbookTopic ? workbookTopicPreview(record.workbookTopic,lang,href) : '<noscript><article lang="' + lang + '" itemscope itemtype="https://schema.org/' + (article ? 'Article' : 'Product') + '"' + (entry ? ' itemid="' + href + '#product"' : '') + '><h1' + (!localizedTitle && article ? ' lang="id"' : '') + ' itemprop="' +
+  const groupLink = record.workbookGroup ? '<p><a href="./laboratorium.html?topik=' + record.workbookGroup + (lang === 'id' ? '' : '&amp;lang=' + lang) + '#katalog">' + escapeMarkup(record.illustratedProduct
+      ? illustrationTopicLabels[languages.indexOf(lang)] : workbookTopicText(record.workbookGroup,lang).title) + '</a></p>' : '';
+  const preview = record.illustrationTopicBody || (record.workbookTopic ? workbookTopicPreview(record.workbookTopic,lang,href) : '<noscript><article lang="' + lang + '" itemscope itemtype="https://schema.org/' + (article ? 'Article' : 'Product') + '"' + (entry ? ' itemid="' + href + '#product"' : '') + '><h1' + (!localizedTitle && article ? ' lang="id"' : '') + ' itemprop="' +
     (article ? 'headline' : 'name') + '">' + escapeMarkup(title) + '</h1>' + productImage + (entry ? alternateName + fullDescription + workbookNote + productFacts + groupLink : (readable ? '<p itemprop="description">' + escapeMarkup(readable) + '</p>' : '')) + notes +
     (date ? '<time itemprop="datePublished" datetime="' + date + '">' + date + '</time>' : '') +
     (!entry && record.brand ? '<p itemprop="brand">' + escapeMarkup(record.brand) + '</p>' : '') +
-    (!article && facts ? '<p>SKU <span itemprop="sku">' + escapeMarkup(facts) + '</span></p>' : '') + contact + '</article></noscript>';
+    (!article && facts && !record.illustratedProduct ? '<p>SKU <span itemprop="sku">' + escapeMarkup(facts) + '</span></p>' : '') + contact + '</article></noscript>');
   // Skip raw script/style blocks and comments intact. Only existing metadata
   // and a no-script body preview vary. CSP-protected bytes are never decoded.
   const headEnd = source.indexOf('</head>');
@@ -662,10 +886,12 @@ function renderPreview(source, url, page, detail, record, translations) {
     return tag.replace(/\scontent=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i, (_, dq, sq, unquoted) =>
       (kind === 'description' ? ' data-catalog-description="' + (dq ?? sq ?? unquoted).replace(/"/g,'&quot;') + '"' : ((productView && (kind === 'keywords' || kind === 'og:type')) || entry) && ['keywords','og:image','og:image:alt','twitter:image','twitter:image:alt','og:type'].includes(kind) ? ' data-catalog-content="' + (dq ?? sq ?? unquoted).replace(/"/g,'&quot;') + '"' : '') + ' content="' + escapeMarkup(value) + '"');
   });
-  return head.replace(/<html\b([^>]*?)\blang=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '<html$1lang="' + lang + '"') + links + source.slice(headEnd).replace(/<body(?:\s[^>]*)?>/i, body => body + preview);
+  const detailShard = record.illustratedProduct ? ' data-dirac-visual-shard="' + escapeMarkup(detail.name) + '"' : '';
+  return head.replace(/<html\b([^>]*?)\blang=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '<html$1lang="' + lang + '"' + detailShard) +
+    links + source.slice(headEnd).replace(/<body(?:\s[^>]*)?>/i, body => body + preview);
 }
 
-function streamPreview(body, url, page, detail, record, translations, preview) {
+function streamPreview(body, url, page, detail, record, translations, preview, headLimit) {
   let pending = [], size = 0, tail = '', complete = false;
   const scan = new TextDecoder('latin1');
   const bodyLimit = preview ? 16384 : 512;
@@ -682,7 +908,7 @@ function streamPreview(body, url, page, detail, record, translations, preview) {
         size += chunk.byteLength;
         pending.push(chunk);
         tail = probe.slice(-bodyLimit - 38);
-        if (size > (preview ? 64000 : 1400000)) { release(controller); complete = true; }
+        if (size > (headLimit ?? (preview ? 64000 : 1400000))) { release(controller); complete = true; }
         return;
       }
       const end = match.index + match[0].length - tail.length;
@@ -725,7 +951,9 @@ async function detailResponse(request, env, url, page, detail) {
   }
   try {
     let record;
-    if (detail.topic) {
+    if (detail.illustrationTopic) {
+      record = await illustrationTopicRecord(env, url.origin, detail.lang, detail.topicPage);
+    } else if (detail.topic) {
       const copy = workbookTopicText(detail.code,detail.lang);
       record = {title:copy.title,summary:copy.summary,keywords:copy.title,localized:true,workbookTopic:detail.code};
     } else if (detail.name === 'katalog-parfum-data.json') {
@@ -746,13 +974,25 @@ async function detailResponse(request, env, url, page, detail) {
       if (!record.previousProduct) return new Response(null,{status:410,headers:{'X-Robots-Tag':'noindex'}});
       return Response.redirect(new URL(previousWorkbookRoute(record.previousProduct, detail.lang),url).href,301);
     }
-    if (!record?.title) return request.method === 'HEAD' ? new Response(null, asset) : asset;
+    if (!record?.title) {
+      if (page === 'laboratorium' && Number(detail.code) >= 43923) {
+        await asset.body?.cancel();
+        return compactError(404);
+      }
+      return request.method === 'HEAD' ? new Response(null, asset) : asset;
+    }
     const translations = record.localized || detail.lang === 'id' ? null : await detailTranslations(env, url.origin, page, record);
     const body = request.method === 'HEAD' ? null : streamPreview(asset.body, url, page, detail, record, translations);
+    if (request.method === 'HEAD') await asset.body?.cancel();
     const output = new Headers(asset.headers);
+    output.set('Content-Language', detail.lang);
     for (const key of ['Content-Length','Content-Encoding','ETag','Last-Modified','Content-Range','Accept-Ranges','Content-MD5','Digest','Content-Digest','Repr-Digest']) output.delete(key);
     return new Response(body, {status:asset.status, headers:output});
   } catch {
+    if (detail.illustrationTopic || page === 'laboratorium' && Number(detail.code) >= 43923) {
+      await asset.body?.cancel();
+      return compactError(503);
+    }
     // A missing, incomplete, or changed asset may not supply SEO content.
     // The original page still runs its own exact-size and integrity checks.
     return request.method === 'HEAD' ? new Response(null, asset) : asset;
@@ -917,7 +1157,7 @@ function replacementLookup(url, cataloguePage, detailPageName) {
   const code = products[0];
   const lang = locales[0] || 'id';
   if (detailPageName === 'produk' && /^(?:LB|PF)\d{3}$/i.test(code)) return [/^LB/i.test(code)?'lab':'perfume',code.toUpperCase(),lang];
-  if (detailPageName === 'laboratorium' && /^[1-9]\d{0,4}$/.test(code)) return ['lab',code,lang];
+  if (detailPageName === 'laboratorium' && /^[1-9]\d{0,4}$/.test(code) && Number(code) <= 43922) return ['lab',code,lang];
   if (detailPageName?.startsWith('parfum-') && /^[a-zA-Z0-9-]{1,12}$/.test(code)) return ['perfume',code.toUpperCase(),lang];
   const series = cataloguePage && Object.hasOwn(catalogueRoutes,cataloguePage) && catalogueRoutes[cataloguePage];
   if (!series) return;
@@ -6692,7 +6932,9 @@ function compactProductView(r,l){
 }
 function compactHubView(l){
   const title=compactLex('hub',l),summary=compactLex('choose',l);
-  const section=kind=>'<section><h2>'+escapeMarkup(compactLex(kind,l))+'</h2><ul>'+compactTopics.filter(c=>c.kind===kind).map(c=>'<li>'+compactLink(c.titles[l],compactHref('daftar',compactSliceCode(c,1),l))+' ('+c.keys.length+')</li>').join('')+'</ul></section>';
+  const section=kind=>'<section><h2>'+escapeMarkup(compactLex(kind,l))+'</h2><ul>'+compactTopics.filter(c=>c.kind===kind).map(c=>'<li>'+compactLink(c.titles[l],compactHref('daftar',compactSliceCode(c,1),l))+' ('+c.keys.length+')</li>').join('')+(kind==='lab'?['biologix','himedia'].map(slug=>'<li>'+compactLink(workbookTopicText(slug,l).title,'./laboratorium.html?topik='+slug+(l==='id'?'':'&lang='+l))+' ('+workbookTopics[slug].count+')</li>').join('')+
+    '<li>'+compactLink(illustrationTopicLabels[languages.indexOf(l)], './laboratorium.html?topik=ilustrasi-produk'+(l==='id'?'':'&lang='+l))+
+    ' ('+(illustrationLabMax-illustrationLabMin+1)+')</li>':'')+'</ul></section>';
   return {field:'daftar',value:'produk',title:title+' · PT DINCORP INOVASI ASIA',summary,keywords:[compactLex('lab',l),compactLex('perfume',l),title].join(', '),image:'',alt:'',html:compactArticle('CollectionPage',l,'produk',compactSelection('daftar','produk',l)+'<nav>'+compactLink(compactLex('home',l),'./index.html'+(l==='id'?'':'?lang='+l))+'</nav><h1 itemprop="name">'+escapeMarkup(title)+'</h1><p>'+escapeMarkup(summary)+'</p>'+section('lab')+section('perfume'),title+' · PT DINCORP INOVASI ASIA',summary,[compactLex('lab',l),compactLex('perfume',l),title].join(', '))};
 }
 async function compactTopicView(g,n,l,load){
@@ -7396,6 +7638,25 @@ function nativeDispatch(request,env,url){
 
 /* Public listing metadata only. The existing product/detail dispatch is untouched. */
 const publicSeoPages = new Set(["laboratorium.html","parfum-designer.html","parfum-lokal.html","parfum-niche.html","parfum-timur-tengah.html","produk.html","sitemap.html","cara-mendirikan-pt.html","faq.html","index.html","kemitraan.html","layanan.html","pengetahuan.html","perbedaan-pt-dan-cv.html","portfolio.html","pt-perorangan.html","berita.html","brief-website.html","cara-mendirikan-cv.html","dukungan.html","info-loker.html","partner.html","top-up-game.html","biaya-beli-domain.html","kebijakan-editorial.html","panduan-reseller-parfum.html","tentang-kami.html","legalitas-perusahaan.html","parfum-murah-berkualitas.html","al-quran.html","direktur-founder.html","reseller-parfum.html","trust-center.html","berita-checklist-domain.html","berita-panduan-parfum.html","cara-memilih-parfum.html","jasa-pembuatan-website.html","jual-beli-domain.html","keamanan.html","berita-brief-website.html","cara-membuat-nib-oss.html","kebijakan-transaksi.html","sunnah-nabi.html","syarat-ketentuan.html","alat-file.html","dokumentasi-keamanan.html","kebijakan-privasi.html","kontak.html","pengaduan.html","transfer-domain.html","referensi-laboratorium-1-es.html","referensi-laboratorium-1-fr.html","referensi-laboratorium-2-es.html","referensi-laboratorium-2-fr.html","referensi-laboratorium-2.html","referensi-laboratorium-1-en.html","referensi-laboratorium-1-ms.html","referensi-laboratorium-1.html","referensi-laboratorium-2-en.html","referensi-laboratorium-2-ms.html","referensi-laboratorium-4.html","referensi-laboratorium-3-es.html","referensi-laboratorium-3-fr.html","referensi-laboratorium-3.html","referensi-laboratorium-4-en.html","referensi-laboratorium-4-es.html","referensi-laboratorium-4-fr.html","referensi-laboratorium-4-ms.html","referensi-laboratorium-3-en.html","referensi-laboratorium-3-ms.html"]);
+const listingText = {"laboratorium.html":[["Laboratory Equipment and Supplies for Sale | PT DINCORP","Jual Peralatan dan Bekalan Makmal | PT DINCORP","Vente de matériel et de fournitures de laboratoire | PT DINCORP","Venta de equipos y suministros de laboratorio | PT DINCORP"],["Laboratory equipment and supplies: glassware, reagents, rapid tests, ELISA, medical consumables and molecular kits. Search by product code and request a quote.","Peralatan dan bekalan makmal untuk jualan: perkakas kaca, reagen, ujian pantas, ELISA, bahan guna habis perubatan dan kit molekul. Cari kod produk dan minta sebut harga.","Vente de matériel de laboratoire : verrerie, réactifs, tests rapides, ELISA, consommables médicaux et kits moléculaires. Recherchez une référence et demandez un devis.","Venta de material de laboratorio: vidrio, reactivos, pruebas rápidas, ELISA, consumibles médicos y kits moleculares. Busque el código de producto y solicite un presupuesto."]],"parfum-designer.html":[["Designer Perfumes and Independent Reseller | PT DINCORP","Minyak Wangi Pereka dan Penjual Semula Bebas | PT DINCORP","Parfums de créateurs et revendeur indépendant | PT DINCORP","Perfumes de diseñador y revendedor independiente | PT DINCORP"],["PT DINCORP INOVASI ASIA’s designer perfume catalogue in Sidoarjo. Compare scent profiles, variants, sizes and catalogue prices, and check how to confirm photos and stock before buying.","Katalog minyak wangi pereka PT DINCORP INOVASI ASIA di Sidoarjo. Bandingkan ciri haruman, varian, saiz dan harga katalog serta semak cara mengesahkan foto dan stok sebelum membeli.","Catalogue de parfums de créateurs de PT DINCORP INOVASI ASIA à Sidoarjo. Comparez les profils olfactifs, les variantes, les formats et les prix, puis vérifiez comment confirmer les photos et le stock avant l’achat.","Catálogo de perfumes de diseñador de PT DINCORP INOVASI ASIA en Sidoarjo. Compare los perfiles aromáticos, las variantes, los tamaños y los precios, y consulte cómo confirmar las fotos y las existencias antes de comprar."]],"parfum-lokal.html":[["Indonesian Perfumes and Reseller | PT DINCORP","Minyak Wangi Tempatan Indonesia dan Penjual Semula | PT DINCORP","Parfums indonésiens et revendeur | PT DINCORP","Perfumes indonesios y revendedor | PT DINCORP"],["PT DINCORP INOVASI ASIA’s Indonesian local perfume catalogue in Sidoarjo. Compare scent profiles, variants, sizes and catalogue prices, and check how to confirm photos and stock before buying.","Katalog minyak wangi tempatan Indonesia PT DINCORP INOVASI ASIA di Sidoarjo. Bandingkan ciri haruman, varian, saiz dan harga katalog serta semak cara mengesahkan foto dan stok sebelum membeli.","Catalogue de parfums indonésiens de PT DINCORP INOVASI ASIA à Sidoarjo. Comparez les profils olfactifs, les variantes, les formats et les prix, puis vérifiez comment confirmer les photos et le stock avant l’achat.","Catálogo de perfumes indonesios de PT DINCORP INOVASI ASIA en Sidoarjo. Compare los perfiles aromáticos, las variantes, los tamaños y los precios, y consulte cómo confirmar las fotos y las existencias antes de comprar."]],"parfum-niche.html":[["Niche Perfumes and Fragrance Advice | PT DINCORP","Minyak Wangi Niche dan Khidmat Nasihat Haruman | PT DINCORP","Parfums de niche et conseils olfactifs | PT DINCORP","Perfumes de nicho y asesoramiento olfativo | PT DINCORP"],["PT DINCORP INOVASI ASIA’s niche perfume catalogue in Sidoarjo. Compare scent profiles, variants, sizes and catalogue prices, and check how to confirm photos and stock before buying.","Katalog minyak wangi niche PT DINCORP INOVASI ASIA di Sidoarjo. Bandingkan ciri haruman, varian, saiz dan harga katalog serta semak cara mengesahkan foto dan stok sebelum membeli.","Catalogue de parfums de niche de PT DINCORP INOVASI ASIA à Sidoarjo. Comparez les profils olfactifs, les variantes, les formats et les prix, puis vérifiez comment confirmer les photos et le stock avant l’achat.","Catálogo de perfumes de nicho de PT DINCORP INOVASI ASIA en Sidoarjo. Compare los perfiles aromáticos, las variantes, los tamaños y los precios, y consulte cómo confirmar las fotos y las existencias antes de comprar."]],"parfum-timur-tengah.html":[["Middle Eastern Perfumes and Reseller | PT DINCORP","Minyak Wangi Timur Tengah dan Penjual Semula | PT DINCORP","Parfums du Moyen-Orient et revendeur | PT DINCORP","Perfumes de Oriente Medio y revendedor | PT DINCORP"],["PT DINCORP INOVASI ASIA’s Middle Eastern perfume catalogue in Sidoarjo. Compare scent profiles, variants, sizes and catalogue prices, and check how to confirm photos and stock before buying.","Katalog minyak wangi Timur Tengah PT DINCORP INOVASI ASIA di Sidoarjo. Bandingkan ciri haruman, varian, saiz dan harga katalog serta semak cara mengesahkan foto dan stok sebelum membeli.","Catalogue de parfums du Moyen-Orient de PT DINCORP INOVASI ASIA à Sidoarjo. Comparez les profils olfactifs, les variantes, les formats et les prix, puis vérifiez comment confirmer les photos et le stock avant l’achat.","Catálogo de perfumes de Oriente Medio de PT DINCORP INOVASI ASIA en Sidoarjo. Compare los perfiles aromáticos, las variantes, los tamaños y los precios, y consulte cómo confirmar las fotos y las existencias antes de comprar."]],"produk.html":[["Product Details and Quote Requests | PT DINCORP INOVASI ASIA","Butiran Produk dan Permintaan Sebut Harga | PT DINCORP INOVASI ASIA","Fiches produits et demandes de devis | PT DINCORP INOVASI ASIA","Fichas de producto y solicitudes de presupuesto | PT DINCORP INOVASI ASIA"],["Product details from PT DINCORP INOVASI ASIA’s laboratory equipment and perfume catalogues. Use an SKU to view specifications and categories and ask about price and availability.","Butiran produk katalog peralatan makmal dan minyak wangi PT DINCORP INOVASI ASIA. Gunakan SKU untuk melihat spesifikasi dan kategori serta meminta harga dan menyemak ketersediaan.","Fiches produits des catalogues de matériel de laboratoire et de parfums de PT DINCORP INOVASI ASIA. Utilisez la référence SKU pour consulter les spécifications et la catégorie, ou demander le prix et la disponibilité.","Fichas de los catálogos de equipos de laboratorio y perfumes de PT DINCORP INOVASI ASIA. Utilice el SKU para consultar las especificaciones y la categoría, o preguntar por el precio y la disponibilidad."]],"sitemap.html":[["Sitemap | PT DINCORP INOVASI ASIA","Peta laman | PT DINCORP INOVASI ASIA","Plan du site | PT DINCORP INOVASI ASIA","Mapa del sitio | PT DINCORP INOVASI ASIA"],["Sitemap for PT DINCORP INOVASI ASIA’s laboratory catalogue, perfumes, website services, domains, top-ups, news and knowledge centre.","Peta laman PT DINCORP INOVASI ASIA untuk katalog makmal, minyak wangi, perkhidmatan laman web, domain, tambah nilai, berita dan pusat pengetahuan.","Plan du site de PT DINCORP INOVASI ASIA : catalogue de laboratoire, parfums, services web, noms de domaine, recharges, actualités et centre de ressources.","Mapa del sitio de PT DINCORP INOVASI ASIA: catálogo de laboratorio, perfumes, servicios web, dominios, recargas, noticias y centro de conocimiento."]]};
+function publicListingHead(head, file, lang, canonical) {
+  const i = languages.indexOf(lang)-1;
+  const [titles, descriptions] = listingText[file] || [[],[]];
+  const title=titles[i], summary=descriptions[i];
+  const labels=!title?{'og:url':canonical}:{description:summary,keywords:title.split(' | ')[0],
+    'og:title':title,'twitter:title':title,'og:description':summary,'twitter:description':summary,
+    'og:image:alt':title,'twitter:image:alt':title,'og:url':canonical,
+    'og:locale':['en_US','ms_MY','fr_FR','es_ES'][i]};
+  return head.replace(/<!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>|<html\b[^>]*>|<title>[^<]*<\/title>|<meta\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi, tag => {
+    if (/^<title>/i.test(tag)) return !title ? tag : '<title>' + escapeMarkup(title) + '</title>';
+    if (/^<html\b/i.test(tag)) return !title ? tag : tag.replace(/\slang=(?:"[^"]*"|'[^']*'|[^\s>]+)/i,' lang="'+lang+'"');
+    if (!/^<meta\b/i.test(tag)) return tag;
+    const attr=tag.match(/\s(?:name|property)=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const name=attr && (attr[1] ?? attr[2] ?? attr[3]);
+    if (!Object.hasOwn(labels,name)) return tag;
+    return tag.replace(/\scontent=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, ()=>' content="'+escapeMarkup(labels[name])+'"');
+  });
+}
 async function publicSeoAsset(request, env, url) {
   let asset = await env.ASSETS.fetch(request);
   const file=url.pathname==='/'?'index.html':url.pathname.slice(1)+(url.pathname.endsWith('.html')?'':'.html');
@@ -7411,12 +7672,21 @@ async function publicSeoAsset(request, env, url) {
       asset=await env.ASSETS.fetch(new Request(destination,{method:request.method,headers:request.headers,redirect:'manual'}));
     }
   }
-  if(request.method!=='GET'||asset.status!==200||!asset.body||!/text\/html/i.test(asset.headers.get('Content-Type')||''))return asset;
+  const isListing=Object.hasOwn(listingText,file);
+  if(asset.status!==200||!/text\/html/i.test(asset.headers.get('Content-Type')||'')||
+      (request.method==='HEAD'?!isListing:!asset.body))return asset;
   const localized=choices[0]||'id',reference=/^referensi-laboratorium-/.test(file);
-  const source=await asset.text(),cut=source.indexOf('</head>');
   const headers=new Headers(asset.headers);
   for(const key of ['Content-Length','Content-Encoding','ETag','Last-Modified','Content-Range','Accept-Ranges','Digest','Content-Digest','Repr-Digest','Content-MD5'])headers.delete(key);
-  if(cut<0)return new Response(source,{status:200,headers});
+  if(isListing)headers.set('Content-Language',localized);
+  if(request.method==='HEAD')return new Response(null,{status:200,headers});
+  const transform=source=>publicPageHead(source,url,file,localized,reference);
+  const body=isListing ? streamPreview(asset.body,url,null,null,null,null,transform,1400000) : transform(await asset.text());
+  return new Response(body,{status:200,headers});
+}
+function publicPageHead(source,url,file,localized,reference) {
+  const cut=source.indexOf('</head>');
+  if(cut<0)return source;
   const base=new URL(file==='index.html'?'/':'/'+file,url.origin);
   const address=l=>{const dest=new URL(base);if(l!=='id'&&l!=='x-default')dest.searchParams.set('lang',l);return dest.href};
   const tags=/<\!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>|<link\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi;
@@ -7433,7 +7703,10 @@ async function publicSeoAsset(request, env, url) {
     return tag.replace(/\shref=(?:"[^"]*"|'[^']*'|[^\s>]+)/i,' href="'+escapeMarkup(target.href)+'"');
   });
   if(!reference){if(!foundCanonical)head+='<link id="canonical" rel="canonical" href="'+escapeMarkup(address(localized))+'">';for(const l of [...languages,'x-default'])if(!foundLanguages.has(l))head+='<link rel="alternate" hreflang="'+l+'" href="'+escapeMarkup(address(l))+'">'}
-  return new Response(head+source.slice(cut),{status:200,headers});
+  if(file==='index.html' || Object.hasOwn(listingText,file)){
+    head=publicListingHead(head,file,localized,address(localized));
+  }
+  return head+source.slice(cut);
 }
 export default {
   async fetch(request, env) {
@@ -7459,6 +7732,8 @@ export default {
     if (page && (request.method === 'GET' || request.method === 'HEAD')) {
       const detail = identify(url, page);
       if (detail) return detailResponse(request, env, url, page, detail);
+      if (page === 'laboratorium' && url.searchParams.getAll('topik').includes('ilustrasi-produk')) return compactError(404);
+      if (page === 'laboratorium' && url.searchParams.getAll('produk').some(code => /^[1-9]\d{0,4}$/.test(code) && Number(code) >= 43923)) return compactError(404);
     }
     const robots = url.pathname === '/robots.txt';
     const catalogueSitemap = url.pathname.match(/^\/sitemap-(katalog-[a-z]+(?:-[1-9][0-9]?)?)\.xml$/)?.[1];
