@@ -6099,6 +6099,17 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     if (url.protocol !== 'https:' || url.username || url.password || url.port || url.search || url.hash || !/^\/[a-z0-9]+\/[a-z0-9._-]+\.webp$/i.test(url.pathname)) return '';
     return ['gtkeamanan-sketch.github.io','gtlivechat-cpu.github.io'].includes(url.host) ? url.href : '';
   };
+  const perfumeShowcase=(product,legacyPhoto)=>{
+    const imported=Boolean(product.catalogKey||product.kind==='perfume');
+    const name=String((imported?product.name:product.title)||'');
+    const format=String(product.format||product.category||'');
+    if(/\b(?:decants?|try[\s-]*me|vials?|samples?|testers?|miniatur(?:e)?s?|travel[\s-]*(?:size|spray|set)|atomizers?|aksesoris|accessor(?:y|ies)|bundle)\b/iu.test(name+' '+format))return false;
+    if(!imported)return product.imageGenerated===true&&typeof legacyPhoto==='function'&&Boolean(legacyPhoto(product));
+    const source=product.imageSource??product.image;
+    const status=product.statusSource??product.status;
+    if(!['Gambar tersedia','Cocok secara visual','Padanan gambar','Aset tercatat di repositori'].includes(status)||typeof source!=='string'||!source||filePattern.test(source))return false;
+    try{return Boolean(importedImage(source));}catch{return false;}
+  };
   const catalogueLabels = {
     id:['Konfirmasi ketersediaan','Parfum','Lihat detail','Harga melalui penawaran','Jelajahi katalog lengkap'],
     en:['Confirm availability','Perfume','View details','Request a quote','Browse the full catalogue'],
@@ -6219,17 +6230,18 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     line(copy[2],520,23,"#52675e");
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
   };
-  const importedPhoto=(image,product,preview)=>{
+  const importedPhoto=(image,product,preview,onUnavailable)=>{
     const local=product.imageFile || product.img;
     const first=importedImage(product.imageSource || product.imageUrl);
     const alternative=filePattern.test(local)&&!/^https:\/\/gtkeamanan-sketch\.github\.io\/(kelyvo|lyzaro|nuvako|qevuno|ruvexa|vemiku)prfm\/\1(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1000)prfm\.webp$/.test(first)?new URL(local,document.baseURI).href:'';
     image.alt=product.catalogLocale().alt || product.catalogLocale().title;
-    if (!first) { image.src=preview(); return; }
+    const unavailable=()=>{if(onUnavailable)onUnavailable();else image.src=preview();};
+    if (!first) { unavailable(); return; }
     image.addEventListener('error',()=>{
       if (alternative && alternative!==first) {
-        image.addEventListener('error',()=>{image.src=preview();},{once:true});
+        image.addEventListener('error',unavailable,{once:true});
         image.src=alternative;
-      } else image.src=preview();
+      } else unavailable();
     },{once:true});
     image.src=first;
   };
@@ -6239,7 +6251,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     if(text)node.textContent=text;
     return node;
   };
-  const card=(product,preview,related=false)=>{
+  const card=(product,preview,related=false,showcase=false)=>{
     const locale=product.catalogLocale(),copy=labels();
     const link=element('a',related?'ptd-market-related-card':'ptd-static-product-link');
     link.href=path(product.catalogKey);
@@ -6248,7 +6260,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     const media=element('div',related?'ptd-market-related-media':'ptd-static-product-media');
     const photo=element('img');
     photo.width=related && !product.catalogKey.startsWith('l')?800:1280; photo.height=related && !product.catalogKey.startsWith('l')?600:720; photo.loading='lazy'; photo.decoding='async';
-    importedPhoto(photo,product,()=>preview(locale.title));
+    importedPhoto(photo,product,()=>preview(locale.title),showcase?()=>{const entry=photo.closest('article');if(entry)entry.hidden=true;else photo.hidden=true;}:undefined);
     media.append(photo);
     const body=element('div',related?'ptd-market-related-copy':'ptd-static-product-body');
     body.append(element('p',related?'ptd-market-related-category':'ptd-static-product-kicker',locale.category),
@@ -6286,12 +6298,13 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   const loadingCopy={id:['Memuat katalog…','produk awal tersedia · katalog lengkap sedang dimuat','Sebelumnya','Berikutnya'],en:['Loading catalogue…','initial products available · loading full catalogue','Previous','Next'],ms:['Memuatkan katalog…','produk awal tersedia · memuatkan katalog penuh','Sebelumnya','Seterusnya'],fr:['Chargement du catalogue…','premiers produits disponibles · chargement du catalogue complet','Précédent','Suivant'],es:['Cargando catálogo…','productos iniciales disponibles · cargando el catálogo completo','Anterior','Siguiente']};
   // Start the same verified first group earlier; never load details or issue a recurring task.
   const initialGroups=new Map();
+  const initialGroupIndex=kind=>kind==='perfume'?[3,4,5][Math.floor(Math.random()*3)]:Math.floor(Math.random()*Math.max(1,groups[kind].length));
   const primeInitial=kind=>{
     if(!Object.hasOwn(groups,kind))return null;
     const pathname=location.pathname,params=new URLSearchParams(location.search);
-    if(!(kind==='lab'?/^\/laboratorium(?:\.html)?\/?$/:/^\/parfum-(?:designer|lokal|niche|timur-tengah)(?:\.html)?\/?$/).test(pathname)||params.has('produk')||params.has('sku')||params.has('topik')||/^#(?:lab-produk|produk|detail|rincian-produk)-/i.test(location.hash))return null;
+    if(!(kind==='lab'?/(?:^|\/)laboratorium(?:\.html)?\/?$/:/(?:^|\/)parfum-(?:designer|lokal|niche|timur-tengah)(?:\.html)?\/?$/).test(pathname)||params.has('produk')||params.has('sku')||params.has('topik')||/^#(?:lab-produk|produk|detail|rincian-produk)-/i.test(location.hash))return null;
     if(!initialGroups.has(kind)){
-      const pending=readGroup(kind,Math.floor(Math.random()*Math.max(1,groups[kind].length-Number(kind==='perfume'))));
+      const pending=readGroup(kind,initialGroupIndex(kind));
       initialGroups.set(kind,pending);pending.catch(()=>{if(initialGroups.get(kind)===pending)initialGroups.delete(kind);});
     }
     return initialGroups.get(kind);
@@ -6301,40 +6314,29 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     const params=new URLSearchParams(location.search);
     if(params.has('produk')||params.has('topik')||location.hash.match(/^#(?:lab-produk|produk|detail|rincian-produk)-/i))return null;
     const copy=loadingCopy[choose()];status.classList.add('catalogue-search-busy');status.textContent=copy[0];
-    let group;try{group=await (primeInitial(kind)||readGroup(kind,Math.floor(Math.random()*Math.max(1,groups[kind].length-Number(kind==='perfume')))));}catch{return null;}
-    const pool=sample(group.records.filter(row=>row.kind===kind),1000).map(row=>makeProduct(row,kind));
+    let group;try{group=await (primeInitial(kind)||readGroup(kind,initialGroupIndex(kind)));}catch{return null;}
+    const pool=sample(group.records.filter(row=>row.kind===kind&&(kind!=='perfume'||perfumeShowcase(row))),kind==='perfume'?52:1000).map(row=>makeProduct(row,kind));
     if(!pool.length)return null;
     let offset=0,temporary;
     if(!previous||!next){temporary=element('nav','lab-pager');previous=element('button','button ghost',copy[2]);next=element('button','button ghost',copy[3]);previous.type=next.type='button';temporary.append(previous,next);grid.after(temporary);}
     const locked=(controls||[]).filter(Boolean).map(control=>[control,control.disabled]);locked.forEach(([control])=>control.disabled=true);
     const fold=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-    let visible=pool,active=true,revision=0,stageTimer=0;
-    const stageNames=new Map(),stagePhoto=globalThis.DiracProductSearch?.captionPreview?.(pool);
+    const visible=pool;
+    const waitingCopy={id:'Katalog awal ditampilkan · pencarian menunggu katalog lengkap',en:'Initial preview shown · search is waiting for the full catalogue',ms:'Pratonton awal dipaparkan · carian menunggu katalog penuh',fr:'Aperçu initial affiché · recherche en attente du catalogue complet',es:'Vista previa inicial · la búsqueda espera el catálogo completo'};
     const draw=()=>{
       const words=loadingCopy[choose()];
       offset=Math.max(0,Math.min(offset,Math.max(0,Math.ceil(visible.length/52)-1)*52));
-      if(visible.length){grid.setAttribute('aria-busy','false');grid.inert=false;grid.replaceChildren(...visible.slice(offset,offset+52).map(p=>card(p,productPreviewSource)));}
+      if(visible.length){grid.setAttribute('aria-busy','false');grid.inert=false;grid.replaceChildren(...visible.slice(offset,offset+52).map(p=>card(p,productPreviewSource,false,kind==='perfume')));}
       else{grid.setAttribute('aria-busy','true');grid.inert=true;grid.replaceChildren(...Array.from({length:6},()=>{const el=element('div','catalogue-loading-card');el.setAttribute('aria-hidden','true');return el;}));}
       status.textContent=visible.length?String(visible.length)+' '+words[1]:words[0];
       previous.disabled=offset===0;next.disabled=offset+52>=visible.length;
       if(pageLabel)pageLabel.textContent=String(Math.floor(offset/52)+1)+' / '+Math.max(1,Math.ceil(visible.length/52));
     };
-    const paint=()=>{
-      const token=++revision,raw=String(search?.value||''),query=fold(raw);
-      visible=query?pool.filter(p=>{
-        let keys=stageNames.get(p);if(!keys){keys=[p.catalogSearch[0],p.catalogKey,...langs.map(lang=>p.localize(lang,true).name)].map(fold);stageNames.set(p,keys);}
-        return keys.some(value=>value.includes(query));
-      }):pool;
-      draw();
-      if(!visible.length&&query&&raw.trim().split(/\s+/).length>=2&&stagePhoto)stagePhoto.ready().then(ok=>{
-        if(!ok||!active||token!==revision)return;
-        const hits=stagePhoto.match(raw);if(hits.size){visible=Array.from(hits.keys());offset=0;draw();}
-      }).catch(()=>{});
-    };
-    const back=()=>{offset=Math.max(0,offset-52);draw();},forward=()=>{if(offset+52<visible.length){offset+=52;draw();}},input=()=>{offset=0;revision++;clearTimeout(stageTimer);if(!String(search?.value||'').trim())paint();else stageTimer=setTimeout(()=>{stageTimer=0;if(active)paint();},180);};
+    const paint=()=>{draw();if(String(search?.value||'').trim())status.textContent=waitingCopy[choose()];};
+    const back=()=>{offset=Math.max(0,offset-52);paint();},forward=()=>{if(offset+52<visible.length){offset+=52;paint();}},input=()=>{offset=0;status.textContent=String(search?.value||'').trim()?waitingCopy[choose()]:String(visible.length)+' '+loadingCopy[choose()][1];};
     previous.addEventListener('click',back);next.addEventListener('click',forward);search?.addEventListener('input',input);paint();
     await new Promise(resolve=>setTimeout(resolve,0));
-    return {get keys(){return pool.slice(0,Math.min(pool.length,offset+52)).map(p=>p.catalogKey);},page:()=>Math.floor(offset/52)+1,cleanup:()=>{active=false;revision++;clearTimeout(stageTimer);previous.removeEventListener('click',back);next.removeEventListener('click',forward);search?.removeEventListener('input',input);temporary?.remove();locked.forEach(([control,was])=>control.disabled=was);}};
+    return {get keys(){return pool.slice(0,Math.min(pool.length,offset+52)).map(p=>p.catalogKey);},page:()=>Math.floor(offset/52)+1,cleanup:()=>{previous.removeEventListener('click',back);next.removeEventListener('click',forward);search?.removeEventListener('input',input);temporary?.remove();locked.forEach(([control,was])=>control.disabled=was);}};
   };
   const prioritize=(rows,productOf,stage)=>{
     if(!stage)return rows;
@@ -6346,7 +6348,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     if(!grid||!status)return;
     status.classList.add('catalogue-search-busy');status.textContent=loadingCopy[choose()][0];
     grid.setAttribute('aria-busy','true');grid.inert=true;
-    if(!grid.children.length)grid.replaceChildren(...Array.from({length:6},()=>{const el=element('div','catalogue-loading-card');el.setAttribute('aria-hidden','true');return el;}));
+    if(!grid.children.length||(grid.matches('[data-market-grid]')&&!grid.querySelector('article:not([hidden])')))grid.replaceChildren(...Array.from({length:6},()=>{const el=element('div','catalogue-loading-card');el.setAttribute('aria-hidden','true');return el;}));
   };
   const finishLoading=(grid,status)=>{if(grid){grid.setAttribute('aria-busy','false');grid.inert=false;}status?.classList.remove('catalogue-search-busy');};
   const sample=(items,count)=>{
@@ -6373,7 +6375,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       .sort((a,b)=>a.rank-b.rank).slice(0,50);
     grid.replaceChildren(...picks.map(({item})=>card(item,productPreviewSource,true)));
   };
-  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,preload,path,labels,card,product,preview:productPreviewSource,fallbackRelated,relatedPerfumeText,primeInitial,initialCatalogue,initialLoading,finishLoading,prioritize,quickRelated,sample,publicCode,publicText}),writable:false,configurable:false});
+  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,preload,path,labels,card,product,preview:productPreviewSource,fallbackRelated,relatedPerfumeText,primeInitial,initialCatalogue,initialLoading,finishLoading,prioritize,quickRelated,sample,publicCode,publicText,perfumeShowcase}),writable:false,configurable:false});
   document.addEventListener('DOMContentLoaded',updatedHub,{once:true});
   document.addEventListener('DOMContentLoaded',()=>{
     if(!/(?:^|\/)(?:laboratorium|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname))return;
@@ -6406,8 +6408,8 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
 
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
-  const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081954,"compressedBytes":2924512,"stringCount":122410,"stringBytes":3166190,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582044,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297423,"runs":10048},"body":{"keys":42592,"entries":8247565,"runs":128086},"focus":{"keys":39234,"entries":689089,"runs":15494}},"sha512":"E3PZvGqntLY93iutU/EFBh1z/IlMKV7cYEyeGxaB3aTTm6HYv8DnZsCbbrp64nDU2iqpP8LXIjhodnGCRkHMKA==","rawSha512":"M/S1wk3jf5Iw2qa2W3BgwZdqRDO9BEWWnFul/Ai/XxLIZ8ZqW5YPZNUZBOcm7GO4jHxLXxbSjLshFvRkfc63Iw=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":39940,"sha512":"5Ti9GYXq+5AsPjN7qHFvgkUiUBvAgWF0HMOZQvgy66nXfN4lU06T4BlZcnYINuOBn46y42BQ4oukYvh3Kw9q9g=="},"catalog":{"bytes":149314,"sha512":"CZ4HyQo1jwdXz+gQ1L1T2gqVKwzSkl2T76zadG4SAUGRoCqszx+iwlVeZb95Mu2sEV8ZgLaP8iwXEZvQuiBlAA=="},"locale":{"bytes":76074,"sha512":"KtsbGJLI20QFNmhlvMROWDqvziv9QDdrByvnfbwlnD+eC4jkHRtL31bNk4IKtIxS1CtXzCZyQt4sx42UE4U18g=="}},"parfum-lokal.html":{"json":{"bytes":4314,"sha512":"+9MUuJAXWg2rWEP5amknhWex0jiNFGGCn+unXLU6J+ko/+FGFGVcUPPulwavNX+7iEJ5gJ6txAtXZS7iqHjmAw=="},"catalog":{"bytes":59182,"sha512":"u0uQ5f1yckq0gKiI3l3p/Low5IuIDflkn3SjTksqJxqtf9ODRcErYyqgoHiNyB1wC8IjSdUHiihsQmcVUwIRQA=="},"locale":{"bytes":84438,"sha512":"Q6t3PLEiSiPRZd+zEdmF+MJ9XlbNZ1UPqe+tD+6PlaD6gAYH3blrbko6fBVz1SmTImlh9wckRM1qpyriljxuOQ=="}},"parfum-designer.html":{"json":{"bytes":4930,"sha512":"J73xBchGboeeXZVECCe/6a+7ojsX/J+9z7nyvn9qmbKIvLLcV3mMv7fADChR3LDcdoA6DDhlAwOcxp9OdRod/w=="},"catalog":{"bytes":59185,"sha512":"yMAj6yiJKaZYrOM6HYK5LTHKUUvic5Qcg2hYdpIJqaJcnK2SGvW0orlpyqzOXS/khVv7HjAEzwxErOfAcJT2sA=="},"locale":{"bytes":84640,"sha512":"zYnkyqgaV7hlZdPpykYcH3qzxXBIInrhyJTk9C3X8I5nXdB2ygZo+TLmnLRDIWgG3nDGmAXCY517Vczi/QrjxQ=="}},"parfum-niche.html":{"json":{"bytes":4918,"sha512":"0QR5Gl0pHoAmNzzHhya55pnSmHxU34gZFJ4N/kuDfwtU/n4KVSu37x4hMMu7elUwN8P4NOEfluBgdY6n+/a+/A=="},"catalog":{"bytes":59182,"sha512":"i6wiY2T5PF2YzurdwS3Fd8VafgCCbIgw8UIROLba9ecA0++5c5l3bdZEMBsnrnYZc3e/hXj2JWfxvDHtkJbPAg=="},"locale":{"bytes":84426,"sha512":"lQK/fAO1lZ1C67vA9xrB9whx2y5bu2VYaA+8OUyrlLTN1cnL3bCbcVlDawKJby/EuuYcHZs7TtnbouPMzMWLwA=="}},"parfum-timur-tengah.html":{"json":{"bytes":4946,"sha512":"XaISAF/seBOuAu/2GI0R5UVOPBlnvGXBGGYgm9TvJHTumiuh8vp/jnGDPK5/ZSuabtt4RP/dhyXeWeoqm/MtUQ=="},"catalog":{"bytes":59189,"sha512":"i7DIaP4k0DtgHG09OunXunBA7QyPbnsiJDbGeqf4qBHsbpcKoZMRRk691A69fgTzPDbaJ1fEYfkxkU3EOqL2Tg=="},"locale":{"bytes":85885,"sha512":"0U7gmbe1XyEUVnsjZlQi1P45Cd0ghEzQckVSNO5cD3R29NkaywsbwAVBhNquJtOOSdclJvfZ7PJsZ/s6YGQP/A=="}}};
+  const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081954,"compressedBytes":2924512,"stringCount":122410,"stringBytes":3166190,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582044,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297423,"runs":10048},"body":{"keys":42592,"entries":8247565,"runs":128086},"focus":{"keys":39234,"entries":689089,"runs":15494}},"sha512":"E3PZvGqntLY93iutU/EFBh1z/IlMKV7cYEyeGxaB3aTTm6HYv8DnZsCbbrp64nDU2iqpP8LXIjhodnGCRkHMKA==","rawSha512":"M/S1wk3jf5Iw2qa2W3BgwZdqRDO9BEWWnFul/Ai/XxLIZ8ZqW5YPZNUZBOcm7GO4jHxLXxbSjLshFvRkfc63Iw=="},"labExtra":{"version":2,"rows":9480,"rawBytes":8044099,"compressedBytes":3027207,"stringCount":98247,"stringBytes":1927032,"maxStringBytes":83,"sequenceCount":93169,"sequenceEntries":1491510,"maxSequenceLength":47,"stats":{"labels":{"keys":67482,"entries":68125,"runs":36},"words":{"keys":27631,"entries":234541,"runs":1894},"body":{"keys":30861,"entries":1166637,"runs":34231},"focus":{"keys":18666,"entries":721226,"runs":12698}},"sha512":"SFiT/l74zigdaU5sQKrG1gDX1klr6eqQ6eq0+apQJTqk/cgRwlX+yNz1MjHbT30TQBWiGOqyue9lHKt66q8CyQ==","rawSha512":"apX1kxRTKIIwY4YxOwZtI6S3O/sLOt8vtALC6qvilddY3P4X2f+syNc1DK1F8GaJIhaR0bFNniz8wZ9ZjWFvvw=="}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":39940,"sha512":"5Ti9GYXq+5AsPjN7qHFvgkUiUBvAgWF0HMOZQvgy66nXfN4lU06T4BlZcnYINuOBn46y42BQ4oukYvh3Kw9q9g=="},"catalog":{"bytes":150460,"sha512":"HGNKwiIjwKGnLo3jR8TIHQXB6t4edJ7KJabH+WckwIjFAMWIbidB/qTNFJLIY7gb352WSwbIBsn4U1EriN9nig=="},"locale":{"bytes":76074,"sha512":"KtsbGJLI20QFNmhlvMROWDqvziv9QDdrByvnfbwlnD+eC4jkHRtL31bNk4IKtIxS1CtXzCZyQt4sx42UE4U18g=="}},"parfum-lokal.html":{"json":{"bytes":4314,"sha512":"+9MUuJAXWg2rWEP5amknhWex0jiNFGGCn+unXLU6J+ko/+FGFGVcUPPulwavNX+7iEJ5gJ6txAtXZS7iqHjmAw=="},"catalog":{"bytes":59815,"sha512":"ktn9b0UaiTyVMmYCvelCFCCl/zVR9SrfzoyN24WhggMDhU7CGcYaEogqBtByaceh4xDvX7IC/QbmaoPm2f+g9Q=="},"locale":{"bytes":84438,"sha512":"Q6t3PLEiSiPRZd+zEdmF+MJ9XlbNZ1UPqe+tD+6PlaD6gAYH3blrbko6fBVz1SmTImlh9wckRM1qpyriljxuOQ=="}},"parfum-designer.html":{"json":{"bytes":4930,"sha512":"J73xBchGboeeXZVECCe/6a+7ojsX/J+9z7nyvn9qmbKIvLLcV3mMv7fADChR3LDcdoA6DDhlAwOcxp9OdRod/w=="},"catalog":{"bytes":59818,"sha512":"z5SGa+cjJHboRZUX6VEo0ETkLlHUoxYagpAG0+kpTl1/17ZkTrIPctvHSro3xcqMIvgrwNzgRTJujfD+e7A3wQ=="},"locale":{"bytes":84640,"sha512":"zYnkyqgaV7hlZdPpykYcH3qzxXBIInrhyJTk9C3X8I5nXdB2ygZo+TLmnLRDIWgG3nDGmAXCY517Vczi/QrjxQ=="}},"parfum-niche.html":{"json":{"bytes":4918,"sha512":"0QR5Gl0pHoAmNzzHhya55pnSmHxU34gZFJ4N/kuDfwtU/n4KVSu37x4hMMu7elUwN8P4NOEfluBgdY6n+/a+/A=="},"catalog":{"bytes":59815,"sha512":"YGAsgTxPTerWVXPTcy6XiwgtWfXFZLPQ9tRtUdD87fS2xR/q6cP2SleFwEB5p4LShEKm6WPDdtTiYr3bYr7xrg=="},"locale":{"bytes":84426,"sha512":"lQK/fAO1lZ1C67vA9xrB9whx2y5bu2VYaA+8OUyrlLTN1cnL3bCbcVlDawKJby/EuuYcHZs7TtnbouPMzMWLwA=="}},"parfum-timur-tengah.html":{"json":{"bytes":4946,"sha512":"XaISAF/seBOuAu/2GI0R5UVOPBlnvGXBGGYgm9TvJHTumiuh8vp/jnGDPK5/ZSuabtt4RP/dhyXeWeoqm/MtUQ=="},"catalog":{"bytes":59822,"sha512":"hZfkl4QNseYZM0Defk/Rzw+jYIvJkU/WpXLwdj2eYYKJ4phlNCDUBcnJDxUJ3csRuUsPuxuq0fNV3AiGhpEJeQ=="},"locale":{"bytes":85885,"sha512":"0U7gmbe1XyEUVnsjZlQi1P45Cd0ghEzQckVSNO5cD3R29NkaywsbwAVBhNquJtOOSdclJvfZ7PJsZ/s6YGQP/A=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -6435,7 +6437,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       reader.releaseLock();
     }
   }
-  const searchIndexParts=Object.freeze({"lab":[["katalog-laboratorium-generated-35.json","BERUBAH_01",1898999,"tuOE6AL4sivnsSBhrk5x6xeJyER4AWv5iJNF4tNgzCJ319w7oVsCrVuHrWvnynV73kI2NFZLFLWrECnM9HQppw==",1348263,"tAVD0rTSF8p4YrtWi9VDO6/hTWqlydK+6Kd6Bm4wD+XRQ+bBVDSHDt7ZGNdLZaJz8mVPzIyzQLcEOkHbaGrs0A=="],["katalog-laboratorium-generated-32.json","BERUBAH_01",1898999,"wpkQuQFKB3Q8RsvfJhPYPnhm0QxDtPg6W+INAi14GUdniZnCuCa2q/eafvNGPa5wYl1R+nY69audwFQ3b9ETQw==",1326384,"3FiaY931PFlJ+pE5cAojkf+G1//U52hMsac6Q7DC6yO/24hvvJ0gutCy2dgk8L/EcuNUCRkFxez2SbC9veqM7w=="],["katalog-laboratorium-generated-23.json","BERUBAH_01",1898999,"7NlXtxL3IN4/0gKe3EG077bVpUrlgN+e6ovTfC/PZqIf1r5krcl4HLSPPnsMpgrCJrRNAutn62P8v0HsjBmmSw==",1313364,"0u3NmUaqcxFVtnZLzBswASyrwJA74OmGaQPoY60ulpFvuQEl7M9mHHQwlPPNgi03qYKeOOOQUMI7atozR3COxA=="],["katalog-laboratorium-generated-41.json","BERUBAH_01",1898999,"mxl/5760AEUETnnlg26PiClTMBjffaP55qq2gBqWqOfYcbU1dQiwHG580laebAsXUbBB+M+uCCu2omaoiJr2Jw==",1313127,"k8thmVd7rLFEGkcs2dPwwgN06rlqDINy9c9lv+O7seX0v8C0AMTtHYWAiQTy5WD56z7O8AVZxa2QqoWtEv7uxQ=="],["katalog-laboratorium-generated-43.json","BERUBAH_01",1898999,"diN+IGZ+3JrSZB7qQGoxQ0A0+SeWJokiALgb1g/+XghGtJrivn1qAuFKz4c+m5bHQIZWStXUdmnT4QLZyobOYA==",1311441,"uJmtsOkwZpj+FcA6J1FvJv1K4jNFAQFmBfalWQ4oFVjiTz521Dw3dyAcv6ajW9I6xyRJ4ftaSu4iLTMYPsmTGA=="],["katalog-laboratorium-generated-31.json","BERUBAH_01",1898999,"RVhGrCva7VVWBQTvRJ4hTtwlPUTxIt846TnPW2hEjiKxSss/YIst+xLA39DyOL85jxP51MouqgQjsToWaVhiqA==",1306248,"36AuhIFOCkpKQfDcVin8mMRlTAzBKLT9hzOO8bEuoMUjuna/A4qoZECrU3TVTZZbfpUqzA3WfMQwQB8wDqlapw=="],["katalog-laboratorium-generated-38.json","BERUBAH_01",1898999,"A+mjuqP1A7SN8eB7fs92HxmNpHhvKtGhUvs1byxLZ0pZBK4nVf4mhpIcosTwgLWaoFmTwfasmwnYLu1fYPF5kA==",1303734,"CT07vUziscSRAZoQnLupzMX/ISVc7ChDTaIA702XOJ9s/iC/n2SwlnJQh7ricwEVwC4WRrdISlOmXRH7lYr1tQ=="],["katalog-laboratorium-generated-22.json","BERUBAH_01",1130199,"S8bcmo+kGcxwsnIROanRjN4X0TcnjpgWT6k7gWzKbRaT9KnfDpVRTnSLqZZ/bkWPVpCTYooSHj7eJ1HvrFHoLA==",720884,"8pruPuLrZGzqX68Z/PdRhFTQvD7vHOliid0lrQWePVSN5C5KQggVQ3V2FDEil18JUqYzNf0H38O1jcZkhXjGHg=="]],"perfume":[["katalog-laboratorium-generated-28.json","BERUBAH_01",1898999,"9ciqoxtu2KqQajw6fLjQLYtmXCe5mV6h1VnGNU5qRQLO3s2v6UgBQhDnQn0GzcYoTLO3g3dNtHyUS/z1rB8tNw==",1296804,"2U77x66maPymUQoA4HFvLbQ2AQIrw9JxApktNhb1uPUD1Iw2ZyID5ZUepnw6Erxv9hGEcr0to2mpReNqhLxzxw=="],["katalog-laboratorium-generated-37.json","BERUBAH_01",1898999,"yW3HzJe6YsElTRQST7wm6P/RS3+RO9rfZCdlMMsu5/uqDXtMPs+sDPilbD1kH1h6t2bE32jndnyZDq87sYBpvA==",1296240,"up7e0pN4M9a66hSA8xfgpv+GZuvsc6W7BJYRO/egTZrjXHBvwKra+h0W6gfWZk+EuYckYfec+wXCleAkqSEL0A=="],["katalog-laboratorium-generated-24.json","BERUBAH_05",617423,"RkQ/xcY6jmccBcxilSotgk9mvn6NzMd1udv369ALStiNVdyk60RjUF3ThWGkrwksHENh3nVVhwpIWn9x/Vyi1Q==",331468,"TF8WDoAsq2jYJG+8hCwgUgDjHe9iMastYiMkBticJNDO42hiuOsR1KCgWtg/KHOU4c+yKSe5ec0h3hJTA81pww=="]]});
+  const searchIndexParts=Object.freeze({"lab":[["katalog-laboratorium-generated-35.json","BERUBAH_01",1898999,"tuOE6AL4sivnsSBhrk5x6xeJyER4AWv5iJNF4tNgzCJ319w7oVsCrVuHrWvnynV73kI2NFZLFLWrECnM9HQppw==",1348263,"tAVD0rTSF8p4YrtWi9VDO6/hTWqlydK+6Kd6Bm4wD+XRQ+bBVDSHDt7ZGNdLZaJz8mVPzIyzQLcEOkHbaGrs0A=="],["katalog-laboratorium-generated-32.json","BERUBAH_01",1898999,"wpkQuQFKB3Q8RsvfJhPYPnhm0QxDtPg6W+INAi14GUdniZnCuCa2q/eafvNGPa5wYl1R+nY69audwFQ3b9ETQw==",1326384,"3FiaY931PFlJ+pE5cAojkf+G1//U52hMsac6Q7DC6yO/24hvvJ0gutCy2dgk8L/EcuNUCRkFxez2SbC9veqM7w=="],["katalog-laboratorium-generated-23.json","BERUBAH_01",1898999,"7NlXtxL3IN4/0gKe3EG077bVpUrlgN+e6ovTfC/PZqIf1r5krcl4HLSPPnsMpgrCJrRNAutn62P8v0HsjBmmSw==",1313364,"0u3NmUaqcxFVtnZLzBswASyrwJA74OmGaQPoY60ulpFvuQEl7M9mHHQwlPPNgi03qYKeOOOQUMI7atozR3COxA=="],["katalog-laboratorium-generated-41.json","BERUBAH_01",1898999,"mxl/5760AEUETnnlg26PiClTMBjffaP55qq2gBqWqOfYcbU1dQiwHG580laebAsXUbBB+M+uCCu2omaoiJr2Jw==",1313127,"k8thmVd7rLFEGkcs2dPwwgN06rlqDINy9c9lv+O7seX0v8C0AMTtHYWAiQTy5WD56z7O8AVZxa2QqoWtEv7uxQ=="],["katalog-laboratorium-generated-43.json","BERUBAH_01",1898999,"diN+IGZ+3JrSZB7qQGoxQ0A0+SeWJokiALgb1g/+XghGtJrivn1qAuFKz4c+m5bHQIZWStXUdmnT4QLZyobOYA==",1311441,"uJmtsOkwZpj+FcA6J1FvJv1K4jNFAQFmBfalWQ4oFVjiTz521Dw3dyAcv6ajW9I6xyRJ4ftaSu4iLTMYPsmTGA=="],["katalog-laboratorium-generated-31.json","BERUBAH_01",1898999,"RVhGrCva7VVWBQTvRJ4hTtwlPUTxIt846TnPW2hEjiKxSss/YIst+xLA39DyOL85jxP51MouqgQjsToWaVhiqA==",1306248,"36AuhIFOCkpKQfDcVin8mMRlTAzBKLT9hzOO8bEuoMUjuna/A4qoZECrU3TVTZZbfpUqzA3WfMQwQB8wDqlapw=="],["katalog-laboratorium-generated-38.json","BERUBAH_01",1898999,"A+mjuqP1A7SN8eB7fs92HxmNpHhvKtGhUvs1byxLZ0pZBK4nVf4mhpIcosTwgLWaoFmTwfasmwnYLu1fYPF5kA==",1303734,"CT07vUziscSRAZoQnLupzMX/ISVc7ChDTaIA702XOJ9s/iC/n2SwlnJQh7ricwEVwC4WRrdISlOmXRH7lYr1tQ=="],["katalog-laboratorium-generated-22.json","BERUBAH_01",1130199,"S8bcmo+kGcxwsnIROanRjN4X0TcnjpgWT6k7gWzKbRaT9KnfDpVRTnSLqZZ/bkWPVpCTYooSHj7eJ1HvrFHoLA==",720884,"8pruPuLrZGzqX68Z/PdRhFTQvD7vHOliid0lrQWePVSN5C5KQggVQ3V2FDEil18JUqYzNf0H38O1jcZkhXjGHg=="]],"perfume":[["katalog-laboratorium-generated-28.json","BERUBAH_01",1898999,"9ciqoxtu2KqQajw6fLjQLYtmXCe5mV6h1VnGNU5qRQLO3s2v6UgBQhDnQn0GzcYoTLO3g3dNtHyUS/z1rB8tNw==",1296804,"2U77x66maPymUQoA4HFvLbQ2AQIrw9JxApktNhb1uPUD1Iw2ZyID5ZUepnw6Erxv9hGEcr0to2mpReNqhLxzxw=="],["katalog-laboratorium-generated-37.json","BERUBAH_01",1898999,"yW3HzJe6YsElTRQST7wm6P/RS3+RO9rfZCdlMMsu5/uqDXtMPs+sDPilbD1kH1h6t2bE32jndnyZDq87sYBpvA==",1296240,"up7e0pN4M9a66hSA8xfgpv+GZuvsc6W7BJYRO/egTZrjXHBvwKra+h0W6gfWZk+EuYckYfec+wXCleAkqSEL0A=="],["katalog-laboratorium-generated-24.json","BERUBAH_05",617423,"RkQ/xcY6jmccBcxilSotgk9mvn6NzMd1udv369ALStiNVdyk60RjUF3ThWGkrwksHENh3nVVhwpIWn9x/Vyi1Q==",331468,"TF8WDoAsq2jYJG+8hCwgUgDjHe9iMastYiMkBticJNDO42hiuOsR1KCgWtg/KHOU4c+yKSe5ec0h3hJTA81pww=="]],"labExtra":[["katalog-search-lab-01.json","BERUBAH_08",1800053,"WGi6V5Aa2G52Qk85PRvO+Ru4+vDbwUTRHYQXcc4uwM5bF878Lb01JwHigCYwH+31iqNo/YCBGWy187Iuoilg5g==",1350000,"3GQ13NqRsNr2LRXrrNs9Y/Q4zHmfgBoYyHA+11vTxyw6CdIQFbelNdjCifi4jv3oumXDVkd1oNhlJOUZcycNww=="],["katalog-search-lab-02.json","BERUBAH_08",1800053,"CsAfk1Z7b9kdzPV8QfSZYuyRd7XHDl3n3fj0CBCJAZW9DdyzKN7kBqpNe+FUNn5kktyBUTuuSVmp6dsJaBc1ww==",1350000,"P0PrKQWhur/tvq2heUR0vrdCYd3Z+VGZJDRb1cJ75Rnl72DxHxXrhPtEsXmIhaFM1rNwmOrGG80wrk8/95LmZw=="],["katalog-search-lab-03.json","BERUBAH_08",436329,"fvhjsj8kmyS1IdsIfRBsAHXnBiK8nXyaxyBaRDokpWgRDBxxJ8sC/tZc37hWQj1ZVVy4h/SPBvg0dFvZF+tcIg==",327207,"7qpPRFxgNkJfyLR/KYotPS3RgU7BWK6GCNatj4P3jMWLzG5J3Mgve59SvskgRTp0WhXYHJQpapZEeWXRYGPmuQ=="]]});
   async function fetchSearchIndexParts(key,asset,signal){
     const parts=searchIndexParts[key], result=new Uint8Array(asset.compressedBytes);
     const batch=/^(?:BERUBAH|TIDAK_BERUBAH)_\d{2}$/.test(location.pathname.split('/').slice(-2,-1)[0]||'');
@@ -6469,9 +6471,10 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     try {
       if(!globalThis.crypto?.subtle || typeof DecompressionStream!=='function' || typeof AbortController!=='function')return null;
       const path=location.pathname;
-      if(!/^\/(?:laboratorium|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/.test(path))return null;
+      if(!/(?:^|\/)(?:laboratorium|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/.test(path))return null;
       const page=path.split('/').filter(Boolean).pop().replace(/\.html$/,'')+'.html';
-      const seals=searchIndexSourceSeals[page],asset=searchIndexAssets[page==='laboratorium.html'?'lab':'perfume'];
+      const assetKey=page==='laboratorium.html'?(rows.length===searchIndexAssets.labExtra.rows?'labExtra':'lab'):'perfume';
+      const seals=searchIndexSourceSeals[page],asset=searchIndexAssets[assetKey];
       if(!seals || rows.length!==asset.rows || !searchLanguages.includes(language))return null;
       const scripts=Array.from(document.querySelectorAll('script'));
       const matches=[
@@ -6495,7 +6498,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       controller=new AbortController();
       timer=setTimeout(()=>controller.abort(),30000);
       let compressed;
-      if(encoded.length===0){compressed=await fetchSearchIndexParts(page==='laboratorium.html'?'lab':'perfume',asset,controller.signal);}
+      if(encoded.length===0){compressed=await fetchSearchIndexParts(assetKey,asset,controller.signal);}
       else{
         if(encoded.length!==4*Math.ceil(asset.compressedBytes/3))return null;
         compressed=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
@@ -6564,13 +6567,6 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     for(const order of orders){for(const id of order){const word=strings[id];if(!original.has(word))fail();if(!ordered.has(word))ordered.set(word,original.get(word));}if((++orderedRows&255)===0)await yieldIndex();}
     if(ordered.size!==original.size)fail();result[key]=ordered;
    }
-   const grams=new Map();let index=0;
-   for(const label of result.labels.keys()){
-    const distinct=new Set();for(let j=0;j+2<label.length;j++)distinct.add(label.slice(j,j+3));
-    for(const gram of distinct){const old=grams.get(gram);if(old===undefined)grams.set(gram,index);else if(typeof old==='number')grams.set(gram,[old,index]);else old.push(index);}index++;if((index&255)===0)await yieldIndex();
-   }
-   const LabelIndex=index<=65536?Uint16Array:Uint32Array;
-   let compacted=0;for(const [word,hits]of grams){if(typeof hits!=='number')grams.set(word,LabelIndex.from(hits));if((++compacted&255)===0)await yieldIndex();}result.grams=grams;
    return result;
   }
 
@@ -7001,6 +6997,13 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     return {ready,match,isReady:()=>Boolean(state)};
   }
 
+  const brandKey=value=>normalize(value).replace(/ /g,'');
+  const brandIs=(product,value)=>{
+    const key=brandKey(value);if(!key)return false;
+    const declared=[product.confirmedBrand,product.brand].filter(Boolean);
+    if(declared.length)return declared.some(brand=>brandKey(brand)===key);
+    return (key==='biologix'||key==='himedia')&&normalize(product.catalogSearch?.[0]||product.title).startsWith(key+' ');
+  };
   function index(rows, productOf, getLanguage, legacyFields, legacyNames, legacyCopy) {
     const names=legacyNames?titleLookup(rows,productOf,legacyNames,legacyCopy):null;
     const photos=legacyNames?photoLookup(rows,productOf):null;
@@ -7012,7 +7015,37 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       if(await local.ready()){const exact=local.match(raw);if(exact.size)return exact;}
       return new Map(scoped.map(row=>[row,candidates.get(row)]));
     };
-    const withNames=engine=>names?Object.assign(engine,{namesReady:names.ready,nameMatches:names.match,namesBuilt:names.isReady,photoReady:photos.ready,photoMatches:photos.match,captionMatches}):engine;
+    const brandMatches=raw=>{
+      const key=brandKey(raw);if(!key)return null;
+      const found=rows.filter(row=>brandIs(productOf(row),key));
+      return found.length?new Map(found.map(row=>[row,0])):null;
+    };
+    const withNames=engine=>{
+      const fastMatches=async(raw,filter,valid=()=>true)=>{
+        const brand=brandMatches(raw);
+        if(brand)return new Map([...brand].filter(([row])=>filter(row)));
+        if(!await engine.ready()||!valid())return null;
+        const scope=hits=>new Map([...hits].filter(([row])=>filter(row)));
+        const literal=scope(engine.literal(raw));
+        if(literal.size){
+          if([...literal.values()].some(score=>score<=-5))return scope(engine.exact(raw));
+          if(legacyNames&&literal.size<=128&&String(raw).trim().split(/\s+/).length>=4){
+            const local=titleLookup([...literal.keys()],productOf,legacyNames,legacyCopy);
+            if(await local.ready()&&valid()){const found=local.match(raw,true);if(found.size)return found;}
+          }
+          return literal;
+        }
+        if(!valid())return null;
+        const exact=scope(engine.exact(raw));if(exact.size)return exact;
+        const similar=scope(engine.similar(raw));
+        if(similar.size&&legacyNames&&similar.size<=128&&String(raw).trim().split(/\s+/).length>=2){
+          const local=titleLookup([...similar.keys()],productOf,legacyNames,legacyCopy);
+          if(await local.ready()&&valid()){const found=local.match(raw);if(found.size)return found;}
+        }
+        return similar.size?similar:null;
+      };
+      return Object.assign(engine,{brandMatches,fastMatches},names?{namesReady:names.ready,nameMatches:names.match,namesBuilt:names.isReady,photoReady:photos.ready,photoMatches:photos.match,captionMatches}:{});
+    };
     const added=[], original=[];
     for(const row of rows)(productOf(row).descriptionMode==='verified_product_v1'?added:original).push(row);
     if(rows.length===(/\/laboratorium(?:\.html)?\/?$/.test(location.pathname)?searchIndexAssets.lab.rows:searchIndexAssets.perfume.rows)||!added.length || !original.length)return withNames(indexGroup(rows,productOf,getLanguage,legacyFields));
@@ -7032,7 +7065,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     };
     const lists=(method,query)=>{const hits=groups.flatMap(group=>group[method](query)||[]);return hits.length?hits:null;};
     return withNames({
-      ready:()=>Promise.all(groups.map(group=>group.ready())).then(results=>results.every(Boolean)),
+      ready:()=>groups[0].ready().then(first=>groups[1].ready().then(second=>Boolean(first&&second))),
       direct:query=>lists('direct',query),preview:query=>lists('preview',query),quickExact:query=>lists('quickExact',query),
       byAssetNumber:query=>{const result=combined('byAssetNumber',query);return result.size?result:null;},
       literal:query=>combined('literal',query),exact:query=>combined('exact',query),similar:query=>combined('similar',query)
@@ -7170,7 +7203,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         if (state !== data) return false;
         if(snapshot) {
           data.labels=snapshot.labels;data.words=snapshot.words;data.body=snapshot.body;
-          data.focus=snapshot.focus;data.names=snapshot.names;data.grams=snapshot.grams;
+          data.focus=snapshot.focus;data.names=snapshot.names;
         }
         let stop = Date.now() + 12;
         if(!snapshot) {
@@ -7209,7 +7242,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
           for(let c=0;c<label.length;c++)data.letterCounts[8*i+(label.charCodeAt(c)&7)]++;
           if((i&1023)===1023 && Date.now()>=stop){await yieldTurn();stop=Date.now()+12;}
         }
-        if(!snapshot) {
+        {
         const LabelIndex=data.labelNames.length<=65536 ? Uint16Array : Uint32Array;
         for (let index=0;index<data.labelNames.length;index++) {
           const label=data.labelNames[index];
@@ -7706,7 +7739,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     button.addEventListener('click',() => { button.disabled = true; retry(); },{once:true});
     target.setAttribute('role','status'); target.textContent = copy[0]+' '; target.append(button);
   }
-  Object.defineProperty(globalThis, 'DiracProductSearch', {value: Object.freeze({index,queryText,remember,restore,verified,unavailable,captionPreview:rows=>photoLookup(rows,row=>row)})});
+  Object.defineProperty(globalThis, 'DiracProductSearch', {value: Object.freeze({index,brandIs,queryText,remember,restore,verified,unavailable,captionPreview:rows=>photoLookup(rows,row=>row)})});
 })();
 
 if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname) && !new URLSearchParams(location.search).has('item')) {
