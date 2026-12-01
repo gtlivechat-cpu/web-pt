@@ -285,8 +285,7 @@
     if (envelope.encoding !== 'deflate-base64-v1' || envelope.size !== expandedSize || typeof envelope.data !== 'string') {
       throw new Error('Invalid catalogue data envelope');
     }
-    const binary = atob(envelope.data);
-    const compressed = Uint8Array.from(binary, character => character.charCodeAt(0));
+    const compressed = typeof Uint8Array.fromBase64 === 'function' ? Uint8Array.fromBase64(envelope.data) : Uint8Array.from(atob(envelope.data), character => character.charCodeAt(0));
     const expanded = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'));
     const payload = JSON.parse(decoder.decode(await readExact(expanded, expandedSize)));
     if (payload.series !== series || !Array.isArray(payload.records) || payload.records.length !== 1000 ||
@@ -334,7 +333,7 @@
   }
 
   function normalize(value) {
-    return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase(language).replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').replace(/\s+/g, ' ').trim();
+    return String(value ?? '').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu,'').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase(language).replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').replace(/\s+/g, ' ').trim();
   }
 
   const typoDistanceWithin = (left,right,limit) => {
@@ -366,8 +365,10 @@
   };
   const fuzzySearchMatch = (candidateTokens,queryTokens,cache,titleCompact,queryCompact) => {
     if (!queryTokens.length || queryTokens.length>32 || queryCompact.length>256) return Infinity;
+    const exactTokens=new Set(candidateTokens);
     const tokenScore=queryTokens.reduce((total,queryToken) => {
       if (total>10) return Infinity;
+      if(exactTokens.has(queryToken))return total;
       const nearest=candidateTokens.reduce((best,candidateToken) => {
         if (best===0 || queryToken===candidateToken) return 0;
         const maxLength=Math.max(queryToken.length,candidateToken.length);
@@ -391,51 +392,63 @@
   };
 
   let searchOrderChanged = false;
-  let searchGeneration = 0, fullSearchIndex;
+  let searchGeneration = 0, fullSearchIndex,searchTimer=0;
 
   async function filterCards() {
+    clearTimeout(searchTimer);searchTimer=0;
     const generation=++searchGeneration;
     const query = normalize(search?.value.trim() || '');
     if(query && !fullSearchIndex){
       try {
         const data=await rows();
         if(generation!==searchGeneration)return;
-        fullSearchIndex=new Map(data.map(record=>[series+record.id,normalize(languages.flatMap(lang=>{
-          const entry=record.locales?.[lang];
-          return entry?[entry.name,entry.title,entry.summary,entry.category,entry.keywords,entry.alt,...(entry.facts||[]).flat(),...(entry.description||[])]:[];
-        }).filter(Boolean).join(' '))]));
+        fullSearchIndex=new Map(data.map(record=>{
+          const entry=DiracCatalogMatcher.seriesRecord(record,series);return [entry.key,entry];
+        }));
       } catch (_) { if(generation!==searchGeneration)return; }
     }
-    const terms = query.split(/\s+/);
+    const terms = query.split(/\s+/).sort((a,b)=>b.length-a.length);
+    const nameScore=query&&globalThis.DiracCatalogMatcher?.seriesTitleScorer(query);
     const cardGrid = catalog.querySelector('.catalog-grid');
     const matches = [];
     const candidates = [];
     for (const [key, card] of cards) {
       const name = normalize(card.name?.textContent ?? '');
-      const haystack = normalize(`${key} ${card.name?.textContent ?? ''} ${card.category?.textContent ?? ''} ${card.summary?.textContent ?? ''} ${fullSearchIndex?.get(key) || ''}`);
-      const exact = terms.every(term => haystack.includes(term));
-      card.card.hidden = !exact;
-      if (exact) matches.push(card);
-      candidates.push({card, name, haystack});
+      const entry=fullSearchIndex?.get(key);
+      const visible=normalize(`${key} ${name} ${card.category?.textContent ?? ''} ${card.summary?.textContent ?? ''}`);
+      const shownText=' '+visible+' ',bodyText=' '+(entry?.text||'')+' ';
+      const exact=terms.every(term=>!term||shownText.includes(' '+term+' ')||bodyText.includes(' '+term+' '));
+      const score=nameScore?nameScore(entry?.names||[name.replace(/ /g,'')]):Infinity;
+      card.card.hidden=!(exact||score===0);
+      if(score===0)matches.unshift(card);else if(exact)matches.push(card);
+      candidates.push({card,name,entry,visible,score,exact:exact||score===0});
     }
-    if (query && !matches.length) {
+    if (query) {
+      const anyExact=matches.length>0;
       const normalizedQuery = query.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
       const queryTokens = normalizedQuery.split(' ').filter(Boolean);
       const compactQuery = normalizedQuery.replace(/\s/g, '');
       const cache = new Map();
       const ranked = [];
-      for (const {card, name, haystack} of candidates) {
-        const tokens = [...new Set(haystack.replace(/[^\p{L}\p{N}]+/gu, ' ').split(' ').filter(Boolean))];
-        const score = fuzzySearchMatch(tokens, queryTokens, cache, name.replace(/[^\p{L}\p{N}]/gu, ''), compactQuery);
+      const allowBodyFuzzy=!anyExact&&queryTokens.length<=32&&compactQuery.length<=256&&!queryTokens.some(term=>/\d/.test(term));
+      for (const {card,name,entry,visible,score:titleScore,exact} of candidates) {
+        if(exact)continue;
+        let score=titleScore;
+        if(allowBodyFuzzy && score>10){
+          const tokens=entry?(entry.tokens??=Array.from(new Set(entry.text.split(' ')))):[];
+          const words=Array.from(new Set(visible.split(' ').concat(tokens)));
+          score=fuzzySearchMatch(words,queryTokens,cache,name.replace(/ /g,''),compactQuery);
+        }
         card.card.hidden = score > 10;
         if (!card.card.hidden) ranked.push({card, score});
       }
       ranked.sort((left, right) => left.score - right.score);
+      if(cardGrid && (matches.length || ranked.length || searchOrderChanged))for(const card of matches)cardGrid.append(card.card);
       for (const {card} of ranked) {
         matches.push(card);
         if (cardGrid) cardGrid.append(card.card);
       }
-      searchOrderChanged ||= Boolean(ranked.length);
+      searchOrderChanged ||= Boolean(matches.length || ranked.length);
     } else if (searchOrderChanged) {
       for (const {card} of cards.values()) if (cardGrid) cardGrid.append(card);
       searchOrderChanged = false;
@@ -723,7 +736,7 @@
 
   if (search) {
     searchBox.hidden = false;
-    search.addEventListener('input', filterCards);
+    search.addEventListener('input',()=>{searchGeneration++;clearTimeout(searchTimer);if(!search.value.trim())filterCards();else searchTimer=setTimeout(filterCards,180);});
   }
 
   render();

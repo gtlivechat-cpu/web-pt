@@ -60,7 +60,7 @@
   const language = () => languages.includes(document.documentElement.lang)
     ? document.documentElement.lang
     : 'id';
-  const normalize = (value, lang) => String(value ?? '')
+  const normalize = (value, lang) => String(value ?? '').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu,'')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase(lang)
@@ -90,7 +90,7 @@
   status.after(resultsGrid);
 
   let recordsPromise = null;
-  let renderVersion = 0;
+  let renderVersion = 0,searchTimer=0;
   let passThrough = false;
   let globalActive = false;
   let activeLanguage = language();
@@ -161,8 +161,7 @@
         throw new Error('Invalid catalogue search envelope');
       }
 
-      const binary = atob(envelope.data);
-      const compressed = Uint8Array.from(binary, character => character.charCodeAt(0));
+      const compressed = typeof Uint8Array.fromBase64 === 'function' ? Uint8Array.fromBase64(envelope.data) : Uint8Array.from(atob(envelope.data), character => character.charCodeAt(0));
       const expandedStream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'));
       const expanded = new Uint8Array(await new Response(expandedStream).arrayBuffer());
       if (expanded.byteLength !== expandedSize) throw new Error('Incorrect expanded catalogue search length');
@@ -195,20 +194,9 @@
     return recordsPromise;
   }
 
-  function searchIndex(records, lang) {
-    if (indexCache.has(lang)) return indexCache.get(lang);
-    const index = records.map(record => {
-      const key = `${series}${record.id}`;
-      const entry = record.locales[lang];
-      const searchable = [key, ...languages.flatMap(code=>{
-        const locale=record.locales[code];
-        return [locale.name,locale.title,locale.summary,locale.category,locale.keywords,locale.alt,...locale.facts.flat(),...locale.description];
-      })].filter(Boolean).join(' ');
-      const normalized = normalize(searchable, lang);
-      return {record, entry, normalized, compact: normalized.replace(/\s/g, '')};
-    });
-    indexCache.set(lang, index);
-    return index;
+  function searchIndex(records) {
+    if(!indexCache.has(records))indexCache.set(records,records.map(record=>({record,...DiracCatalogMatcher.seriesRecord(record,series)})));
+    return indexCache.get(records);
   }
 
   function resultURL(record, lang) {
@@ -229,7 +217,8 @@
     const heading = document.createElement('h2');
     const link = document.createElement('a');
     link.href = resultURL(item.record, lang).href;
-    link.textContent = item.entry.name;
+    const entry=item.record.locales[lang];
+    link.textContent = entry.name;
     heading.append(link);
 
     const code = document.createElement('p');
@@ -237,7 +226,7 @@
     code.textContent = key.toUpperCase();
 
     const details = document.createElement('p');
-    details.textContent = item.entry.facts
+    details.textContent = entry.facts
       .filter(fact => fact[2] !== 'sku' && fact[2] !== 'category')
       .map(fact => `${fact[0]}: ${fact[1]}`)
       .join(' · ');
@@ -247,6 +236,7 @@
   }
 
   async function performSearch() {
+    clearTimeout(searchTimer);searchTimer=0;
     const query = normalize(search.value, language());
     if (!query) {
       renderVersion += 1;
@@ -269,13 +259,25 @@
     try {
       const records = await loadRecords();
       if (version !== renderVersion || normalize(search.value, language()) !== query) return;
-      const terms = query.split(' ').filter(Boolean);
+      const terms = Array.from(new Set(query.split(' ').filter(Boolean))).sort((a,b)=>b.length-a.length);
       const compactQuery = query.replace(/\s/g, '');
       const codeQuery = query.match(new RegExp(`^${series}\\s*([1-9][0-9]{0,2}|1000)$`));
-      const index = searchIndex(records, lang);
-      const matches = codeQuery
-        ? index.filter(item => item.record.id === Number(codeQuery[1]))
-        : index.filter(item => terms.every(term => item.normalized.includes(term)) || item.compact.includes(compactQuery));
+      const index=searchIndex(records);
+      const scoreTitle=DiracCatalogMatcher.seriesTitleScorer(query);
+      let matches;
+      if(codeQuery)matches=index.filter(item=>item.record.id===Number(codeQuery[1]));
+      else{
+        const ranked=[];
+        const numberTerms=terms.filter(term=>/\d/.test(term));
+        const numeric=/\d/.test(compactQuery);
+        for(const item of index){
+          const score=scoreTitle(item.names),text=' '+item.text+' ';
+          const literal=item.names.some(name=>name.includes(compactQuery))&&(!numeric||numberTerms.every(term=>text.includes(' '+term+' ')));
+          const body=terms.every(term=>text.includes(' '+term+' '));
+          if(literal||body||score<=10)ranked.push([item,score===0?-3:literal?-2:score===1?-.5:body?0:score]);
+        }
+        ranked.sort((a,b)=>a[1]-b[1]);matches=ranked.map(pair=>pair[0]);
+      }
 
       if (!matches.length) {
         runLegacySearch();
@@ -302,13 +304,15 @@
       passThrough = false;
       return;
     }
+    clearTimeout(searchTimer);searchTimer=0;
     if (!search.value.trim()) {
       renderVersion += 1;
       restoreList();
       return;
     }
     event.stopImmediatePropagation();
-    performSearch();
+    renderVersion+=1;status.hidden=false;status.textContent=messages[language()].loading;
+    searchTimer=setTimeout(performSearch,180);
   }, true);
 
   if (typeof MutationObserver === 'function') {
