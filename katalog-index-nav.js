@@ -278,6 +278,31 @@ if (document.querySelector('body[data-catalog]')) {
     };
   }
 
+  // Typographical matching never edits numbers. Short names cannot safely use ten edits.
+  const typoRadius=query=>query.length<3?0:Math.min(10,Math.max(1,Math.floor(query.length/3)));
+  const digitKey=value=>value.replace(/[^0-9]/g,'');
+  function nearestLabels(query, lengths, edges, edge, oneEdit, maximum=10, eligible=()=>true) {
+    const radius=Math.min(maximum,typoRadius(query));
+    if(!radius)return [];
+    const n=query.length,k=Math.floor((n-2)/2),digits=digitKey(query),candidates=new Set();
+    const near=[n-1,n,n+1].flatMap(size=>k>0?[edges.get(edge(size,k,'a',query.slice(0,k))),edges.get(edge(size,k,'z',query.slice(-k)))]:[lengths.get(size)]);
+    near.forEach(list=>list?.forEach(label=>candidates.add(label)));
+    const first=Array.from(candidates).filter(label=>digitKey(label)===digits&&eligible(label)&&oneEdit(query,label));
+    if(first.length)return first.map(label=>[label,1]);
+    if(radius===1)return [];
+    // A length bound and the digit signature exclude incompatible names before edit distance.
+    const evaluate=titleDistance(query,radius);let best=radius,found=[];
+    const digitLengths=lengths.get('byDigits');
+    Array.from({length:2*radius+1},(_,i)=>n-radius+i).forEach(size=>(digitLengths?digitLengths.get(size+':'+digits):lengths.get(size))?.forEach(label=>{
+      if(digitKey(label)!==digits||Math.abs(label.length-n)>best||!eligible(label))return;
+      const score=evaluate(label);
+      if(score>best||!score)return;
+      if(score<best){best=score;found=[];}
+      found.push([label,score]);
+    }));
+    return found;
+  }
+
   function seriesRecord(record, series) {
     const key=series+record.id,names=new Set([compact(searchableText(key))]),body=new Set([key]);
     for(const code of searchLanguages){
@@ -290,19 +315,21 @@ if (document.querySelector('body[data-catalog]')) {
 
   function seriesTitleScorer(raw) {
     const query=compact(searchableText(raw));
+    const digits=query.replace(/[^0-9]/g,'');
     if(!query||query.length>4096)return ()=>Infinity;
-    const limit=10,evaluate=titleDistance(query,limit);
+    const limit=typoRadius(query),evaluate=titleDistance(query,limit);
     return names=>{
       let best=Infinity;
       for(const name of names){
+        if(Math.abs(name.length-query.length)>limit||name.replace(/[^0-9]/g,'')!==digits)continue;
         if(query===name)return 0;
-        if(Math.abs(name.length-query.length)<=limit)best=Math.min(best,evaluate(name));
+        if(limit)best=Math.min(best,evaluate(name));
       }
-      return best;
+      return best<=limit?best:Infinity;
     };
   }
 
-  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer})});
+  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer,nearestLabels,typoRadius})});
 })();
 
 if (/(?:^|\/)(?:laboratorium|produk|sitemap|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname)) {
@@ -6257,19 +6284,31 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   const publicCode=(value,fallback)=>/\.webp\b/i.test(String(value??''))?String(fallback):String(value??'');
   const publicText=(value,fallback)=>String(value??'').replace(/\b[a-z0-9][a-z0-9_.-]*\.webp\b/gi,String(fallback));
   const loadingCopy={id:['Memuat katalog…','produk awal tersedia · katalog lengkap sedang dimuat','Sebelumnya','Berikutnya'],en:['Loading catalogue…','initial products available · loading full catalogue','Previous','Next'],ms:['Memuatkan katalog…','produk awal tersedia · memuatkan katalog penuh','Sebelumnya','Seterusnya'],fr:['Chargement du catalogue…','premiers produits disponibles · chargement du catalogue complet','Précédent','Suivant'],es:['Cargando catálogo…','productos iniciales disponibles · cargando el catálogo completo','Anterior','Siguiente']};
+  // Start the same verified first group earlier; never load details or issue a recurring task.
+  const initialGroups=new Map();
+  const primeInitial=kind=>{
+    if(!Object.hasOwn(groups,kind))return null;
+    const pathname=location.pathname,params=new URLSearchParams(location.search);
+    if(!(kind==='lab'?/^\/laboratorium(?:\.html)?\/?$/:/^\/parfum-(?:designer|lokal|niche|timur-tengah)(?:\.html)?\/?$/).test(pathname)||params.has('produk')||params.has('sku')||params.has('topik')||/^#(?:lab-produk|produk|detail|rincian-produk)-/i.test(location.hash))return null;
+    if(!initialGroups.has(kind)){
+      const pending=readGroup(kind,Math.floor(Math.random()*Math.max(1,groups[kind].length-Number(kind==='perfume'))));
+      initialGroups.set(kind,pending);pending.catch(()=>{if(initialGroups.get(kind)===pending)initialGroups.delete(kind);});
+    }
+    return initialGroups.get(kind);
+  };
   const initialCatalogue=async(kind,grid,status,search,controls,previous,next,pageLabel)=>{
     if(!grid||!status)return null;
     const params=new URLSearchParams(location.search);
     if(params.has('produk')||params.has('topik')||location.hash.match(/^#(?:lab-produk|produk|detail|rincian-produk)-/i))return null;
     const copy=loadingCopy[choose()];status.classList.add('catalogue-search-busy');status.textContent=copy[0];
-    let group;try{group=await readGroup(kind,Math.floor(Math.random()*Math.max(1,groups[kind].length-Number(kind==='perfume'))));}catch{return null;}
+    let group;try{group=await (primeInitial(kind)||readGroup(kind,Math.floor(Math.random()*Math.max(1,groups[kind].length-Number(kind==='perfume')))));}catch{return null;}
     const pool=sample(group.records.filter(row=>row.kind===kind),1000).map(row=>makeProduct(row,kind));
     if(!pool.length)return null;
     let offset=0,temporary;
     if(!previous||!next){temporary=element('nav','lab-pager');previous=element('button','button ghost',copy[2]);next=element('button','button ghost',copy[3]);previous.type=next.type='button';temporary.append(previous,next);grid.after(temporary);}
     const locked=(controls||[]).filter(Boolean).map(control=>[control,control.disabled]);locked.forEach(([control])=>control.disabled=true);
     const fold=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-    let visible=pool,active=true,revision=0;
+    let visible=pool,active=true,revision=0,stageTimer=0;
     const stageNames=new Map(),stagePhoto=globalThis.DiracProductSearch?.captionPreview?.(pool);
     const draw=()=>{
       const words=loadingCopy[choose()];
@@ -6292,9 +6331,10 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         const hits=stagePhoto.match(raw);if(hits.size){visible=Array.from(hits.keys());offset=0;draw();}
       }).catch(()=>{});
     };
-    const back=()=>{offset=Math.max(0,offset-52);paint();},forward=()=>{if(offset+52<visible.length){offset+=52;paint();}},input=()=>{offset=0;paint();};
+    const back=()=>{offset=Math.max(0,offset-52);draw();},forward=()=>{if(offset+52<visible.length){offset+=52;draw();}},input=()=>{offset=0;revision++;clearTimeout(stageTimer);if(!String(search?.value||'').trim())paint();else stageTimer=setTimeout(()=>{stageTimer=0;if(active)paint();},180);};
     previous.addEventListener('click',back);next.addEventListener('click',forward);search?.addEventListener('input',input);paint();
-    return {get keys(){return pool.slice(0,Math.min(pool.length,offset+52)).map(p=>p.catalogKey);},page:()=>Math.floor(offset/52)+1,cleanup:()=>{active=false;revision++;previous.removeEventListener('click',back);next.removeEventListener('click',forward);search?.removeEventListener('input',input);temporary?.remove();locked.forEach(([control,was])=>control.disabled=was);}};
+    await new Promise(resolve=>setTimeout(resolve,0));
+    return {get keys(){return pool.slice(0,Math.min(pool.length,offset+52)).map(p=>p.catalogKey);},page:()=>Math.floor(offset/52)+1,cleanup:()=>{active=false;revision++;clearTimeout(stageTimer);previous.removeEventListener('click',back);next.removeEventListener('click',forward);search?.removeEventListener('input',input);temporary?.remove();locked.forEach(([control,was])=>control.disabled=was);}};
   };
   const prioritize=(rows,productOf,stage)=>{
     if(!stage)return rows;
@@ -6333,7 +6373,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       .sort((a,b)=>a.rank-b.rank).slice(0,50);
     grid.replaceChildren(...picks.map(({item})=>card(item,productPreviewSource,true)));
   };
-  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,preload,path,labels,card,product,preview:productPreviewSource,fallbackRelated,relatedPerfumeText,initialCatalogue,initialLoading,finishLoading,prioritize,quickRelated,sample,publicCode,publicText}),writable:false,configurable:false});
+  Object.defineProperty(globalThis,'DiracCatalogImport',{value:Object.freeze({merge,preload,path,labels,card,product,preview:productPreviewSource,fallbackRelated,relatedPerfumeText,primeInitial,initialCatalogue,initialLoading,finishLoading,prioritize,quickRelated,sample,publicCode,publicText}),writable:false,configurable:false});
   document.addEventListener('DOMContentLoaded',updatedHub,{once:true});
   document.addEventListener('DOMContentLoaded',()=>{
     if(!/(?:^|\/)(?:laboratorium|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname))return;
@@ -6367,7 +6407,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
   const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081954,"compressedBytes":2924512,"stringCount":122410,"stringBytes":3166190,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582044,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297423,"runs":10048},"body":{"keys":42592,"entries":8247565,"runs":128086},"focus":{"keys":39234,"entries":689089,"runs":15494}},"sha512":"E3PZvGqntLY93iutU/EFBh1z/IlMKV7cYEyeGxaB3aTTm6HYv8DnZsCbbrp64nDU2iqpP8LXIjhodnGCRkHMKA==","rawSha512":"M/S1wk3jf5Iw2qa2W3BgwZdqRDO9BEWWnFul/Ai/XxLIZ8ZqW5YPZNUZBOcm7GO4jHxLXxbSjLshFvRkfc63Iw=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":39762,"sha512":"bqrhtFv3Gmf42LCQdqxcBIcOHUqCH6R+T/KdXwq40aMOpoOg2VEeiB1lqRrUhChtwirpm3CFzhWewAKoNpEomQ=="},"catalog":{"bytes":149713,"sha512":"14ajnzgy5j2YlBUP2DrSyFDELDf/vSF6AP6P2rKG0Frtp4tZEETOr9n2PPF8JcOLwjWGqYPZ+w5pEKD8ubzFiw=="},"locale":{"bytes":75609,"sha512":"SKxON7J1oHll8+T3+UD08IRW8O7mdOV/bWU2fEJpKsAY+GSpCo8aOyCuHOxRSW0ZwB/ohV2bm9PgJ700bWYJZg=="}},"parfum-lokal.html":{"json":{"bytes":4211,"sha512":"Fvk6YeHfsIlGjQnKbt1nYvStDiqmoWQ4YlpndG5uG5RkCTTaBF3KTUrJm8SbtDwWMRHoWJaVDG3J0jDUQCfeNw=="},"catalog":{"bytes":59603,"sha512":"8aeQwuHPiPoQYkeLvaXh0dIyVptPbqgPnOXbR/ANyIiBwbw2icfzlJ2nSgjB95EK76gshqh07UhwpP85rs953A=="},"locale":{"bytes":83973,"sha512":"e1pFOPBhXLJigzbDp7e3RndZCthQuZwsJXXTP8I+6RPIFzzUZLuk27k+nfdWvJt67hoYJbFi/dohQN35u3wluw=="}},"parfum-designer.html":{"json":{"bytes":4827,"sha512":"MPFsVk4SvJ3ZSUtq6kJrQ2H9wG4f+n3BVQpmU49yjPcc2vE3DhLEZWp/mwWn7+7vHXmic2VsK+YEXZzOkKyCXg=="},"catalog":{"bytes":59606,"sha512":"PxjQCSw/IgXxsx+qw2ChzjyJKnxil8/baKD2LlCvT00yHRmmwl3fDCFXeAmCdiiyM1vUhHggErBnBkLgnrkvDw=="},"locale":{"bytes":84175,"sha512":"DuUg2FazQKRrYm/BPby1tzqPu3g4G90EIBZ4/XeisNwD75H66qqe51asEjKU+ljE+K4Wev9rmqXn2bkf8QuftQ=="}},"parfum-niche.html":{"json":{"bytes":4815,"sha512":"BuVOXlDJZ3/eqEO21U8lGPD/BiFhQKb562DNy7H53tpb/mhfqWrqOrca9dSAzRbvq2Erx4yM6CowdCnsKfO5Ng=="},"catalog":{"bytes":59603,"sha512":"fCIGLRnCqsE/gbImKoeBAyiN7omvI3jtFTY6ELNEooJehDg/oZt3u0oDyvbUY8qIi4PoJwK6+43MMjNQ7DtI9Q=="},"locale":{"bytes":83961,"sha512":"jrEkw5i0Ed7MW5e2OrNg+JSc+U7lRDeV8J0oIx86obH+YUSBokTK91Sv/0+y37/npVKcaLW/y+CY6divvehPkw=="}},"parfum-timur-tengah.html":{"json":{"bytes":4843,"sha512":"ztpELonCPs+oYxVck04Nx76l7i/btKWZ4vsTOqOYFHtHqYDeRB8yto5C/OVH671zli1vNnZgqLOhDPqe4oKkzw=="},"catalog":{"bytes":59610,"sha512":"1Foq9XqokYqJtKC4jBRwqpHTB0JPHXU6HVCMg8AWcgP9/DE3iSaQFMapLj8aAeqY5keLLwRUvBOt8sebXPtPCg=="},"locale":{"bytes":85420,"sha512":"rjqjdq6Vh55WEPnMvdh/ZKKrokAGgLw/n9PfUGw2Mj4J+D6CEzs1r7+55UI0c9Q1p3n3vURcc0oiAvref2M6Kg=="}}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":39940,"sha512":"5Ti9GYXq+5AsPjN7qHFvgkUiUBvAgWF0HMOZQvgy66nXfN4lU06T4BlZcnYINuOBn46y42BQ4oukYvh3Kw9q9g=="},"catalog":{"bytes":149314,"sha512":"CZ4HyQo1jwdXz+gQ1L1T2gqVKwzSkl2T76zadG4SAUGRoCqszx+iwlVeZb95Mu2sEV8ZgLaP8iwXEZvQuiBlAA=="},"locale":{"bytes":76074,"sha512":"KtsbGJLI20QFNmhlvMROWDqvziv9QDdrByvnfbwlnD+eC4jkHRtL31bNk4IKtIxS1CtXzCZyQt4sx42UE4U18g=="}},"parfum-lokal.html":{"json":{"bytes":4314,"sha512":"+9MUuJAXWg2rWEP5amknhWex0jiNFGGCn+unXLU6J+ko/+FGFGVcUPPulwavNX+7iEJ5gJ6txAtXZS7iqHjmAw=="},"catalog":{"bytes":59182,"sha512":"u0uQ5f1yckq0gKiI3l3p/Low5IuIDflkn3SjTksqJxqtf9ODRcErYyqgoHiNyB1wC8IjSdUHiihsQmcVUwIRQA=="},"locale":{"bytes":84438,"sha512":"Q6t3PLEiSiPRZd+zEdmF+MJ9XlbNZ1UPqe+tD+6PlaD6gAYH3blrbko6fBVz1SmTImlh9wckRM1qpyriljxuOQ=="}},"parfum-designer.html":{"json":{"bytes":4930,"sha512":"J73xBchGboeeXZVECCe/6a+7ojsX/J+9z7nyvn9qmbKIvLLcV3mMv7fADChR3LDcdoA6DDhlAwOcxp9OdRod/w=="},"catalog":{"bytes":59185,"sha512":"yMAj6yiJKaZYrOM6HYK5LTHKUUvic5Qcg2hYdpIJqaJcnK2SGvW0orlpyqzOXS/khVv7HjAEzwxErOfAcJT2sA=="},"locale":{"bytes":84640,"sha512":"zYnkyqgaV7hlZdPpykYcH3qzxXBIInrhyJTk9C3X8I5nXdB2ygZo+TLmnLRDIWgG3nDGmAXCY517Vczi/QrjxQ=="}},"parfum-niche.html":{"json":{"bytes":4918,"sha512":"0QR5Gl0pHoAmNzzHhya55pnSmHxU34gZFJ4N/kuDfwtU/n4KVSu37x4hMMu7elUwN8P4NOEfluBgdY6n+/a+/A=="},"catalog":{"bytes":59182,"sha512":"i6wiY2T5PF2YzurdwS3Fd8VafgCCbIgw8UIROLba9ecA0++5c5l3bdZEMBsnrnYZc3e/hXj2JWfxvDHtkJbPAg=="},"locale":{"bytes":84426,"sha512":"lQK/fAO1lZ1C67vA9xrB9whx2y5bu2VYaA+8OUyrlLTN1cnL3bCbcVlDawKJby/EuuYcHZs7TtnbouPMzMWLwA=="}},"parfum-timur-tengah.html":{"json":{"bytes":4946,"sha512":"XaISAF/seBOuAu/2GI0R5UVOPBlnvGXBGGYgm9TvJHTumiuh8vp/jnGDPK5/ZSuabtt4RP/dhyXeWeoqm/MtUQ=="},"catalog":{"bytes":59189,"sha512":"i7DIaP4k0DtgHG09OunXunBA7QyPbnsiJDbGeqf4qBHsbpcKoZMRRk691A69fgTzPDbaJ1fEYfkxkU3EOqL2Tg=="},"locale":{"bytes":85885,"sha512":"0U7gmbe1XyEUVnsjZlQi1P45Cd0ghEzQckVSNO5cD3R29NkaywsbwAVBhNquJtOOSdclJvfZ7PJsZ/s6YGQP/A=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -6416,9 +6456,8 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         if(envelope.encoding!=='deflate-base64-v1')throw new TypeError('Invalid search index carrier');
       }
       if(typeof encoded!=='string'||encoded.length!==4*Math.ceil(size/3))throw new TypeError('Invalid search index carrier');
-      const binary=atob(encoded);
-      if(binary.length!==size)throw new TypeError('Search index part size mismatch');
-      const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+      const bytes=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+      if(bytes.length!==size)throw new TypeError('Search index part size mismatch');
       if(await searchIndexDigest(bytes)!==hash)throw new TypeError('Search index part integrity mismatch');
       return bytes;
     }));
@@ -6459,9 +6498,8 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       if(encoded.length===0){compressed=await fetchSearchIndexParts(page==='laboratorium.html'?'lab':'perfume',asset,controller.signal);}
       else{
         if(encoded.length!==4*Math.ceil(asset.compressedBytes/3))return null;
-        const binary=atob(encoded);
-        if(binary.length!==asset.compressedBytes)return null;
-        compressed=Uint8Array.from(binary,c=>c.charCodeAt(0));
+        compressed=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+        if(compressed.length!==asset.compressedBytes)return null;
       }
       if(await searchIndexDigest(compressed)!==asset.sha512)throw new TypeError('Search index integrity mismatch');
       const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'),{signal:controller.signal});
@@ -6788,9 +6826,12 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         const i18n=globalThis.SiteCoreI18n;
         await i18n?.settled?.();
         if(i18n?.searchReady)await i18n.searchReady();
-        const labels=new Map(),edges=new Map(),lengths=new Map(),memo=new Map(),ordered=new Map();
+        const labels=new Map(),edges=new Map(),lengths=new Map(),memo=new Map(),ordered=new Map(),formsMemo=new Map();
+        const digitLengths=new Map();lengths.set('byDigits',digitLengths);
         let maxLength=0;
-        const signature=value=>searchableText(value).split(/\s+/).filter(word=>word&&!/^(?:a|an|the|with|of|de|du|des|le|la|les|un|une|el|los|las|con|del|dan|dengan|yang)$/.test(word)).sort().join(' ');
+        const signatureText=text=>text.split(/\s+/).filter(word=>word&&!/^(?:a|an|the|with|of|de|du|des|le|la|les|un|une|el|los|las|con|del|dan|dengan|yang)$/.test(word)).sort().join(' ');
+        const signature=value=>signatureText(searchableText(value));
+        const forms=value=>{let cached=formsMemo.get(value);if(cached)return cached;const text=searchableText(value);cached=[compact(text),compact(normalize(value)),quantityTerms(value).sort().join('|'),signatureText(text)];if(formsMemo.size<30000)formsMemo.set(value,cached);return cached;};
         const translate=(value,lang)=>{
           if(!value||lang==='id')return value;
           const key=lang+'\0'+value;
@@ -6802,17 +6843,18 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         let stop=Date.now()+12;
         for(let i=0;i<rows.length;i++){
           const row=rows[i],p=productOf(row);
-          const names=p.catalogKey&&p.localize?[p.title,p.catalogSearch?.[0],...searchLanguages.flatMap(lang=>{const v=p.localize(lang,true);return [v.name,v.title];})]:legacyNames(p,translate);
-          names.push(...sourcePhotoFields(p).titles);
+          const localized=p.catalogKey&&p.localize?searchLanguages.map(lang=>p.localize(lang,true)):null;
+          const primary=localized&&p.catalogKey.startsWith('p')?localized[searchLanguages.indexOf(i18n?.language?.()||document.documentElement.getAttribute('data-dirac-ui-lang')||new URLSearchParams(location.search).get('lang')||document.documentElement.lang)]?.name||localized[0].name:p.title;
+          const names=localized?[primary,p.catalogSearch?.[0],...localized.flatMap(v=>[v.name,v.title])]:legacyNames(p,translate);
+          names.push(...sourcePhotoFields(p).titles,p.name,p.alternateName,...(p.catalogSearch||[]),...searchLanguages.flatMap(lang=>[p.locales?.[lang]?.title,p.locales?.[lang]?.name]));
           if(p.unbrandedIllustration && p.sourceName==='Stoples Kaca Bersegi Tutup Putih' && /clear glass/i.test(p.locales?.en?.summary||''))names.push('Square Glass Jar with White Lid','Clear Square Glass Jar with White Lid');
           if(p.unbrandedIllustration && p.id===45657 && p.imageFile==='buslab507.webp')names.push('Aluminium Fin Heat Sink','Aluminum Fin Heat Sink','Dissipateur thermique à ailettes en aluminium','Disipador de calor de aletas de aluminio','Penyejuk haba bersirip aluminium');
           const variants=new Map();
           for(const value of new Set(names)){
             if(!value)continue;
-            const key=fold(value),literal=compact(normalize(value));
+            const [key,literal,quantities,sig]=forms(value);
             if(!key)continue;
-            const quantities=quantityTerms(value).sort().join('|');
-            const sig=signature(value);if(sig.includes(' '))addLabel(ordered,sig,{row,quantities});
+            if(sig.includes(' '))addLabel(ordered,sig,{row,quantities});
             for(const label of new Set([key,literal])){
               if(!label)continue;
               const prior=variants.get(label)||new Set();prior.add(quantities);variants.set(label,prior);
@@ -6822,7 +6864,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
             let group=labels.get(label);
             if(!group){
               group=[];labels.set(label,group);const n=label.length;maxLength=Math.max(maxLength,n);
-              addLabel(lengths,n,label);
+              addLabel(lengths,n,label);addLabel(digitLengths,n+':'+label.replace(/[^0-9]/g,''),label);
               for(const k of new Set([n-1,n,n+1].map(size=>Math.floor((size-2)/2))))if(k>0){
                 addLabel(edges,edge(n,k,'a',label.slice(0,k)),label);
                 addLabel(edges,edge(n,k,'z',label.slice(-k)),label);
@@ -6832,7 +6874,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
           }
           if((i&63)===63&&Date.now()>=stop){await new Promise(resolve=>setTimeout(resolve,0));stop=Date.now()+12;}
         }
-        state={labels,edges,lengths,ordered,signature,maxLength,translate};return true;
+        formsMemo.clear();state={labels,edges,lengths,ordered,signature,maxLength,translate};return true;
       })().catch(()=>{task=undefined;state=undefined;return false;});
       return task;
     };
@@ -6846,9 +6888,10 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const p=productOf(row),out=new Set(),c=p.catalogKey&&p.localize?p.localize(lang):null;
       const parts=c?[c.summary,Array.isArray(c.description)?c.description.join(' '):c.description]:legacyCopy?legacyCopy(p,lang,state.translate):[p.locales?.[lang]?.summary,p.locales?.[lang]?.description||p.longDescription||p.longDesc||p.desc];
       const [summary,description]=parts;
+      const localized=p.locales?.[lang],localizedDescription=Array.isArray(localized?.description)?localized.description.join(' '):localized?.description;
       const photo=sourcePhotoFields(p);
       for(const value of photo.captions.slice(0,4))for(const key of copyKeys(value))out.add(key);
-      for(const value of [summary,description,[summary,description].filter(Boolean).join(' ')]){
+      for(const value of [summary,description,[summary,description].filter(Boolean).join(' '),localized?.summary,localizedDescription,localized?.caption,...String(description||'').split(/\n\s*\n/),...String(localizedDescription||'').split(/\n\s*\n/)]){
         const shown=p.catalogKey?DiracCatalogImport.publicText(value,p.catalogKey.toUpperCase()):value;
         for(const key of copyKeys(shown))out.add(key);
       }
@@ -6856,7 +6899,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const result=[...out];cache.set(lang,result);return result;
     };
     // Prefer the complete title and verify the descriptive portion independently. No eagerly expanded description index.
-    const combinedMatch=(raw,exactOnly=false)=>{
+    const combinedMatch=(raw,exactOnly=false,allowMulti=false)=>{
       const language=globalThis.SiteCoreI18n?.language?.()||'id',langs=[language,...searchLanguages.filter(l=>l!==language)];
       const cleaned=cleanCopy(raw),variants=Array.from(new Set([searchableText(raw),normalize(raw),...(cleaned===raw?[]:[searchableText(cleaned),normalize(cleaned)])]));
       const prefixes=[],seen=new Set();
@@ -6874,8 +6917,9 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const scoreCopy=(tail,body,fuzzy)=>{
         if(body===tail)return 0;
         if(tail.length>=8&&body.startsWith(tail))return 1;
+        if(tail.length>=48&&body.includes(tail))return 2;
         if(!fuzzy||tail.length<8)return Infinity;
-        const radius=Math.min(10,Math.max(1,Math.floor(tail.length/8)));
+        const radius=Math.min(10,Math.max(1,Math.floor(tail.length/3)));
         if(Math.abs(body.length-tail.length)<=radius&&digits(body)===digits(tail)){
           const cost=distance(tail,body,radius);if(cost<=radius)return 2+cost;
         }
@@ -6915,7 +6959,13 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       }
       result=evaluate(fuzzyPairs,false);if(result.size)return result;
       result=evaluate(pairs,true);if(result.size)return result;
-      return evaluate(fuzzyPairs,true);
+      result=evaluate(fuzzyPairs,true);if(result.size)return result;
+      if(!allowMulti)return result;
+      // Only accept a multi-edit title when its independent descriptive tail also matches.
+      // Prefer longest plausible title prefixes; keep the amount of synchronous work bounded.
+      const multi=prefixes.filter(({prefix,tail})=>prefix.length>=9&&tail.length>=16&&prefix.length<=state.maxLength+10).slice(0,12).flatMap(({prefix,tail})=>globalThis.DiracCatalogMatcher.nearestLabels(prefix,state.lengths,state.edges,edge,oneEdit).filter(([,edits])=>edits>1).map(([label,edits])=>({label,tail,edits})));
+      result=evaluate(multi,false);if(result.size)return result;
+      return evaluate(multi,true);
     };
     const match=(raw,exactOnly=false)=>{
       raw=String(raw??'').slice(0,8192);
@@ -6929,22 +6979,24 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         }
       };
       for(const query of queries)if(query)accept(query,-6);
-      if(hits.size)return hits;
+      if(hits.size){
+        // Exact valid titles retain priority. A single-letter collision is shown below them,
+        // never silently replacing a different valid catalogue item.
+        const eligible=label=>!quantities||(state.labels.get(label)||[]).some(entry=>entry.quantities.has(quantities));
+        queries.forEach(query=>{if(query&&state.labels.has(query))globalThis.DiracCatalogMatcher.nearestLabels(query,state.lengths,state.edges,edge,oneEdit,1,eligible).forEach(([label,score])=>accept(label,score));});
+        return hits;
+      }
       if(String(raw??'').length>=16){const combined=combinedMatch(raw,exactOnly);if(combined.size)return combined;}
-      if(exactOnly)return hits;
+      for(const entry of state.ordered.get(state.signature(cleaned))||[])if(!quantities||entry.quantities===quantities)hits.set(entry.row,-5);
+      if(hits.size||exactOnly)return hits;
       for(const query of queries){
-        if(!query)continue;
-        const k=Math.floor((query.length-2)/2), candidates=new Set();
-        for(const n of [query.length-1,query.length,query.length+1]){
-          const lists=k>0?[state.edges.get(edge(n,k,'a',query.slice(0,k))),state.edges.get(edge(n,k,'z',query.slice(-k)))]:[state.lengths.get(n)];
-          for(const list of lists)if(list)for(const label of list)candidates.add(label);
-        }
-        for(const label of candidates)if(oneEdit(query,label))accept(label,1);
+        if(!query||query.length>state.maxLength+10)continue;
+        const eligible=label=>!quantities||(state.labels.get(label)||[]).some(entry=>entry.quantities.has(quantities));
+        const near=globalThis.DiracCatalogMatcher.nearestLabels(query,state.lengths,state.edges,edge,oneEdit,10,eligible);
+        near.forEach(([label,score])=>{if(eligible(label))accept(label,score);});
       }
-      if(!Array.from(hits.values()).some(score=>score===-6)){
-        for(const entry of state.ordered.get(state.signature(cleaned))||[])if(!quantities||entry.quantities===quantities)hits.set(entry.row,-5);
-      }
-      return hits;
+      if(hits.size){const best=Array.from(hits.values()).reduce((min,score)=>Math.min(min,score),Infinity);return new Map([...hits].filter(([,score])=>score===best));}
+      return cleaned.split(/\s+/).length>=4?combinedMatch(raw,false,true):hits;
     };
     return {ready,match,isReady:()=>Boolean(state)};
   }
@@ -6963,7 +7015,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
     const withNames=engine=>names?Object.assign(engine,{namesReady:names.ready,nameMatches:names.match,namesBuilt:names.isReady,photoReady:photos.ready,photoMatches:photos.match,captionMatches}):engine;
     const added=[], original=[];
     for(const row of rows)(productOf(row).descriptionMode==='verified_product_v1'?added:original).push(row);
-    if(!added.length || !original.length)return withNames(indexGroup(rows,productOf,getLanguage,legacyFields));
+    if(rows.length===(/\/laboratorium(?:\.html)?\/?$/.test(location.pathname)?searchIndexAssets.lab.rows:searchIndexAssets.perfume.rows)||!added.length || !original.length)return withNames(indexGroup(rows,productOf,getLanguage,legacyFields));
     const groups=[indexGroup(original,productOf,getLanguage,legacyFields),indexGroup(added,productOf,getLanguage,legacyFields)];
     const combined=(method,query)=>{
       const hits=new Map();
@@ -6983,7 +7035,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       ready:()=>Promise.all(groups.map(group=>group.ready())).then(results=>results.every(Boolean)),
       direct:query=>lists('direct',query),preview:query=>lists('preview',query),quickExact:query=>lists('quickExact',query),
       byAssetNumber:query=>{const result=combined('byAssetNumber',query);return result.size?result:null;},
-      exact:query=>combined('exact',query),similar:query=>combined('similar',query)
+      literal:query=>combined('literal',query),exact:query=>combined('exact',query),similar:query=>combined('similar',query)
     });
   }
 
@@ -7184,7 +7236,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
         }
         data.vocabulary=Array.from(data.body.keys()).sort();
         data.wordLengths=new Map();data.labelLengths=new Map();
-        for(const word of data.words.keys())add(data.wordLengths,word.length,word);
+        for(const word of data.body.keys())if(!word.includes('@')&&!/\d/.test(word))add(data.wordLengths,word.length,word);
         for(const label of data.labelNames)add(data.labelLengths,label.length,label);
         textMemo.clear();translationMemo.clear();aliasMemo.clear();
         data.complete=true;
@@ -7316,13 +7368,14 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       if(fuzzyTitleMemo.has(cacheKey))return fuzzyTitleMemo.get(cacheKey);
       const result=new Map();
       if(!query || query.length>state.maxLabelLength+10 || !state?.complete)return result;
-      const radius=10, evaluate=titleDistance(query,radius), queryCounts=new Uint16Array(8);
+      const radius=globalThis.DiracCatalogMatcher.typoRadius(query), evaluate=titleDistance(query,radius), queryCounts=new Uint16Array(8),digits=query.replace(/[^0-9]/g,'');
+      if(!radius)return result;
       for(let i=0;i<query.length;i++)queryCounts[query.charCodeAt(i)&7]++;
       const eligible=quantities.map(term=>state.body.get(term));
       if(eligible.some(hits=>hits===undefined))return result;
       const visit=i=>{
         const label=state.labelNames[i], lengthDiff=Math.abs(label.length-query.length);
-        if(lengthDiff>radius)return;
+        if(lengthDiff>radius||label.replace(/[^0-9]/g,'')!==digits)return;
         let difference=0;
         for(let k=0;k<8;k++)difference+=Math.abs(queryCounts[k]-state.letterCounts[i*8+k]);
         if(difference+lengthDiff>2*radius)return;
@@ -7479,48 +7532,61 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       const quantities=terms.filter(term=>term.includes('@'));
       const plain=terms.filter(term=>!term.includes('@'));
       const groups=plain.map(term=>({term,hits:state.body.get(term)}));
-      const alternatives=group=>group.alternatives||(group.alternatives=oneEditWords(group.term));
+      if(!groups.length)return matches;
+      const alternatives=group=>group.alternatives||(group.alternatives=oneEditWords(group.term).map(word=>state.body.get(word)));
       const size=hits=>typeof hits==='number'?1:hits?.length||0;
       const contains=(hits,i)=>typeof hits==='number'?hits===i:!!hits&&includesRow(hits,i);
       const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
-      // Strong anchors: any query with at most two damaged tokens must share at least one of three exact anchors.
+      const quantityHits=quantities.map(term=>state.body.get(term));if(quantityHits.some(hits=>hits===undefined))return matches;
+      // Each valid repair must satisfy every term, not just occur in their union.
       const anchors=groups.filter(group=>group.hits!==undefined).sort((a,b)=>size(a.hits)-size(b.hits));
+      if(groups.length-anchors.length>10||groups.some(group=>group.hits===undefined&&!alternatives(group).length))return matches;
       const candidates=new Set();
-      if(anchors.length>=3){for(const anchor of anchors.slice(0,3))visit(anchor.hits,i=>candidates.add(i));}
+      let orderedGroups=groups;
+      if(anchors.length>=11){orderedGroups=groups.slice().sort((a,b)=>size(a.hits)-size(b.hits));for(const anchor of anchors.slice(0,11))visit(anchor.hits,i=>candidates.add(i));}
       else {
-        for(const group of groups){visit(group.hits,i=>candidates.add(i));for(const word of alternatives(group))visit(state.body.get(word),i=>candidates.add(i));}
+        orderedGroups=groups.map(group=>({group,weight:size(group.hits)+alternatives(group).reduce((sum,hits)=>sum+size(hits),0)})).sort((a,b)=>a.weight-b.weight);
+        if(!orderedGroups[0].weight)return matches;
+        const seed=orderedGroups[0].group;
+        visit(seed.hits,i=>candidates.add(i));alternatives(seed).forEach(hits=>visit(hits,i=>candidates.add(i)));
+        orderedGroups=orderedGroups.map(item=>item.group);
       }
-      // Exact quantity constraints apply before any fuzzy score.
+      // Keep exact quantity constraints and the original ten-edit score unchanged.
       for(const i of candidates){
-        if(quantities.some(term=>!contains(state.body.get(term),i)))continue;
+        if(quantityHits.some(hits=>!contains(hits,i)))continue;
         let errors=0,valid=true;
-        for(const group of groups){
+        for(const group of orderedGroups){
           if(contains(group.hits,i))continue;
-          if(++errors>2 || !alternatives(group).some(word=>contains(state.body.get(word),i))){valid=false;break;}
+          if(++errors>10 || !alternatives(group).some(hits=>contains(hits,i))){valid=false;break;}
         }
         if(valid&&errors)matches.set(rows[i],errors);
       }
-      return matches;
+      if(anchors.length>=11||!matches.size||orderedGroups[0]===groups[0])return matches;
+      // All accepted rows also belong to the first original group. Restore its original tie order.
+      const ordered=new Map(),accept=i=>{const row=rows[i];if(matches.has(row)&&!ordered.has(row))ordered.set(row,matches.get(row));};
+      visit(groups[0].hits,accept);alternatives(groups[0]).forEach(hits=>visit(hits,accept));
+      return ordered;
     }
     function similar(raw) {
       const text = searchableText(raw), query = compact(text), matches = new Map();
       if (!state?.complete || !query) return matches;
       const terms=queryTerms(raw);
       const corrected=repaired(terms);
-      if(query.length>state.maxLabelLength+10)return corrected.size?corrected:contextual(raw);
-      for(const [row,score] of fuzzyTitles(raw))matches.set(row,score);
+      if(query.length<=state.maxLabelLength+10)for(const [row,score] of fuzzyTitles(raw))matches.set(row,score);
       if(corrected.size){for(const [row,score] of corrected)update(matches,[row],score);return matches;}
+      if(terms.filter(term=>!state.body.has(term)).length>10)return matches.size?matches:contextual(raw);
       let shared;
-      for (const part of terms) {
-        const scores = new Map();
+      for (const part of terms.slice().sort((a,b)=>Number(state.body.has(a))-Number(state.body.has(b)))) {
         const exactHits=state.body.get(part);
+        if(shared&&exactHits!==undefined){for(const row of shared.keys()){const i=rowNumbers.get(row);if(typeof exactHits==='number'?exactHits!==i:!includesRow(exactHits,i))shared.delete(row);}if(!shared.size)break;continue;}
+        const scores = new Map();
         if(exactHits!==undefined) scoreIndices(scores,exactHits,0);
-        const limit = /[0-9]/.test(part) || part.length < 3 ? 0 : Math.min(10, Math.floor(part.length / 2));
-        if(limit){
+        const limit = /[0-9]/.test(part) || part.length < 3 ? 0 : globalThis.DiracCatalogMatcher.typoRadius(part);
+        if(limit&&exactHits===undefined){
           const evaluate=titleDistance(part,limit);
           for(let length=Math.max(1,part.length-limit);length<=part.length+limit;length++)for(const word of state.wordLengths.get(length)||[]){
             const d=evaluate(word);
-            if(d<=limit)scoreIndices(scores,state.words.get(word),d);
+            if(d<=limit)scoreIndices(scores,state.body.get(word),d);
           }
         }
         if (!shared) shared = scores;
@@ -7574,7 +7640,7 @@ globalThis.DiracProductLocales = Object.freeze({lab:getLab, perfume:getPerfume,l
       return verified.length?verified:null;
     }
     const quickExact=raw=>quickNames.get(compact(normalize(raw)))||quickNames.get(compact(searchableText(raw)))||null;
-    return {ready, direct, byAssetNumber, exact, similar, preview, fuzzyTitles,quickExact};
+    return {ready, direct, byAssetNumber, literal:raw=>new Map([...exactPass(raw)].filter(([,score])=>score<=0)), exact, similar, preview, fuzzyTitles,quickExact};
   }
 
   const searchField = '#lab-search,[data-market-search]';
