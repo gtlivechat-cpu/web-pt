@@ -92,7 +92,13 @@
     const params = new URLSearchParams(location.search);
     const products = params.getAll('produk');
     const choices = params.getAll('lang');
-    const lang = choices.length === 1 && languages.includes(choices[0]) ? choices[0] : 'id';
+    let saved;
+    if (!choices.length) {
+      try { saved = localStorage.getItem('dirac.site.language.v1'); } catch {}
+    }
+    const lang = choices.length
+      ? (choices.length === 1 && languages.includes(choices[0]) ? choices[0] : 'id')
+      : (languages.includes(saved) ? saved : 'id');
     const key = products.length === 1 && cards.has(products[0]) ? products[0] : '';
     return {key, lang, invalid: Boolean(series && products.length && !key)};
   }
@@ -296,7 +302,10 @@
   }
 
   function rows() {
-    rowPromise ??= unpackRows();
+    rowPromise ??= unpackRows().catch(error => {
+      rowPromise = null;
+      throw error;
+    });
     return rowPromise;
   }
 
@@ -408,6 +417,7 @@
       } catch (_) { if(generation!==searchGeneration)return; }
     }
     const terms = query.split(/\s+/).sort((a,b)=>b.length-a.length);
+    const variants=globalThis.DiracCatalogMatcher?.seriesVariants(search?.value);
     const nameScore=query&&globalThis.DiracCatalogMatcher?.seriesTitleScorer(query);
     const cardGrid = catalog.querySelector('.catalog-grid');
     const matches = [];
@@ -415,6 +425,10 @@
     for (const [key, card] of cards) {
       const name = normalize(card.name?.textContent ?? '');
       const entry=fullSearchIndex?.get(key);
+      if (query && entry && variants && !DiracCatalogMatcher.seriesAllowsVariant(variants,entry.variants)) {
+        card.card.hidden=true;
+        continue;
+      }
       const visible=normalize(`${key} ${name} ${card.category?.textContent ?? ''} ${card.summary?.textContent ?? ''}`);
       const shownText=' '+visible+' ',bodyText=' '+(entry?.text||'')+' ';
       const exact=terms.every(term=>!term||shownText.includes(' '+term+' ')||bodyText.includes(' '+term+' '));
@@ -610,7 +624,9 @@
     }
     if (link.hasAttribute('data-catalog-language') && languages.includes(link.dataset.catalogLanguage)) {
       event.preventDefault();
-      openRoute(routeURL(productRequest().key, link.dataset.catalogLanguage), false, true);
+      const url = routeURL(productRequest().key, link.dataset.catalogLanguage);
+      if (link.dataset.catalogLanguage === 'id') url.searchParams.set('lang', 'id');
+      openRoute(url, false, true);
       return;
     }
     const key = link.dataset.product;
@@ -621,7 +637,9 @@
 
   localeControl?.addEventListener('change', () => {
     if (languages.includes(localeControl.value)) {
-      openRoute(routeURL(productRequest().key, localeControl.value), false, true);
+      const url = routeURL(productRequest().key, localeControl.value);
+      if (localeControl.value === 'id') url.searchParams.set('lang', 'id');
+      openRoute(url, false, true);
     }
   });
 
