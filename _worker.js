@@ -7495,7 +7495,7 @@ function nativeSectionTemplate(source,lab,l){
   s=s.replace('data-ssr-image="~d.picture~"','~d.picture~').replace(/(<img\b[^>]*~d\.picture~[^>]*>)/,'$1~d.gallery~');
   s=nativeAttr(s,'alt="Logo PT DINCORP INOVASI ASIA"',{src:'./favicon.png'});
   if(l!=='id')s=s.replace(/href="(kebijakan-transaksi|laboratorium|pengetahuan|berita|reseller-parfum)\.html(#[^"]*)?"/g,(_,page,anchor)=>'href="'+page+'.html?lang='+l+(anchor||'')+'"');
-  if(lab){s=nativeAttr(s,'id="lab-workbook-photo-note"',{hidden:!d.imageNote});s=nativeField(s,'id="lab-workbook-photo-note"','~d.pictureNote~')}else{
+  if(lab){s=nativeAttr(s,'id="lab-workbook-photo-note"',{hidden:false,'data-ssr-note':'~d.pictureVisibility~'});s=s.replace('data-ssr-note="~d.pictureVisibility~"','~d.pictureVisibility~');s=nativeField(s,'id="lab-workbook-photo-note"','~d.pictureNote~')}else{
     s=s.replace(/(<p class="ptd-market-gallery-note">)/,'$1~d.photoStatus~');
   }
   s=nativeField(s,'id="dirac-detail-photo-email"','~d.emailText~');
@@ -7782,7 +7782,7 @@ function nativeFillTemplate(template,r,l,url,canonical,local,near){
     const gallery = r.gallery.map(path => compactImage(path,r)).filter(src => src && src !== pic);
     safe.gallery = '<div data-product-angles>' + gallery.map(src => '<a href="' + escapeMarkup(src) + '"><img src="' + escapeMarkup(src) + '" alt="' + escapeMarkup(d.alt) + '" width="160" height="90" loading="lazy" decoding="async"></a>').join('') + '</div>';
   }
-  safe.pictureNote=pictureNote;safe.photoStatus=(!pic||r.status==='Menunggu gambar'||r.status==='Gambar perlu koreksi label')?escapeMarkup(d.imageNote)+' ':'';safe.rows=rows;safe.description=d.description.map(p=>'<p>'+escapeMarkup(p)+'</p>').join('');
+  safe.pictureNote=pictureNote;safe.pictureVisibility=d.imageNote?'':'hidden';safe.photoStatus=(!pic||r.status==='Menunggu gambar'||r.status==='Gambar perlu koreksi label')?escapeMarkup(d.imageNote)+' ':'';safe.rows=rows;safe.description=d.description.map(p=>'<p>'+escapeMarkup(p)+'</p>').join('');
   safe.related=near;safe.family=destination;safe.listHash='#katalog-produk-'+destination.slice(7,-5);
   safe.portal=portal?'href="'+escapeMarkup(portal)+'"':'role="link" aria-disabled="true" tabindex="0"';
   return template.replace(/~d\.([A-Za-z]+)~/g,(_,n)=>safe[n]??'');
