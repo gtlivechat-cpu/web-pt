@@ -375,9 +375,17 @@ if (document.querySelector('body[data-catalog]')) {
     }
     return found;
   }
+  const subsetOf = typeof Set.prototype.isSubsetOf === 'function' ? Set.prototype.isSubsetOf : null;
   function seriesAllowsVariant(query, candidate) {
     return Object.entries(query).every(([kind, values]) =>
-      !candidate[kind] || Array.from(values).every(v => candidate[kind].has(v)));
+      !candidate[kind] || (subsetOf ? subsetOf.call(values,candidate[kind]) : Array.from(values).every(v => candidate[kind].has(v))));
+  }
+  function seriesAllowsDescribedVariant(query,candidate,description) {
+    if(!description||!(query.volume||query.mass||query.length||query.diameter))return false;
+    let details;
+    return Object.entries(query).every(([kind,values])=>
+      !candidate[kind]||Array.from(values).every(v=>candidate[kind].has(v)||
+        (/^(?:volume|mass|length|diameter)$/.test(kind)&&(details||=seriesVariants(description))[kind]?.has(v))));
   }
   function seriesRecord(record, series) {
     const key=series+record.id,names=new Set([compact(searchableText(key))]),body=new Set([key]), identity=new Set();
@@ -387,7 +395,8 @@ if (document.querySelector('body[data-catalog]')) {
       for(const [label,value,property] of item.facts||[])if(property==='size'||label==='Concentration')identity.add(value);
       for(const value of [item.name,item.title,item.summary,item.category,item.keywords,item.alt,...(item.facts||[]).flat(),...(item.description||[])])if(value)body.add(value);
     }
-    return {key,names:Array.from(names),variants:seriesVariants(Array.from(identity).join(' | ')),text:searchableText(Array.from(body).join(' '))};
+    const detailText=Array.from(body).join(' ');
+    return {key,names:Array.from(names),variants:seriesVariants(Array.from(identity).join(' | ')),text:searchableText(detailText),detailText};
   }
 
   function seriesTitleScorer(raw) {
@@ -406,7 +415,7 @@ if (document.querySelector('body[data-catalog]')) {
     };
   }
 
-  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer,nearestLabels,typoRadius,seriesVariants,seriesAllowsVariant})});
+  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer,nearestLabels,typoRadius,seriesVariants,seriesAllowsVariant,seriesAllowsDescribedVariant})});
 })();
 
 if (/(?:^|\/)(?:laboratorium|produk|sitemap|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname)) {
@@ -7022,13 +7031,13 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       }
       return lastScope={raw,wanted,names,qualifier:globalThis.DiracProductSearch.qualifierFilter(raw)};
     }
-    function permitted(row,scope,wordIdentity=false){
+    function permitted(row,scope,wordIdentity=false,fieldProof){
       if(scope.qualifier&&!scope.qualifier(row.names))return false;
       if(scope.names.some(brand=>!includesWords(row,brand)))return false;
       if(!scope.wanted.length)return true;
       let present=variantMemo.get(row);
       if(!present){present=globalThis.DiracProductSearch.declaredVariants([...row.names,...row.terms].join(' | '));variantMemo.set(row,present);}
-      return scope.wanted.every(([key,values])=>present[key]?[...values].every(value=>present[key].has(value)):wordIdentity&&key!=='sterile'&&key!=='pack');
+      return scope.wanted.every(([key,values])=>(present[key]?[...values].every(value=>present[key].has(value)):wordIdentity&&key!=='sterile'&&key!=='pack')||(fieldProof&&/^(?:volume|mass|length|diameter)$/.test(key)&&[...values].every(value=>present[key]?.has(value)||fieldProof()[key]?.has(value))));
     }
     let lastMeaning;
     function alternateWords(raw,query){
@@ -7154,7 +7163,8 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       const ids=typeof earlyFields==='function'?await earlyFields(kind,raw,index.rows,valid,index.words):null;
       if(!valid())return;
       if(ids!==null){
-        const scope=scopeOf(raw),eligible=ids.map(id=>index.byId.get(String(id))).filter(row=>row&&permitted(row,scope));
+        const scope=scopeOf(raw);let proof;const fieldProof=()=>proof??=globalThis.DiracCatalogMatcher.seriesVariants(quantityTerms(raw).join(' ').replaceAll('@',' '));
+        const eligible=ids.map(id=>index.byId.get(String(id))).filter(row=>row&&permitted(row,scope,false,fieldProof));
         if(eligible.length||!ids.length){hits=eligible;broader=false;paint();return;}
       }
       hydrate();
@@ -7337,6 +7347,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
     }
     groups.sort((a,b)=>a.size-b.size);
     const queryVariants=globalThis.DiracCatalogMatcher.seriesVariants(unitText(text));
+    let fieldQuantities;
     const hasVariants=Object.keys(queryVariants).length>0,candidates=[];
     let count=0,deadline=performance.now()+12;
     for(const i of groups[0]){
@@ -7347,7 +7358,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       if(!groups.every(set=>set.has(i)))continue;
       if(hasVariants){
         const spec=globalThis.DiracCatalogMatcher.seriesVariants(unitText(data.rows[i].names.join(' | ')));
-        if(!globalThis.DiracCatalogMatcher.seriesAllowsVariant(queryVariants,spec))continue;
+        if(!globalThis.DiracCatalogMatcher.seriesAllowsVariant(queryVariants,spec)&&!globalThis.DiracCatalogMatcher.seriesAllowsDescribedVariant(queryVariants,spec,fieldQuantities??=terms.filter(term=>term.includes('@')).join(' ').replaceAll('@',' ')))continue;
       }
       candidates.push(i);
     }
@@ -8247,10 +8258,9 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
     const titleKey = value => titleForms(value)[0];
     const displayed=p=>displayTitles ? displayTitles(p) : p.localize ? searchLanguages.map(l=>p.localize(l,true).name) : legacyNames ? legacyNames(p,(v,l)=>globalThis.SiteCoreI18n?.searchText?.(v,l)||v) : [];
     const digitsOf = value => value.replace(/[^0-9.~*/:-]/g,'');
-    const {seriesAllowsVariant}=globalThis.DiracCatalogMatcher;
+    const {seriesAllowsVariant,seriesAllowsDescribedVariant}=globalThis.DiracCatalogMatcher;
     const variantCache=new WeakMap();
-    function variantScope(raw,filter) {
-      const query=declaredVariants(raw);
+    function variantScope(raw,filter,query=declaredVariants(raw)) {
       if(!Object.keys(query).length)return filter;
       const wantedBrands=[];
       if(query.sterile||query.pack){
@@ -8272,7 +8282,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
           spec=declaredVariants([p.catalogSearch?.[0],p.sourceName,p.title,...displayed(p),p.size,p.unit,p.concentration,p.target,p.condition,p.format].filter(Boolean).join(' | '));
           variantCache.set(p,spec);
         }
-        if((query.pack&&!spec.pack)||!seriesAllowsVariant(query,spec))return false;
+        if((query.pack&&!spec.pack)||(!seriesAllowsVariant(query,spec)&&(!(query.volume||query.mass||query.length||query.diameter)||!seriesAllowsDescribedVariant(query,spec,unitText([p.catalogVisual,p.workbookCaption,p.desc].filter(Boolean).join(' | '))))))return false;
         if(wantedBrands.length&&(p.confirmedBrand||p.brand)){
           const names=[p.brand,p.confirmedBrand,...identityNames(p)].filter(Boolean).map(name=>' '+normalize(name)+' ');
           if(wantedBrands.some(phrase=>!names.some(name=>name.includes(phrase))))return false;
@@ -8415,9 +8425,9 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       }
       const terms=orderedTitles.get(orderKey(raw)),equivalent=equivalentTitles.get(meaningKey(identityWords(raw)));
       if(terms||equivalent){
-        const variant=variantScope(raw,filter);
+        let variant;
         const conditions=(terms?.length||0)+(equivalent?.length||0)>1?qualifierFilter(raw):null;
-        const scoped=row=>variant(row)&&(!conditions||conditions(displayed(productOf(row))));
+        const scoped=row=>(variant??=variantScope(raw,filter))(row)&&(!conditions||conditions(displayed(productOf(row))));
         for(const row of terms||[])if(!hits.has(row)&&scoped(row))hits.set(row,-5);
         for(const row of equivalent||[])if(!hits.has(row)&&scoped(row))hits.set(row,-4);
       }
@@ -8546,9 +8556,9 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       lists.sort((a,b)=>a.length-b.length);
       // Broad descriptive requests continue through the full-text index.
       if(lists[0].length>4000)return null;
-      const hits=new Map(),scope=variantScope(raw,filter),wanted=new Set(terms);
-      let exact=false,detailed=false,opposite=false;
       const explicit=declaredVariants(raw);
+      const hits=new Map(),scope=variantScope(raw,filter,explicit),wanted=new Set(terms);
+      let exact=false,detailed=false,opposite=false;
       const specific=terms.length>=3 && (quantityTerms(raw).length||terms.some(word=>/\d/.test(word)&&/[a-z]/.test(word)));
       for(const i of lists[0]){
         if(!lists.every(list=>list===lists[0]||includesRow(list,i))||!filter(rows[i]))continue;

@@ -375,11 +375,14 @@
   const fuzzySearchMatch = (candidateTokens,queryTokens,cache,titleCompact,queryCompact) => {
     if (!queryTokens.length || queryTokens.length>32 || queryCompact.length>256) return Infinity;
     const exactTokens=new Set(candidateTokens);
+    const numericQuery=/\d/.test(queryCompact);
     const tokenScore=queryTokens.reduce((total,queryToken) => {
       if (total>10) return Infinity;
       if(exactTokens.has(queryToken))return total;
+      if(numericQuery&&/\d/.test(queryToken))return Infinity;
       const nearest=candidateTokens.reduce((best,candidateToken) => {
         if (best===0 || queryToken===candidateToken) return 0;
+        if (numericQuery&&/\d/.test(candidateToken)) return best;
         const maxLength=Math.max(queryToken.length,candidateToken.length);
         if (Math.min(queryToken.length,candidateToken.length)<2 || (queryToken.length===2 && candidateToken.length===2) || maxLength>64) return best;
         const limit=Math.min(10,Math.max(1,Math.floor(maxLength/2)));
@@ -391,7 +394,7 @@
       },Infinity);
       return total+nearest;
     },0);
-    if (tokenScore===0 || !queryCompact || !titleCompact || Math.min(queryCompact.length,titleCompact.length)<4 || Math.max(queryCompact.length,titleCompact.length)>256) return tokenScore;
+    if (tokenScore===0 || numericQuery || !queryCompact || !titleCompact || Math.min(queryCompact.length,titleCompact.length)<4 || Math.max(queryCompact.length,titleCompact.length)>256) return tokenScore;
     const limit=Math.min(10,Math.floor(Math.max(queryCompact.length,titleCompact.length)/2));
     if (Math.abs(queryCompact.length-titleCompact.length)>limit) return tokenScore;
     const key='full|'+queryCompact+'|'+titleCompact;
@@ -425,7 +428,7 @@
     for (const [key, card] of cards) {
       const name = normalize(card.name?.textContent ?? '');
       const entry=fullSearchIndex?.get(key);
-      if (query && entry && variants && !DiracCatalogMatcher.seriesAllowsVariant(variants,entry.variants)) {
+      if (query && entry && variants && !DiracCatalogMatcher.seriesAllowsVariant(variants,entry.variants)&&!DiracCatalogMatcher.seriesAllowsDescribedVariant(variants,entry.variants,entry.detailText)) {
         card.card.hidden=true;
         continue;
       }
@@ -444,14 +447,15 @@
       const compactQuery = normalizedQuery.replace(/\s/g, '');
       const cache = new Map();
       const ranked = [];
-      const allowBodyFuzzy=!anyExact&&queryTokens.length<=32&&compactQuery.length<=256&&!queryTokens.some(term=>/\d/.test(term));
+      const allowBodyFuzzy=!anyExact&&queryTokens.length<=32&&compactQuery.length<=256;
+      const numericQuery=allowBodyFuzzy&&/\d/.test(compactQuery);
       for (const {card,name,entry,visible,score:titleScore,exact} of candidates) {
         if(exact)continue;
         let score=titleScore;
         if(allowBodyFuzzy && score>10){
           const tokens=entry?(entry.tokens??=Array.from(new Set(entry.text.split(' ')))):[];
           const words=Array.from(new Set(visible.split(' ').concat(tokens)));
-          score=fuzzySearchMatch(words,queryTokens,cache,name.replace(/ /g,''),compactQuery);
+          if(!numericQuery||queryTokens.every(term=>!/\d/.test(term)||words.includes(term)))score=fuzzySearchMatch(words,queryTokens,cache,name.replace(/ /g,''),compactQuery);
         }
         card.card.hidden = score > 10;
         if (!card.card.hidden) ranked.push({card, score});
