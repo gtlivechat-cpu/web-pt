@@ -318,7 +318,7 @@
         const numberTerms=terms.filter(term=>/\d/.test(term));
         const numeric=/\d/.test(compactQuery);
         for(const item of index){
-          if (!DiracCatalogMatcher.seriesAllowsVariant(variants,item.variants)) continue;
+          if (!DiracCatalogMatcher.seriesAllowsVariant(variants,item.variants)&&!DiracCatalogMatcher.seriesAllowsDescribedVariant(variants,item.variants,item.detailText)) continue;
           const precise=item.exactNames.has(exactName);
           const score=scoreTitle(item.names),text=' '+item.text+' ';
           const literal=item.names.some(name=>name.includes(compactQuery))&&(!numeric||numberTerms.every(term=>text.includes(' '+term+' ')));
