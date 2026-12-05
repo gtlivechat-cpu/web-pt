@@ -410,14 +410,21 @@ if (document.querySelector('body[data-catalog]')) {
     const digits=query.replace(/[^0-9]/g,'');
     if(!query||query.length>4096)return ()=>Infinity;
     const limit=typoRadius(query),evaluate=titleDistance(query,limit);
+    let insertionDistance;
     return names=>{
       let best=Infinity;
       for(const name of names){
-        if(Math.abs(name.length-query.length)>limit||name.replace(/[^0-9]/g,'')!==digits)continue;
+        const added=query.length-name.length;
+        if(Math.abs(added)>limit){
+          if(added>limit&&added<=10&&name.length>=8&&name.replace(/[^0-9]/g,'')===digits&&
+             (insertionDistance??=titleDistance(query,10))(name)===added)best=Math.min(best,added);
+          continue;
+        }
+        if(name.replace(/[^0-9]/g,'')!==digits)continue;
         if(query===name)return 0;
         if(limit)best=Math.min(best,evaluate(name));
       }
-      return best<=limit?best:Infinity;
+      return best;
     };
   }
 
@@ -6948,7 +6955,8 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
     async function nearestTitles(index,query,token,whole=false){
       if(query.length<(whole?12:9)||query.length>250)return [];
       const matcher=globalThis.DiracCatalogMatcher;
-      const radius=whole?matcher.typoRadius(query):Math.min(10,Math.max(1,Math.floor(query.length/9)));
+      const standard=whole?matcher.typoRadius(query):Math.min(10,Math.max(1,Math.floor(query.length/9)));
+      const radius=whole?Math.max(standard,Math.min(10,query.replace(/ /g,'').length-8)):standard;
       const locale=searchLanguages.indexOf(language());
       const distance=matcher.titleDistance(query,radius);
       const numbers=value=>(value.match(/\d+(?:(?:decimal|fraction|range|ratio|times)\d+)*/g)||[]).join(' ');
@@ -6965,7 +6973,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
         const candidate=!whole&&term.length>query.length+best&&anchor&&term.startsWith(anchor)?term.split(' ',tokens.length).join(' '):term;
         if(Math.abs(candidate.length-query.length)>best||numbers(candidate)!==digits)continue;
         const score=distance(candidate);
-        if(score>best)continue;
+        if(score>best||(score>standard&&(score!==query.length-candidate.length||candidate.replace(/ /g,'').length<8)))continue;
         for(const row of rows){
           if((scope.wanted.length||scope.names.length||scope.qualifier)&&!permitted(row,scope))continue;
           const displayed=titleText(row.names[locale])===term?0:row.names.some(name=>titleText(name)===term)?1:
@@ -7150,7 +7158,8 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       if(!valid())return;
       const direct=identityHits(ref);
       if(direct.length){found=direct;tentative=false;}
-      else if(!ref?.explicit){
+      else if(ref?.explicit){found=orderedExact(raw,query);tentative=false;}
+      else{
         const complete=named(raw,query,family,related);
         found=complete.length?complete:await nearestTitles(index,query,token);
         tentative=!complete.length&&Boolean(found.length);
@@ -8459,11 +8468,12 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
         const radius=Math.min(10,Math.max(1,Math.floor(label.length/2)));
         const digits=digitsOf(label);
         if(!digits){await buildGrams();if(!valid())return new Map();}
-        for(const stage of new Set(digits?[radius]:[Math.min(radius,1),Math.min(radius,3),Math.min(radius,6),radius])){
+        const maximum=Math.max(radius,Math.min(10,label.length-8));
+        for(const stage of new Set(digits?[maximum]:[Math.min(maximum,1),Math.min(maximum,3),Math.min(maximum,6),maximum])){
           const bound=Math.min(best+margin(),stage),score=titleDistance(label,bound);
           const consider=candidate=>{
             const cost=score(candidate);
-            const allowed=globalThis.DiracCatalogMatcher.typoRadius(candidate.length>label.length?candidate:label);
+            const allowed=cost===label.length-candidate.length&&candidate.length>=8?10:Math.min(radius,globalThis.DiracCatalogMatcher.typoRadius(candidate.length>label.length?candidate:label));
             if(cost>Math.min(allowed,best+margin(),bound)||!Number.isFinite(cost))return;
             const scoped=exactTitles.get(candidate).filter(inScope);
             if(!scoped.length)return;
@@ -8677,6 +8687,14 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
         let titles=await titleMatches(raw,filter,valid,false);
         if(!valid())return null;
         let wording=null,identityQuery=String(raw);
+        if(!titles.size){
+          const suffix=/^(.+\p{L})\s+\d{6,10}$/u.exec(identityQuery.trim());
+          if(suffix){
+            const corrected=await titleMatches(suffix[1],filter,valid,false);
+            if(!valid())return null;
+            if(corrected.size===1&&corrected.values().next().value<=-7)return corrected;
+          }
+        }
         const lead=lab?/^(?:alat (?:laboratorium|lab|makmal)|(?:lab|laboratory) equipment|materiel de laboratoire|matériel de laboratoire|equipo de laboratorio|lab)\s+/iu:/^(?:parfum|perfume|fragrance|minyak wangi)\s+/iu;
         const bare=identityQuery.replace(lead,'');
         if(bare!==identityQuery){
