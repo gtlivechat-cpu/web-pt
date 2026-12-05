@@ -118,6 +118,7 @@
   let recordsPromise = null;
   let renderVersion = 0,searchTimer=0;
   let passThrough = false;
+  let confirmedLocalQuery = null;
   let globalActive = false;
   let activeLanguage = language();
   const indexCache = new Map();
@@ -130,6 +131,8 @@
   let resultPager;
   function restoreList() {
     resultPager?.remove();
+    globalThis.DiracCatalogueUI?.clearMissing(grid);
+    confirmedLocalQuery = null;
     globalActive = false;
     removeResults();
     resultsGrid.hidden = true;
@@ -146,6 +149,7 @@
       status.hidden = false;
       status.textContent = message;
     }
+    if(!message)confirmedLocalQuery=search.value;
     passThrough = true;
     search.dispatchEvent(new Event('input', {bubbles: true}));
   }
@@ -223,13 +227,30 @@
   }
   function loadRecords() {
     if (recordsPromise) return recordsPromise;
-    recordsPromise = Promise.all(manifests[series].map(readRange)).then(groups => groups.flat()).catch(error => {
+    recordsPromise = Promise.all(manifests[series].map(readRange)).then(groups => {
+      const records=groups.flat();
+      globalThis.DiracCatalogueUI?.cacheSeriesSuggestions(search,records);
+      return records;
+    }).catch(error => {
       recordsPromise = null;
       throw error;
     });
     return recordsPromise;
   }
 
+  const recoveryIndex=new WeakMap();
+  function recoveryTitles(index){
+    if(!recoveryIndex.has(index)){
+      const names=new Map();
+      index.forEach(item=>item.exactNames.forEach(name=>{
+        const key=DiracCatalogMatcher.seriesSearchText(name);
+        const entries=names.get(key);
+        if(entries)entries.push(item);else names.set(key,[item]);
+      }));
+      recoveryIndex.set(index,names);
+    }
+    return recoveryIndex.get(index);
+  }
   function searchIndex(records) {
     if(!indexCache.has(records))indexCache.set(records,records.map(record=>{
       const exactNames=new Set();
@@ -292,6 +313,8 @@
     const version = ++renderVersion;
     const lang = language();
     const copy = messages[lang];
+    globalThis.DiracCatalogueUI?.clearMissing(grid);
+    confirmedLocalQuery = null;
     globalActive = true;
     resultPager?.remove();
     removeResults();
@@ -324,6 +347,20 @@
           const literal=item.names.some(name=>name.includes(compactQuery))&&(!numeric||numberTerms.every(term=>text.includes(' '+term+' ')));
           const body=terms.every(term=>text.includes(' '+term+' '));
           if(literal||body||score<=10)ranked.push([item,precise?-4:score===0?-3:literal?-2:score===1?-.5:body?0:score]);
+        }
+        if(!ranked.length){
+          const raw=search.value.trim();
+          const accepts=item=>DiracCatalogMatcher.seriesAllowsVariant(variants,item.variants)||
+            DiracCatalogMatcher.seriesAllowsDescribedVariant(variants,item.variants,item.detailText);
+          const ref=/\s+r[eé]f\.\s+([a-z]{0,16}\d{1,10})$/iu.exec(raw);
+          const find=key=>recoveryTitles(index).get(key)?.filter(accepts);
+          const recovered=ref?find(normalize(raw.slice(0,-ref[0].length),lang))?.filter(item=>
+            [item.key,item.record.nativeKey,String(item.record.id)].some(key=>key?.toLowerCase()===ref[1].toLowerCase())):
+            DiracCatalogMatcher.recoverCatalogueTitle(raw,DiracCatalogMatcher.seriesSearchText,find);
+          const anchored=recovered||(!ref&&DiracCatalogMatcher.recoverAnchoredTitle(raw,
+            term=>index.filter(item=>item.names.some(name=>name.includes(term))).slice(0,257),
+            item=>item.exactNames,accepts));
+          if(anchored)anchored.forEach(item=>ranked.push([item,0]));
         }
         ranked.sort((a,b)=>a[1]-b[1]);
         const shownNative=new Set();
@@ -374,6 +411,7 @@
       return;
     }
     clearTimeout(searchTimer);searchTimer=0;
+    confirmedLocalQuery = null;
     if (!search.value.trim()) {
       renderVersion += 1;
       restoreList();
@@ -392,6 +430,9 @@
   if (typeof MutationObserver === 'function') {
     const languageObserver = new MutationObserver(() => {
       if (globalActive && !empty.hidden) empty.hidden = true;
+      else if(!empty.hidden&&confirmedLocalQuery&&confirmedLocalQuery===search.value){
+        globalThis.DiracCatalogueUI?.showMissing(grid,search);
+      }
       const nextLanguage = language();
       if (nextLanguage !== activeLanguage) {
         activeLanguage = nextLanguage;
