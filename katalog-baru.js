@@ -342,7 +342,7 @@
   }
 
   function normalize(value) {
-    return String(value ?? '').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu,'').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase(language).replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').replace(/\s+/g, ' ').trim();
+    return globalThis.DiracCatalogMatcher?.seriesSearchText?.(value) ?? String(value ?? '').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu,'').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase(language).replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').replace(/\s+/g, ' ').trim();
   }
 
   const typoDistanceWithin = (left,right,limit) => {
@@ -420,7 +420,7 @@
       } catch (_) { if(generation!==searchGeneration)return; }
     }
     const terms = query.split(/\s+/).sort((a,b)=>b.length-a.length);
-    const variants=globalThis.DiracCatalogMatcher?.seriesVariants(search?.value);
+    const variants=globalThis.DiracCatalogMatcher?.seriesVariants(globalThis.DiracCatalogMatcher.seriesInput(search?.value));
     const nameScore=query&&globalThis.DiracCatalogMatcher?.seriesTitleScorer(query);
     const cardGrid = catalog.querySelector('.catalog-grid');
     const matches = [];

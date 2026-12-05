@@ -260,7 +260,13 @@ if (document.querySelector('body[data-catalog]')) {
   if(!document.querySelector('body[data-catalog]')&&!/(?:^|\/)(?:laboratorium|produk|sitemap|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname))return;
   const searchLanguages=['id','en','ms','fr','es'];
   const compact=value=>value.replace(/ /g,'');
-  const searchableText=value=>String(value??'').replace(/[™℠®]/gu,'').normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').trim();
+  const seriesClean=value=>{const text=String(value??'');return /[\u200B-\u200D\uFEFF@#$*?!_~^=|™℠®]/u.test(text)?text.replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})|[™℠®]/gu,''):text;};
+  const seriesUnits=value=>/(?:microliters?|microlitres?|microlitros?|mikroliter|[µμ]l|milliliters?|millilitres?|mililitros?|mililiter|liters?|litres?|litros?)(?![\p{L}\p{N}_])/iu.test(value)?value.replace(/(\d+(?:[.,]\d+)?)[\s-]*(?:,\s*)?(microliters?|microlitres?|microlitros?|mikroliter|[µμ]l|milliliters?|millilitres?|mililitros?|mililiter|liters?|litres?|litros?)(?![\p{L}\p{N}_])/giu,(_,n,u)=>n+' '+(/^(?:micro|mikro|[µμ])/iu.test(u)?'ul':/^mi/iu.test(u)?'ml':'l')):value;
+  const seriesInput=value=>seriesUnits(seriesClean(value));
+  const seriesFold=value=>value.normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').replace(/(\d)(ml|ul|mm|cm|mg|kg|g|l)\b/gu,'$1 $2').trim();
+  const searchableText=value=>seriesFold(seriesInput(value));
+  const seriesSearchText=searchableText;
+  const seriesBodyClean=value=>value.replace(/([\u200B-\u200D\uFEFF@#$*?!_~^=|]+)|[™℠®]/gu,(mark,noise,i,raw)=>noise&&(!/\p{L}$/u.test(raw.slice(Math.max(0,i-2),i))||!/^\p{L}/u.test(raw.slice(i+mark.length,i+mark.length+2)))?mark:'');
   // Bit-parallel optimal-string-alignment distance. All comparisons are bounded
   // by the caller's edit radius; adjacent letter swaps count as one operation.
   function titleDistance(query, limit) {
@@ -388,15 +394,15 @@ if (document.querySelector('body[data-catalog]')) {
         (/^(?:volume|mass|length|diameter)$/.test(kind)&&(details||=seriesVariants(description))[kind]?.has(v))));
   }
   function seriesRecord(record, series) {
-    const key=series+record.id,names=new Set([compact(searchableText(key))]),body=new Set([key]), identity=new Set();
+    const key=series+record.id,names=new Set([compact(searchableText(key))]),body=new Set([key]), identity=new Set(), seenTitles=new Set();let cleanBody=false,unitBody=false;
     for(const code of searchLanguages){
       const item=record.locales?.[code];if(!item)continue;
-      for(const title of [item.name,item.title])if(title){names.add(compact(searchableText(title)));identity.add(title);}
+      for(const title of [item.name,item.title])if(title&&!seenTitles.has(title)){seenTitles.add(title);const raw=seriesClean(title),canonical=seriesUnits(raw);if(!cleanBody&&raw!==String(title).replace(/[™℠®]/gu,''))cleanBody=true;names.add(compact(seriesFold(canonical)));if(raw!==canonical){unitBody=true;names.add(compact(seriesFold(raw)));}identity.add(title);}
       for(const [label,value,property] of item.facts||[])if(property==='size'||label==='Concentration')identity.add(value);
       for(const value of [item.name,item.title,item.summary,item.category,item.keywords,item.alt,...(item.facts||[]).flat(),...(item.description||[])])if(value)body.add(value);
     }
-    const detailText=Array.from(body).join(' ');
-    return {key,names:Array.from(names),variants:seriesVariants(Array.from(identity).join(' | ')),text:searchableText(detailText),detailText};
+    const rawDetail=Array.from(body).join(' '),detailText=unitBody?seriesUnits(rawDetail):rawDetail;
+    return {key,names:Array.from(names),variants:seriesVariants(seriesInput(Array.from(identity).join(' | '))),text:seriesFold(cleanBody?seriesBodyClean(detailText):detailText.replace(/[™℠®]/gu,'')),detailText};
   }
 
   function seriesTitleScorer(raw) {
@@ -415,7 +421,7 @@ if (document.querySelector('body[data-catalog]')) {
     };
   }
 
-  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer,nearestLabels,typoRadius,seriesVariants,seriesAllowsVariant,seriesAllowsDescribedVariant})});
+  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer,nearestLabels,typoRadius,seriesVariants,seriesAllowsVariant,seriesAllowsDescribedVariant,seriesInput,seriesSearchText})});
 })();
 
 if (/(?:^|\/)(?:laboratorium|produk|sitemap|parfum-(?:designer|lokal|niche|timur-tengah))(?:\.html)?\/?$/i.test(location.pathname)) {
@@ -7113,7 +7119,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
           hits=direct.length?direct:named(raw,query,family,related);broader=false;paint();return;
         }
       }
-      let selected=(ref?.explicit?refRoute:titleRoute|refRoute)|(related?.mask||0);
+      if(!ref?.file&&/[!@#$%^&*?_\u00b2\u00b3]/u.test(raw)){         const noise=raw.replace(/(?<=\p{L})(?=[!@#$%^&*?_]{1,10}\p{L})[!@#$%^&*?_]{0,9}[!@#$^][!@#$%^&*?_]{0,9}(?=\p{L})/u,'');         const repaired=noise===raw?raw.replace(/(?<=\p{L})[!@#$%^&*?_]{1,10}(?=\p{L})/u,''):noise;         const adjusted=repaired===raw?raw.replace(/(\d)(?=(?:cm|mm|m)[\u00b2\u00b3](?![\p{L}\p{N}]))/giu,'$1 '):repaired;         const adjustedRef=ref?.explicit?referenceInput(adjusted):null;         if(adjusted!==raw&&(!ref?.explicit||(adjustedRef?.key===ref.key&&adjustedRef.filter!==ref.filter))){           const alternate=titleText(adjusted);           await readTitles(titleRoute|refRoute);           if(!valid())return;           if(!identityHits(ref).length&&!orderedExact(raw,query).length&&alternate!==query){             await readTitles(tokenMask(alternate,table));             if(!valid())return;             const correctedRef=identityHits(adjustedRef);             const corrected=correctedRef.length?correctedRef:orderedExact(adjusted,alternate);             if(corrected.length){hits=corrected;broader=false;paint();return;}           }         }       }       let selected=(ref?.explicit?refRoute:titleRoute|refRoute)|(related?.mask||0);
       const stripped=withoutCategory(raw);if(stripped!==raw){const alt=titleText(stripped);selected|=await exactMask(alt,tokenMask(alt,table));}
       if(!ref?.explicit&&!family&&query.includes(' ')){
         const alternate=alternateWords(raw,query);
