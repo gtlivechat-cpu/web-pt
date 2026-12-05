@@ -86,7 +86,7 @@
   const language = () => languages.includes(document.documentElement.lang)
     ? document.documentElement.lang
     : 'id';
-  const normalize = (value, lang) => String(value ?? '').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu,'')
+  const normalize = (value, lang) => globalThis.DiracCatalogMatcher?.seriesSearchText?.(value) ?? String(value ?? '').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu,'')
     .replace(/[™℠®]/gu,'').normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase(lang)
@@ -309,7 +309,7 @@
       const compactQuery = query.replace(/\s/g, '');
       const codeQuery = query.match(new RegExp(`^${series}\\s*([1-9][0-9]{0,2}|1000)$`));
       const index=searchIndex(records);
-      const variants=DiracCatalogMatcher.seriesVariants(search.value);
+      const variants=DiracCatalogMatcher.seriesVariants(DiracCatalogMatcher.seriesInput(search.value));
       const scoreTitle=DiracCatalogMatcher.seriesTitleScorer(query);
       let matches;
       if(codeQuery)matches=index.filter(item=>item.record.id===Number(codeQuery[1]));
