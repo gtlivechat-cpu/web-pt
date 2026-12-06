@@ -7070,146 +7070,146 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
     return releaseBrands[other].has(key)&&!releaseBrands[kind]?.has(key);
   }
   const copyNoise=value=>value.replace(/(?<=\p{L})[\u200B-\u200D\uFEFF!@#$%^&*?_=~+|\[\]{}]{1,10}(?=\p{L})/gu,'');
-  const copyHead=value=>{
-    const parts=value.trim().split(/[\r\n]+|\s+[—–]\s+|\s*:\s+/,2);
-    return parts[1]?.match(/\p{L}{2,}/gu)?.length>=3?parts[0]:'';
-  };
-  const titlePrefixes=text=>{
-    const words=normalize(text).split(' ');
-    return words.slice(0,Math.min(40,words.length-3)).map((_,i)=>words.slice(0,i+1).join(' ')).reverse();
-  };
-  const trailingReference=value=>/\s+r[eé]f\.\s+([a-z]{0,16}\d{1,10})$/iu.exec(value);
+const copyHead=value=>{
+const parts=value.trim().split(/[\r\n]+|\s+[—–]\s+|\s*:\s+/,2);
+return parts[1]?.match(/\p{L}{2,}/gu)?.length>=3?parts[0]:'';
+};
+const titlePrefixes=text=>{
+const words=normalize(text).split(' ');
+return words.slice(0,Math.min(40,words.length-3)).map((_,i)=>words.slice(0,i+1).join(' ')).reverse();
+};
+const trailingReference=value=>/\s+r[eé]f\.\s+([a-z]{0,16}\d{1,10})$/iu.exec(value);
   const setRelease=["katalog-laboratorium-generated-01.json",1693272,"0+aWVYyvu08cqv+fSXcZjlzVJqrJ0uIfPuDGQT6X2SXzXrYtAncMVx9KoCL42il2rj2/Cc1EK0GNFk/3yTXrNg==",528596,15000];
   const setStart=53403;
   const setCount=15000;
   function setSearchIndex(payload){
-    const {aliases,words,row}=globalThis.DiracLabSetRouting.lookup(payload,normalize),parts=new Map(),knownTitles=new Map();
-    const intersect=lists=>{
-      if(!lists.length||lists.some(list=>!list?.size))return null;
-      const ordered=lists.slice().sort((a,b)=>a.size-b.size);
-      return Array.from(ordered[0]).filter(n=>ordered.every(list=>list.has(n)));
-    };
-    const noise=/^(?:a|an|the|of|for|and|with|set|alat|dan|dengan|yang|de|del|du|des|la|le|les|et|en|con|y|ensemble|conjunto|makmal|laboratory|laboratoire|laboratorio|laboratorium)$/;
-    const textHits=key=>intersect([...new Set(key.split(' ').filter(word=>word&&!noise.test(word)))].map(word=>words.get(word)));
-    const titleHit=key=>{
-      if(knownTitles.has(key))return knownTitles.get(key);
-      const source=aliases.get(key)||textHits(key);
-      const matched=source&&new Set(Array.from(source).filter(n=>row(n).names.some(name=>normalize(name)===key)));
-      const result=matched?.size?matched:null;
-      if(result&&knownTitles.size<100000)knownTitles.set(key,result);
-      return result;
-    };
-    const exact=key=>aliases.get(key)||(/^(?:set|ensemble|conjunto) /u.test(key)&&titleHit(key));
-    const matcher=globalThis.DiracCatalogMatcher;
-    const plain=key=>exact(key)||textHits(key);
-    const clean=value=>value.replace(/(?<=\p{L})[!@#$%^&*?_~\d]{1,10}(?=\p{L})/gu,'')
-      .replace(/\b\d+(?:[.,]\d+)?\s*(?:ml|ul|µl|pcs|mL|l)?\b/giu,' ');
-    const fuzzy=(value,limit=10)=>{
-      const key=normalize(value),length=key.replaceAll(' ','').length;
-      if(length<6||length>100)return null;
-      const max=Math.min(limit,Math.max(1,Math.floor(length/3))),distance=matcher.titleDistance(key,max);
-      let best=max,tied=false,result;
-      aliases.keys.forEach(name=>{
-        if(Math.abs(name.length-key.length)>best||/\d/u.test(key)!==/\d/u.test(name))return;
-        const score=distance(name);
-        if(score>best)return;
-        const list=aliases.get(name);
-        if(score<best||!result){best=score;result=list;tied=false;}
-        else if(list!==result&&(list.size!==result.size||Array.from(list).some(n=>!result.has(n))))tied=true;
-      });
-      return tied?null:result;
-    };
-    const repair=value=>{
-      let target;
-      const hit=matcher.recoverCatalogueTitle(value,normalize,key=>{
-        const found=exact(key);if(found?.size){target=key;return Array.from(found);}
-      });
-      if(!hit||titleHit(target))return hit;
-      const score=matcher.titleDistance(normalize(value),10)(target);
-      return score>=5&&score<=10?fuzzy(value,score-1)||hit:hit;
-    };
-    return (raw,allowFuzzy=false)=>{
-      const ref=globalThis.DiracLabSetRouting.reference(raw),key=normalize(raw);
-      if(ref>=0)return {rows:[row(ref)],direct:true};
-      if(key.length<2)return null;
-      const direct=key.length<=250&&/[·/]/u.test(raw)&&titleHit(key),hit=direct||exact(key);
-      if(hit)return {rows:Array.from(hit,row),direct:Boolean(direct),literal:true};
-      const head=copyNoise(copyHead(raw));
-      let found=head&&(titleHit(normalize(head))||repair(head));
-      if(!found&&key.length>250)titlePrefixes(copyNoise(raw)).some(key=>Boolean(found=titleHit(key)));
-      if(found?.size||found?.length)return {rows:Array.from(found,row),direct:true,corrected:true};
-      if(key.length>250)return null;
-      const normalized=normalize(clean(raw));
-      const removed=normalized!==key&&(exact(normalized)||textHits(normalized));
-      if(removed?.size||removed?.length)return {rows:Array.from(removed,row)};
-      const pieces=raw.split(/\s+[·/]\s+/u),multiple=pieces.length>1;
-      const header=multiple&&globalThis.DiracLabSetRouting.header(raw,titleHit,normalize,matcher);
-      if(header)return {rows:Array.from(header,row),direct:true,corrected:true};
-      const fixPart=part=>{
-        const cache=allowFuzzy+'|'+part;
-        if(parts.has(cache))return parts.get(cache);
-        const name=part.replace(/^(?:set(?: of)?|ensemble|conjunto)\s+/i,'');
-        const literal=plain(normalize(name));
-        const found=literal?.size||literal?.length?literal:repair(name)||(allowFuzzy&&fuzzy(name));
-        const matched=found?new Set(found):null;
-        if(parts.size<10000)parts.set(cache,matched);
-        return matched;
-      };
-      const combined=multiple?intersect(pieces.filter(part=>normalize(part)&&!noise.test(normalize(part))).map(fixPart)):null;
-      const strict=(combined?.length?combined:null)||textHits(key);
-      if(strict?.length||strict?.size)return {rows:Array.from(strict,row),direct:multiple};
-      const recovered=repair(raw)||(normalized!==key&&repair(normalized))||(allowFuzzy&&fuzzy(normalized||raw));
-      return recovered?.length||recovered?.size?{rows:Array.from(recovered,row),corrected:true}:null;
-    };
-  }
+const {aliases,words,row}=globalThis.DiracLabSetRouting.lookup(payload,normalize),parts=new Map(),knownTitles=new Map();
+const intersect=lists=>{
+if(!lists.length||lists.some(list=>!list?.size))return null;
+const ordered=lists.slice().sort((a,b)=>a.size-b.size);
+return Array.from(ordered[0]).filter(n=>ordered.every(list=>list.has(n)));
+};
+const noise=/^(?:a|an|the|of|for|and|with|set|alat|dan|dengan|yang|de|del|du|des|la|le|les|et|en|con|y|ensemble|conjunto|makmal|laboratory|laboratoire|laboratorio|laboratorium)$/;
+const textHits=key=>intersect([...new Set(key.split(' ').filter(word=>word&&!noise.test(word)))].map(word=>words.get(word)));
+const titleHit=key=>{
+if(knownTitles.has(key))return knownTitles.get(key);
+const source=aliases.get(key)||textHits(key);
+const matched=source&&new Set(Array.from(source).filter(n=>row(n).names.some(name=>normalize(name)===key)));
+const result=matched?.size?matched:null;
+if(result&&knownTitles.size<100000)knownTitles.set(key,result);
+return result;
+};
+const exact=key=>aliases.get(key)||(/^(?:set|ensemble|conjunto) /u.test(key)&&titleHit(key));
+const matcher=globalThis.DiracCatalogMatcher;
+const plain=key=>exact(key)||textHits(key);
+const clean=value=>value.replace(/(?<=\p{L})[!@#$%^&*?_~\d]{1,10}(?=\p{L})/gu,'')
+.replace(/\b\d+(?:[.,]\d+)?\s*(?:ml|ul|µl|pcs|mL|l)?\b/giu,' ');
+const fuzzy=(value,limit=10)=>{
+const key=normalize(value),length=key.replaceAll(' ','').length;
+if(length<6||length>100)return null;
+const max=Math.min(limit,Math.max(1,Math.floor(length/3))),distance=matcher.titleDistance(key,max);
+let best=max,tied=false,result;
+aliases.keys.forEach(name=>{
+if(Math.abs(name.length-key.length)>best||/\d/u.test(key)!==/\d/u.test(name))return;
+const score=distance(name);
+if(score>best)return;
+const list=aliases.get(name);
+if(score<best||!result){best=score;result=list;tied=false;}
+else if(list!==result&&(list.size!==result.size||Array.from(list).some(n=>!result.has(n))))tied=true;
+});
+return tied?null:result;
+};
+const repair=value=>{
+let target;
+const hit=matcher.recoverCatalogueTitle(value,normalize,key=>{
+const found=exact(key);if(found?.size){target=key;return Array.from(found);}
+});
+if(!hit||titleHit(target))return hit;
+const score=matcher.titleDistance(normalize(value),10)(target);
+return score>=5&&score<=10?fuzzy(value,score-1)||hit:hit;
+};
+return (raw,allowFuzzy=false)=>{
+const ref=globalThis.DiracLabSetRouting.reference(raw),key=normalize(raw);
+if(ref>=0)return {rows:[row(ref)],direct:true};
+if(key.length<2)return null;
+const direct=key.length<=250&&/[·/]/u.test(raw)&&titleHit(key),hit=direct||exact(key);
+if(hit)return {rows:Array.from(hit,row),direct:Boolean(direct),literal:true};
+const head=copyNoise(copyHead(raw));
+let found=head&&(titleHit(normalize(head))||repair(head));
+if(!found&&key.length>250)titlePrefixes(copyNoise(raw)).some(key=>Boolean(found=titleHit(key)));
+if(found?.size||found?.length)return {rows:Array.from(found,row),direct:true,corrected:true};
+if(key.length>250)return null;
+const normalized=normalize(clean(raw));
+const removed=normalized!==key&&(exact(normalized)||textHits(normalized));
+if(removed?.size||removed?.length)return {rows:Array.from(removed,row)};
+const pieces=raw.split(/\s+[·/]\s+/u),multiple=pieces.length>1;
+const header=multiple&&globalThis.DiracLabSetRouting.header(raw,titleHit,normalize,matcher);
+if(header)return {rows:Array.from(header,row),direct:true,corrected:true};
+const fixPart=part=>{
+const cache=allowFuzzy+'|'+part;
+if(parts.has(cache))return parts.get(cache);
+const name=part.replace(/^(?:set(?: of)?|ensemble|conjunto)\s+/i,'');
+const literal=plain(normalize(name));
+const found=literal?.size||literal?.length?literal:repair(name)||(allowFuzzy&&fuzzy(name));
+const matched=found?new Set(found):null;
+if(parts.size<10000)parts.set(cache,matched);
+return matched;
+};
+const combined=multiple?intersect(pieces.filter(part=>normalize(part)&&!noise.test(normalize(part))).map(fixPart)):null;
+const strict=(combined?.length?combined:null)||textHits(key);
+if(strict?.length||strict?.size)return {rows:Array.from(strict,row),direct:multiple};
+const recovered=repair(raw)||(normalized!==key&&repair(normalized))||(allowFuzzy&&fuzzy(normalized||raw));
+return recovered?.length||recovered?.size?{rows:Array.from(recovered,row),corrected:true}:null;
+};
+}
   const setDescriptionRelease=["katalog-laboratorium-set-descriptions.json",8464713,"1W80UUnid/r9g4r9y6cew4mdpj448XLmSKIitgC2ITSmC2nA+d3MMjWq7g+HGOMf8eCTPZQ5zadPzuyUmD5NKw==",1188948,15000];
   let setDescriptionTask;
   function setDescriptionIndex(payload){
-    const {aliases,words,row}=globalThis.DiracLabSetRouting.lookup(payload,normalize);
-    const stop=/^(?:a|an|the|of|for|and|with|set|alat|dan|dengan|yang|de|del|du|des|la|le|les|et|en|con|y|ensemble|conjunto|makmal|laboratory|laboratoire|laboratorio|laboratorium|un|une|el|los|las)$/;
-    const quantity=/^(?:\d+(?:ml|ul|l|g|kg|mg|cm|mm|pcs)?|ml|ul|l|g|kg|mg|cm|mm|pcs)$/;
-    const matcher=globalThis.DiracCatalogMatcher;
-    const vocabulary=new Set(payload[0].flatMap(term=>normalize(term).split(' ')));
-    const repairCache=new Map();
-    const repairWord=word=>{
-      if(repairCache.has(word))return repairCache.get(word);
-      if(word.length<5||word.length>48||/\d/u.test(word))return null;
-      const inserted=matcher.recoverCatalogueTitle(word,normalize,key=>vocabulary.has(key)?[key]:null);
-      if(inserted?.length===1){const hit=words.get(inserted[0]);if(repairCache.size<2048)repairCache.set(word,hit);return hit;}
-      let best=Math.min(10,Math.max(1,Math.floor(word.length/3))),selected=null,tied=false;
-      const distance=matcher.titleDistance(word,best);
-      vocabulary.forEach(candidate=>{
-        if(!candidate||Math.abs(candidate.length-word.length)>best||/\d/u.test(candidate))return;
-        const score=distance(candidate);
-        if(score>best)return;
-        if(score<best||!selected){best=score;selected=candidate;tied=false;}
-        else if(candidate!==selected)tied=true;
-      });
-      const hit=selected&&!tied?words.get(selected):null;
-      if(repairCache.size<2048)repairCache.set(word,hit);
-      return hit;
-    };
-    const lookup=(key,fuzzy=false,ignoreQuantity=false)=>{
-      const exact=aliases.get(key);
-      if(exact?.size)return exact;
-      const tokens=Array.from(new Set(key.split(' ').filter(word=>word&&!stop.test(word)&&(!ignoreQuantity||!quantity.test(word)))));
-      if(!tokens.length)return null;
-      const lists=tokens.map(word=>words.get(word)||(fuzzy?repairWord(word):null));
-      if(lists.some(list=>!list?.size))return null;
-      lists.sort((a,b)=>a.size-b.size);
-      return Array.from(lists[0]).filter(n=>lists.every(list=>list.has(n)));
-    };
-    return (raw,allowFuzzy=false)=>{
-      if(raw.length>8192)return null;
-      const key=normalize(raw);
-      if(key.length<2)return null;
-      const cleaned=normalize(raw.replace(/(?<=\p{L})[!@#$%^&*?_~\d]{1,10}(?=\p{L})/gu,''));
-      const hit=lookup(key)||null;
-      const strict=hit?.size||hit?.length?hit:lookup(cleaned,false,true);
-      const recovered=strict?.size||strict?.length?strict:allowFuzzy?lookup(cleaned,true,true):null;
-      return recovered?.size||recovered?.length?{rows:Array.from(recovered,row),direct:Boolean((strict?.size||strict?.length)&&(key.length>80||/[\r\n]/u.test(raw))),corrected:!(strict?.size||strict?.length)}:null;
-    };
-  }
+const {aliases,words,row}=globalThis.DiracLabSetRouting.lookup(payload,normalize);
+const stop=/^(?:a|an|the|of|for|and|with|set|alat|dan|dengan|yang|de|del|du|des|la|le|les|et|en|con|y|ensemble|conjunto|makmal|laboratory|laboratoire|laboratorio|laboratorium|un|une|el|los|las)$/;
+const quantity=/^(?:\d+(?:ml|ul|l|g|kg|mg|cm|mm|pcs)?|ml|ul|l|g|kg|mg|cm|mm|pcs)$/;
+const matcher=globalThis.DiracCatalogMatcher;
+const vocabulary=new Set(payload[0].flatMap(term=>normalize(term).split(' ')));
+const repairCache=new Map();
+const repairWord=word=>{
+if(repairCache.has(word))return repairCache.get(word);
+if(word.length<5||word.length>48||/\d/u.test(word))return null;
+const inserted=matcher.recoverCatalogueTitle(word,normalize,key=>vocabulary.has(key)?[key]:null);
+if(inserted?.length===1){const hit=words.get(inserted[0]);if(repairCache.size<2048)repairCache.set(word,hit);return hit;}
+let best=Math.min(10,Math.max(1,Math.floor(word.length/3))),selected=null,tied=false;
+const distance=matcher.titleDistance(word,best);
+vocabulary.forEach(candidate=>{
+if(!candidate||Math.abs(candidate.length-word.length)>best||/\d/u.test(candidate))return;
+const score=distance(candidate);
+if(score>best)return;
+if(score<best||!selected){best=score;selected=candidate;tied=false;}
+else if(candidate!==selected)tied=true;
+});
+const hit=selected&&!tied?words.get(selected):null;
+if(repairCache.size<2048)repairCache.set(word,hit);
+return hit;
+};
+const lookup=(key,fuzzy=false,ignoreQuantity=false)=>{
+const exact=aliases.get(key);
+if(exact?.size)return exact;
+const tokens=Array.from(new Set(key.split(' ').filter(word=>word&&!stop.test(word)&&(!ignoreQuantity||!quantity.test(word)))));
+if(!tokens.length)return null;
+const lists=tokens.map(word=>words.get(word)||(fuzzy?repairWord(word):null));
+if(lists.some(list=>!list?.size))return null;
+lists.sort((a,b)=>a.size-b.size);
+return Array.from(lists[0]).filter(n=>lists.every(list=>list.has(n)));
+};
+return (raw,allowFuzzy=false)=>{
+if(raw.length>8192)return null;
+const key=normalize(raw);
+if(key.length<2)return null;
+const cleaned=normalize(raw.replace(/(?<=\p{L})[!@#$%^&*?_~\d]{1,10}(?=\p{L})/gu,''));
+const hit=lookup(key)||null;
+const strict=hit?.size||hit?.length?hit:lookup(cleaned,false,true);
+const recovered=strict?.size||strict?.length?strict:allowFuzzy?lookup(cleaned,true,true):null;
+return recovered?.size||recovered?.length?{rows:Array.from(recovered,row),direct:Boolean((strict?.size||strict?.length)&&(key.length>80||/[\r\n]/u.test(raw))),corrected:!(strict?.size||strict?.length)}:null;
+};
+}
   function setDescriptions(raw,allowFuzzy){
     if(!setDescriptionTask){
       setDescriptionTask=(async()=>{
@@ -7381,385 +7381,385 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       return index;
     }
     const paint=()=>{
-      if(!hits.length&&titleText(search.value)){hydrate();return;}
-      const lang=language(),locale=searchLanguages.indexOf(lang),labels=copy[lang],fragment=document.createDocumentFragment();
-      const resultLabel=tentative?['nama produk serupa','similar product names','nama produk yang serupa','noms de produits similaires','nombres de productos similares'][locale]:labels[0];
-      const page=hits.slice(offset,offset+52),duplicates=new Set(),seen=new Set();
-      for(const row of page){
-        if(seen.has(row.names[locale]))duplicates.add(row.names[locale]);
-        seen.add(row.names[locale]);
-      }
-      for(const row of page){
-        const article=document.createElement('article'),link=document.createElement('a'),title=document.createElement('h3');
-        article.className='ptd-static-product';link.className='ptd-static-product-link ptd-static-product-body';
-        const path=/^[lp][1-9]\d{0,4}$/.test(row.id)?globalThis.DiracCatalogImport.path(row.id,lang):'';
-        const dest=new URL(path||location.pathname,location.href);
-        dest.searchParams.set('produk',row.id);
-        if(locale)dest.searchParams.set('lang',lang);
-        link.href=dest.href;title.textContent=row.names[locale];link.setAttribute('data-dirac-no-translate','');
-        const n=Number(row.id)-setStart;
-        if(kind==='lab'&&Number.isInteger(n)&&n>=0&&n<setCount){
-          const media=document.createElement('div'),image=document.createElement('img');
-          media.className='ptd-static-product-media'; image.alt=row.names[locale];image.loading='lazy';image.width=1280;image.height=720;
-          image.src=globalThis.DiracLabSetRouting.asset(Number(row.id)).href;media.append(image);link.append(media);
-        }
-        link.append(title);
-        if(duplicates.has(row.names[locale])){const code=document.createElement('small');code.textContent=row.id;link.append(code);}
-        article.append(link);fragment.append(article);
-      }
-      grid.dataset.searchPreview=search.value;grid.replaceChildren(fragment);grid.inert=false;grid.setAttribute('aria-busy','false');
-      previous.disabled=!offset;next.disabled=offset+52>=hits.length;
-      if(pageLabel)pageLabel.textContent=hits.length?(1+offset/52)+' / '+Math.ceil(hits.length/52):'';
-      status.classList.remove('catalogue-search-busy');
-      if(broader){status.textContent=hits.length+' '+resultLabel+' · '+labels[2];return;}
-      const button=document.createElement('button');button.type='button';button.className='button ghost';button.textContent=labels[1];
-      button.addEventListener('click',()=>{button.disabled=true;button.textContent=labels[2];hydrate();},{once:true});
-      status.replaceChildren(document.createTextNode(hits.length+' '+resultLabel+' '),button);
-    };
-    async function nearestTitles(index,query,token,whole=false){
-      if(query.length<(whole?12:9)||query.length>250)return [];
-      const matcher=globalThis.DiracCatalogMatcher;
-      const standard=whole?matcher.typoRadius(query):Math.min(10,Math.max(1,Math.floor(query.length/9)));
-      const radius=whole?Math.max(standard,Math.min(10,query.replace(/ /g,'').length-8)):standard;
-      const locale=searchLanguages.indexOf(language());
-      const distance=matcher.titleDistance(query,radius);
-      const numbers=value=>(value.match(/\d+(?:(?:decimal|fraction|range|ratio|times)\d+)*/g)||[]).join(' ');
-      const digits=numbers(query),tokens=query.split(' ');
-      const anchor=tokens.length>=2&&tokens[0].length>=4?tokens[0]+' ':'';
-      const scope=scopeOf(search.value);
-      let best=radius,examined=0,deadline=Date.now()+12;const found=new Map();
-      for(const [term,rows] of index.exact){
-        if((++examined&1023)===0&&Date.now()>=deadline){
-          await new Promise(resolve=>setTimeout(resolve,0));
-          if(!active||token!==version)return [];
-          deadline=Date.now()+12;
-        }
-        const candidate=!whole&&term.length>query.length+best&&anchor&&term.startsWith(anchor)?term.split(' ',tokens.length).join(' '):term;
-        if(Math.abs(candidate.length-query.length)>best||numbers(candidate)!==digits)continue;
-        const score=distance(candidate);
-        if(score>best||(score>standard&&(score!==query.length-candidate.length||candidate.replace(/ /g,'').length<8)))continue;
-        for(const row of rows){
-          if((scope.wanted.length||scope.names.length||scope.qualifier)&&!permitted(row,scope))continue;
-          const displayed=titleText(row.names[locale])===term?0:row.names.some(name=>titleText(name)===term)?1:
-            row.names.some(name=>modelName(name)&&titleText(modelName(name))===term)?2:3;
-          if(whole&&displayed===3)continue;
-          if(score<best){best=score;found.clear();}
-          const rank=(candidate===term?0:4)+displayed;
-          if(rank<(found.get(row)??Infinity))found.set(row,rank);
-        }
-      }
-      const sorted=[...found].sort((a,b)=>a[1]-b[1]);
-      if(token===version)tiedFirst=sorted.length>1&&sorted.some(([row,rank])=>rank===sorted[0][1]&&row.names[locale]!==sorted[0][0].names[locale]);
-      return sorted.map(entry=>entry[0]);
-    }
-    const referenceInput=raw=>{
-      const value=raw.trim();
-      const qualified=/^(?:(.*?)\s+)?(?:sku|ref\.?|réf\.?|reference|référence|referencia|referência|referensi|rujukan|code|kode|kod|c[oó]digo|catalog(?:ue)?(?:\s+(?:number|no\.?))?|nomor katalog|no\.?\s*katalog)(?:\s*[:#-]\s*|\s+)(.+)$/iu.exec(value);
-      if(qualified&&/[a-z0-9]/i.test(qualified[2])){
-        const final=trailingReference(value),code=final?final[1]:qualified[2];
-        const label=final?value.slice(0,-final[0].length):(qualified[1]||'');
-        return {key:identifierKey(code),filter:titleText(label),file:/\.webp$/i.test(code),explicit:true,trailing:Boolean(final)};
-      }
-      if(value&&!/\s/.test(value)&&!quantityTerms(value).length)return {key:identifierKey(value),filter:'',file:/\.webp$/i.test(value),explicit:false};
-      return null;
-    };
-    const includesWords=(row,phrase)=>row.terms.some(term=>(' '+term+' ').includes(' '+phrase+' '));
-    function identityHits(ref){
-      if(!ref)return [];
-      const hits=index.refs.get(ref.key)||[];
-      let filtered=ref.filter?hits.filter(([row])=>ref.filter.split(' ').every(word=>row.terms.some(term=>(' '+term+' ').includes(' '+word+' ')))):hits;
-      if(ref.trailing&&ref.filter){
-        const verified=filtered.find(([row,rank])=>rank===0&&row.terms.includes(ref.filter));
-        if(verified)return [verified[0]];
-      }
-      if(ref.file&&filtered.some(entry=>entry[2]))filtered=filtered.filter(entry=>entry[2]);
-      const score=entry=>ref.file&&entry[2]?-1:entry[1];
-      return filtered.slice().sort((a,b)=>score(a)-score(b)||a[0].id.localeCompare(b[0].id,'en',{numeric:true})).map(entry=>entry[0]);
-    }
-    function orderedExact(raw,query){
-      const hits=index.exact.get(query)||[];
-      if(hits.length<2)return hits;
-      const literal=value=>value.normalize('NFC').trim();
-      const faithful=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/gu,' ').trim();
-      const locale=searchLanguages.indexOf(language()),forms=[literal,faithful,titleText].map(key=>[key,key(raw)]);
-      const rank=row=>{
-        const sources=row.names.map(modelName);
-        for(const [tier,[key,wanted]] of forms.entries()){
-          if(key(row.names[locale])===wanted)return 4*tier;
-          if(row.names.some(name=>key(name)===wanted))return 4*tier+1;
-          if(sources[locale]&&key(sources[locale])===wanted)return 4*tier+2;
-          if(sources.some(name=>name&&key(name)===wanted))return 4*tier+3;
-        }
-        return 12;
-      };
-      return hits.map(row=>[row,rank(row)]).sort((a,b)=>a[1]-b[1]).map(pair=>pair[0]);
-    }
-    function wordHits(query){
-      const words=[...new Set(query.split(' ').filter(Boolean))];
-      if(!words.length)return [];
-      const lists=words.map(word=>index.words.get(word)||[]).sort((a,b)=>a.length-b.length);
-      if(!lists[0].length)return [];
-      const rest=words.filter(word=>index.words.get(word)!==lists[0]);
-      return lists[0].filter(row=>rest.every(word=>includesWords(row,word)));
-    }
-    const variantMemo=new WeakMap(),canonicalMemo=new WeakMap();
-    const brands=new Set(release.brands.map(normalize));
-    let lastScope,retainedNames,handoffQuery='',handoffLanguage='';
-    function scopeOf(raw){
-      if(lastScope?.raw===raw)return lastScope;
-      const variants=globalThis.DiracProductSearch.declaredVariants(raw),wanted=Object.entries(variants),names=[];
-      if(variants.sterile||variants.pack){
-        const tokens=normalize(raw).split(' ');
-        for(let i=0;i<tokens.length;i++)for(let n=Math.min(4,tokens.length-i);n>0;n--){
-          const phrase=tokens.slice(i,i+n).join(' ');
-          if(phrase.length>=4&&!knownFamilies.has(phrase)&&brands.has(phrase)){names.push(phrase);i+=n-1;break;}
-        }
-      }
-      return lastScope={raw,wanted,names,qualifier:globalThis.DiracProductSearch.qualifierFilter(raw)};
-    }
-    function permitted(row,scope,wordIdentity=false,fieldProof){
-      if(scope.qualifier&&!scope.qualifier(row.names))return false;
-      if(scope.names.some(brand=>!includesWords(row,brand)))return false;
-      if(!scope.wanted.length)return true;
-      let present=variantMemo.get(row);
-      if(!present){present=globalThis.DiracProductSearch.declaredVariants([...row.names,...row.terms].join(' | '));variantMemo.set(row,present);}
-      return scope.wanted.every(([key,values])=>(present[key]?[...values].every(value=>present[key].has(value)):wordIdentity&&key!=='sterile'&&key!=='pack')||(fieldProof&&/^(?:volume|mass|length|diameter)$/.test(key)&&[...values].every(value=>present[key]?.has(value)||fieldProof()[key]?.has(value))));
-    }
-    let lastMeaning;
-    function alternateWords(raw,query){
-      if(lastMeaning?.raw===raw)return lastMeaning.words;
-      const tokens=new Set(query.split(' ')),canonical=globalThis.DiracProductSearch.identityWords(raw);
-      const words=canonical.length>=2&&canonical.some(word=>!tokens.has(word))?canonical.join(' '):'';
-      lastMeaning={raw,words};return words;
-    }
-    const withoutCategory=value=>kind==='perfume'&&value.trim().split(/\s+/).length>2?value.replace(/^(?:parfum|perfume|fragrance|wangian)\s+/i,''):value;
-    function named(raw,query,family,related){
-      const exact=orderedExact(raw,query),seen=new Set(exact),result=exact.slice();
-      const scope=scopeOf(raw);
-      const append=rows=>{for(const row of rows)if(!seen.has(row)&&permitted(row,scope,true)){seen.add(row);result.push(row);}};
-      const appendSiblings=()=>{if(related)append(related.ids.map(id=>index.byId.get(id)).filter(Boolean));};
-      if(family)appendSiblings();
-      for(const term of family||[query]){
-        const rows=wordHits(term);
-        if(!family){
-          if(query.includes(' ')){
-            const wordOrder=value=>titleText(value.replace(/%/gu,' percentmark ')).split(' ').sort().join(' ');
-            const requested=wordOrder(raw);
-            append(rows.filter(row=>row.names.some(name=>wordOrder(name)===requested)));
-          }
-          if(!exact.length&&query.includes(' ')){
-            const alternate=alternateWords(raw,query);
-            if(alternate){
-              const signature=alternate.split(' ').sort().join(' ');
-              const same=wordHits(alternate).filter(row=>row.names.some(value=>globalThis.DiracProductSearch.identityWords(value).sort().join(' ')===signature));
-              append(same);
-              if(same.length&&result.length){appendSiblings();return result;}
-            }
-          }
-          appendSiblings();
-          if(exact.length&&query.includes(' '))continue;
-        }
-        append(rows.filter(row=>includesWords(row,term)));
-        if(!family&&query.includes(' '))append(rows);
-      }
-      const stripped=withoutCategory(raw);if(stripped!==raw)append(orderedExact(stripped,titleText(stripped)));
-      return result;
-    }
-    async function naturalHits(raw,query,valid){
-      if(!query.includes(' '))return [];
-      const terms=globalThis.DiracProductSearch.identityWords(raw);
-      if(terms.length<2)return [];
-      const scope=scopeOf(raw),required=new Set(terms);
-      const candidates=[];let steps=0,deadline=Date.now()+12;
-      for(const row of index.rows){
-        let words=canonicalMemo.get(row);
-        if(!words){words=new Set(row.terms.flatMap(globalThis.DiracProductSearch.identityWords));canonicalMemo.set(row,words);}
-        if(terms.every(term=>words.has(term))&&permitted(row,scope,true)){
-          const names=row.names.map(globalThis.DiracProductSearch.identityWords);
-          const score=Math.min(...names.map(text=>terms.filter(term=>!text.includes(term)).length*100+text.filter(term=>!required.has(term)).length));
-          candidates.push([row,score]);
-        }
-        if((++steps&255)===0&&Date.now()>=deadline){await new Promise(resolve=>setTimeout(resolve,0));if(!valid())return [];deadline=Date.now()+12;}
-      }
-      return candidates.sort((a,b)=>a[1]-b[1]).map(pair=>pair[0]);
-    }
-    async function show(token,query){
-      const raw=search.value,valid=()=>active&&token===version;tentative=false;tiedFirst=false;
-      const ref=referenceInput(raw),family=knownFamilies.get(normalize(raw));
-      let sets,pending;
-      const useSets=kind==='lab'&&query.length>=2;
-      const readSets=()=>pending??=setTitles(raw).then(result=>sets=result);
-      const present=rows=>{
-        const merge=value=>value?.direct?value.rows:value?.rows.length?
-          [...rows.slice(0,1),...value.rows.slice(0,8),...rows.slice(1),...value.rows.slice(8)]:rows;
-        hits=merge(sets);broader=false;tentative=!rows.length&&Boolean(sets?.corrected);paint();
-        if(useSets&&sets===undefined)readSets().then(value=>{if(valid()&&value?.rows.length){hits=merge(value);paint();}},()=>{});
-      };
-      if(useSets&&(globalThis.DiracLabSetRouting.reference(raw)>=0||/\s[·/]\s/u.test(raw))){
-        await readSets();if(!valid())return;
-        if(sets?.direct){present([]);return;}
-      }
-      const [table,related]=await Promise.all([directory(),ref?.explicit||ref?.file||/^\d+$/.test(query)?null:equivalents(raw)]);
-      if(!valid())return;
-      if(sets?.direct){present([]);return;}
-      const titleRoute=tokenMask(query,table),refRoute=ref?shardMask('#'+ref.key,table):0;
-      const primary=(ref?await exactMask('#'+ref.key,refRoute):!family&&query.includes(' ')?await exactMask(query,titleRoute):0)|(related?.mask||0);
-      if(!valid())return;
-      if(primary){
-        await readTitles(primary);
-        if(!valid())return;
-        const direct=identityHits(ref),exact=orderedExact(raw,query);
-        if(direct.length||(!ref?.explicit&&!family&&exact.length&&query.includes(' '))){
-          if(direct.length){hits=direct;broader=false;paint();}else present(named(raw,query,family,related));return;
-        }
-      }
-      if(!ref?.file){
-        const fixed=copyNoise(raw).replace(/(\d)(?=(?:cm|mm|m)[²³](?![\p{L}\p{N}]))/giu,'$1 ');
-        const key=titleText(fixed),mark=ref?.explicit?referenceInput(fixed):null;
-        if(key!==query&&(!ref?.explicit||mark?.key===ref.key&&mark.filter!==ref.filter)){
-          await readTitles(titleRoute|refRoute|tokenMask(key,table));
-          if(!valid())return;
-          if(!identityHits(ref).length&&!orderedExact(raw,query).length){
-            const direct=identityHits(mark),corrected=direct.length?direct:orderedExact(fixed,key);
-            if(corrected.length){hits=corrected;broader=false;paint();return;}
-          }
-        }
-      }
-       let selected=(ref?.explicit?refRoute:titleRoute|refRoute)|(related?.mask||0);
-      const stripped=withoutCategory(raw);if(stripped!==raw){const alt=titleText(stripped);selected|=await exactMask(alt,tokenMask(alt,table));}
-      if(!ref?.explicit&&!family&&query.includes(' ')){
-        const alternate=alternateWords(raw,query);
-        if(alternate)selected|=tokenMask(alternate,table);
-      }
-      if(family)for(const phrase of family)selected|=tokenMask(phrase,table);
-      const preview=()=>{
-        if(hits||!valid()||ref||!selected)return;
-        const found=named(raw,query,family,related);
-        if(found.length){hits=found;broader=true;paint();}
-      };
-      if(selected)await readTitles(selected,preview);
-      if(!valid())return;
-      let found=identityHits(ref);
-      if(!found.length&&(!ref?.explicit||!ref.key))found=named(raw,query,family,related);
-      if(found.length){if(ref?.explicit){hits=found;broader=false;paint();}else present(found);return;}
-      if(useSets)await readSets();
-      if(!valid())return;
-      if(sets?.rows.length){present([]);return;}
-      if(copyHead(raw)){hydrate();return;}
-      if(globalThis.DiracProductSearch.otherCatalogBrand(kind,raw)){hits=[];broader=false;paint();return;}
-      if(!ref?.explicit){
-        const words=query.split(' ');
-        const anchors=words.reduce((mask,word)=>word.length>=3?mask|shardMask(word,table):mask,0);
-        if(anchors&~selected)await readTitles(anchors);
-        if(!valid())return;
-        found=await nearestTitles(index,query,token);
-        if(!valid())return;
-        if(found.length){hits=found;tentative=true;broader=true;paint();}
-      }
-      if(kind==='lab'&&!ref?.explicit){
-        const corrected=await setTitles(raw,true);
-        if(!valid())return;
-        if(corrected?.rows.length){hits=corrected.rows;tentative=true;broader=false;paint();return;}
-      }
-      await readTitles(all);
-      if(!valid())return;
-      const direct=identityHits(ref);
-      if(direct.length){found=direct;tentative=false;}
-      else if(ref?.explicit){found=orderedExact(raw,query);tentative=false;}
-      else{
-        const complete=named(raw,query,family,related);
-        if(!complete.length){
-          const scope=scopeOf(raw);
-          const recovered=globalThis.DiracCatalogMatcher.recoverCatalogueTitle(raw,titleText,key=>
-            index.exact.get(key)?.filter(row=>row.names.some(name=>titleText(name)===key)&&permitted(row,scope)));
-          const anchored=recovered||globalThis.DiracCatalogMatcher.recoverAnchoredTitle(raw,
-            term=>index.words.get(term)?.slice(0,257),row=>row.names,row=>permitted(row,scope));
-          if(anchored){hits=anchored;tentative=true;broader=false;paint();return;}
-        }
-        found=complete.length?complete:await nearestTitles(index,query,token);
-        tentative=!complete.length&&Boolean(found.length);
-      }
-      if(!valid())return;
-      if(found.length){hits=found;broader=tentative&&tiedFirst;paint();if(broader)hydrate();return;}
-      if(!ref?.explicit){
-        const natural=await naturalHits(raw,query,valid);
-        if(!valid())return;
-        if(natural.length){hits=natural;tentative=false;broader=false;paint();return;}
-        const similar=await nearestTitles(index,query,token,true);
-        if(!valid())return;
-        if(similar.length){hits=similar;tentative=true;broader=true;paint();hydrate();return;}
-      }
-      if(query.length<2){hits=[];broader=false;paint();return;}
-      const ids=typeof earlyFields==='function'?await earlyFields(kind,raw,index.rows,valid,index.words):null;
-      if(!valid())return;
-      if(ids!==null){
-        const scope=scopeOf(raw);let proof;const fieldProof=()=>proof??=globalThis.DiracCatalogMatcher.seriesVariants(quantityTerms(raw).join(' ').replaceAll('@',' '));
-        const eligible=ids.map(id=>index.byId.get(String(id))).filter(row=>row&&permitted(row,scope,false,fieldProof));
-        if(eligible.length||!ids.length){hits=eligible;broader=false;paint();return;}
-      }
-      hydrate();
-    }
-    function runSearch(token,query){
-      void show(token,query).catch(()=>{
-        if(!active||token!==version)return;
-        grid.inert=false;grid.setAttribute('aria-busy','false');status.classList.remove('catalogue-search-busy');
-        globalThis.DiracProductSearch.unavailable(status,()=>{
-          const retry=++version;
-          runSearch(retry,titleText(search.value));
-        });
-        const full=document.createElement('button');full.type='button';full.textContent=copy[language()][1];
-        full.addEventListener('click',()=>{full.disabled=true;hydrate();},{once:true});status.append(full);
-      });
-    }
-    const onInput=()=>{
-      if(filtered||!active)return;
-      if(handed){
-        const lang=language();
-        if(handoffQuery===search.value&&retainedNames&&handoffLanguage!==lang){
-          const links=grid.querySelectorAll('a.ptd-static-product-link'),locale=searchLanguages.indexOf(lang);
-          for(let i=0;i<Math.min(links.length,retainedNames.length);i++){
-            const link=links[i],title=link.querySelector('h3'),url=new URL(link.href,location.href);
-            if(title)title.textContent=retainedNames[i][locale];
-            if(locale)url.searchParams.set('lang',lang);else url.searchParams.delete('lang');
-            link.href=url.href;
-          }
-          status.textContent=copy[lang][2];handoffLanguage=lang;
-        }
-        if(grid.dataset.searchPreview!==search.value){
-          delete grid.dataset.searchPreview;grid.replaceChildren();grid.inert=true;grid.setAttribute('aria-busy','true');
-          status.textContent=copy[language()][2];status.classList.add('catalogue-search-busy');
-        }
-        return;
-      }
-      const token=++version,query=titleText(search.value);
-      clearTimeout(timer);
-      const spelling=language()+'\0'+search.value.normalize('NFC').trim();
-      if(query&&spelling===lastQuery&&hits){paint();return;}
-      hits=null;offset=0;lastQuery=spelling;
-      if(!query){
-        if(grid.dataset.searchPreview){delete grid.dataset.searchPreview;grid.replaceChildren();grid.inert=true;grid.setAttribute('aria-busy','true');}
-        return;
-      }
-      delete grid.dataset.searchPreview;grid.replaceChildren();grid.inert=true;grid.setAttribute('aria-busy','true');
-      status.classList.add('catalogue-search-busy');status.textContent=copy[language()][2];
-      previous.disabled=true;next.disabled=true;if(pageLabel)pageLabel.textContent='';
-      timer=setTimeout(()=>runSearch(token,query),kind==='lab'?45:70);
-    };
-    search.addEventListener('input',onInput);onInput();
-    function suspend(paused=true){filtered=paused;++version;clearTimeout(timer);hits=null;lastQuery='';}
-    function handoff(){
-      if(handed)return;
-      handoffQuery=search.value;handoffLanguage=language();
-      retainedNames=grid.dataset.searchPreview===handoffQuery&&hits?hits.slice(offset,offset+52).map(row=>row.names):null;
-      handed=true;suspend(false);previous.disabled=true;next.disabled=true;
-      verifiedFields.delete(index.rows);index.rows.length=0;index.byId.clear();index.exact.clear();index.refs.clear();index.words.clear();
-      packets.clear();masks=null;exactTable=null;siblings=null;
-    }
-    return {handoff,page(delta){
-      if(!hits)return false;
-      offset=Math.max(0,Math.min(offset+52*delta,Math.floor((hits.length-1)/52)*52));paint();return true;
-    },refresh:onInput,suspend,cleanup(){handoff();active=false;retainedNames=null;search.removeEventListener('input',onInput);}};
-  }
+if(!hits.length&&titleText(search.value)){hydrate();return;}
+const lang=language(),locale=searchLanguages.indexOf(lang),labels=copy[lang],fragment=document.createDocumentFragment();
+const resultLabel=tentative?['nama produk serupa','similar product names','nama produk yang serupa','noms de produits similaires','nombres de productos similares'][locale]:labels[0];
+const page=hits.slice(offset,offset+52),duplicates=new Set(),seen=new Set();
+for(const row of page){
+if(seen.has(row.names[locale]))duplicates.add(row.names[locale]);
+seen.add(row.names[locale]);
+}
+for(const row of page){
+const article=document.createElement('article'),link=document.createElement('a'),title=document.createElement('h3');
+article.className='ptd-static-product';link.className='ptd-static-product-link ptd-static-product-body';
+const path=/^[lp][1-9]\d{0,4}$/.test(row.id)?globalThis.DiracCatalogImport.path(row.id,lang):'';
+const dest=new URL(path||location.pathname,location.href);
+dest.searchParams.set('produk',row.id);
+if(locale)dest.searchParams.set('lang',lang);
+link.href=dest.href;title.textContent=row.names[locale];link.setAttribute('data-dirac-no-translate','');
+const n=Number(row.id)-setStart;
+if(kind==='lab'&&Number.isInteger(n)&&n>=0&&n<setCount){
+const media=document.createElement('div'),image=document.createElement('img');
+media.className='ptd-static-product-media'; image.alt=row.names[locale];image.loading='lazy';image.width=1280;image.height=720;
+image.src=globalThis.DiracLabSetRouting.asset(Number(row.id)).href;media.append(image);link.append(media);
+}
+link.append(title);
+if(duplicates.has(row.names[locale])){const code=document.createElement('small');code.textContent=row.id;link.append(code);}
+article.append(link);fragment.append(article);
+}
+grid.dataset.searchPreview=search.value;grid.replaceChildren(fragment);grid.inert=false;grid.setAttribute('aria-busy','false');
+previous.disabled=!offset;next.disabled=offset+52>=hits.length;
+if(pageLabel)pageLabel.textContent=hits.length?(1+offset/52)+' / '+Math.ceil(hits.length/52):'';
+status.classList.remove('catalogue-search-busy');
+if(broader){status.textContent=hits.length+' '+resultLabel+' · '+labels[2];return;}
+const button=document.createElement('button');button.type='button';button.className='button ghost';button.textContent=labels[1];
+button.addEventListener('click',()=>{button.disabled=true;button.textContent=labels[2];hydrate();},{once:true});
+status.replaceChildren(document.createTextNode(hits.length+' '+resultLabel+' '),button);
+};
+async function nearestTitles(index,query,token,whole=false){
+if(query.length<(whole?12:9)||query.length>250)return [];
+const matcher=globalThis.DiracCatalogMatcher;
+const standard=whole?matcher.typoRadius(query):Math.min(10,Math.max(1,Math.floor(query.length/9)));
+const radius=whole?Math.max(standard,Math.min(10,query.replace(/ /g,'').length-8)):standard;
+const locale=searchLanguages.indexOf(language());
+const distance=matcher.titleDistance(query,radius);
+const numbers=value=>(value.match(/\d+(?:(?:decimal|fraction|range|ratio|times)\d+)*/g)||[]).join(' ');
+const digits=numbers(query),tokens=query.split(' ');
+const anchor=tokens.length>=2&&tokens[0].length>=4?tokens[0]+' ':'';
+const scope=scopeOf(search.value);
+let best=radius,examined=0,deadline=Date.now()+12;const found=new Map();
+for(const [term,rows] of index.exact){
+if((++examined&1023)===0&&Date.now()>=deadline){
+await new Promise(resolve=>setTimeout(resolve,0));
+if(!active||token!==version)return [];
+deadline=Date.now()+12;
+}
+const candidate=!whole&&term.length>query.length+best&&anchor&&term.startsWith(anchor)?term.split(' ',tokens.length).join(' '):term;
+if(Math.abs(candidate.length-query.length)>best||numbers(candidate)!==digits)continue;
+const score=distance(candidate);
+if(score>best||(score>standard&&(score!==query.length-candidate.length||candidate.replace(/ /g,'').length<8)))continue;
+for(const row of rows){
+if((scope.wanted.length||scope.names.length||scope.qualifier)&&!permitted(row,scope))continue;
+const displayed=titleText(row.names[locale])===term?0:row.names.some(name=>titleText(name)===term)?1:
+row.names.some(name=>modelName(name)&&titleText(modelName(name))===term)?2:3;
+if(whole&&displayed===3)continue;
+if(score<best){best=score;found.clear();}
+const rank=(candidate===term?0:4)+displayed;
+if(rank<(found.get(row)??Infinity))found.set(row,rank);
+}
+}
+const sorted=[...found].sort((a,b)=>a[1]-b[1]);
+if(token===version)tiedFirst=sorted.length>1&&sorted.some(([row,rank])=>rank===sorted[0][1]&&row.names[locale]!==sorted[0][0].names[locale]);
+return sorted.map(entry=>entry[0]);
+}
+const referenceInput=raw=>{
+const value=raw.trim();
+const qualified=/^(?:(.*?)\s+)?(?:sku|ref\.?|réf\.?|reference|référence|referencia|referência|referensi|rujukan|code|kode|kod|c[oó]digo|catalog(?:ue)?(?:\s+(?:number|no\.?))?|nomor katalog|no\.?\s*katalog)(?:\s*[:#-]\s*|\s+)(.+)$/iu.exec(value);
+if(qualified&&/[a-z0-9]/i.test(qualified[2])){
+const final=trailingReference(value),code=final?final[1]:qualified[2];
+const label=final?value.slice(0,-final[0].length):(qualified[1]||'');
+return {key:identifierKey(code),filter:titleText(label),file:/\.webp$/i.test(code),explicit:true,trailing:Boolean(final)};
+}
+if(value&&!/\s/.test(value)&&!quantityTerms(value).length)return {key:identifierKey(value),filter:'',file:/\.webp$/i.test(value),explicit:false};
+return null;
+};
+const includesWords=(row,phrase)=>row.terms.some(term=>(' '+term+' ').includes(' '+phrase+' '));
+function identityHits(ref){
+if(!ref)return [];
+const hits=index.refs.get(ref.key)||[];
+let filtered=ref.filter?hits.filter(([row])=>ref.filter.split(' ').every(word=>row.terms.some(term=>(' '+term+' ').includes(' '+word+' ')))):hits;
+if(ref.trailing&&ref.filter){
+const verified=filtered.find(([row,rank])=>rank===0&&row.terms.includes(ref.filter));
+if(verified)return [verified[0]];
+}
+if(ref.file&&filtered.some(entry=>entry[2]))filtered=filtered.filter(entry=>entry[2]);
+const score=entry=>ref.file&&entry[2]?-1:entry[1];
+return filtered.slice().sort((a,b)=>score(a)-score(b)||a[0].id.localeCompare(b[0].id,'en',{numeric:true})).map(entry=>entry[0]);
+}
+function orderedExact(raw,query){
+const hits=index.exact.get(query)||[];
+if(hits.length<2)return hits;
+const literal=value=>value.normalize('NFC').trim();
+const faithful=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/gu,' ').trim();
+const locale=searchLanguages.indexOf(language()),forms=[literal,faithful,titleText].map(key=>[key,key(raw)]);
+const rank=row=>{
+const sources=row.names.map(modelName);
+for(const [tier,[key,wanted]] of forms.entries()){
+if(key(row.names[locale])===wanted)return 4*tier;
+if(row.names.some(name=>key(name)===wanted))return 4*tier+1;
+if(sources[locale]&&key(sources[locale])===wanted)return 4*tier+2;
+if(sources.some(name=>name&&key(name)===wanted))return 4*tier+3;
+}
+return 12;
+};
+return hits.map(row=>[row,rank(row)]).sort((a,b)=>a[1]-b[1]).map(pair=>pair[0]);
+}
+function wordHits(query){
+const words=[...new Set(query.split(' ').filter(Boolean))];
+if(!words.length)return [];
+const lists=words.map(word=>index.words.get(word)||[]).sort((a,b)=>a.length-b.length);
+if(!lists[0].length)return [];
+const rest=words.filter(word=>index.words.get(word)!==lists[0]);
+return lists[0].filter(row=>rest.every(word=>includesWords(row,word)));
+}
+const variantMemo=new WeakMap(),canonicalMemo=new WeakMap();
+const brands=new Set(release.brands.map(normalize));
+let lastScope,retainedNames,handoffQuery='',handoffLanguage='';
+function scopeOf(raw){
+if(lastScope?.raw===raw)return lastScope;
+const variants=globalThis.DiracProductSearch.declaredVariants(raw),wanted=Object.entries(variants),names=[];
+if(variants.sterile||variants.pack){
+const tokens=normalize(raw).split(' ');
+for(let i=0;i<tokens.length;i++)for(let n=Math.min(4,tokens.length-i);n>0;n--){
+const phrase=tokens.slice(i,i+n).join(' ');
+if(phrase.length>=4&&!knownFamilies.has(phrase)&&brands.has(phrase)){names.push(phrase);i+=n-1;break;}
+}
+}
+return lastScope={raw,wanted,names,qualifier:globalThis.DiracProductSearch.qualifierFilter(raw)};
+}
+function permitted(row,scope,wordIdentity=false,fieldProof){
+if(scope.qualifier&&!scope.qualifier(row.names))return false;
+if(scope.names.some(brand=>!includesWords(row,brand)))return false;
+if(!scope.wanted.length)return true;
+let present=variantMemo.get(row);
+if(!present){present=globalThis.DiracProductSearch.declaredVariants([...row.names,...row.terms].join(' | '));variantMemo.set(row,present);}
+return scope.wanted.every(([key,values])=>(present[key]?[...values].every(value=>present[key].has(value)):wordIdentity&&key!=='sterile'&&key!=='pack')||(fieldProof&&/^(?:volume|mass|length|diameter)$/.test(key)&&[...values].every(value=>present[key]?.has(value)||fieldProof()[key]?.has(value))));
+}
+let lastMeaning;
+function alternateWords(raw,query){
+if(lastMeaning?.raw===raw)return lastMeaning.words;
+const tokens=new Set(query.split(' ')),canonical=globalThis.DiracProductSearch.identityWords(raw);
+const words=canonical.length>=2&&canonical.some(word=>!tokens.has(word))?canonical.join(' '):'';
+lastMeaning={raw,words};return words;
+}
+const withoutCategory=value=>kind==='perfume'&&value.trim().split(/\s+/).length>2?value.replace(/^(?:parfum|perfume|fragrance|wangian)\s+/i,''):value;
+function named(raw,query,family,related){
+const exact=orderedExact(raw,query),seen=new Set(exact),result=exact.slice();
+const scope=scopeOf(raw);
+const append=rows=>{for(const row of rows)if(!seen.has(row)&&permitted(row,scope,true)){seen.add(row);result.push(row);}};
+const appendSiblings=()=>{if(related)append(related.ids.map(id=>index.byId.get(id)).filter(Boolean));};
+if(family)appendSiblings();
+for(const term of family||[query]){
+const rows=wordHits(term);
+if(!family){
+if(query.includes(' ')){
+const wordOrder=value=>titleText(value.replace(/%/gu,' percentmark ')).split(' ').sort().join(' ');
+const requested=wordOrder(raw);
+append(rows.filter(row=>row.names.some(name=>wordOrder(name)===requested)));
+}
+if(!exact.length&&query.includes(' ')){
+const alternate=alternateWords(raw,query);
+if(alternate){
+const signature=alternate.split(' ').sort().join(' ');
+const same=wordHits(alternate).filter(row=>row.names.some(value=>globalThis.DiracProductSearch.identityWords(value).sort().join(' ')===signature));
+append(same);
+if(same.length&&result.length){appendSiblings();return result;}
+}
+}
+appendSiblings();
+if(exact.length&&query.includes(' '))continue;
+}
+append(rows.filter(row=>includesWords(row,term)));
+if(!family&&query.includes(' '))append(rows);
+}
+const stripped=withoutCategory(raw);if(stripped!==raw)append(orderedExact(stripped,titleText(stripped)));
+return result;
+}
+async function naturalHits(raw,query,valid){
+if(!query.includes(' '))return [];
+const terms=globalThis.DiracProductSearch.identityWords(raw);
+if(terms.length<2)return [];
+const scope=scopeOf(raw),required=new Set(terms);
+const candidates=[];let steps=0,deadline=Date.now()+12;
+for(const row of index.rows){
+let words=canonicalMemo.get(row);
+if(!words){words=new Set(row.terms.flatMap(globalThis.DiracProductSearch.identityWords));canonicalMemo.set(row,words);}
+if(terms.every(term=>words.has(term))&&permitted(row,scope,true)){
+const names=row.names.map(globalThis.DiracProductSearch.identityWords);
+const score=Math.min(...names.map(text=>terms.filter(term=>!text.includes(term)).length*100+text.filter(term=>!required.has(term)).length));
+candidates.push([row,score]);
+}
+if((++steps&255)===0&&Date.now()>=deadline){await new Promise(resolve=>setTimeout(resolve,0));if(!valid())return [];deadline=Date.now()+12;}
+}
+return candidates.sort((a,b)=>a[1]-b[1]).map(pair=>pair[0]);
+}
+async function show(token,query){
+const raw=search.value,valid=()=>active&&token===version;tentative=false;tiedFirst=false;
+const ref=referenceInput(raw),family=knownFamilies.get(normalize(raw));
+let sets,pending;
+const useSets=kind==='lab'&&query.length>=2;
+const readSets=()=>pending??=setTitles(raw).then(result=>sets=result);
+const present=rows=>{
+const merge=value=>value?.direct?value.rows:value?.rows.length?
+[...rows.slice(0,1),...value.rows.slice(0,8),...rows.slice(1),...value.rows.slice(8)]:rows;
+hits=merge(sets);broader=false;tentative=!rows.length&&Boolean(sets?.corrected);paint();
+if(useSets&&sets===undefined)readSets().then(value=>{if(valid()&&value?.rows.length){hits=merge(value);paint();}},()=>{});
+};
+if(useSets&&(globalThis.DiracLabSetRouting.reference(raw)>=0||/\s[·/]\s/u.test(raw))){
+await readSets();if(!valid())return;
+if(sets?.direct){present([]);return;}
+}
+const [table,related]=await Promise.all([directory(),ref?.explicit||ref?.file||/^\d+$/.test(query)?null:equivalents(raw)]);
+if(!valid())return;
+if(sets?.direct){present([]);return;}
+const titleRoute=tokenMask(query,table),refRoute=ref?shardMask('#'+ref.key,table):0;
+const primary=(ref?await exactMask('#'+ref.key,refRoute):!family&&query.includes(' ')?await exactMask(query,titleRoute):0)|(related?.mask||0);
+if(!valid())return;
+if(primary){
+await readTitles(primary);
+if(!valid())return;
+const direct=identityHits(ref),exact=orderedExact(raw,query);
+if(direct.length||(!ref?.explicit&&!family&&exact.length&&query.includes(' '))){
+if(direct.length){hits=direct;broader=false;paint();}else present(named(raw,query,family,related));return;
+}
+}
+if(!ref?.file){
+const fixed=copyNoise(raw).replace(/(\d)(?=(?:cm|mm|m)[²³](?![\p{L}\p{N}]))/giu,'$1 ');
+const key=titleText(fixed),mark=ref?.explicit?referenceInput(fixed):null;
+if(key!==query&&(!ref?.explicit||mark?.key===ref.key&&mark.filter!==ref.filter)){
+await readTitles(titleRoute|refRoute|tokenMask(key,table));
+if(!valid())return;
+if(!identityHits(ref).length&&!orderedExact(raw,query).length){
+const direct=identityHits(mark),corrected=direct.length?direct:orderedExact(fixed,key);
+if(corrected.length){hits=corrected;broader=false;paint();return;}
+}
+}
+}
+let selected=(ref?.explicit?refRoute:titleRoute|refRoute)|(related?.mask||0);
+const stripped=withoutCategory(raw);if(stripped!==raw){const alt=titleText(stripped);selected|=await exactMask(alt,tokenMask(alt,table));}
+if(!ref?.explicit&&!family&&query.includes(' ')){
+const alternate=alternateWords(raw,query);
+if(alternate)selected|=tokenMask(alternate,table);
+}
+if(family)for(const phrase of family)selected|=tokenMask(phrase,table);
+const preview=()=>{
+if(hits||!valid()||ref||!selected)return;
+const found=named(raw,query,family,related);
+if(found.length){hits=found;broader=true;paint();}
+};
+if(selected)await readTitles(selected,preview);
+if(!valid())return;
+let found=identityHits(ref);
+if(!found.length&&(!ref?.explicit||!ref.key))found=named(raw,query,family,related);
+if(found.length){if(ref?.explicit){hits=found;broader=false;paint();}else present(found);return;}
+if(useSets)await readSets();
+if(!valid())return;
+if(sets?.rows.length){present([]);return;}
+if(copyHead(raw)){hydrate();return;}
+if(globalThis.DiracProductSearch.otherCatalogBrand(kind,raw)){hits=[];broader=false;paint();return;}
+if(!ref?.explicit){
+const words=query.split(' ');
+const anchors=words.reduce((mask,word)=>word.length>=3?mask|shardMask(word,table):mask,0);
+if(anchors&~selected)await readTitles(anchors);
+if(!valid())return;
+found=await nearestTitles(index,query,token);
+if(!valid())return;
+if(found.length){hits=found;tentative=true;broader=true;paint();}
+}
+if(kind==='lab'&&!ref?.explicit){
+const corrected=await setTitles(raw,true);
+if(!valid())return;
+if(corrected?.rows.length){hits=corrected.rows;tentative=true;broader=false;paint();return;}
+}
+await readTitles(all);
+if(!valid())return;
+const direct=identityHits(ref);
+if(direct.length){found=direct;tentative=false;}
+else if(ref?.explicit){found=orderedExact(raw,query);tentative=false;}
+else{
+const complete=named(raw,query,family,related);
+if(!complete.length){
+const scope=scopeOf(raw);
+const recovered=globalThis.DiracCatalogMatcher.recoverCatalogueTitle(raw,titleText,key=>
+index.exact.get(key)?.filter(row=>row.names.some(name=>titleText(name)===key)&&permitted(row,scope)));
+const anchored=recovered||globalThis.DiracCatalogMatcher.recoverAnchoredTitle(raw,
+term=>index.words.get(term)?.slice(0,257),row=>row.names,row=>permitted(row,scope));
+if(anchored){hits=anchored;tentative=true;broader=false;paint();return;}
+}
+found=complete.length?complete:await nearestTitles(index,query,token);
+tentative=!complete.length&&Boolean(found.length);
+}
+if(!valid())return;
+if(found.length){hits=found;broader=tentative&&tiedFirst;paint();if(broader)hydrate();return;}
+if(!ref?.explicit){
+const natural=await naturalHits(raw,query,valid);
+if(!valid())return;
+if(natural.length){hits=natural;tentative=false;broader=false;paint();return;}
+const similar=await nearestTitles(index,query,token,true);
+if(!valid())return;
+if(similar.length){hits=similar;tentative=true;broader=true;paint();hydrate();return;}
+}
+if(query.length<2){hits=[];broader=false;paint();return;}
+const ids=typeof earlyFields==='function'?await earlyFields(kind,raw,index.rows,valid,index.words):null;
+if(!valid())return;
+if(ids!==null){
+const scope=scopeOf(raw);let proof;const fieldProof=()=>proof??=globalThis.DiracCatalogMatcher.seriesVariants(quantityTerms(raw).join(' ').replaceAll('@',' '));
+const eligible=ids.map(id=>index.byId.get(String(id))).filter(row=>row&&permitted(row,scope,false,fieldProof));
+if(eligible.length||!ids.length){hits=eligible;broader=false;paint();return;}
+}
+hydrate();
+}
+function runSearch(token,query){
+void show(token,query).catch(()=>{
+if(!active||token!==version)return;
+grid.inert=false;grid.setAttribute('aria-busy','false');status.classList.remove('catalogue-search-busy');
+globalThis.DiracProductSearch.unavailable(status,()=>{
+const retry=++version;
+runSearch(retry,titleText(search.value));
+});
+const full=document.createElement('button');full.type='button';full.textContent=copy[language()][1];
+full.addEventListener('click',()=>{full.disabled=true;hydrate();},{once:true});status.append(full);
+});
+}
+const onInput=()=>{
+if(filtered||!active)return;
+if(handed){
+const lang=language();
+if(handoffQuery===search.value&&retainedNames&&handoffLanguage!==lang){
+const links=grid.querySelectorAll('a.ptd-static-product-link'),locale=searchLanguages.indexOf(lang);
+for(let i=0;i<Math.min(links.length,retainedNames.length);i++){
+const link=links[i],title=link.querySelector('h3'),url=new URL(link.href,location.href);
+if(title)title.textContent=retainedNames[i][locale];
+if(locale)url.searchParams.set('lang',lang);else url.searchParams.delete('lang');
+link.href=url.href;
+}
+status.textContent=copy[lang][2];handoffLanguage=lang;
+}
+if(grid.dataset.searchPreview!==search.value){
+delete grid.dataset.searchPreview;grid.replaceChildren();grid.inert=true;grid.setAttribute('aria-busy','true');
+status.textContent=copy[language()][2];status.classList.add('catalogue-search-busy');
+}
+return;
+}
+const token=++version,query=titleText(search.value);
+clearTimeout(timer);
+const spelling=language()+'\0'+search.value.normalize('NFC').trim();
+if(query&&spelling===lastQuery&&hits){paint();return;}
+hits=null;offset=0;lastQuery=spelling;
+if(!query){
+if(grid.dataset.searchPreview){delete grid.dataset.searchPreview;grid.replaceChildren();grid.inert=true;grid.setAttribute('aria-busy','true');}
+return;
+}
+delete grid.dataset.searchPreview;grid.replaceChildren();grid.inert=true;grid.setAttribute('aria-busy','true');
+status.classList.add('catalogue-search-busy');status.textContent=copy[language()][2];
+previous.disabled=true;next.disabled=true;if(pageLabel)pageLabel.textContent='';
+timer=setTimeout(()=>runSearch(token,query),kind==='lab'?45:70);
+};
+search.addEventListener('input',onInput);onInput();
+function suspend(paused=true){filtered=paused;++version;clearTimeout(timer);hits=null;lastQuery='';}
+function handoff(){
+if(handed)return;
+handoffQuery=search.value;handoffLanguage=language();
+retainedNames=grid.dataset.searchPreview===handoffQuery&&hits?hits.slice(offset,offset+52).map(row=>row.names):null;
+handed=true;suspend(false);previous.disabled=true;next.disabled=true;
+verifiedFields.delete(index.rows);index.rows.length=0;index.byId.clear();index.exact.clear();index.refs.clear();index.words.clear();
+packets.clear();masks=null;exactTable=null;siblings=null;
+}
+return {handoff,page(delta){
+if(!hits)return false;
+offset=Math.max(0,Math.min(offset+52*delta,Math.floor((hits.length-1)/52)*52));paint();return true;
+},refresh:onInput,suspend,cleanup(){handoff();active=false;retainedNames=null;search.removeEventListener('input',onInput);}};
+}
   const searchIndexParts=Object.freeze({"lab":[["katalog-laboratorium-generated-35.json","BERUBAH_01",1898999,"tuOE6AL4sivnsSBhrk5x6xeJyER4AWv5iJNF4tNgzCJ319w7oVsCrVuHrWvnynV73kI2NFZLFLWrECnM9HQppw==",1348263,"tAVD0rTSF8p4YrtWi9VDO6/hTWqlydK+6Kd6Bm4wD+XRQ+bBVDSHDt7ZGNdLZaJz8mVPzIyzQLcEOkHbaGrs0A=="],["katalog-laboratorium-generated-32.json","BERUBAH_01",1898999,"wpkQuQFKB3Q8RsvfJhPYPnhm0QxDtPg6W+INAi14GUdniZnCuCa2q/eafvNGPa5wYl1R+nY69audwFQ3b9ETQw==",1326384,"3FiaY931PFlJ+pE5cAojkf+G1//U52hMsac6Q7DC6yO/24hvvJ0gutCy2dgk8L/EcuNUCRkFxez2SbC9veqM7w=="],["katalog-laboratorium-generated-23.json","BERUBAH_01",1898999,"7NlXtxL3IN4/0gKe3EG077bVpUrlgN+e6ovTfC/PZqIf1r5krcl4HLSPPnsMpgrCJrRNAutn62P8v0HsjBmmSw==",1313364,"0u3NmUaqcxFVtnZLzBswASyrwJA74OmGaQPoY60ulpFvuQEl7M9mHHQwlPPNgi03qYKeOOOQUMI7atozR3COxA=="],["katalog-laboratorium-generated-41.json","BERUBAH_01",1898999,"mxl/5760AEUETnnlg26PiClTMBjffaP55qq2gBqWqOfYcbU1dQiwHG580laebAsXUbBB+M+uCCu2omaoiJr2Jw==",1313127,"k8thmVd7rLFEGkcs2dPwwgN06rlqDINy9c9lv+O7seX0v8C0AMTtHYWAiQTy5WD56z7O8AVZxa2QqoWtEv7uxQ=="],["katalog-laboratorium-generated-43.json","BERUBAH_01",1898999,"diN+IGZ+3JrSZB7qQGoxQ0A0+SeWJokiALgb1g/+XghGtJrivn1qAuFKz4c+m5bHQIZWStXUdmnT4QLZyobOYA==",1311441,"uJmtsOkwZpj+FcA6J1FvJv1K4jNFAQFmBfalWQ4oFVjiTz521Dw3dyAcv6ajW9I6xyRJ4ftaSu4iLTMYPsmTGA=="],["katalog-laboratorium-generated-31.json","BERUBAH_01",1898999,"RVhGrCva7VVWBQTvRJ4hTtwlPUTxIt846TnPW2hEjiKxSss/YIst+xLA39DyOL85jxP51MouqgQjsToWaVhiqA==",1306248,"36AuhIFOCkpKQfDcVin8mMRlTAzBKLT9hzOO8bEuoMUjuna/A4qoZECrU3TVTZZbfpUqzA3WfMQwQB8wDqlapw=="],["katalog-laboratorium-generated-38.json","BERUBAH_01",1898999,"A+mjuqP1A7SN8eB7fs92HxmNpHhvKtGhUvs1byxLZ0pZBK4nVf4mhpIcosTwgLWaoFmTwfasmwnYLu1fYPF5kA==",1303734,"CT07vUziscSRAZoQnLupzMX/ISVc7ChDTaIA702XOJ9s/iC/n2SwlnJQh7ricwEVwC4WRrdISlOmXRH7lYr1tQ=="],["katalog-laboratorium-generated-22.json","BERUBAH_01",1130199,"S8bcmo+kGcxwsnIROanRjN4X0TcnjpgWT6k7gWzKbRaT9KnfDpVRTnSLqZZ/bkWPVpCTYooSHj7eJ1HvrFHoLA==",720884,"8pruPuLrZGzqX68Z/PdRhFTQvD7vHOliid0lrQWePVSN5C5KQggVQ3V2FDEil18JUqYzNf0H38O1jcZkhXjGHg=="]],"perfume":[["katalog-laboratorium-generated-28.json","BERUBAH_01",1898999,"9ciqoxtu2KqQajw6fLjQLYtmXCe5mV6h1VnGNU5qRQLO3s2v6UgBQhDnQn0GzcYoTLO3g3dNtHyUS/z1rB8tNw==",1296804,"2U77x66maPymUQoA4HFvLbQ2AQIrw9JxApktNhb1uPUD1Iw2ZyID5ZUepnw6Erxv9hGEcr0to2mpReNqhLxzxw=="],["katalog-laboratorium-generated-37.json","BERUBAH_01",1898999,"yW3HzJe6YsElTRQST7wm6P/RS3+RO9rfZCdlMMsu5/uqDXtMPs+sDPilbD1kH1h6t2bE32jndnyZDq87sYBpvA==",1296240,"up7e0pN4M9a66hSA8xfgpv+GZuvsc6W7BJYRO/egTZrjXHBvwKra+h0W6gfWZk+EuYckYfec+wXCleAkqSEL0A=="],["katalog-laboratorium-generated-24.json","BERUBAH_05",617423,"RkQ/xcY6jmccBcxilSotgk9mvn6NzMd1udv369ALStiNVdyk60RjUF3ThWGkrwksHENh3nVVhwpIWn9x/Vyi1Q==",331468,"TF8WDoAsq2jYJG+8hCwgUgDjHe9iMastYiMkBticJNDO42hiuOsR1KCgWtg/KHOU4c+yKSe5ec0h3hJTA81pww=="]],"labExtra":[["katalog-search-lab-01.json","BERUBAH_08",1800053,"WGi6V5Aa2G52Qk85PRvO+Ru4+vDbwUTRHYQXcc4uwM5bF878Lb01JwHigCYwH+31iqNo/YCBGWy187Iuoilg5g==",1350000,"3GQ13NqRsNr2LRXrrNs9Y/Q4zHmfgBoYyHA+11vTxyw6CdIQFbelNdjCifi4jv3oumXDVkd1oNhlJOUZcycNww=="],["katalog-search-lab-02.json","BERUBAH_08",1800053,"CsAfk1Z7b9kdzPV8QfSZYuyRd7XHDl3n3fj0CBCJAZW9DdyzKN7kBqpNe+FUNn5kktyBUTuuSVmp6dsJaBc1ww==",1350000,"P0PrKQWhur/tvq2heUR0vrdCYd3Z+VGZJDRb1cJ75Rnl72DxHxXrhPtEsXmIhaFM1rNwmOrGG80wrk8/95LmZw=="],["katalog-search-lab-03.json","BERUBAH_08",1889299,"OmWr5L1cwzLB3gp7mNGvrrsIcOXkiWQZFAhhCKiiJIeTZ4W0UjX+d2oPf2nNA4X5LDY6CzrZ4mZxt7Q02o/VHQ==",327207,"7qpPRFxgNkJfyLR/KYotPS3RgU7BWK6GCNatj4P3jMWLzG5J3Mgve59SvskgRTp0WhXYHJQpapZEeWXRYGPmuQ=="]],"newLab":[["katalog-pijarlab-data.json","TIDAK_BERUBAH_07",1898920,"yRItGl4C9/QaGcFx+KGOoj7+aTXc8BmSYDY0c6n5Qwd5yTKVgXAtcdYH3PNrhWN+bYULyyKuj9jC1x026BjYPQ==",629652,"rAGlnFV6VI0wVAlAQB2bSB5hqA4ISgaQvpUyGkuNL8haCuV2sI5QuuznxuGq+jj92xWAOKndW4iFj4LQ089QhQ=="],["katalog-arunalab-data.json","TIDAK_BERUBAH_07",1590333,"TxUs3bH17hfVApzL0qFmBfQahZqFxmMbY+lG4zJY//czj+P6rJm+Stw6wSxTzLa7z2R7O68kL84xZT3FsP8MtA==",380450,"pwdCQsU2TOv+2J5BqKKFGlZAfbeoR32HBK+9+R2bsURvUeZQebEmMEbBo4gQAjv8rkVd6owSMQkFoZ6sVrVisQ=="]],"newPerfume":[["katalog-hutanlab-data.json","TIDAK_BERUBAH_09",1898921,"7TRW0/BWAntBfZRuupnzQK+oVs7hQi1bU+O4vFg5ua6ayAK3OaHmfjh0Dx8p0B5IJooEUyd8YF+oSTOok28rRA==",610023,"PsjAjOvIEA1fHZ2M3E8PjxoZA9rpsq9N6+sFApOiHemBfVk6w9y9lmtNLae9XKJdmW60UXWJ7Fa0WF1AdHCtXw=="],["katalog-daunalab-data.json","TIDAK_BERUBAH_09",1212591,"xYff8FhxNXoGmRpT6NOob5Cw4G80CVIh+9k9PrYD2PVCGLXaooevdDMmxr9EtMQ7RgY+wFWze+p2AI+NrDrqmg==",14716,"C0fyKEYpN0pCpQ3jynXWQpE1DX56Duyz0kdzCxtcJEf4DAqumzqfO8BxJ2E1mGoPI2jcRDdDEarThuuS/AdOPA=="]]});
   const fieldSeals={"lab":{"count":55866,"rowHash":"h1Gx0JuYig9sw+WSeht0zvuT58JNKr3nFAGt0NI5qVlWRBGbNvMM29DM5It2Gm6t0vritvwSpJXFv9nvYATe6w==","bytes":1582791,"digest":"iG5cl40RTp6fZspT99yBbIzX3GNgDKM4McPV7PjCete9zDZqjldccWMLW2RukxTcVQpiaUZCQEhNjw4dGuqNPA==","packed":887693,"keys":14175},"perfume":{"count":16906,"rowHash":"oq0EhuZ7d9u8Qs3yRpoijPzI8hLmZirIGz8bhqdRgPjs+Wyf1dIyUIz8i4g500XdFqPc6iALxu8ZeW5n8Qg3eA==","bytes":425259,"digest":"WbSuJE/LjzZVDGSjqCseV8lK31SrohhKfJPK5IcPh/4a0RLxivw75IsjLa/C2BzNklvPrLBUtmNekEoQ82gOEw==","packed":202003,"keys":40444}};
   const fieldPart=searchIndexParts.labExtra[2];
@@ -9572,229 +9572,229 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
     }
 
     function direct(raw) {
-      if(/^\s*\d+(?:[.,]\d+)?\s*(?:ml|ul|μl|µl|mm|cm|mg|kg|g|l)\s*$/iu.test(raw))return null;
-      const key=identifierKey(raw);
-      const hits=ids.get(key);
-      return rankedIdentifiers(hits,raw,productOf);
-    }
-    function byAssetNumber(raw) {
-      const value = String(raw).trim().toLowerCase();
-      const suffix = /\.webp[^\p{L}\p{N}]*$/u;
-      const asset = suffix.test(value) ? compact(normalize(value.replace(suffix, ''))) + '.webp' : value;
-      const file = /^([a-z\d]*?[a-z])(\d+)(\.webp)?$/.exec(asset);
-      if (!file || !(file[3] || file[1].includes('lab') || file[1].includes('prfm'))) return null;
-      const families = byNumber.get(file[2]);
-      if (!families) return null;
-      const matches = new Map();
-      let best=globalThis.DiracCatalogMatcher.typoRadius(file[1]);
-      for (const [family, hits] of families) {
-        const d = distance(file[1], family, best);
-        if(d>best)continue;
-        if(d<best){best=d;matches.clear();}
-        update(matches,hits,d);
-      }
-      return matches.size ? matches : null;
-    }
-    let previousLiteral,previousHits;
-    function exactPass(raw) {
-      if(previousHits&&raw===previousLiteral)return new Map(previousHits);
-      const matches = new Map(), text = searchableText(raw);
-      if (!state?.complete || !text) return matches;
-      const query = compact(text), terms = [...new Set(text.split(' ').concat(quantityTerms(raw)))];
-      const sourceMatch = quickNames.get(query);
-      if (sourceMatch) update(matches,sourceMatch,-5);
-      const exactNames = state.labels.get(query);
-      if (exactNames !== undefined) scoreIndices(matches, exactNames, -6);
-      const literalNames = state.labels.get(compact(normalize(raw)));
-      if (literalNames !== undefined) scoreIndices(matches,literalNames,-6);
-      const postings = terms.map(term => state.body.get(term));
-      if (postings.every(list => list !== undefined)) {
-        const count = list => typeof list === 'number' ? 1 : list.length;
-        postings.sort((a,b) => count(a)-count(b));
-        const first=postings[0];
-        for (const i of typeof first === 'number' ? [first] : first) {
-          if (!postings.every(list => list === first || (typeof list === 'number' ? list === i : includesRow(list,i)))) continue;
-          const name=state.names[i];
-          const score=name === query ? -6 : name.startsWith(query) ? -4 : name.includes(query) ? -3 : name.length>=5 && query.startsWith(name) ? -2 : 0;
-          if (score < (matches.get(rows[i]) ?? Infinity)) matches.set(rows[i],score);
-        }
-      }
+if(/^\s*\d+(?:[.,]\d+)?\s*(?:ml|ul|μl|µl|mm|cm|mg|kg|g|l)\s*$/iu.test(raw))return null;
+const key=identifierKey(raw);
+const hits=ids.get(key);
+return rankedIdentifiers(hits,raw,productOf);
+}
+function byAssetNumber(raw) {
+const value = String(raw).trim().toLowerCase();
+const suffix = /\.webp[^\p{L}\p{N}]*$/u;
+const asset = suffix.test(value) ? compact(normalize(value.replace(suffix, ''))) + '.webp' : value;
+const file = /^([a-z\d]*?[a-z])(\d+)(\.webp)?$/.exec(asset);
+if (!file || !(file[3] || file[1].includes('lab') || file[1].includes('prfm'))) return null;
+const families = byNumber.get(file[2]);
+if (!families) return null;
+const matches = new Map();
+let best=globalThis.DiracCatalogMatcher.typoRadius(file[1]);
+for (const [family, hits] of families) {
+const d = distance(file[1], family, best);
+if(d>best)continue;
+if(d<best){best=d;matches.clear();}
+update(matches,hits,d);
+}
+return matches.size ? matches : null;
+}
+let previousLiteral,previousHits;
+function exactPass(raw) {
+if(previousHits&&raw===previousLiteral)return new Map(previousHits);
+const matches = new Map(), text = searchableText(raw);
+if (!state?.complete || !text) return matches;
+const query = compact(text), terms = [...new Set(text.split(' ').concat(quantityTerms(raw)))];
+const sourceMatch = quickNames.get(query);
+if (sourceMatch) update(matches,sourceMatch,-5);
+const exactNames = state.labels.get(query);
+if (exactNames !== undefined) scoreIndices(matches, exactNames, -6);
+const literalNames = state.labels.get(compact(normalize(raw)));
+if (literalNames !== undefined) scoreIndices(matches,literalNames,-6);
+const postings = terms.map(term => state.body.get(term));
+if (postings.every(list => list !== undefined)) {
+const count = list => typeof list === 'number' ? 1 : list.length;
+postings.sort((a,b) => count(a)-count(b));
+const first=postings[0];
+for (const i of typeof first === 'number' ? [first] : first) {
+if (!postings.every(list => list === first || (typeof list === 'number' ? list === i : includesRow(list,i)))) continue;
+const name=state.names[i];
+const score=name === query ? -6 : name.startsWith(query) ? -4 : name.includes(query) ? -3 : name.length>=5 && query.startsWith(name) ? -2 : 0;
+if (score < (matches.get(rows[i]) ?? Infinity)) matches.set(rows[i],score);
+}
+}
       // A partially typed last word may occur only in the description.
       const lastWord=text.slice(text.lastIndexOf(' ')+1);
-      if (!matches.size && lastWord.length>=2) {
-        const previous=terms.filter(term => term!==lastWord).map(term=>state.body.get(term));
-        if (previous.every(list => list!==undefined)) {
-          let low=0,high=state.vocabulary.length;
-          while (low<high) {
-            const mid=(low+high)>>>1;
-            if (state.vocabulary[mid]<lastWord) low=mid+1;
-            else high=mid;
-          }
-          for (let i=low;i<state.vocabulary.length && state.vocabulary[i].startsWith(lastWord);i++) {
-            const list=state.body.get(state.vocabulary[i]);
-            for (const index of typeof list==='number' ? [list] : list) {
-              if (previous.every(group => typeof group==='number' ? group===index : includesRow(group,index))) matches.set(rows[index],1);
-            }
-          }
-        }
-      }
-      const scoreLabel = label => {
-        const at=label.indexOf(query);
-        if (at >= 0) scoreIndices(matches,state.labels.get(label),label===query ? -6 : at===0 ? -4 : -3);
-      };
-      if(query.length<=state.maxLabelLength){
-        for(const label of state.labelNames)scoreLabel(label);
-      }
-      for(const term of terms.filter(term=>term.includes('@'))){
-        const hits=state.body.get(term);
-        for(const row of matches.keys()){
-          const i=rowNumbers.get(row);
-          if(hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i))){
+if (!matches.size && lastWord.length>=2) {
+const previous=terms.filter(term => term!==lastWord).map(term=>state.body.get(term));
+if (previous.every(list => list!==undefined)) {
+let low=0,high=state.vocabulary.length;
+while (low<high) {
+const mid=(low+high)>>>1;
+if (state.vocabulary[mid]<lastWord) low=mid+1;
+else high=mid;
+}
+for (let i=low;i<state.vocabulary.length && state.vocabulary[i].startsWith(lastWord);i++) {
+const list=state.body.get(state.vocabulary[i]);
+for (const index of typeof list==='number' ? [list] : list) {
+if (previous.every(group => typeof group==='number' ? group===index : includesRow(group,index))) matches.set(rows[index],1);
+}
+}
+}
+}
+const scoreLabel = label => {
+const at=label.indexOf(query);
+if (at >= 0) scoreIndices(matches,state.labels.get(label),label===query ? -6 : at===0 ? -4 : -3);
+};
+if(query.length<=state.maxLabelLength){
+for(const label of state.labelNames)scoreLabel(label);
+}
+for(const term of terms.filter(term=>term.includes('@'))){
+const hits=state.body.get(term);
+for(const row of matches.keys()){
+const i=rowNumbers.get(row);
+if(hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i))){
             // Joined model and volume digits are unambiguous only for the same complete name.
             // Preserve decimal separators here: 7.5 ml must never become 75 ml.
             const precise=value=>unitText(String(value??'').replace(/\s+/gu,'')).split(/(?<=\d)[.,](?=\d)/u).map(part=>compact(normalize(part))).join('.');
-            const sameName=matches.get(row)<=-5 && documentFields(productOf(row),state.language).names.some(name=>precise(name)===precise(raw));
-            if(!sameName)matches.delete(row);
-          }
-        }
-      }
-      if(matches.size<=512&&typeof raw==='string'&&raw.length<=8192){previousLiteral=raw;previousHits=new Map(matches);}
-      return matches;
-    }
+const sameName=matches.get(row)<=-5 && documentFields(productOf(row),state.language).names.some(name=>precise(name)===precise(raw));
+if(!sameName)matches.delete(row);
+}
+}
+}
+if(matches.size<=512&&typeof raw==='string'&&raw.length<=8192){previousLiteral=raw;previousHits=new Map(matches);}
+return matches;
+}
     // Letter edits preserve the digits and cannot change the length beyond the edit radius.
     const fuzzyTitleMemo=new Map();
-    function fuzzyTitles(raw) {
-      const canonical=compact(searchableText(raw)),literal=compact(normalize(raw)),quantities=quantityTerms(raw);
-      const found=fuzzyTitleForm(canonical,quantities);
-      if(literal===canonical)return found;
-      const merged=new Map(found);
-      for(const [row,score] of fuzzyTitleForm(literal,quantities))if(score<(merged.get(row)??Infinity))merged.set(row,score);
-      return merged;
-    }
-    function fuzzyTitleForm(query,quantities) {
-      const cacheKey=query+'|'+quantities.join('|');
-      if(fuzzyTitleMemo.has(cacheKey))return fuzzyTitleMemo.get(cacheKey);
-      const result=new Map();
-      if(!query || query.length>state.maxLabelLength+10 || !state?.complete)return result;
-      const radius=globalThis.DiracCatalogMatcher.typoRadius(query), evaluate=titleDistance(query,radius),digits=query.replace(/[^0-9]/g,'');
-      if(!radius)return result;
-      const eligible=quantities.map(term=>state.body.get(term));
-      if(eligible.some(hits=>hits===undefined))return result;
-      const visit=i=>{
-        const label=state.labelNames[i];
-        const score=evaluate(label);
-        if(score>radius)return;
-        const hits=state.labels.get(label);
-        const accept=row=>{
-          if(eligible.every(list=>typeof list==='number'?list===row:includesRow(list,row))){
-            const product=rows[row],cost=score+2;
-            if(cost<(result.get(product)??Infinity))result.set(product,cost);
-          }
-        };
-        if(typeof hits==='number')accept(hits);else for(const row of hits)accept(row);
-      };
-      const lengths=state.namedByLength.get(digits);
-      if(lengths){
-        for(let n=Math.max(1,query.length-radius);n<=query.length+radius;n++){
-          const indices=lengths.get(n);
-          if(indices)for(const i of indices)visit(i);
-        }
-      }
-      if(result.size<=512){
-        if(fuzzyTitleMemo.size>=256)fuzzyTitleMemo.delete(fuzzyTitleMemo.keys().next().value);
-        fuzzyTitleMemo.set(cacheKey,result);
-      }
-      return result;
-    }
+function fuzzyTitles(raw) {
+const canonical=compact(searchableText(raw)),literal=compact(normalize(raw)),quantities=quantityTerms(raw);
+const found=fuzzyTitleForm(canonical,quantities);
+if(literal===canonical)return found;
+const merged=new Map(found);
+for(const [row,score] of fuzzyTitleForm(literal,quantities))if(score<(merged.get(row)??Infinity))merged.set(row,score);
+return merged;
+}
+function fuzzyTitleForm(query,quantities) {
+const cacheKey=query+'|'+quantities.join('|');
+if(fuzzyTitleMemo.has(cacheKey))return fuzzyTitleMemo.get(cacheKey);
+const result=new Map();
+if(!query || query.length>state.maxLabelLength+10 || !state?.complete)return result;
+const radius=globalThis.DiracCatalogMatcher.typoRadius(query), evaluate=titleDistance(query,radius),digits=query.replace(/[^0-9]/g,'');
+if(!radius)return result;
+const eligible=quantities.map(term=>state.body.get(term));
+if(eligible.some(hits=>hits===undefined))return result;
+const visit=i=>{
+const label=state.labelNames[i];
+const score=evaluate(label);
+if(score>radius)return;
+const hits=state.labels.get(label);
+const accept=row=>{
+if(eligible.every(list=>typeof list==='number'?list===row:includesRow(list,row))){
+const product=rows[row],cost=score+2;
+if(cost<(result.get(product)??Infinity))result.set(product,cost);
+}
+};
+if(typeof hits==='number')accept(hits);else for(const row of hits)accept(row);
+};
+const lengths=state.namedByLength.get(digits);
+if(lengths){
+for(let n=Math.max(1,query.length-radius);n<=query.length+radius;n++){
+const indices=lengths.get(n);
+if(indices)for(const i of indices)visit(i);
+}
+}
+if(result.size<=512){
+if(fuzzyTitleMemo.size>=256)fuzzyTitleMemo.delete(fuzzyTitleMemo.keys().next().value);
+fuzzyTitleMemo.set(cacheKey,result);
+}
+return result;
+}
 
-    const neighbourMemo=new Map();
-    function neighbouringNames(raw) {
-      const quantities=quantityTerms(raw), variants=new Set([compact(searchableText(raw)),compact(normalize(raw))]);
-      const key=[...variants,...quantities].join('\0');
-      if(neighbourMemo.has(key))return neighbourMemo.get(key);
-      const found=new Map();
-      const oneLetterEdit=(left,right)=>{
-        if(left===right||Math.abs(left.length-right.length)>1)return false;
-        let i=0;while(i<left.length&&left[i]===right[i])i++;
-        const letter=value=>/^\p{L}$/u.test(value||'');
-        if(left.length===right.length){
-          if(letter(left[i])&&letter(right[i])&&left.slice(i+1)===right.slice(i+1))return true;
-          return letter(left[i])&&letter(left[i+1])&&left[i]===right[i+1]&&left[i+1]===right[i]&&left.slice(i+2)===right.slice(i+2);
-        }
-        return left.length>right.length?letter(left[i])&&left.slice(i+1)===right.slice(i):letter(right[i])&&left.slice(i)===right.slice(i+1);
-      };
-      for(const query of variants){
-        const lengths=state.namedByLength.get(query.replace(/[^0-9]/g,''));
-        if(!lengths)continue;
-        for(let n=Math.max(1,query.length-1);n<=query.length+1;n++){
-          for(const i of lengths.get(n)||[]){
-            const label=state.labelNames[i];
-            if(oneLetterEdit(query,label))scoreIndices(found,state.labels.get(label),1);
-          }
-        }
-      }
-      for(const row of found.keys()){
-        const i=rowNumbers.get(row);
-        if(quantities.some(term=>{const hits=state.body.get(term);return hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i));}))found.delete(row);
-      }
-      if(found.size<=128){if(neighbourMemo.size>=256)neighbourMemo.delete(neighbourMemo.keys().next().value);neighbourMemo.set(key,found);}
-      return found;
-    }
-    function exact(raw){
-      const matches=exactPass(raw);
-      const cleaned=String(raw).replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
-      if(cleaned!==String(raw))for(const [row,score] of exactPass(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
+const neighbourMemo=new Map();
+function neighbouringNames(raw) {
+const quantities=quantityTerms(raw), variants=new Set([compact(searchableText(raw)),compact(normalize(raw))]);
+const key=[...variants,...quantities].join('\0');
+if(neighbourMemo.has(key))return neighbourMemo.get(key);
+const found=new Map();
+const oneLetterEdit=(left,right)=>{
+if(left===right||Math.abs(left.length-right.length)>1)return false;
+let i=0;while(i<left.length&&left[i]===right[i])i++;
+const letter=value=>/^\p{L}$/u.test(value||'');
+if(left.length===right.length){
+if(letter(left[i])&&letter(right[i])&&left.slice(i+1)===right.slice(i+1))return true;
+return letter(left[i])&&letter(left[i+1])&&left[i]===right[i+1]&&left[i+1]===right[i]&&left.slice(i+2)===right.slice(i+2);
+}
+return left.length>right.length?letter(left[i])&&left.slice(i+1)===right.slice(i):letter(right[i])&&left.slice(i)===right.slice(i+1);
+};
+for(const query of variants){
+const lengths=state.namedByLength.get(query.replace(/[^0-9]/g,''));
+if(!lengths)continue;
+for(let n=Math.max(1,query.length-1);n<=query.length+1;n++){
+for(const i of lengths.get(n)||[]){
+const label=state.labelNames[i];
+if(oneLetterEdit(query,label))scoreIndices(found,state.labels.get(label),1);
+}
+}
+}
+for(const row of found.keys()){
+const i=rowNumbers.get(row);
+if(quantities.some(term=>{const hits=state.body.get(term);return hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i));}))found.delete(row);
+}
+if(found.size<=128){if(neighbourMemo.size>=256)neighbourMemo.delete(neighbourMemo.keys().next().value);neighbourMemo.set(key,found);}
+return found;
+}
+function exact(raw){
+const matches=exactPass(raw);
+const cleaned=String(raw).replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
+if(cleaned!==String(raw))for(const [row,score] of exactPass(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
       // Incidental body matches must not hide a product with a one-word spelling error.
       if(matches.size && !Array.from(matches.values()).some(score=>score<=-5)) {
-        for(const [row,score] of repaired(queryTerms(cleaned)))if(score+2<(matches.get(row)??Infinity))matches.set(row,score+2);
-        for(const [row,score] of fuzzyTitles(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
-      }else if(matches.size){
-        for(const [row,score] of neighbouringNames(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
-      }
-      return matches;
-    }
-    const connective=new Set('a an the of with and in on at by to for from is are as or its this that it has have into de du des le la les un une en au aux avec et dans sur par pour est sont se ce cette el los las del al con y o una unos unas para por que es son este esta su di ke dari dan atau yang dengan pada untuk dalam secara ini itu adalah ialah sebagai serta a la'.split(' '));
-    function contextual(raw) {
-      const result=new Map();if(!state?.complete)return result;
-      const original=queryTerms(raw), quantities=original.filter(term=>term.includes('@'));
-      const terms=original.filter(term=>term.length>=3&&!connective.has(term)&&!term.includes('@')&&!/^\d+$/.test(term)).slice(0,64);
-      if(terms.length<4)return result;
-      const focusScores=new Map(), bodyScores=new Map(), anchorScores=new Map(), focusCounts=new Map();
-      let possible=0;
-      const postingSize=hits=>typeof hits==='number'?1:hits?.length||0;
-      const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
-      for(const [order,term] of terms.entries()){
-        const focus=state.focus.get(term),body=state.body.get(term);
-        const weight=Math.log(1+rows.length/Math.max(1,postingSize(body)));
+for(const [row,score] of repaired(queryTerms(cleaned)))if(score+2<(matches.get(row)??Infinity))matches.set(row,score+2);
+for(const [row,score] of fuzzyTitles(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
+}else if(matches.size){
+for(const [row,score] of neighbouringNames(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
+}
+return matches;
+}
+const connective=new Set('a an the of with and in on at by to for from is are as or its this that it has have into de du des le la les un une en au aux avec et dans sur par pour est sont se ce cette el los las del al con y o una unos unas para por que es son este esta su di ke dari dan atau yang dengan pada untuk dalam secara ini itu adalah ialah sebagai serta a la'.split(' '));
+function contextual(raw) {
+const result=new Map();if(!state?.complete)return result;
+const original=queryTerms(raw), quantities=original.filter(term=>term.includes('@'));
+const terms=original.filter(term=>term.length>=3&&!connective.has(term)&&!term.includes('@')&&!/^\d+$/.test(term)).slice(0,64);
+if(terms.length<4)return result;
+const focusScores=new Map(), bodyScores=new Map(), anchorScores=new Map(), focusCounts=new Map();
+let possible=0;
+const postingSize=hits=>typeof hits==='number'?1:hits?.length||0;
+const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
+for(const [order,term] of terms.entries()){
+const focus=state.focus.get(term),body=state.body.get(term);
+const weight=Math.log(1+rows.length/Math.max(1,postingSize(body)));
         // Missing translation words do not eliminate a candidate, but still count against its coverage.
         possible+=Math.min(weight,4);
-        const w=Math.min(weight,4);
-        visit(body,i=>bodyScores.set(i,(bodyScores.get(i)||0)+w));
-        visit(focus,i=>{
-          focusScores.set(i,(focusScores.get(i)||0)+w);
-          focusCounts.set(i,(focusCounts.get(i)||0)+1);
-          if(order<8)anchorScores.set(i,(anchorScores.get(i)||0)+w);
-        });
-      }
-      const ranked=[];
-      for(const [i,focus] of focusScores){
-        if((focusCounts.get(i)||0)<3 || (anchorScores.get(i)||0)<2 || (bodyScores.get(i)||0)<possible*0.48)continue;
-        if(quantities.some(term=>{const hit=state.body.get(term);return hit===undefined||(typeof hit==='number'?hit!==i:!includesRow(hit,i));}))continue;
-        const score=(bodyScores.get(i)||0)+focus*1.5+(anchorScores.get(i)||0)*0.75;
-        ranked.push([i,score]);
-      }
-      ranked.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
-      const best=ranked[0]?.[1]||0;
-      for(const [i,score] of ranked.slice(0,100))if(score>=best*0.68)result.set(rows[i],20+(best-score));
-      return result;
-    }
-    const editMemo=new Map();
-    function oneEditWords(term) {
-      if(editMemo.has(term))return editMemo.get(term);
-      const result=new Set();
-      const keep=word=>{if(word!==term&&state.body.has(word))result.add(word);};
-      if(/^[a-z0-9]{2,48}$/.test(term)&&/[a-z]/.test(term)){
-        const letters='abcdefghijklmnopqrstuvwxyz';
+const w=Math.min(weight,4);
+visit(body,i=>bodyScores.set(i,(bodyScores.get(i)||0)+w));
+visit(focus,i=>{
+focusScores.set(i,(focusScores.get(i)||0)+w);
+focusCounts.set(i,(focusCounts.get(i)||0)+1);
+if(order<8)anchorScores.set(i,(anchorScores.get(i)||0)+w);
+});
+}
+const ranked=[];
+for(const [i,focus] of focusScores){
+if((focusCounts.get(i)||0)<3 || (anchorScores.get(i)||0)<2 || (bodyScores.get(i)||0)<possible*0.48)continue;
+if(quantities.some(term=>{const hit=state.body.get(term);return hit===undefined||(typeof hit==='number'?hit!==i:!includesRow(hit,i));}))continue;
+const score=(bodyScores.get(i)||0)+focus*1.5+(anchorScores.get(i)||0)*0.75;
+ranked.push([i,score]);
+}
+ranked.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+const best=ranked[0]?.[1]||0;
+for(const [i,score] of ranked.slice(0,100))if(score>=best*0.68)result.set(rows[i],20+(best-score));
+return result;
+}
+const editMemo=new Map();
+function oneEditWords(term) {
+if(editMemo.has(term))return editMemo.get(term);
+const result=new Set();
+const keep=word=>{if(word!==term&&state.body.has(word))result.add(word);};
+if(/^[a-z0-9]{2,48}$/.test(term)&&/[a-z]/.test(term)){
+ const letters='abcdefghijklmnopqrstuvwxyz';
         for(let i=0;i<=term.length;i++){
           const left=term.slice(0,i),right=term.slice(i),letter=right[0]>='a'&&right[0]<='z';
           if(letter){
