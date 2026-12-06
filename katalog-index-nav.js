@@ -7133,7 +7133,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       if(ref>=0)return {rows:[row(ref)],direct:true};
       if(key.length<2)return null;
       const direct=key.length<=250&&/[·/]/u.test(raw)&&titleHit(key),hit=direct||exact(key);
-      if(hit)return {rows:Array.from(hit,row),direct:Boolean(direct)};
+      if(hit)return {rows:Array.from(hit,row),direct:Boolean(direct),literal:true};
       const head=copyNoise(copyHead(raw));
       let found=head&&(titleHit(normalize(head))||repair(head));
       if(!found&&key.length>250)titlePrefixes(copyNoise(raw)).some(key=>Boolean(found=titleHit(key)));
@@ -7162,6 +7162,72 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       return recovered?.length||recovered?.size?{rows:Array.from(recovered,row),corrected:true}:null;
     };
   }
+  const setDescriptionRelease=["katalog-laboratorium-set-descriptions.json",8464713,"1W80UUnid/r9g4r9y6cew4mdpj448XLmSKIitgC2ITSmC2nA+d3MMjWq7g+HGOMf8eCTPZQ5zadPzuyUmD5NKw==",1188948,15000];
+  let setDescriptionTask;
+  function setDescriptionIndex(payload){
+    const {aliases,words,row}=globalThis.DiracLabSetRouting.lookup(payload,normalize);
+    const stop=/^(?:a|an|the|of|for|and|with|set|alat|dan|dengan|yang|de|del|du|des|la|le|les|et|en|con|y|ensemble|conjunto|makmal|laboratory|laboratoire|laboratorio|laboratorium|un|une|el|los|las)$/;
+    const quantity=/^(?:\d+(?:ml|ul|l|g|kg|mg|cm|mm|pcs)?|ml|ul|l|g|kg|mg|cm|mm|pcs)$/;
+    const matcher=globalThis.DiracCatalogMatcher;
+    const vocabulary=new Set(payload[0].flatMap(term=>normalize(term).split(' ')));
+    const repairCache=new Map();
+    const repairWord=word=>{
+      if(repairCache.has(word))return repairCache.get(word);
+      if(word.length<5||word.length>48||/\d/u.test(word))return null;
+      const inserted=matcher.recoverCatalogueTitle(word,normalize,key=>vocabulary.has(key)?[key]:null);
+      if(inserted?.length===1){const hit=words.get(inserted[0]);if(repairCache.size<2048)repairCache.set(word,hit);return hit;}
+      let best=Math.min(10,Math.max(1,Math.floor(word.length/3))),selected=null,tied=false;
+      const distance=matcher.titleDistance(word,best);
+      vocabulary.forEach(candidate=>{
+        if(!candidate||Math.abs(candidate.length-word.length)>best||/\d/u.test(candidate))return;
+        const score=distance(candidate);
+        if(score>best)return;
+        if(score<best||!selected){best=score;selected=candidate;tied=false;}
+        else if(candidate!==selected)tied=true;
+      });
+      const hit=selected&&!tied?words.get(selected):null;
+      if(repairCache.size<2048)repairCache.set(word,hit);
+      return hit;
+    };
+    const lookup=(key,fuzzy=false,ignoreQuantity=false)=>{
+      const exact=aliases.get(key);
+      if(exact?.size)return exact;
+      const tokens=Array.from(new Set(key.split(' ').filter(word=>word&&!stop.test(word)&&(!ignoreQuantity||!quantity.test(word)))));
+      if(!tokens.length)return null;
+      const lists=tokens.map(word=>words.get(word)||(fuzzy?repairWord(word):null));
+      if(lists.some(list=>!list?.size))return null;
+      lists.sort((a,b)=>a.size-b.size);
+      return Array.from(lists[0]).filter(n=>lists.every(list=>list.has(n)));
+    };
+    return (raw,allowFuzzy=false)=>{
+      if(raw.length>8192)return null;
+      const key=normalize(raw);
+      if(key.length<2)return null;
+      const cleaned=normalize(raw.replace(/(?<=\p{L})[!@#$%^&*?_~\d]{1,10}(?=\p{L})/gu,''));
+      const hit=lookup(key)||null;
+      const strict=hit?.size||hit?.length?hit:lookup(cleaned,false,true);
+      const recovered=strict?.size||strict?.length?strict:allowFuzzy?lookup(cleaned,true,true):null;
+      return recovered?.size||recovered?.length?{rows:Array.from(recovered,row),direct:Boolean((strict?.size||strict?.length)&&(key.length>80||/[\r\n]/u.test(raw))),corrected:!(strict?.size||strict?.length)}:null;
+    };
+  }
+  function setDescriptions(raw,allowFuzzy){
+    if(!setDescriptionTask){
+      setDescriptionTask=(async()=>{
+        const [name,size,sha,wire,count]=setDescriptionRelease,source=await DiracJSON.read(name);
+        const encoded=source?.data;
+        if(source?.encoding!=='deflate-base64-v1'||typeof encoded!=='string'||encoded.length!==wire)throw Error('Missing laboratory description index');
+        const data=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+        const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'));
+        const bytes=await searchIndexBytes(stream,size,{aborted:false});
+        if(await searchIndexDigest(bytes)!==sha)throw Error('Invalid laboratory description index');
+        const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+        if(!Array.isArray(payload)||payload.length!==2||!Array.isArray(payload[0])||payload[1]?.length!==count)throw Error('Invalid laboratory description count');
+        return setDescriptionIndex(payload);
+      })();
+      setDescriptionTask.catch(()=>{});
+    }
+    return setDescriptionTask.then(search=>search(raw,allowFuzzy));
+  }
   let setTitleTask;
   function setTitles(raw,allowFuzzy=false){
     if(!setTitleTask){
@@ -7179,7 +7245,18 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       })();
       setTitleTask.catch(()=>{setTitleTask=null;});
     }
-    return setTitleTask.then(search=>search(raw,allowFuzzy));
+    return setTitleTask.then(search=>{
+      const result=search(raw,false);
+      if(result?.literal||globalThis.DiracLabSetRouting.reference(raw)>=0)return result;
+      const key=normalize(raw);
+      if(key.length<2||result?.rows.length&&key.split(' ').length<3)return result;
+      return setDescriptions(raw,allowFuzzy).catch(()=>null).then(described=>{
+        if(described?.direct||!result)return described||result||(allowFuzzy?search(raw,true):null);
+        if(!described?.rows.length)return result;
+        const previous=new Set(result.rows.map(r=>r.id));
+        return {...result,rows:result.rows.concat(described.rows.filter(r=>!previous.has(r.id)))};
+      });
+    });
   }
   function initialTitles(kind,search,grid,status,previous,next,pageLabel,hydrate) {
     if(!search||!globalThis.DiracJSON)return null;
