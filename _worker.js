@@ -671,7 +671,8 @@ async function readRecord(env, origin, name, code, lang = 'id') {
     const select = fragment => fragment.startsWith(prefix);
     const add = entry => {
       if (entry.id !== code) return false;
-      result = entry.canonicalId && entry.canonicalId !== entry.id ? {alias:entry.canonicalId}
+      const standalone=entry.kind==='penjelasan-konsep'&&entry.wordCount>=800&&entry.url==='berita-detail.html?id='+entry.id;
+      result = entry.canonicalId && entry.canonicalId !== entry.id && !standalone ? {alias:entry.canonicalId}
         : {title:entry.title, summary:entry.summary, date:entry.publishedAt || entry.date, takeaways:Array.isArray(entry.takeaways) ? entry.takeaways.slice(0,3) : []};
       return true;
     };
