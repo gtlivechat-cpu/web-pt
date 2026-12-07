@@ -57,24 +57,24 @@ const resourceIntegrity = {
     "w3A0jAj0M3pDLZ1J0OPEZSiVc197wAMef1W5iOIx4+y0uV5HPDdXPze0lWVF4TVzCQzqs266l3iLgj9H/xxRew=="
   ],
   "teks-berita-detail.json": [
-    1867273,
-    "WwCcspMfsnu9Nm2Tm/0dNP35xVOJTK8Cjol5k3v4Lr0275gkmm9UenL1fTMVBQvVY+2U9kd2StLDrncFdHVSUg=="
+    1867205,
+    "1XPYedrRKMUm8F6wHtf+X5YokizBFSJK/JAdyj1ztn5CGhfx5OqGKGgKd5q8hselr53bt5MkP4mrfjxYnGP55Q=="
   ],
   "bahasa-detail-produk.json": [
-    310737,
-    "DSUWM2pswmDh7pj4ZcHOOtihUoG+XFIa8SXk4sMYEGtHVfIw9zynAck/CU9g8KOt8Rv5G3mHa+yBmf6mJ7/5qw=="
+    308897,
+    "Rn1X8UW2tOMHgZTk851QLpHos46vON8cUzvjs1DiauUZYZHqZ8FuITkZ/uP/+xyyGVBRvp0jnqbc/TfyjPDW7w=="
   ],
   "teks-laboratorium.json": [
-    787534,
-    "s5aTIskA904CjC/J3i2TZHFK1nc+HgLfv45e9671VC4BOl2YFGMXA2J+FP2hACKTBMXR0TmjolF6CN4Gm6+OAA=="
+    787522,
+    "WUfrmggqIJmclYbe1pD3A29aBuZx2R9lAZTpAta/9lnH/IyFA6aAj8U/BNilhgPY9Kv9npk35UaA972vDuEyxQ=="
   ],
   "bahasa-katalog-parfum.json": [
     637634,
     "kqKJ4TJpGXQOnLM4TFDLMqdl0F5y14EWNDDYJ9nYBGD58lN0qJFAdyKdY9qGO+SztzMG91IPD64pKS5WDQgbVQ=="
   ],
   "bahasa-pelengkap.json": [
-    1853958,
-    "IQbmF701yd6Qk08iMBQPeQFtFZPVi1Xu1nmcRGYFw4GE/dzDOAbxSTVx0/qUWO3byGd32/jgYIAR7x/TQrQ59Q=="
+    1853526,
+    "ZtHXtrxBYMj1FxMlZqCj0/yJOFOQ9jk71+2QWrNDc6qdky1vPs45c3z7V0TZNDlJtTa2Xuoi+77ZxwVmocy4lA=="
   ],
   "katalog-laboratorium-tambahan-01.json": [1889633, "MF8TW4nkb6e87HBzkEQ630sJjXjvQaj1hzmp2x8IAjMNPujBaWg94uWddOB8SRTQbjMOIXLEL1SztiuLTPREKA=="],
   "katalog-laboratorium-tambahan-02.json": [945225, "/88oUEsuEyVqeSmKyogr6gPeq3XpZxzizqXy4Bt4aZVHlNEJcVLNYS/B+oI3QBE090b8sl4Ky0OTdBrcI48Pqg=="],
@@ -113,23 +113,23 @@ const resourceIntegrity = {
     "Hgue3SLY2X6ZhgSltb5Pli4xiEm+FR0jhK4Hbgcu4W0nc69u4yl6BgHLJCWvRAwuSEuoU9XP5q80UTaOlDjGZw=="
   ],
   "teks-parfum-lokal.json": [
-    864373,
-    "WxxkTqk6D8ZjsuJaqdFUlKZTX1IAQBnOr21DaQCMcfpq2B8ox9y6z0GS8RFqT/bVPVAienN18aGWvhfVNantHQ==",
+    864313,
+    "9IrP/6dz7Un/EhopIEgbSDpm5seE+jpoTd1ZvF6OoEMDkU4j0+9hYZSBUBZNDixYaCS0TzxHO7Ek8vvlNAdbkQ==",
     "TFCwEPQRIRBhIQEAQL0f4AGF/0/K1z8AAAAAJLgBAAgP8P8HAAAAgP8BAIAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEADhplXiDtBREFatRipCkdAkpAfXGASmTMRPpQBBWgIAOgjO4pFFhbdECwCYmcxAJQsOBokANVoBekIyCIUAAAAAAAAAAAAAADyPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4////////////DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/P////////////////////////////////////8P"
   ],
   "teks-parfum-designer.json": [
-    392237,
-    "UlP120jjvCWdjJavRuB2tY6CObrpBknMNFpjltkpriyxu9Z9UuW9DYZviWfZPvkSdvlqzL3SNEXBWeb0btGDGw==",
+    392173,
+    "9yIFN4U3oD2kLLWuXMChgtEElllxubQAYEBbdZoAbQd+/YCKQa7tRrdbNjgu7JRR3/9z05B/wTZSAW3KMOXXvQ==",
     "gIsMhwMOAASegAKAgACAHwB6AAAAAAAAAAAAmEUeALAAAAD4DwAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAACAIAAAkECIAAAJE1QAhAA5AAIEEQECIgADAshIAZwKQQCQQACkAAhAQHAjMUkASAiABgQoAMAQHAwQhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/////z8="
   ],
   "teks-parfum-niche.json": [
-    834761,
-    "QPdJq3D+MMXnN/UIluJefbBvJGzjvW4qUfOWiUXNAiR4gYCyXR8bJM2uR4+lAs1YGiRhbNyWYl2UvxMyXLC++w==",
+    834689,
+    "f9fqKW++L17XmtfZmNGtmhcZYtzTss0vabRSDfEk/3J9DoQEojXyB03wyQf3yqGLWmskswx5pRN+/Lv/QyXhlQ==",
     "MAAAAAhgGEIAQHBPAAAAAP4AALABAADAP4AfQADg/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP///////////////////////////////////////////////////////////////////////////////////x88AQIAJEQAgACACAEAABCEZUAAggjIIAAAAAAYAAABABEAAEACwQACaQIEgAAAAABABAQAHAABAABAEEDC//////////////8NwP//DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8PAQ=="
   ],
   "teks-parfum-timur-tengah.json": [
-    828617,
-    "/2uKInuasfK8sOUE7ruv4dwL6bhBQQYSUoYD+8SxHTsmOS1rsUIlXsb0ykYcQyhHRzZFWLswtX+5OoEoXewD0w==",
+    828557,
+    "We5TJoUhWmLSxZRt+hDb+ICsfotZUFHLjOkcjeZB5niCZNhaejSZWxOhjtsH7fdNZeQj6h0iUuUjLrTlvzEvtQ==",
     "AiRDaACAxqkAHowwP0JgAAAAAAA0KMA/wF/gAwIAAEDwDwAA8P//fwD+j38QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAeESgU4CaK5wlQuQSIKgaCCGgIRYhBoxmQWsmSIX2mARMhBGoKMAghMHpAZACrSuBwcHaYiCWyhKwJJkIAAAAAAAAAAAAAAAAAAAA8P////////////////////////8HAAAAAAAAAAAAAADw/v////////////////////////////////////////////////////8fAw=="
   ],
   "katalog-laboratorium-generated-02.json": [1606722,"I+dJHUyL5Ehn7xhXFG9ID7o3utY/NalGBMMYt/nBGUxIfCNffki4v3exGR1Gp5HxKKYyKvU+xZ8iPTzBIJbs8A=="],  "katalog-laboratorium-generated-03.json": [1686124,"SWbcYotr5P3fpzLDxLEJ70XdLWjC6kOaLMG4Vfv+62fWSm3BMNfzhm0XKeCMlbqGWzQO05ZUlNGbLQtEqLkhrQ=="],  "katalog-laboratorium-generated-04.json": [1645990,"MUtK2NkntEp7W7fZIU+/nLyXyLXwtjqoZbrJmJxv1a+rcW+CLfke+9MvFM1FWyP7KBrOXCd6Tf5qGKxB6WA3cQ=="],  "katalog-laboratorium-generated-05.json": [1969976,"NldoBx99h+fMqylU94rXmRcTJHBekhBJOxpQ4xidayN5tfOYpueIa86DWrZ0hUlQPsKWVu6tr5j5dha7giMvZg=="],  "katalog-laboratorium-generated-06.json": [1970054,"86O2EJv5w1IefU21t8MUj1pb/XZPkPO/DwlFY5wVon+3YgYOu/XOwnYxe+7Wzkwsx8cLBN+Esjl0k6pPBtz7SQ=="],  "katalog-laboratorium-generated-07.json": [1960004,"7uMr4lhQbJwrrSTn1xBdt1uzGkpcnedraUpLpwkdxGsz2kXCmTMBj4LnNx9ZWNJgLuzBkE2258gSjOFafg7u2Q=="],  "katalog-laboratorium-generated-08.json": [1992868,"OMaMDuNpTWUtoP6SWxcorQRl/jq/VDZHPJ3V4fJxFs4WjC4xeRV4LKlNQ97Vuhd32pZ0hhgB8fWaDQ07TRsfmg=="],  "katalog-laboratorium-generated-09.json": [1637388,"tQ7mxkeJCM3ozk6dytUfImkojcOluUQdZVnm5BHqinofHrgMibUNGBKshA+KC45hwan2U3bT1UUChBoyjpkqrQ=="],  "katalog-laboratorium-generated-10.json": [1715000,"x55F0Q1rNIEbHn57xA8yttgmH4vwT49KGgfD97lnphRoG0zBHFpFZ7mojwmvRY7bVg/u1E+fO/t2CBOmQpEWWQ=="],  "katalog-laboratorium-generated-11.json": [1926174,"U0ZQt8busZFXdzwjwWPcrhqlVmttqdgbnOKjnpVE2yoaSXEgeSn5iLIH7wr6zpvTVQ/k1YeLPDRYIgNJuE4Pkg=="],  "katalog-laboratorium-generated-12.json": [1959347,"GDa7sk4pSqqNdBnJCdBb+yw5qtq9IS46G6qHmVd3we/UjQS4t2UUBkf0Qahy1s0HPJvx0HjmiTdc9vC6mTdimw=="],  "katalog-laboratorium-generated-13.json": [1992054,"f20WJMHneWuWl/23FJUJH2IueUx/WC2x10H1nivEHRqx93Zgonoynfbj4vV4ZfUV2P4KaBGyyM6Lrhw2ovuv5A=="],  "katalog-laboratorium-generated-14.json": [1995731,"bkv2jCdPvzvRVXIuyjmXEgcZao+2nplYQ7Ckjsl4b4PS5UM+Hx4YlH+rddguO+gwiv/JfZ/t1O6x1Bc/Z70sQA=="],  "katalog-laboratorium-generated-15.json": [1946962,"fHHcD0THn4Jj/tk8INmTgumveAxudV71AMbFOm/qc71mifVpOHpHokg0HbW68WFWpjkGKBCIHdcaBz+ZyAgPtQ=="],  "katalog-laboratorium-generated-16.json": [1908686,"S0bG42QpChHsjo/tQl0MShSu+ikZLlS4lqYV9jPZ1Z5x6HRWxhi/xq/wUi1mTjfGmGxSW3Lb5im34gjVrcsd1Q=="],  "katalog-laboratorium-generated-17.json": [1947724,"sMRx1gzKkp+DPYu8yXLjJh0CUFG1QPMrPAHwyqn4AEOmAmXlSh85wr6GGtF0TknK7bFlyhS4kAqDcCsfb03QRQ=="],  "katalog-laboratorium-generated-18.json": [1996948,"OqGQT+EWhTeQ+yMzK5mX2erL20wZ4louucp6glOp+HSlF4mwVRZ+HXOWoPWuP3/np7uvyyW0OSl+JyQXcvNj5g=="],  "katalog-laboratorium-generated-19.json": [1980937,"HyCKfaBhPfkHFK5JsdoAUNyW0KtYh446yRH60b8JpwF3s4R2vEkpQXGKExfThWsCpk47NmLcEDPEpAw931o+kQ=="],  "katalog-laboratorium-generated-20.json": [1997333,"hllSiQJ4aJ2HT6mBzp9xbIkj63jI+286FjD2Sjmrdb5SuBNtXEzBx77KNXPbl84FliQr6TmKkSVNFsXBAtW81g=="],  "katalog-laboratorium-generated-21.json": [1994867,"J/aa83XXLQTyd+IyHOSRiuDTbJMftq7b4OUvVvZ0Wgs+h/bat8JJE0QqX6Dkuq/HDrVuF4c40IrQEKCr5koIbg=="],  "katalog-laboratorium-generated-22.json": [1999005,"iYbcaWwJ56T1s9FMOaPJdWsJ9iOeVuzom7E4e0No8FATa1+P3vd8TiacBds5QGvsMxdSjA9/fnh7OB1yUvzITw=="],  "katalog-laboratorium-generated-23.json": [1999763,"Jb2yY78vETu2U0rUXKbhxpDTpZpTTup2t+dpD1y/M3Og+I/sQFsyfciqIy3QeWfEpRYcFPv0X8Kg79c1MAcwiA=="],  "katalog-laboratorium-generated-24.json": [1994335,"+q9mjoLpmU1EwnQzS7SbtnSFZ+IfwRhx5VZ8Jb5pLXuOwncqg5fkLADF5oYDo8cNyzUen1uDqvHKS0+ddXOuig=="],  "katalog-laboratorium-generated-25.json": [1991896,"9mFBhCCf/6qevF3dpoYmTeI8RpqQb0bPzckXHKV0W5Edz0vaxJeQyP52LA4KoDzVK1dL8GohrCMDylsZj0P1qw=="],  "katalog-laboratorium-generated-26.json": [1999952,"Ca3kZXZhlATfbjPFdO3ZGsZwkl67mb1CvYlGk7m/eL8UNmuhYlcMNcNrY+fuBxWUtn5qTk2kRWMjyEVdt6UWag=="],  "katalog-laboratorium-generated-27.json": [1992731,"xIEQ1YiRTAiWEoQvE4IAmD5BBrbUASApIjROXl0Hl5MiRecNg0yIir6M5eYrYgQl5z1PIYH/9hEOXnjNKbdZaA=="],  "katalog-laboratorium-generated-28.json": [1999258,"ePru3wPEnDLabKonn1zVyXLOZMijhepTXFfs/sjyuWULmsUR0WzE5yBvnGfSGoyGpi/5sVidDw2toYHBhlUn6A=="],  "katalog-laboratorium-generated-29.json": [1998851,"1VpspR1mirV3DmOIac0LpGH2W2wkMSUOlDfSvLfc29RYK+0vRM2+721alD5scXVNNssDw99NNLdlHIk+m7yFzQ=="],  "katalog-laboratorium-generated-30.json": [1907047,"OJEMRTmp6x6Wa0KCTQCarn2L4uRibNG+MmVhv8KR5+52i5mJ1HeI4U18dThmHBtcU6XJ+TS5u4OGtI2wXtFFsA=="],  "katalog-laboratorium-generated-31.json": [1994718,"setD5WoEYjktzM7ASyJwhV94Y5y/eIelt+igDyo3HD3T3C76FbQVLRVlh5tJC4JOX34TgrYbCyhPJ0wKPRHTuA=="],  "katalog-laboratorium-generated-32.json": [1996785,"KgJmGPiL+ItMSgxUITgfPssmz+MhRIwNVBrdaCHZHbfAQl0QCTdfCE+5KUvyMdz+kPbZKz1GDTZ0hab0bUvkVw=="],  "katalog-laboratorium-generated-33.json": [1949602,"BHma9Gkl0dpG/Y23DNAwi92sas4epPG9DJr035Qx/Dbcu/3OxInL9wgN8saUrdOHgRSXy5zKDs8M+b7x7rrxzw=="],  "katalog-laboratorium-generated-34.json": [1577920,"eKUH/1YoULfQmEzVnO3Rn+oWSpPqiQ0dlkUhGqROlUyzaY31bw8NyvtQxe3GI/NwuKwAig+l4AGWJws51Zsbgg=="],  "katalog-laboratorium-generated-35.json": [1995116,"Qq2hnqmz84TdUJN2bl2NRY4vB//E4TxBaCNx9dta/GUi4JDdu2jAjyvMIq03ue5XPgMnAKDYqjJmeMHFvNOu1g=="],  "katalog-laboratorium-generated-36.json": [1997154,"EOPCBaZ0hVaw5rvHBEPLU7nrBXbpgDzBRFAwadKZuB3ClBB0GjnPWfDtW0Qb+hHoZq2Y90Gx9OfvBPCQR4wIaw=="],  "katalog-laboratorium-generated-37.json": [1997375,"ijfTQqK6L9MzL9PR5AGf2Gpow2TDH5jKs0v2Y6KAbsiGOwDwG0O81XPdGy75OOYp1KfcvGN8VdNu1Da9/LSVtQ=="],  "katalog-laboratorium-generated-38.json": [1996004,"soNWzKFtKaI1nFQUa7StgTKyqr/ws0KGEofyHtt/UGChsNedd+VM62/kPCBo1eOPulkBYo37GajMcWswOXMX0A=="],  "katalog-laboratorium-generated-39.json": [1908703,"YH/rvy/M0a2t7UufTrm932xRylyVikN+pS7bWKx710gj+dgwsgfidf4Ovec0nj7UNvIJmGCPFSPtocPySNqv7w=="],  "katalog-laboratorium-generated-40.json": [1915454,"t9DExnBJlgsBpYDRVPe5w7o/giB6p/9DmPE882FiUYmhwoavuJ83nyix6cHoXe5fqFWeFMie6K4EkEST+A2zqQ=="],  "katalog-laboratorium-generated-41.json": [1994661,"WTmwJxKN35ZLxojgcpUGlA+W+ETojI6UC56QKUiWJ573kHkg5alMEAVjDGcB/manyRjs/KHdAvrhlsEvoZCDbg=="],  "katalog-laboratorium-generated-42.json": [1995861,"PyI0lZT+2lgcYU/GOxmljwXXBy/PsjG2LAGGW4S8zKdDwSyapt+KPtxVpvHWJjEpi1EWA+nYEvqlmZ958vexTA=="],  "katalog-laboratorium-generated-43.json": [1993962,"Lc8KuV9ild43n5Q4u7VXglOF+P1pq26eN3u+i1gEkXXcG8MUBruRbLH/Omb9R+VY0Nq9/BSMKONW2ST3Q6i9OQ=="],
