@@ -1,7 +1,7 @@
 ---
 layout: null
 ---
-{%- assign configured_origin = site.url | append: site.baseurl -%}{%- assign o = configured_origin | default: site.github.url | replace_first: 'http://', 'https://' -%}
+{%- assign o = site.github.url -%}{%- if site.url and site.url != empty -%}{%- assign o = site.url | append: site.baseurl -%}{%- endif -%}{%- assign o = o | replace_first: 'http://', 'https://' -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{o}}/katalog-kapaslab-2.html</loc></url>
@@ -9,16 +9,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab501</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab501&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab501&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab501&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab501&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab502</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab502&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab502&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab502&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab502&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab503</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab503&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab503&amp;lang=ms</loc></url>
@@ -34,16 +24,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab505&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab505&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab505&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab506</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab506&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab506&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab506&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab506&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab507</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab507&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab507&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab507&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab507&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab508</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab508&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab508&amp;lang=ms</loc></url>
@@ -89,26 +69,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab516&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab516&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab516&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab517</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab517&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab517&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab517&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab517&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab518</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab518&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab518&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab518&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab518&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab519</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab519&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab519&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab519&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab519&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab520</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab520&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab520&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab520&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab520&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab521</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab521&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab521&amp;lang=ms</loc></url>
@@ -134,11 +94,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab525&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab525&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab525&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab526</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab526&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab526&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab526&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab526&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab527</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab527&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab527&amp;lang=ms</loc></url>
@@ -164,26 +119,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab531&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab531&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab531&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab532</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab532&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab532&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab532&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab532&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab533</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab533&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab533&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab533&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab533&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab534</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab534&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab534&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab534&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab534&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab535</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab535&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab535&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab535&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab535&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab536</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab536&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab536&amp;lang=ms</loc></url>
@@ -194,11 +134,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab537&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab537&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab537&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab538</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab538&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab538&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab538&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab538&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab539</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab539&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab539&amp;lang=ms</loc></url>
@@ -234,11 +169,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab545&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab545&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab545&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab546</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab546&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab546&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab546&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab546&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab547</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab547&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab547&amp;lang=ms</loc></url>
@@ -269,21 +199,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab552&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab552&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab552&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab553</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab553&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab553&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab553&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab553&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab554</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab554&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab554&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab554&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab554&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab555</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab555&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab555&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab555&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab555&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab556</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab556&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab556&amp;lang=ms</loc></url>
@@ -294,11 +214,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab557&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab557&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab557&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab558</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab558&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab558&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab558&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab558&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab559</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab559&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab559&amp;lang=ms</loc></url>
@@ -309,16 +224,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab560&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab560&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab560&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab561</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab561&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab561&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab561&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab561&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab562</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab562&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab562&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab562&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab562&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab563</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab563&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab563&amp;lang=ms</loc></url>
@@ -359,11 +264,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab570&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab570&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab570&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab571</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab571&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab571&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab571&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab571&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab572</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab572&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab572&amp;lang=ms</loc></url>
@@ -394,31 +294,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab577&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab577&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab577&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab578</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab578&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab578&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab578&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab578&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab579</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab579&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab579&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab579&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab579&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab580</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab580&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab580&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab580&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab580&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab581</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab581&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab581&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab581&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab581&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab582</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab582&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab582&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab582&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab582&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab583</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab583&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab583&amp;lang=ms</loc></url>
@@ -459,16 +339,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab590&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab590&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab590&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab591</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab591&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab591&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab591&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab591&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab592</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab592&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab592&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab592&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab592&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab593</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab593&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab593&amp;lang=ms</loc></url>
@@ -484,31 +354,16 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab595&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab595&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab595&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab596</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab596&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab596&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab596&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab596&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab597</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab597&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab597&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab597&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab597&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab598</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab598&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab598&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab598&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab598&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab599</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab599&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab599&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab599&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab599&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab600</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab600&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab600&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab600&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab600&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab601</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab601&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab601&amp;lang=ms</loc></url>
@@ -524,11 +379,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab603&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab603&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab603&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab604</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab604&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab604&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab604&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab604&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab605</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab605&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab605&amp;lang=ms</loc></url>
@@ -589,11 +439,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab616&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab616&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab616&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab617</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab617&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab617&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab617&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab617&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab618</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab618&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab618&amp;lang=ms</loc></url>
@@ -609,11 +454,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab620&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab620&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab620&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab621</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab621&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab621&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab621&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab621&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab622</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab622&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab622&amp;lang=ms</loc></url>
@@ -649,16 +489,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab629&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab629&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab629&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab630</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab630&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab630&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab630&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab630&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab631</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab631&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab631&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab631&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab631&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab632</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab632&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab632&amp;lang=ms</loc></url>
@@ -724,31 +554,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab644&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab644&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab644&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab645</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab645&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab645&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab645&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab645&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab646</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab646&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab646&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab646&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab646&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab647</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab647&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab647&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab647&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab647&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab648</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab648&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab648&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab648&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab648&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab649</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab649&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab649&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab649&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab649&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab650</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab650&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab650&amp;lang=ms</loc></url>
@@ -794,11 +604,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab658&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab658&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab658&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab659</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab659&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab659&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab659&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab659&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab660</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab660&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab660&amp;lang=ms</loc></url>
@@ -834,11 +639,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab666&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab666&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab666&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab667</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab667&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab667&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab667&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab667&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab668</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab668&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab668&amp;lang=ms</loc></url>
@@ -874,16 +674,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab674&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab674&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab674&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab675</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab675&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab675&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab675&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab675&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab676</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab676&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab676&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab676&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab676&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab677</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab677&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab677&amp;lang=ms</loc></url>
@@ -899,11 +689,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab679&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab679&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab679&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab680</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab680&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab680&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab680&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab680&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab681</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab681&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab681&amp;lang=ms</loc></url>
@@ -929,11 +714,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab685&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab685&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab685&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab686</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab686&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab686&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab686&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab686&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab687</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab687&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab687&amp;lang=ms</loc></url>
@@ -1019,21 +799,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab703&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab703&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab703&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab704</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab704&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab704&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab704&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab704&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab705</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab705&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab705&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab705&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab705&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab706</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab706&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab706&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab706&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab706&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab707</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab707&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab707&amp;lang=ms</loc></url>
@@ -1069,21 +839,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab713&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab713&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab713&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab714</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab714&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab714&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab714&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab714&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab715</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab715&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab715&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab715&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab715&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab716</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab716&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab716&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab716&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab716&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab717</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab717&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab717&amp;lang=ms</loc></url>
@@ -1129,31 +889,16 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab725&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab725&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab725&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab726</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab726&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab726&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab726&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab726&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab727</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab727&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab727&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab727&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab727&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab728</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab728&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab728&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab728&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab728&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab729</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab729&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab729&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab729&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab729&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab730</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab730&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab730&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab730&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab730&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab731</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab731&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab731&amp;lang=ms</loc></url>
@@ -1194,11 +939,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab738&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab738&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab738&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab739</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab739&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab739&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab739&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab739&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab740</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab740&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab740&amp;lang=ms</loc></url>
@@ -1224,11 +964,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab744&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab744&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab744&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab745</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab745&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab745&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab745&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab745&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab746</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab746&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab746&amp;lang=ms</loc></url>
@@ -1269,11 +1004,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab753&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab753&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab753&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab754</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab754&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab754&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab754&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab754&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab755</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab755&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab755&amp;lang=ms</loc></url>
@@ -1299,11 +1029,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab759&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab759&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab759&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab760</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab760&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab760&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab760&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab760&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab761</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab761&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab761&amp;lang=ms</loc></url>
@@ -1334,11 +1059,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab766&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab766&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab766&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab767</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab767&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab767&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab767&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab767&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab768</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab768&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab768&amp;lang=ms</loc></url>
@@ -1349,11 +1069,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab769&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab769&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab769&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab770</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab770&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab770&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab770&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab770&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab771</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab771&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab771&amp;lang=ms</loc></url>
@@ -1439,11 +1154,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab787&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab787&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab787&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab788</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab788&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab788&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab788&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab788&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab789</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab789&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab789&amp;lang=ms</loc></url>
@@ -1469,16 +1179,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab793&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab793&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab793&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab794</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab794&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab794&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab794&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab794&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab795</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab795&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab795&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab795&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab795&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab796</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab796&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab796&amp;lang=ms</loc></url>
@@ -1494,26 +1194,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab798&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab798&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab798&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab799</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab799&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab799&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab799&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab799&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab800</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab800&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab800&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab800&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab800&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab801</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab801&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab801&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab801&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab801&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab802</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab802&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab802&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab802&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab802&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab803</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab803&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab803&amp;lang=ms</loc></url>
@@ -1544,16 +1229,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab808&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab808&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab808&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab809</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab809&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab809&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab809&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab809&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab810</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab810&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab810&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab810&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab810&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab811</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab811&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab811&amp;lang=ms</loc></url>
@@ -1569,16 +1244,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab813&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab813&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab813&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab814</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab814&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab814&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab814&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab814&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab815</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab815&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab815&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab815&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab815&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab816</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab816&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab816&amp;lang=ms</loc></url>
@@ -1599,11 +1264,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab819&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab819&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab819&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab820</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab820&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab820&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab820&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab820&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab821</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab821&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab821&amp;lang=ms</loc></url>
@@ -1699,16 +1359,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab839&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab839&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab839&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab840</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab840&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab840&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab840&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab840&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab841</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab841&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab841&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab841&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab841&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab842</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab842&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab842&amp;lang=ms</loc></url>
@@ -1774,11 +1424,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab854&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab854&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab854&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab855</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab855&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab855&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab855&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab855&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab856</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab856&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab856&amp;lang=ms</loc></url>
@@ -1804,11 +1449,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab860&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab860&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab860&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab861</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab861&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab861&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab861&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab861&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab862</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab862&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab862&amp;lang=ms</loc></url>
@@ -1819,11 +1459,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab863&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab863&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab863&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab864</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab864&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab864&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab864&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab864&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab865</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab865&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab865&amp;lang=ms</loc></url>
@@ -1859,11 +1494,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab871&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab871&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab871&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab872</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab872&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab872&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab872&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab872&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab873</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab873&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab873&amp;lang=ms</loc></url>
@@ -1919,11 +1549,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab883&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab883&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab883&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab884</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab884&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab884&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab884&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab884&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab885</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab885&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab885&amp;lang=ms</loc></url>
@@ -1964,11 +1589,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab892&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab892&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab892&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab893</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab893&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab893&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab893&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab893&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab894</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab894&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab894&amp;lang=ms</loc></url>
@@ -1979,11 +1599,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab895&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab895&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab895&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab896</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab896&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab896&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab896&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab896&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab897</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab897&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab897&amp;lang=ms</loc></url>
@@ -2089,26 +1704,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab917&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab917&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab917&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab918</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab918&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab918&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab918&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab918&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab919</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab919&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab919&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab919&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab919&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab920</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab920&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab920&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab920&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab920&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab921</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab921&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab921&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab921&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab921&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab922</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab922&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab922&amp;lang=ms</loc></url>
@@ -2129,11 +1729,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab925&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab925&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab925&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab926</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab926&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab926&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab926&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab926&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab927</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab927&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab927&amp;lang=ms</loc></url>
@@ -2149,16 +1744,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab929&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab929&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab929&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab930</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab930&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab930&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab930&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab930&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab931</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab931&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab931&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab931&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab931&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab932</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab932&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab932&amp;lang=ms</loc></url>
@@ -2254,11 +1839,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab950&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab950&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab950&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab951</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab951&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab951&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab951&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab951&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab952</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab952&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab952&amp;lang=ms</loc></url>
@@ -2354,11 +1934,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab970&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab970&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab970&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab971</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab971&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab971&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab971&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab971&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab972</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab972&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab972&amp;lang=ms</loc></url>
@@ -2384,21 +1959,11 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab976&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab976&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab976&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab977</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab977&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab977&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab977&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab977&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab978</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab978&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab978&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab978&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab978&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab979</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab979&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab979&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab979&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab979&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab980</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab980&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab980&amp;lang=ms</loc></url>
@@ -2434,11 +1999,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab986&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab986&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab986&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab987</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab987&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab987&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab987&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab987&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab988</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab988&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab988&amp;lang=ms</loc></url>
@@ -2489,11 +2049,6 @@ layout: null
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab997&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab997&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab997&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab998</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab998&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab998&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab998&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab998&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab999</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab999&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kapaslab-2.html?produk=kapaslab999&amp;lang=ms</loc></url>

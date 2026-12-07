@@ -1,7 +1,7 @@
 ---
 layout: null
 ---
-{%- assign configured_origin = site.url | append: site.baseurl -%}{%- assign o = configured_origin | default: site.github.url | replace_first: 'http://', 'https://' -%}
+{%- assign o = site.github.url -%}{%- if site.url and site.url != empty -%}{%- assign o = site.url | append: site.baseurl -%}{%- endif -%}{%- assign o = o | replace_first: 'http://', 'https://' -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{o}}/katalog-kursilab-2.html</loc></url>
@@ -49,11 +49,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab508&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab508&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab508&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab509</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab509&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab509&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab509&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab509&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab510</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab510&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab510&amp;lang=ms</loc></url>
@@ -79,16 +74,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab514&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab514&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab514&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab515</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab515&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab515&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab515&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab515&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab516</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab516&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab516&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab516&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab516&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab517</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab517&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab517&amp;lang=ms</loc></url>
@@ -104,11 +89,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab519&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab519&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab519&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab520</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab520&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab520&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab520&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab520&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab521</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab521&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab521&amp;lang=ms</loc></url>
@@ -144,11 +124,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab527&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab527&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab527&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab528</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab528&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab528&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab528&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab528&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab529</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab529&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab529&amp;lang=ms</loc></url>
@@ -159,11 +134,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab530&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab530&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab530&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab531</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab531&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab531&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab531&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab531&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab532</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab532&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab532&amp;lang=ms</loc></url>
@@ -199,11 +169,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab538&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab538&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab538&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab539</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab539&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab539&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab539&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab539&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab540</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab540&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab540&amp;lang=ms</loc></url>
@@ -219,11 +184,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab542&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab542&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab542&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab543</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab543&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab543&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab543&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab543&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab544</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab544&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab544&amp;lang=ms</loc></url>
@@ -234,11 +194,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab545&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab545&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab545&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab546</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab546&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab546&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab546&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab546&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab547</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab547&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab547&amp;lang=ms</loc></url>
@@ -284,11 +239,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab555&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab555&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab555&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab556</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab556&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab556&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab556&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab556&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab557</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab557&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab557&amp;lang=ms</loc></url>
@@ -339,21 +289,11 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab566&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab566&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab566&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab567</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab567&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab567&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab567&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab567&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab568</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab568&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab568&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab568&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab568&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab569</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab569&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab569&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab569&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab569&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab570</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab570&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab570&amp;lang=ms</loc></url>
@@ -414,11 +354,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab581&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab581&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab581&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab582</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab582&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab582&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab582&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab582&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab583</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab583&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab583&amp;lang=ms</loc></url>
@@ -434,11 +369,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab585&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab585&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab585&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab586</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab586&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab586&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab586&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab586&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab587</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab587&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab587&amp;lang=ms</loc></url>
@@ -589,11 +519,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab616&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab616&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab616&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab617</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab617&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab617&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab617&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab617&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab618</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab618&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab618&amp;lang=ms</loc></url>
@@ -614,11 +539,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab621&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab621&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab621&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab622</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab622&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab622&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab622&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab622&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab623</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab623&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab623&amp;lang=ms</loc></url>
@@ -659,11 +579,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab630&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab630&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab630&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab631</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab631&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab631&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab631&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab631&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab632</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab632&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab632&amp;lang=ms</loc></url>
@@ -819,11 +734,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab662&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab662&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab662&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab663</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab663&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab663&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab663&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab663&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab664</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab664&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab664&amp;lang=ms</loc></url>
@@ -879,11 +789,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab674&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab674&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab674&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab675</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab675&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab675&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab675&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab675&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab676</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab676&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab676&amp;lang=ms</loc></url>
@@ -964,11 +869,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab691&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab691&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab691&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab692</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab692&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab692&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab692&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab692&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab693</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab693&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab693&amp;lang=ms</loc></url>
@@ -1069,11 +969,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab712&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab712&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab712&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab713</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab713&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab713&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab713&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab713&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab714</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab714&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab714&amp;lang=ms</loc></url>
@@ -1129,11 +1024,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab724&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab724&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab724&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab725</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab725&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab725&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab725&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab725&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab726</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab726&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab726&amp;lang=ms</loc></url>
@@ -1209,11 +1099,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab740&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab740&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab740&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab741</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab741&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab741&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab741&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab741&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab742</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab742&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab742&amp;lang=ms</loc></url>
@@ -1279,11 +1164,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab754&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab754&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab754&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab755</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab755&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab755&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab755&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab755&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab756</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab756&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab756&amp;lang=ms</loc></url>
@@ -1319,21 +1199,11 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab762&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab762&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab762&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab763</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab763&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab763&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab763&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab763&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab764</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab764&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab764&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab764&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab764&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab765</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab765&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab765&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab765&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab765&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab766</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab766&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab766&amp;lang=ms</loc></url>
@@ -1364,11 +1234,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab771&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab771&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab771&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab772</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab772&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab772&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab772&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab772&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab773</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab773&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab773&amp;lang=ms</loc></url>
@@ -1419,11 +1284,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab782&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab782&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab782&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab783</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab783&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab783&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab783&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab783&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab784</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab784&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab784&amp;lang=ms</loc></url>
@@ -1459,11 +1319,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab790&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab790&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab790&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab791</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab791&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab791&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab791&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab791&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab792</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab792&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab792&amp;lang=ms</loc></url>
@@ -1474,11 +1329,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab793&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab793&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab793&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab794</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab794&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab794&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab794&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab794&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab795</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab795&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab795&amp;lang=ms</loc></url>
@@ -1519,11 +1369,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab802&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab802&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab802&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab803</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab803&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab803&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab803&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab803&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab804</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab804&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab804&amp;lang=ms</loc></url>
@@ -1714,11 +1559,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab841&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab841&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab841&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab842</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab842&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab842&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab842&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab842&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab843</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab843&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab843&amp;lang=ms</loc></url>
@@ -1829,11 +1669,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab864&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab864&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab864&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab865</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab865&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab865&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab865&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab865&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab866</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab866&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab866&amp;lang=ms</loc></url>
@@ -1849,11 +1684,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab868&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab868&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab868&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab869</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab869&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab869&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab869&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab869&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab870</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab870&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab870&amp;lang=ms</loc></url>
@@ -1889,11 +1719,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab876&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab876&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab876&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab877</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab877&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab877&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab877&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab877&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab878</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab878&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab878&amp;lang=ms</loc></url>
@@ -2034,11 +1859,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab905&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab905&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab905&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab906</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab906&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab906&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab906&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab906&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab907</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab907&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab907&amp;lang=ms</loc></url>
@@ -2064,11 +1884,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab911&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab911&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab911&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab912</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab912&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab912&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab912&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab912&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab913</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab913&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab913&amp;lang=ms</loc></url>
@@ -2134,11 +1949,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab925&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab925&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab925&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab926</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab926&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab926&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab926&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab926&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab927</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab927&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab927&amp;lang=ms</loc></url>
@@ -2154,11 +1964,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab929&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab929&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab929&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab930</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab930&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab930&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab930&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab930&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab931</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab931&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab931&amp;lang=ms</loc></url>
@@ -2169,11 +1974,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab932&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab932&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab932&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab933</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab933&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab933&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab933&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab933&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab934</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab934&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab934&amp;lang=ms</loc></url>
@@ -2244,11 +2044,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab947&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab947&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab947&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab948</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab948&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab948&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab948&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab948&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab949</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab949&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab949&amp;lang=ms</loc></url>
@@ -2279,11 +2074,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab954&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab954&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab954&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab955</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab955&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab955&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab955&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab955&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab956</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab956&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab956&amp;lang=ms</loc></url>
@@ -2484,11 +2274,6 @@ layout: null
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab995&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab995&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab995&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab996</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab996&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab996&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab996&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab996&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab997</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab997&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-kursilab-2.html?produk=kursilab997&amp;lang=ms</loc></url>

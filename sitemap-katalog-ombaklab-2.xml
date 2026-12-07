@@ -1,7 +1,7 @@
 ---
 layout: null
 ---
-{%- assign configured_origin = site.url | append: site.baseurl -%}{%- assign o = configured_origin | default: site.github.url | replace_first: 'http://', 'https://' -%}
+{%- assign o = site.github.url -%}{%- if site.url and site.url != empty -%}{%- assign o = site.url | append: site.baseurl -%}{%- endif -%}{%- assign o = o | replace_first: 'http://', 'https://' -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
@@ -2074,11 +2074,6 @@ layout: null
   <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab913&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab913&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab913&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab914</loc></url>
-  <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab914&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab914&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab914&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab914&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab915</loc></url>
   <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab915&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-ombaklab-2.html?produk=ombaklab915&amp;lang=ms</loc></url>

@@ -1,7 +1,7 @@
 ---
 layout: null
 ---
-{%- assign configured_origin = site.url | append: site.baseurl -%}{%- assign o = configured_origin | default: site.github.url | replace_first: 'http://', 'https://' -%}
+{%- assign o = site.github.url -%}{%- if site.url and site.url != empty -%}{%- assign o = site.url | append: site.baseurl -%}{%- endif -%}{%- assign o = o | replace_first: 'http://', 'https://' -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
@@ -319,16 +319,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab562&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab562&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab562&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab563</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab563&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab563&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab563&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab563&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab564</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab564&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab564&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab564&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab564&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab565</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab565&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab565&amp;lang=ms</loc></url>
@@ -354,56 +344,21 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab570&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab570&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab570&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab571</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab571&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab571&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab571&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab571&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab572</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab572&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab572&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab572&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab572&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab573</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab573&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab573&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab573&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab573&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab574</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab574&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab574&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab574&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab574&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab575</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab575&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab575&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab575&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab575&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab576</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab576&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab576&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab576&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab576&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab577</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab577&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab577&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab577&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab577&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab578</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab578&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab578&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab578&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab578&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab579</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab579&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab579&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab579&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab579&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab580</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab580&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab580&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab580&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab580&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab581</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab581&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab581&amp;lang=ms</loc></url>
@@ -424,21 +379,11 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab584&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab584&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab584&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab585</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab585&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab585&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab585&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab585&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab586</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab586&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab586&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab586&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab586&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab587</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab587&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab587&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab587&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab587&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab588</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab588&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab588&amp;lang=ms</loc></url>
@@ -504,46 +449,16 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab601&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab601&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab601&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab602</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab602&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab602&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab602&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab602&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab603</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab603&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab603&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab603&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab603&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab604</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab604&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab604&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab604&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab604&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab605</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab605&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab605&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab605&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab605&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab606</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab606&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab606&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab606&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab606&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab607</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab607&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab607&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab607&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab607&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab608</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab608&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab608&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab608&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab608&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab609</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab609&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab609&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab609&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab609&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab610</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab610&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab610&amp;lang=ms</loc></url>
@@ -574,11 +489,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab615&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab615&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab615&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab616</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab616&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab616&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab616&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab616&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab617</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab617&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab617&amp;lang=ms</loc></url>
@@ -594,16 +504,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab619&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab619&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab619&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab620</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab620&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab620&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab620&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab620&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab621</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab621&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab621&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab621&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab621&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab622</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab622&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab622&amp;lang=ms</loc></url>
@@ -649,11 +549,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab630&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab630&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab630&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab631</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab631&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab631&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab631&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab631&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab632</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab632&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab632&amp;lang=ms</loc></url>
@@ -674,11 +569,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab635&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab635&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab635&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab636</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab636&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab636&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab636&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab636&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab637</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab637&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab637&amp;lang=ms</loc></url>
@@ -689,36 +579,16 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab638&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab638&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab638&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab639</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab639&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab639&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab639&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab639&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab640</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab640&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab640&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab640&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab640&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab641</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab641&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab641&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab641&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab641&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab642</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab642&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab642&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab642&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab642&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab643</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab643&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab643&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab643&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab643&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab644</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab644&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab644&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab644&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab644&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab645</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab645&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab645&amp;lang=ms</loc></url>
@@ -739,11 +609,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab648&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab648&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab648&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab649</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab649&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab649&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab649&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab649&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab650</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab650&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab650&amp;lang=ms</loc></url>
@@ -759,31 +624,16 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab652&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab652&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab652&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab653</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab653&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab653&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab653&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab653&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab654</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab654&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab654&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab654&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab654&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab656</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab656&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab656&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab656&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab656&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab657</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab657&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab657&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab657&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab657&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab658</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab658&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab658&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab658&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab658&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab659</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab659&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab659&amp;lang=ms</loc></url>
@@ -794,21 +644,11 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab660&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab660&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab660&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab661</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab661&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab661&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab661&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab661&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab662</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab662&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab662&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab662&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab662&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab663</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab663&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab663&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab663&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab663&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab664</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab664&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab664&amp;lang=ms</loc></url>
@@ -824,21 +664,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab666&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab666&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab666&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab667</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab667&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab667&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab667&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab667&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab668</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab668&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab668&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab668&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab668&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab669</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab669&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab669&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab669&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab669&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab670</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab670&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab670&amp;lang=ms</loc></url>
@@ -879,11 +704,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab677&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab677&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab677&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab678</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab678&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab678&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab678&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab678&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab679</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab679&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab679&amp;lang=ms</loc></url>
@@ -909,26 +729,11 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab683&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab683&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab683&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab684</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab684&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab684&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab684&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab684&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab685</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab685&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab685&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab685&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab685&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab686</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab686&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab686&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab686&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab686&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab687</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab687&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab687&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab687&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab687&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab688</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab688&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab688&amp;lang=ms</loc></url>
@@ -994,11 +799,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab700&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab700&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab700&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab701</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab701&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab701&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab701&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab701&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab702</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab702&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab702&amp;lang=ms</loc></url>
@@ -1034,16 +834,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab708&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab708&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab708&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab709</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab709&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab709&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab709&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab709&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab710</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab710&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab710&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab710&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab710&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab711</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab711&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab711&amp;lang=ms</loc></url>
@@ -1109,11 +899,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab724&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab724&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab724&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab725</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab725&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab725&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab725&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab725&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab726</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab726&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab726&amp;lang=ms</loc></url>
@@ -1174,41 +959,16 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab737&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab737&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab737&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab738</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab738&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab738&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab738&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab738&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab739</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab739&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab739&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab739&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab739&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab740</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab740&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab740&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab740&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab740&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab741</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab741&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab741&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab741&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab741&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab742</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab742&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab742&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab742&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab742&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab743</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab743&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab743&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab743&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab743&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab744</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab744&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab744&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab744&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab744&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab745</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab745&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab745&amp;lang=ms</loc></url>
@@ -1264,71 +1024,26 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab755&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab755&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab755&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab756</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab756&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab756&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab756&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab756&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab757</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab757&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab757&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab757&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab757&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab758</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab758&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab758&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab758&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab758&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab759</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab759&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab759&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab759&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab759&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab760</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab760&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab760&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab760&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab760&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab761</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab761&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab761&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab761&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab761&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab762</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab762&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab762&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab762&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab762&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab763</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab763&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab763&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab763&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab763&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab764</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab764&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab764&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab764&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab764&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab765</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab765&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab765&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab765&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab765&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab766</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab766&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab766&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab766&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab766&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab767</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab767&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab767&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab767&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab767&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab768</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab768&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab768&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab768&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab768&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab769</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab769&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab769&amp;lang=ms</loc></url>
@@ -1339,11 +1054,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab770&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab770&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab770&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab771</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab771&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab771&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab771&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab771&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab772</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab772&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab772&amp;lang=ms</loc></url>
@@ -1404,11 +1114,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab783&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab783&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab783&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab784</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab784&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab784&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab784&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab784&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab785</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab785&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab785&amp;lang=ms</loc></url>
@@ -1419,11 +1124,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab786&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab786&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab786&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab787</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab787&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab787&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab787&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab787&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab788</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab788&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab788&amp;lang=ms</loc></url>
@@ -1434,11 +1134,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab789&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab789&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab789&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab790</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab790&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab790&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab790&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab790&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab791</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab791&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab791&amp;lang=ms</loc></url>
@@ -1459,41 +1154,11 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab794&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab794&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab794&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab795</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab795&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab795&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab795&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab795&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab796</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab796&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab796&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab796&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab796&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab797</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab797&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab797&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab797&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab797&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab798</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab798&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab798&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab798&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab798&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab799</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab799&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab799&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab799&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab799&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab800</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab800&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab800&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab800&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab800&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab801</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab801&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab801&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab801&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab801&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab802</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab802&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab802&amp;lang=ms</loc></url>
@@ -1504,16 +1169,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab803&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab803&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab803&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab804</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab804&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab804&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab804&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab804&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab805</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab805&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab805&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab805&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab805&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab806</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab806&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab806&amp;lang=ms</loc></url>
@@ -1524,31 +1179,16 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab807&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab807&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab807&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab808</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab808&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab808&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab808&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab808&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab809</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab809&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab809&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab809&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab809&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab810</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab810&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab810&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab810&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab810&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab811</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab811&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab811&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab811&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab811&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab812</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab812&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab812&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab812&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab812&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab813</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab813&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab813&amp;lang=ms</loc></url>
@@ -1559,11 +1199,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab814&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab814&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab814&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab815</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab815&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab815&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab815&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab815&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab816</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab816&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab816&amp;lang=ms</loc></url>
@@ -2144,11 +1779,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab932&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab932&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab932&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab933</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab933&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab933&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab933&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab933&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab934</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab934&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab934&amp;lang=ms</loc></url>
@@ -2159,11 +1789,6 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab935&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab935&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab935&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab936</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab936&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab936&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab936&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab936&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab937</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab937&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab937&amp;lang=ms</loc></url>
@@ -2184,26 +1809,11 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab940&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab940&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab940&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab941</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab941&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab941&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab941&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab941&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab942</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab942&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab942&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab942&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab942&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab943</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab943&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab943&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab943&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab943&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab944</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab944&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab944&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab944&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab944&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab945</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab945&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab945&amp;lang=ms</loc></url>
@@ -2219,51 +1829,21 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab948&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab948&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab948&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab949</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab949&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab949&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab949&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab949&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab950</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab950&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab950&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab950&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab950&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab951</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab951&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab951&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab951&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab951&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab952</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab952&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab952&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab952&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab952&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab953</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab953&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab953&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab953&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab953&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab954</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab954&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab954&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab954&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab954&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab955</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab955&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab955&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab955&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab955&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab956</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab956&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab956&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab956&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab956&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab957</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab957&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab957&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab957&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab957&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab958</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab958&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab958&amp;lang=ms</loc></url>
@@ -2274,46 +1854,11 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab959&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab959&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab959&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab960</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab960&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab960&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab960&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab960&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab961</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab961&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab961&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab961&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab961&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab962</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab962&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab962&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab962&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab962&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab963</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab963&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab963&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab963&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab963&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab964</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab964&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab964&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab964&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab964&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab965</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab965&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab965&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab965&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab965&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab966</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab966&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab966&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab966&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab966&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab967</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab967&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab967&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab967&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab967&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab968</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab968&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab968&amp;lang=ms</loc></url>
@@ -2439,36 +1984,16 @@ layout: null
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab993&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab993&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab993&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab994</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab994&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab994&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab994&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab994&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab995</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab995&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab995&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab995&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab995&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab996</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab996&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab996&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab996&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab996&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab997</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab997&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab997&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab997&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab997&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab998</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab998&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab998&amp;lang=ms</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab998&amp;lang=fr</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab998&amp;lang=es</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab999</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab999&amp;lang=en</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab999&amp;lang=ms</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab999&amp;lang=fr</loc></url>
-  <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab999&amp;lang=es</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab1000</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab1000&amp;lang=en</loc></url>
   <url><loc>{{o}}/katalog-pijarlab-2.html?produk=pijarlab1000&amp;lang=ms</loc></url>
