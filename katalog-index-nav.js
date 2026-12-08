@@ -7074,7 +7074,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
   const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081984,"compressedBytes":2869418,"stringCount":122410,"stringBytes":3166225,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582033,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297420,"runs":10047},"body":{"keys":42592,"entries":8247562,"runs":128085},"focus":{"keys":39234,"entries":689086,"runs":15493}},"sha512":"7eLdtZn0nJ5fS7XSnU3oAcS7lEK64CNPYWOuaUPioWSDcF4WTh3B+K/+H2OTMFqRZfFpIlEveJaXd56ib2wb7w==","rawSha512":"ApkE1v4Yk6bRQPq8Aqjlir7mWmukAlhMvqrDAtsY0kYgemEal0U8o9kGdehabLF6gZ+TpbQyzSo58xCLHreiNw=="},"labExtra":{"version":2,"rows":9480,"rawBytes":8044099,"compressedBytes":3027207,"stringCount":98247,"stringBytes":1927032,"maxStringBytes":83,"sequenceCount":93169,"sequenceEntries":1491510,"maxSequenceLength":47,"stats":{"labels":{"keys":67482,"entries":68125,"runs":36},"words":{"keys":27631,"entries":234541,"runs":1894},"body":{"keys":30861,"entries":1166637,"runs":34231},"focus":{"keys":18666,"entries":721226,"runs":12698}},"sha512":"SFiT/l74zigdaU5sQKrG1gDX1klr6eqQ6eq0+apQJTqk/cgRwlX+yNz1MjHbT30TQBWiGOqyue9lHKt66q8CyQ==","rawSha512":"apX1kxRTKIIwY4YxOwZtI6S3O/sLOt8vtALC6qvilddY3P4X2f+syNc1DK1F8GaJIhaR0bFNniz8wZ9ZjWFvvw=="},"newLab":{"version":2,"rows":5597,"rawBytes":2250066,"compressedBytes":1010102,"stringCount":62762,"stringBytes":1178045,"maxStringBytes":110,"sequenceCount":11194,"sequenceEntries":181165,"maxSequenceLength":37,"stats":{"labels":{"keys":43474,"entries":60447,"runs":675},"words":{"keys":23237,"entries":120718,"runs":2933},"body":{"keys":26665,"entries":3082363,"runs":35987},"focus":{"keys":25052,"entries":235604,"runs":8718}},"sha512":"gOZ9XVoHQQtmXfk8hWVQy+/B+HnwEuuMyXt/Ac3xwOY+UjGhxRMMyh4sDJFitGXSgoVrnOwk9rJKAgTHLahJmA==","rawSha512":"bFWY9pEQRP2GjF+WlvXqyBzAGj9psqPCMSRyI0dmYTESI9/wTZnTgFGgsyUKmdXBU3GjCEdGlJN+PaiD95CJ7A=="},"newPerfume":{"version":2,"rows":3834,"rawBytes":1500137,"compressedBytes":624739,"stringCount":36030,"stringBytes":735797,"maxStringBytes":94,"sequenceCount":7668,"sequenceEntries":94914,"maxSequenceLength":40,"stats":{"labels":{"keys":27172,"entries":34956,"runs":497},"words":{"keys":13262,"entries":59958,"runs":2476},"body":{"keys":15105,"entries":1941709,"runs":38057},"focus":{"keys":14146,"entries":122157,"runs":4644}},"sha512":"SXXAPpTEAn6yp0wgSp1QPCqr5nlMGB1K8EvyeuMdTnoUmNtS0sBjlZFw6J78oe4Pv1pRxFVw5MYyMN3f9/+3vQ==","rawSha512":"r7vnoKGhlLGmNokdglJy367kKGz45ivJhmU6Yb9N01Fv93wsJo+yudufCwpE9pIUPe/pKhdmJZZmb6iUS7YN3A=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43157,"sha512":"6oHo90a3NpopoMAp2c7Bj0TlCBOHCJezAgGpcjHwlnYKbcuSChvHNpqMahzpK3b8hAxJ5s4G4vB1NbGvPd0NMA=="},"catalog":{"bytes":159742,"sha512":"lO+/W1EZW3YgyhiQdeLbIT09UpQrkw/0ZDf9cF8KF/D1xsGGuM7kfwUq1OJQS3dzBHiI1ji3AkcRJlNmfioOlA=="},"locale":{"bytes":95045,"sha512":"Hgbe9VonsVpRkt0lyecdSBUiIccVB5RPidsuvn7HTNpyELhpKPz/LP+YLee6X4JAXSNDMobeuETtCL/4NHE9Cw=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"trLOJH+7clB0B5Ue4oOsvVgshEjdbg9LDpFKdpJtv1YQpm5QHreEWxswG5Rrpc3yF/gz9iHyly5/rkkosX6ABA=="},"catalog":{"bytes":60328,"sha512":"Clmp5jcwmXpVjk/DRF9I9VNrl04FK/zuo/nYfHWVJMP+O38T+IQqvJMTO1T5Pu1rc9UO5pjNcRkoMx3bE46jrg=="},"locale":{"bytes":142232,"sha512":"GIDQZCqu7Zu8S4sF2k1UaUZg2A3oo87pT1pLPqBPkg5nxKWIValw6D0LSaULxYvodUVqWVelZVYZmPhZdpDEDQ=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"CchS773E0EyVgxTnKYGykZ6Ho+GGPpKv6+MpWl+TFumAoqqswWYt4GqHkqgvka2o6DYeymhfbgvv53RTyvukkg=="},"catalog":{"bytes":60331,"sha512":"1afd8ysLKWZ5wxmDHcN1PkupQO2E0DnL0wl6wbzthK6Z549u4mIdZ84CZogEgoOS33cabMWAoUTRS/5AbkAb+Q=="},"locale":{"bytes":145106,"sha512":"MTyG0Y1Uzj/jii96EOmEkVILKBftt2pp4Eq08ALcWcUu/Z5dX6xsPz5GbTgqJJ6GyEemFceAiWkAjH7PXSX7bA=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"KFkbqbXlX/h0I/WwuJT4K2/rubI7fERkNPBFgwAG3+S54eaDhXTrLv0lN6OY7PlfTtB8IUp6gqxjqs/g3nUQyA=="},"catalog":{"bytes":60328,"sha512":"f/xzFN6Hl37cVKR8i04hBvEBG2rn+tLwK50thkgrQtLVaMUkavYL1Pgk7cnMzug2eHShnpQU7xMzvJfuP0TApw=="},"locale":{"bytes":145436,"sha512":"vSJ/nitOJsvDA6pdXadrPvbmTtdjhVQHBKv6bhl778XZ5y/MrCjP5ZsiDXCqiB4RJCPBSfUshBi2WguocKqjAQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"7f89UtqMdpOSzEB66r69H9hBCOIxnieE4/P2jmqEctSL8lbzlHCLJY+6OmoN0F/6iUyKUhGWOXhJmtLDUVA/mg=="},"catalog":{"bytes":60335,"sha512":"X+45DAsvBQ4ht5kNNQFW77yfT2d1qqTpB/gANlduj5+E/Fl5+P4nkWHfd1ZZhfW640CHIh2agb9VRPaVsZbiwg=="},"locale":{"bytes":145954,"sha512":"NNl1GGsJnm9xdVb1XHZ97Zcpj64Y425Ik0SrGzUqklw2BXUmxUPYUPGymhUTTZPQoN2snqtxYVMCkj+1Qsvhyw=="}}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43157,"sha512":"98H21ArJgEKPUdojgxLsnhrWAq9K2Q5grLzvG/w175LBLqpJqbSewWhlCDMBWXIrhSF5JqArDWWI6uBdjPpupw=="},"catalog":{"bytes":159742,"sha512":"lO+/W1EZW3YgyhiQdeLbIT09UpQrkw/0ZDf9cF8KF/D1xsGGuM7kfwUq1OJQS3dzBHiI1ji3AkcRJlNmfioOlA=="},"locale":{"bytes":95045,"sha512":"Hgbe9VonsVpRkt0lyecdSBUiIccVB5RPidsuvn7HTNpyELhpKPz/LP+YLee6X4JAXSNDMobeuETtCL/4NHE9Cw=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"trLOJH+7clB0B5Ue4oOsvVgshEjdbg9LDpFKdpJtv1YQpm5QHreEWxswG5Rrpc3yF/gz9iHyly5/rkkosX6ABA=="},"catalog":{"bytes":60328,"sha512":"Clmp5jcwmXpVjk/DRF9I9VNrl04FK/zuo/nYfHWVJMP+O38T+IQqvJMTO1T5Pu1rc9UO5pjNcRkoMx3bE46jrg=="},"locale":{"bytes":142232,"sha512":"GIDQZCqu7Zu8S4sF2k1UaUZg2A3oo87pT1pLPqBPkg5nxKWIValw6D0LSaULxYvodUVqWVelZVYZmPhZdpDEDQ=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"CchS773E0EyVgxTnKYGykZ6Ho+GGPpKv6+MpWl+TFumAoqqswWYt4GqHkqgvka2o6DYeymhfbgvv53RTyvukkg=="},"catalog":{"bytes":60331,"sha512":"1afd8ysLKWZ5wxmDHcN1PkupQO2E0DnL0wl6wbzthK6Z549u4mIdZ84CZogEgoOS33cabMWAoUTRS/5AbkAb+Q=="},"locale":{"bytes":145106,"sha512":"MTyG0Y1Uzj/jii96EOmEkVILKBftt2pp4Eq08ALcWcUu/Z5dX6xsPz5GbTgqJJ6GyEemFceAiWkAjH7PXSX7bA=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"KFkbqbXlX/h0I/WwuJT4K2/rubI7fERkNPBFgwAG3+S54eaDhXTrLv0lN6OY7PlfTtB8IUp6gqxjqs/g3nUQyA=="},"catalog":{"bytes":60328,"sha512":"f/xzFN6Hl37cVKR8i04hBvEBG2rn+tLwK50thkgrQtLVaMUkavYL1Pgk7cnMzug2eHShnpQU7xMzvJfuP0TApw=="},"locale":{"bytes":145436,"sha512":"vSJ/nitOJsvDA6pdXadrPvbmTtdjhVQHBKv6bhl778XZ5y/MrCjP5ZsiDXCqiB4RJCPBSfUshBi2WguocKqjAQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"7f89UtqMdpOSzEB66r69H9hBCOIxnieE4/P2jmqEctSL8lbzlHCLJY+6OmoN0F/6iUyKUhGWOXhJmtLDUVA/mg=="},"catalog":{"bytes":60335,"sha512":"X+45DAsvBQ4ht5kNNQFW77yfT2d1qqTpB/gANlduj5+E/Fl5+P4nkWHfd1ZZhfW640CHIh2agb9VRPaVsZbiwg=="},"locale":{"bytes":145954,"sha512":"NNl1GGsJnm9xdVb1XHZ97Zcpj64Y425Ik0SrGzUqklw2BXUmxUPYUPGymhUTTZPQoN2snqtxYVMCkj+1Qsvhyw=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -7246,14 +7246,14 @@ const recovered=repair(raw)||(normalized!==key&&repair(normalized))||(allowFuzzy
 return recovered?.length||recovered?.size?{rows:Array.from(recovered,row),corrected:true}:null;
 };
 }
-const setDescriptionRelease=["katalog-laboratorium-set-descriptions.json",8464713,"1W80UUnid/r9g4r9y6cew4mdpj448XLmSKIitgC2ITSmC2nA+d3MMjWq7g+HGOMf8eCTPZQ5zadPzuyUmD5NKw==",1188948,15000];
+const setDescriptionRelease=["katalog-laboratorium-set-descriptions.json",8996697,"puuXcWWRt4CYbJvaTTZh4ahF9KhXv//no2pIzG9Ra8ll+iuAzUZHLMRDeSHReut7iSwsNwTMny83KA8Q34Fhtw==",1394288,15000];
 const unpackSetBytes=value=>{if(Uint8Array.fromBase64)return Uint8Array.fromBase64(value);const source=atob(value),bytes=new Uint8Array(source.length);for(let i=0;i<source.length;i++)bytes[i]=source.charCodeAt(i);return bytes;};
 let setDescriptionTask;
 function setDescriptionIndex(payload){
 const {row}=globalThis.DiracLabSetRouting.lookup(payload,normalize,true),[terms,entries]=payload;
-const byAlias=new Map(),byWord=new Map(),positions=terms.map(()=>[]);
+const ba=new Map(),bw=new Map(),positions=terms.map(()=>[]);
 const add=(map,key,i)=>{let a=map.get(key);if(!a)map.set(key,a=[]);a.push(i);};
-terms.forEach((term,i)=>{const key=normalize(term);add(byAlias,key,i);new Set(key.split(' ')).forEach(word=>add(byWord,word,i));});
+terms.forEach((t,i)=>{t.split('\x1e').map(normalize).forEach(k=>add(ba,k,i));new Set(normalize(t).split(' ')).forEach(w=>add(bw,w,i));});
 entries.forEach(([labels,others],n)=>new Set(labels.flat().concat(others)).forEach(i=>positions[i].push(n)));
 positions.forEach((list,i)=>positions[i]=Uint16Array.from(list));
 const packed=(groups,limit)=>{const cache=new Map();return {get(key){
@@ -7264,17 +7264,17 @@ list.forEach(i=>positions[i].forEach(n=>{const j=n>>>5,mask=1<<(n&31);if(!(bits[
 const value={size,has:n=>Boolean(bits[n>>>5]&(1<<(n&31))),*[Symbol.iterator](){for(let i=0;i<bits.length;i++){let b=bits[i];while(b){const low=b&-b;yield i*32+31-Math.clz32(low);b^=low;}}}};
 if(cache.size>=limit)cache.delete(cache.keys().next().value);cache.set(key,value);return value;
 }};};
-const aliases=packed(byAlias,128),words=packed(byWord,4096);
+const aliases=packed(ba,128),words=packed(bw,4096);
 const stop=/^(?:a|an|the|of|for|and|with|set|alat|dan|dengan|yang|de|del|du|des|la|le|les|et|en|con|y|ensemble|conjunto|makmal|laboratory|laboratoire|laboratorio|laboratorium|un|une|el|los|las|avec|au|aux|warna|berwarna|colour|color|colored|coloured|couleur)$/;
 const quantity=/^(?:\d+(?:ml|ul|l|g|kg|mg|cm|mm|pcs)?|ml|ul|l|g|kg|mg|cm|mm|pcs)$/;
 const matcher=globalThis.DiracCatalogMatcher;
-const vocabulary=new Set(byWord.keys());
+const vocabulary=new Set(bw.keys());
 const repairCache=new Map();
 const repairWord=(word,semantic=true)=>{
 const cacheKey=Number(semantic)+'|'+word;
 if(repairCache.has(cacheKey))return repairCache.get(cacheKey);
 if(word.length<3||word.length>48||/\d/u.test(word))return null;
-const inserted=matcher.recoverCatalogueTitle(word,normalize,key=>(semantic?vocabulary.has(key):byWord.has(key))?[key]:null);
+const inserted=matcher.recoverCatalogueTitle(word,normalize,key=>(semantic?vocabulary.has(key):bw.has(key))?[key]:null);
 if(inserted?.length===1){const hit=semantic?semanticWord(inserted[0]):words.get(inserted[0]);if(repairCache.size<2048)repairCache.set(cacheKey,hit);return hit;}
 let best=Math.min(10,Math.max(1,Math.floor(word.length/3)));const selected=new Map();
 const distance=matcher.titleDistance(word,best);
@@ -7300,7 +7300,7 @@ let related=equivalents.get(word);if(!related)equivalents.set(word,related=new S
 values.forEach(value=>related.add(value));
 }
 }
-for(const [word,related] of equivalents)if([...related].some(key=>byWord.has(key)))vocabulary.add(word);
+for(const [word,related] of equivalents)if([...related].some(key=>bw.has(key)))vocabulary.add(word);
 const semanticWord=word=>{
 if(semanticCache.has(word))return semanticCache.get(word);
 const lists=[...new Set([word,...(equivalents.get(word)||[])])].map(key=>words.get(key)).filter(hit=>hit?.size);
@@ -7327,7 +7327,7 @@ const hit=lookup(key)||null;
 const proof=copyNoise(raw)!==raw?null:hit?.size||hit?.length?hit:lookup(key,false,false,true);
 const strict=hit?.size||hit?.length?hit:lookup(cleaned,false,true);
 const translated=strict?.size||strict?.length?strict:lookup(cleaned,false,true,true);
-const repaired=allowFuzzy&&!(translated?.size||translated?.length)?matcher.recoverCatalogueTitle(cleaned,normalize,key=>byAlias.has(key)?[key]:null):null;
+const repaired=allowFuzzy&&!(translated?.size||translated?.length)?matcher.recoverCatalogueTitle(cleaned,normalize,key=>ba.has(key)?[key]:null):null;
 const semantic=allowFuzzy&&!(translated?.size||translated?.length)&&!repaired?.length?lookup(cleaned,true,true,true):null;
 const recovered=translated?.size||translated?.length?translated:repaired?.length?aliases.get(repaired[0]):semantic?.size||semantic?.length?semantic:allowFuzzy?lookup(cleaned,true,true):null;
 if(!(recovered?.size||recovered?.length))return null;
