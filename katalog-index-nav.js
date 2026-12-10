@@ -1,12 +1,13 @@
 (() => {
   'use strict';
-  const groups = /* DIRAC archive groups */ {"BERUBAH_01":["404.html","_worker.js","al-quran.html","alat-file.html","bahasa-detail-produk.json","bahasa-pelengkap.json","berita-brief-website.html","berita-checklist-domain.html","berita-detail.html","berita-panduan-parfum.html","berita.html","biaya-beli-domain.html","brief-website.html","cara-membuat-nib-oss.html","cara-memilih-parfum.html","cara-mendirikan-cv.html"],"BERUBAH_02":["cara-mendirikan-pt.html","direktur-founder.html","dokumentasi-keamanan.html","dukungan.html","faq.html","index.html","info-loker.html","jasa-pembuatan-website.html","jual-beli-domain.html","katalog-arunalab-2.html","katalog-arunalab.html","katalog-awanlab-2.html","katalog-awanlab.html","katalog-batulab-2.html"],"BERUBAH_03":["katalog-batulab.html","katalog-bayulab-2.html","katalog-bayulab.html","katalog-bumilab-2.html","katalog-bumilab-data.json","katalog-bumilab.html","katalog-cahayalab-2.html","katalog-cahayalab.html","katalog-daunalab-2.html","katalog-daunalab.html","katalog-embunlab-2.html","katalog-embunlab.html","katalog-global-search.js","katalog-hutanlab-2.html","katalog-hutanlab.html","katalog-index-nav.js","katalog-jam-2.html"],"BERUBAH_04":["katalog-jam.html","katalog-jamlab-2.html","katalog-jamlab.html","katalog-jendelalab-2.html","katalog-jendelalab.html","katalog-kapaslab-2.html","katalog-kapaslab.html","katalog-kayulab-2.html","katalog-kayulab.html","katalog-kursilab-2.html","katalog-kursilab.html","katalog-laboratorium-generated-01.json","katalog-laboratorium-generated-02.json","katalog-laboratorium-generated-03.json","katalog-laboratorium-generated-04.json","katalog-laboratorium-generated-07.json","katalog-laboratorium-generated-09.json","katalog-laboratorium-generated-10.json","katalog-laboratorium-generated-21.json"],"BERUBAH_05":["katalog-laboratorium-generated-24.json","katalog-laboratorium-generated-27.json","katalog-laboratorium-generated-28.json","katalog-laboratorium-generated-29.json","katalog-laboratorium-generated-34.json","katalog-laboratorium-generated-37.json","katalog-laboratorium-generated-40.json","katalog-laboratorium-generated-42.json","katalog-laboratorium-tambahan-04.json","katalog-laboratorium-tambahan-05.json","katalog-langitlab-2.html","katalog-langitlab.html","katalog-mentarilab-2.html","katalog-mentarilab.html","katalog-ombaklab-2.html","katalog-ombaklab-data.json","katalog-ombaklab.html"],"BERUBAH_06":["katalog-parfum-2.html","katalog-parfum.html","katalog-pijarlab-2.html","katalog-pijarlab.html","katalog-rantalab-2.html","katalog-rantalab.html","katalog-search-lab-03.json","katalog-tubelab-2.html","katalog-tubelab.html","katalog-ularlab-2.html","katalog-ularlab.html","katalog-wifilab-2.html","katalog-wifilab.html","keamanan.html","kebijakan-editorial.html","kebijakan-privasi.html","kebijakan-transaksi.html","kemitraan.html"],"BERUBAH_07":["kontak.html","laboratorium.html","layanan.html","legalitas-perusahaan.html","panduan-reseller-parfum.html","parfum-designer.html","parfum-lokal.html","parfum-murah-berkualitas.html","parfum-niche.html","parfum-timur-tengah.html","partner.html","pengaduan.html","pengetahuan.html"],"BERUBAH_08":["perbedaan-pt-dan-cv.html","portfolio.html","produk.html","pt-perorangan.html","referensi-laboratorium-2-en.html","referensi-laboratorium-2-es.html","referensi-laboratorium-2-fr.html","referensi-laboratorium-2-ms.html","referensi-laboratorium-3-en.html","referensi-laboratorium-3-es.html","referensi-laboratorium-3-fr.html","referensi-laboratorium-3-ms.html","reseller-parfum.html","sitemap-en-07.xml","sitemap-en-14.xml","sitemap-en-16.xml","sitemap-en.xml","sitemap-es-07.xml","sitemap-es-14.xml","sitemap-es-16.xml"],"BERUBAH_09":["sitemap-es.xml","sitemap-fr-07.xml","sitemap-fr-14.xml","sitemap-fr-16.xml","sitemap-fr.xml","sitemap-id-03.xml","sitemap-id-04.xml","sitemap-id-07.xml","sitemap-id-11.xml","sitemap-id-14.xml","sitemap-id.xml","sitemap-katalog-arunalab.xml","sitemap-katalog-awanlab-2.xml","sitemap-katalog-awanlab.xml","sitemap-katalog-batulab-2.xml","sitemap-katalog-batulab.xml","sitemap-katalog-bumilab-2.xml","sitemap-katalog-bumilab.xml","sitemap-katalog-cahayalab-2.xml","sitemap-katalog-cahayalab.xml","sitemap-katalog-daunalab-2.xml","sitemap-katalog-daunalab.xml","sitemap-katalog-embunlab-2.xml","sitemap-katalog-embunlab.xml","sitemap-katalog-hutanlab-2.xml","sitemap-katalog-hutanlab.xml","sitemap-katalog-jam-2.xml","sitemap-katalog-jam.xml","sitemap-katalog-jamlab-2.xml","sitemap-katalog-jamlab.xml","sitemap-katalog-jendelalab-2.xml","sitemap-katalog-jendelalab.xml","sitemap-katalog-kapaslab-2.xml","sitemap-katalog-kapaslab.xml","sitemap-katalog-kayulab-2.xml","sitemap-katalog-kayulab.xml","sitemap-katalog-kursilab-2.xml","sitemap-katalog-kursilab.xml","sitemap-katalog-langitlab-2.xml","sitemap-katalog-langitlab.xml","sitemap-katalog-mentarilab-2.xml","sitemap-katalog-mentarilab.xml","sitemap-katalog-ombaklab-2.xml","sitemap-katalog-ombaklab.xml","sitemap-katalog-pijarlab-2.xml","sitemap-katalog-tubelab-2.xml","sitemap-katalog-tubelab.xml","sitemap-katalog-ularlab-2.xml","sitemap-katalog-ularlab.xml","sitemap-katalog-wifilab-2.xml","sitemap-katalog-wifilab.xml","sitemap-laboratorium-10.xml","sitemap-laboratorium-11.xml","sitemap-laboratorium-12.xml","sitemap-ms-07.xml","sitemap-ms-14.xml","sitemap-ms-16.xml"],"BERUBAH_10":["sitemap-ms.xml","sitemap.html","sunnah-nabi.html","syarat-ketentuan.html","teks-404.json","teks-berita-brief-website.json","teks-berita-checklist-domain.json","teks-berita-detail.json","teks-berita-panduan-parfum.json","teks-berita.json","teks-biaya-beli-domain.json","teks-brief-website.json","teks-cara-membuat-nib-oss.json","teks-cara-memilih-parfum.json","teks-cara-mendirikan-cv.json","teks-cara-mendirikan-pt.json","teks-direktur-founder.json","teks-dokumentasi-keamanan.json","teks-dukungan.json","teks-faq.json","teks-index.json","teks-info-loker.json","teks-jasa-pembuatan-website.json","teks-jual-beli-domain.json","teks-keamanan.json","teks-kebijakan-editorial.json","teks-kebijakan-privasi.json","teks-kebijakan-transaksi.json","teks-kemitraan.json","teks-kontak.json"],"BERUBAH_11":["teks-laboratorium.json","teks-layanan.json","teks-panduan-reseller-parfum.json","teks-parfum-designer.json","teks-parfum-lokal.json","teks-parfum-murah-berkualitas.json","teks-parfum-niche.json","teks-parfum-timur-tengah.json","teks-partner.json","teks-pengaduan.json","teks-pengetahuan.json","teks-perbedaan-pt-dan-cv.json","teks-portfolio.json","teks-produk.json","teks-pt-perorangan.json","teks-reseller-parfum.json","teks-sitemap.json","teks-syarat-ketentuan.json","teks-tentang-kami.json","teks-top-up-game.json","teks-transfer-domain.json","teks-trust-center.json","tentang-kami.html","top-up-game.html","transfer-domain.html","trust-center.html"],"TIDAK_BERUBAH_01":["_routes.json","apple-touch-icon.png","arsip-kontak-01.json","arsip-kontak-02.json","arsip-parfum-designer-01.json","arsip-parfum-lokal-01.json","arsip-parfum-niche-01.json","arsip-parfum-timur-tengah-01.json","arsip-sitemap-01.json","bacaan-berita-brief-website.json","bacaan-berita-checklist-domain.json","bacaan-berita-panduan-parfum.json","bacaan-berita.json","bacaan-direktur-founder.json","bacaan-dokumentasi-keamanan.json","bacaan-dukungan.json","bacaan-faq.json","bacaan-index.json","bacaan-info-loker.json","bacaan-keamanan.json","bacaan-kebijakan-editorial.json","bacaan-kebijakan-privasi.json","bacaan-kebijakan-transaksi.json","bacaan-layanan.json","bacaan-pengaduan.json","bacaan-pengetahuan.json","bacaan-syarat-ketentuan.json","bacaan-top-up-game.json","bacaan-trust-center.json","bahasa-antarmuka-produk.json","bahasa-beranda.json","bahasa-editorial-lengkap.json","bahasa-halaman-produk.json","bahasa-katalog-parfum.json","bahasa-laboratorium.json","bahasa-tambahan-brief-website.json","bahasa-tambahan-cara-mendirikan-cv.json","bahasa-tambahan-cara-mendirikan-pt.json","bahasa-tambahan-pt-perorangan.json","bahasa-umum.json","editorial-motion.css","favicon.png","hadith-abudawud-01-a2250eee837ca64b.json","hadith-bukhari-01-78587f4a8eff86ca.json","hadith-ibnmajah-01-6907f146a5b787b5.json","hadith-muslim-01-1a2e7c229947387c.json","hadith-nasai-01-fc6d8699d094835e.json","hadith-tirmidhi-01-9140a2a72e3862ca.json"],"TIDAK_BERUBAH_02":["indeks-pengetahuan.json","katalog-arunalab-2-data.json","katalog-arunalab-data.json","katalog-awanlab-2-data.json","katalog-awanlab-data.json","katalog-baru.css","katalog-baru.js","katalog-batulab-2-data.json","katalog-batulab-data.json","katalog-bayulab-2-data.json","katalog-bayulab-data.json","katalog-bumilab-2-data.json","katalog-cahayalab-2-data.json","katalog-cahayalab-data.json","katalog-daunalab-2-data.json","katalog-daunalab-data.json","katalog-detail-produk-02.json","katalog-detail-produk.json","katalog-embunlab-2-data.json","katalog-embunlab-data.json","katalog-hutanlab-2-data.json","katalog-hutanlab-data.json","katalog-jam-data.json"],"TIDAK_BERUBAH_03":["katalog-jamlab-data.json","katalog-jendelalab-2-data.json","katalog-jendelalab-data.json","katalog-kapaslab-2-data.json","katalog-kapaslab-data.json","katalog-kayulab-2-data.json","katalog-kayulab-data.json","katalog-kursilab-data.json","katalog-laboratorium-generated-05.json","katalog-laboratorium-generated-06.json","katalog-laboratorium-generated-08.json","katalog-laboratorium-generated-11.json","katalog-laboratorium-generated-12.json","katalog-laboratorium-generated-13.json","katalog-laboratorium-generated-14.json","katalog-laboratorium-generated-15.json","katalog-laboratorium-generated-16.json","katalog-laboratorium-generated-17.json","katalog-laboratorium-generated-18.json","katalog-laboratorium-generated-19.json","katalog-laboratorium-generated-20.json","katalog-laboratorium-generated-22.json","katalog-laboratorium-generated-23.json","katalog-laboratorium-generated-25.json","katalog-laboratorium-generated-26.json","katalog-laboratorium-generated-30.json","katalog-laboratorium-generated-31.json","katalog-laboratorium-generated-32.json","katalog-laboratorium-generated-33.json","katalog-laboratorium-generated-35.json","katalog-laboratorium-generated-36.json"],"TIDAK_BERUBAH_04":["katalog-laboratorium-generated-38.json","katalog-laboratorium-generated-39.json","katalog-laboratorium-generated-41.json","katalog-laboratorium-generated-43.json","katalog-laboratorium-hutanlab-01.json","katalog-laboratorium-hutanlab-02.json","katalog-laboratorium-kapaslab-01.json","katalog-laboratorium-kapaslab-02.json","katalog-laboratorium-kayulab-01.json","katalog-laboratorium-kayulab-02.json","katalog-laboratorium-langitlab-01.json","katalog-laboratorium-langitlab-02.json","katalog-laboratorium-mentarilab-01.json","katalog-laboratorium-mentarilab-02.json","katalog-laboratorium-ombaklab.json","katalog-laboratorium-set-descriptions.json","katalog-laboratorium-tambahan-01.json","katalog-laboratorium-tambahan-02.json","katalog-laboratorium-tambahan-02b.json","katalog-laboratorium-tambahan-03.json","katalog-laboratorium.json","katalog-langitlab-2-data.json","katalog-langitlab-data.json","katalog-mentarilab-2-data.json","katalog-mentarilab-data.json","katalog-ombaklab-2-data.json","katalog-parfum-data.json","katalog-parfum-designer.json","katalog-parfum-lokal.json","katalog-parfum-niche.json","katalog-parfum-timur-tengah.json","katalog-pijarlab-2-data.json","katalog-pijarlab-data.json","katalog-rantalab-2-data.json"],"TIDAK_BERUBAH_05":["katalog-rantalab-data.json","katalog-search-lab-01.json","katalog-search-lab-02.json","katalog-seri.css","katalog-seri.js","katalog-shell.css","katalog-tubelab-data.json","katalog-ularlab-2-data.json","katalog-ularlab-data.json","katalog-wifilab-data.json","logo-cv-multi-usaha-mandiri.webp","logo-din-foundation.webp","pencarian-berita-01.json","pencarian-berita-01b.json","pencarian-berita-02.json","pencarian-berita-02b.json","quran-01-f8f9da3284818c5a.json","quran-02-0871b5624cc6430d.json","quran-03-3fa99d66d68c7802.json","quran-04-5c5dd7c6b9a57308.json","quran-05-ecd663c408428a80.json","quran-06-561cb6f29b651184.json","quran-07-277589c4b3f92cb4.json","quran-08-a97b958b8a44ac00.json","quran-09-ef2d0b003986fb8d.json","quran-10-e0752abb52ec1e3d.json","quran-11-2c931f548c780cfa.json","quran-12-d9146a4c43f189d4.json","quran-13-76413c483985bd3a.json","quran-14-51c3c94dc97ac36d.json","quran-15-f1eb1f46fbbe4ea8.json","quran-16-9af9196e6c12791f.json","quran-17-94666f6fd2cf2ad4.json","quran-18-3b526c81b2d2361e.json","quran-19-c4085254284f6e16.json","quran-20-0910c2343b0803a0.json","quran-21-20f37cf1843527a8.json","quran-22-680ccfd5251dad13.json","quran-23-8f825257402e3f6b.json","quran-24-3df9d7adbc68cd5f.json","quran-25-67d15bc1480cb529.json","quran-26-ee46cb10e4907584.json","quran-27-03908699d99e603e.json","quran-28-461e3ca6591b9ffa.json","quran-29-a374a22043e6856f.json","quran-30-8f6c73de0357c87d.json"],"TIDAK_BERUBAH_06":["referensi-laboratorium-1-en.html","referensi-laboratorium-1-es.html","referensi-laboratorium-1-fr.html","referensi-laboratorium-1-ms.html","referensi-laboratorium-1.html","referensi-laboratorium-2.html","referensi-laboratorium-3.html","referensi-laboratorium-4-en.html","referensi-laboratorium-4-es.html","referensi-laboratorium-4-fr.html","referensi-laboratorium-4-ms.html","referensi-laboratorium-4.html","robots.txt","sitemap-en-02.xml","sitemap-en-03.xml","sitemap-en-04.xml","sitemap-en-05.xml","sitemap-en-06.xml","sitemap-en-08.xml","sitemap-en-09.xml","sitemap-en-10.xml","sitemap-en-11.xml","sitemap-en-12.xml"],"TIDAK_BERUBAH_07":["sitemap-en-13.xml","sitemap-en-15.xml","sitemap-en-17.xml","sitemap-es-02.xml","sitemap-es-03.xml","sitemap-es-04.xml","sitemap-es-05.xml","sitemap-es-06.xml","sitemap-es-08.xml","sitemap-es-09.xml","sitemap-es-10.xml","sitemap-es-11.xml","sitemap-es-12.xml","sitemap-es-13.xml","sitemap-es-15.xml","sitemap-es-17.xml","sitemap-fr-02.xml","sitemap-fr-03.xml","sitemap-fr-04.xml","sitemap-fr-05.xml","sitemap-fr-06.xml"],"TIDAK_BERUBAH_08":["sitemap-fr-08.xml","sitemap-fr-09.xml","sitemap-fr-10.xml","sitemap-fr-11.xml","sitemap-fr-12.xml","sitemap-fr-13.xml","sitemap-fr-15.xml","sitemap-fr-17.xml","sitemap-id-02.xml","sitemap-id-05.xml","sitemap-id-06.xml","sitemap-id-08.xml","sitemap-id-09.xml","sitemap-id-10.xml","sitemap-id-12.xml","sitemap-id-13.xml","sitemap-id-15.xml","sitemap-id-16.xml","sitemap-katalog-arunalab-2.xml","sitemap-katalog-bayulab-2.xml","sitemap-katalog-bayulab.xml","sitemap-katalog-laboratorium.xml","sitemap-katalog-parfum-2.xml","sitemap-katalog-parfum.xml","sitemap-katalog-pijarlab.xml","sitemap-katalog-rantalab-2.xml","sitemap-katalog-rantalab.xml","sitemap-laboratorium-01.xml","sitemap-laboratorium-02.xml","sitemap-laboratorium-03.xml","sitemap-laboratorium-04.xml"],"TIDAK_BERUBAH_09":["sitemap-laboratorium-05.xml","sitemap-laboratorium-06.xml","sitemap-laboratorium-07.xml","sitemap-laboratorium-08.xml","sitemap-laboratorium-09.xml","sitemap-ms-02.xml","sitemap-ms-03.xml","sitemap-ms-04.xml","sitemap-ms-05.xml","sitemap-ms-06.xml","sitemap-ms-08.xml","sitemap-ms-09.xml","sitemap-ms-10.xml","sitemap-ms-11.xml","sitemap-ms-12.xml","sitemap-ms-13.xml","sitemap-ms-15.xml","sitemap-ms-17.xml","sitemap.xml"],"TIDAK_BERUBAH_10":["tambahan-parfum.json"]};
+  const groups = /* DIRAC archive groups */ {"BERUBAH_01":"+2index-nav.js|sitemap!|laboratorium!|parfum-lokal!|produk!|parfum-designer!|+2bayulab-2!|parfum-timur-tengah!|+2arunalab-2!|+2bayulab!|parfum-niche!|+2jamlab!|+2arunalab!","BERUBAH_02":"+2ombaklab-2!|+2rantalab!|+2rantalab-2!|+2pijarlab!|+2ombaklab!|+1set-descriptions=|+2kayulab-2!|+2jendelalab!|+2langitlab!|+2batulab-2!|+2ularlab!|+2kapaslab-2!|+2mentarilab!|+2mentarilab-2!|+2pijarlab-2!|+2embunlab!","BERUBAH_03":"+2cahayalab!|+2ularlab-2!|+2jendelalab-2!|+2daunalab!|+2embunlab-2!|+2bumilab!|+2hutanlab-2!|+2batulab!|+2langitlab-2!|+2cahayalab-2!|+2jam-2!|+2hutanlab!|+2awanlab-2!|+2kayulab!|+2awanlab!|+2kapaslab!|+2bumilab-2!","BERUBAH_04":"+2daunalab-2!|+2parfum!|+2parfum-2!|+2kursilab-2!|+2kursilab!|+2jamlab-2!|+2jam!|+2wifilab!|+2wifilab-2!|+2tubelab-2!|+2tubelab!","TIDAK_BERUBAH_01":"+303.xml|+302.xml|+307.xml|+308.xml|pengetahuan!|+305.xml|+4en-03.xml|+4es-03.xml|+4fr-03.xml|+4ms-03.xml|portfolio!|index!|+003=|+4katalog-laboratorium.xml|editorial-motion.css|robots.txt","TIDAK_BERUBAH_02":"+023=|+028=|+031=|+032=|+035=|+037=|+038=|+041=|+043=|+2hutanlab-data=|+2pijarlab-data=|cara-mendirikan-pt!|+036=","TIDAK_BERUBAH_03":"+5portfolio=|pt-perorangan!|layanan!|+4en-08.xml|+4es-08.xml|+4fr-08.xml|+4ms-08.xml|+5berita-detail=|berita!|perbedaan-pt-dan-cv!|+6pelengkap=|kemitraan!|al-quran!|hadith-ibnmajah-01-6907f146a5b787b5=","TIDAK_BERUBAH_04":"faq!|info-loker!|brief-website!|+015=|+2search-lab-01=|+2search-lab-02=|+5cara-mendirikan-cv=|+016=|top-up-game!|+033=|+042=|+029=|+4en-17.xml|+2embunlab-2-data=","TIDAK_BERUBAH_05":"+4es-17.xml|+4fr-17.xml|+4ms-17.xml|+039=|+309.xml|dukungan!|+312.xml|+040=|indeks-pengetahuan=|berita-detail!|cara-mendirikan-cv!|+4en-12.xml|+4es-12.xml|+4en-16.xml|+5trust-center=","TIDAK_BERUBAH_06":"+4fr-12.xml|+4ms-12.xml|partner!|panduan-reseller-parfum!|+027=|+001=|+030=|tentang-kami!|+4en-13.xml|+4es-13.xml|+4fr-13.xml|+4ms-13.xml|biaya-beli-domain!|kebijakan-editorial!|+5pengaduan=|sitemap.xml","TIDAK_BERUBAH_07":"+5jual-beli-domain=|+2arunalab-data=|+011=|parfum-murah-berkualitas!|reseller-parfum!|legalitas-perusahaan!|+009=|+2ombaklab-2-data=|+6editorial-lengkap=|+2search-lab-03=|cara-memilih-parfum!|direktur-founder!|trust-center!|+2awanlab-data=|+2ombaklab-data=|+2cahayalab-2-data=|hadith-nasai-01-fc6d8699d094835e=","TIDAK_BERUBAH_08":"+010=|keamanan!|+2batulab-data=|+2cahayalab-data=|+034=|jual-beli-domain!|+2bumilab-data=|jasa-pembuatan-website!|+5404=|arsip-kontak-01=|+2pijarlab-2-data=|berita-panduan-parfum!|berita-checklist-domain!|+026=|+2ularlab-2-data=|arsip-parfum-lokal-01=|+6halaman-produk=|_routes=","TIDAK_BERUBAH_09":"arsip-parfum-niche-01=|_worker.js|berita-brief-website!|+4en.xml|+4es.xml|+4fr.xml|+4ms.xml|cara-membuat-nib-oss!|sunnah-nabi!|kebijakan-transaksi!|syarat-ketentuan!|transfer-domain!|kebijakan-privasi!|+2embunlab-data=|dokumentasi-keamanan!|+004=|+5perbedaan-pt-dan-cv=","TIDAK_BERUBAH_10":"+5parfum-murah-berkualitas=|+2rantalab-data=|tambahan-parfum=|pengaduan!|+4id.xml|+002=|kontak!|+5berita=|+306.xml|arsip-parfum-timur-tengah-01=|+5kontak=|alat-file!|+2jamlab-data=|+013=|+008=|+021=|+2daunalab-data=|+304.xml|+5partner=","TIDAK_BERUBAH_11":"+310.xml|+2kursilab-data=|+4es-16.xml|+4fr-16.xml|+4ms-16.xml|+2parfum-designer=|referensi-laboratorium-2!|+4en-07.xml|+4es-07.xml|+4fr-07.xml|+4ms-07.xml|referensi-laboratorium-1-es!|referensi-laboratorium-1-fr!|referensi-laboratorium-2-es!|+2wifilab-data=|referensi-laboratorium-2-fr!|+2parfum-timur-tengah=|+022=|+2jam-data=|referensi-laboratorium-1!|+5kemitraan=|+2seri.css|+2baru.css","TIDAK_BERUBAH_12":"arsip-kontak-02=|referensi-laboratorium-2-en!|+2tubelab-data=|+2parfum-niche=|referensi-laboratorium-1-en!|+311.xml|+4en-02.xml|+4es-02.xml|+4fr-02.xml|+4ms-02.xml|+2parfum-data=|+2parfum-lokal=|+5brief-website=|arsip-parfum-designer-01=|referensi-laboratorium-2-ms!|referensi-laboratorium-1-ms!|+4id-15.xml|+5cara-memilih-parfum=|+4id-16.xml|+2bayulab-data=|+5biaya-beli-domain=|referensi-laboratorium-4!|+4katalog-tubelab.xml","TIDAK_BERUBAH_13":"+5panduan-reseller-parfum=|+2bayulab-2-data=|+5pt-perorangan=|pencarian-berita-01b=|+5cara-membuat-nib-oss=|+2detail-produk-02=|pencarian-berita-02b=|+2arunalab-2-data=|+5reseller-parfum=|pencarian-berita-02=|+2rantalab-2-data=|+5transfer-domain=|+5jasa-pembuatan-website=|pencarian-berita-01=|referensi-laboratorium-4-fr!|referensi-laboratorium-4-es!|+5tentang-kami=|+2detail-produk=|404!|referensi-laboratorium-4-ms!|referensi-laboratorium-4-en!|+1tambahan-04=|+5cara-mendirikan-pt=|bacaan-info-loker=|+4en-15.xml|+5index=|+5dukungan=","TIDAK_BERUBAH_14":"+4es-15.xml|+4fr-15.xml|+4ms-15.xml|+4id-11.xml|+5parfum-lokal=|referensi-laboratorium-3!|referensi-laboratorium-3-fr!|+301.xml|referensi-laboratorium-3-es!|bacaan-top-up-game=|+5parfum-niche=|+5parfum-timur-tengah=|referensi-laboratorium-3-en!|referensi-laboratorium-3-ms!|+5laboratorium=|+4en-06.xml|+4es-06.xml|+4fr-06.xml|+4ms-06.xml|+4en-05.xml|+4es-05.xml|+4fr-05.xml|+4ms-05.xml|+4id-06.xml|+4id-05.xml|+5pengetahuan=|bacaan-kebijakan-editorial=|+2batulab-2-data=|+2kayulab-2-data=|+2langitlab-data=|+4id-04.xml","TIDAK_BERUBAH_15":"+017=|+2jendelalab-data=|+2hutanlab-2-data=|+2kapaslab-data=|+2jendelalab-2-data=|+2langitlab-2-data=|+2ularlab-data=|+2kayulab-data=|+2kapaslab-2-data=|+2mentarilab-data=|+2awanlab-2-data=|+2bumilab-2-data=|+2daunalab-2-data=|+2mentarilab-2-data=|+6katalog-parfum=|bacaan-direktur-founder=|bacaan-trust-center=|bacaan-keamanan=|+020=|+018=|+4en-09.xml|+4es-09.xml|+4fr-09.xml|+4ms-09.xml|+025=|+014=|+019=|+4en-11.xml|+4es-11.xml|+4fr-11.xml|+4ms-11.xml|+005=|+006=|+024=|+012=|+007=|+4en-04.xml|+4es-04.xml|+4fr-04.xml|+2global-search.js","TIDAK_BERUBAH_16":"+4ms-04.xml|+4en-14.xml|+4es-14.xml|+4fr-14.xml|+4ms-14.xml|+4en-10.xml|+4es-10.xml|+4fr-10.xml|+4ms-10.xml|+4id-09.xml|+4id-10.xml|bacaan-layanan=|+4id-02.xml|bacaan-kebijakan-transaksi=|+1tambahan-05=|+6tambahan-brief-website=|bacaan-syarat-ketentuan=|bacaan-kebijakan-privasi=|+4id-07.xml|+5sitemap=|bacaan-dokumentasi-keamanan=|+1ombaklab=|bacaan-index=|+5parfum-designer=|quran-30-8f6c73de0357c87d=|quran-29-a374a22043e6856f=|bacaan-pengaduan=|+4id-08.xml|quran-23-8f825257402e3f6b=|quran-27-03908699d99e603e=|+6tambahan-cara-mendirikan-cv=|+4id-13.xml|quran-19-c4085254284f6e16=|quran-16-9af9196e6c12791f=|+4id-03.xml|quran-25-67d15bc1480cb529=|+6laboratorium=|+6umum=|+6beranda=|+6antarmuka-produk=|bacaan-berita-panduan-parfum=|quran-15-f1eb1f46fbbe4ea8=|quran-26-ee46cb10e4907584=|bacaan-berita-checklist-domain=|quran-14-51c3c94dc97ac36d=|quran-18-3b526c81b2d2361e=|quran-21-20f37cf1843527a8=|+6detail-produk=|quran-07-277589c4b3f92cb4=|bacaan-berita-brief-website=|quran-22-680ccfd5251dad13=|quran-01-f8f9da3284818c5a=|quran-02-0871b5624cc6430d=|quran-12-d9146a4c43f189d4=|quran-28-461e3ca6591b9ffa=|quran-11-2c931f548c780cfa=|quran-13-76413c483985bd3a=|quran-17-94666f6fd2cf2ad4=|quran-04-5c5dd7c6b9a57308=|quran-05-ecd663c408428a80=|quran-03-3fa99d66d68c7802=|hadith-bukhari-01-78587f4a8eff86ca=|+5berita-brief-website=","TIDAK_BERUBAH_17":"quran-09-ef2d0b003986fb8d=|quran-20-0910c2343b0803a0=|quran-24-3df9d7adbc68cd5f=|quran-10-e0752abb52ec1e3d=|+5produk=|quran-08-a97b958b8a44ac00=|bacaan-dukungan=|quran-06-561cb6f29b651184=|+6tambahan-cara-mendirikan-pt=|bacaan-pengetahuan=|bacaan-faq=|bacaan-berita=|+6tambahan-pt-perorangan=|arsip-sitemap-01=|+4id-12.xml|hadith-muslim-01-1a2e7c229947387c=|+4katalog-arunalab-2.xml|+4katalog-rantalab-2.xml|+4katalog-ombaklab-2.xml|+4katalog-bayulab-2.xml|+4katalog-pijarlab.xml|+4katalog-arunalab.xml|+4katalog-rantalab.xml|+4katalog-parfum-2.xml|+4katalog-bayulab.xml|+4katalog-parfum.xml|+4id-14.xml|+4katalog-kursilab-2.xml|+5syarat-ketentuan=|+4katalog-ombaklab.xml|+4katalog-kursilab.xml|+4katalog-mentarilab-2.xml|+4katalog-jendelalab.xml|+4katalog-jendelalab-2.xml|+4katalog-jamlab-2.xml|+4katalog-langitlab.xml|+4katalog-mentarilab.xml|+4katalog-kayulab-2.xml|+4katalog-kapaslab-2.xml|+4katalog-langitlab-2.xml|+4katalog-batulab-2.xml|+4katalog-cahayalab-2.xml|+4katalog-embunlab-2.xml|+4katalog-cahayalab.xml|+4katalog-embunlab.xml|+4katalog-pijarlab-2.xml|+4katalog-jamlab.xml|+4katalog-hutanlab-2.xml|+4katalog-ularlab.xml|+4katalog-daunalab-2.xml|+4katalog-ularlab-2.xml|+4katalog-daunalab.xml|+4katalog-awanlab-2.xml|+4katalog-hutanlab.xml|+4katalog-bumilab-2.xml|+4katalog-kapaslab.xml|+4katalog-bumilab.xml|+4katalog-kayulab.xml|+4katalog-batulab.xml|+4katalog-awanlab.xml|+4katalog-tubelab-2.xml|+4katalog-wifilab-2.xml|+5info-loker=|+4katalog-wifilab.xml|+5faq=|+1hutanlab-01=|+1kapaslab-01=|+1langitlab-01=|+1kayulab-01=|+1mentarilab-01=|+1kayulab-02=|+1kapaslab-02=|+1langitlab-02=|+1mentarilab-02=|+1hutanlab-02=|+4katalog-jam.xml|+2shell.css|logo-din-foundation.webp|+1tambahan-01=|favicon.png|hadith-tirmidhi-01-9140a2a72e3862ca=|+2laboratorium=|+5berita-panduan-parfum=|+1tambahan-02b=|+5layanan=|+1tambahan-03=|+5berita-checklist-domain=|+1tambahan-02=|+5kebijakan-privasi=|logo-cv-multi-usaha-mandiri.webp|+2seri.js|+5dokumentasi-keamanan=|+5keamanan=|+5kebijakan-transaksi=|+5direktur-founder=|+2baru.js|+4katalog-jam-2.xml|+5top-up-game=|hadith-abudawud-01-a2250eee837ca64b=|+5kebijakan-editorial=","TIDAK_BERUBAH_18":"apple-touch-icon.png"};
+  const archivePrefixes = ["katalog-laboratorium-generated-","katalog-laboratorium-","katalog-","sitemap-laboratorium-","sitemap-","teks-","bahasa-"];
   const directory = location.pathname.split('/').slice(-2, -1)[0] || '';
   const nested = /^(?:BERUBAH|TIDAK_BERUBAH)_\d{2}$/.test(directory);
   const files = new Map();
   if (nested) {
     for (const [folder, entries] of Object.entries(groups)) {
-      for (const filename of entries) files.set(filename, folder);
+      for (const filename of entries.split('|')) files.set(filename.replace(/^\+([0-6])/,(_,index)=>archivePrefixes[index]).replace(/[!=]$/u,extension=>extension==='!'?'.html':'.json'), folder);
     }
   }
   const resolve = name => {
@@ -7061,7 +7062,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
   const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081984,"compressedBytes":2869418,"stringCount":122410,"stringBytes":3166225,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582033,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297420,"runs":10047},"body":{"keys":42592,"entries":8247562,"runs":128085},"focus":{"keys":39234,"entries":689086,"runs":15493}},"sha512":"7eLdtZn0nJ5fS7XSnU3oAcS7lEK64CNPYWOuaUPioWSDcF4WTh3B+K/+H2OTMFqRZfFpIlEveJaXd56ib2wb7w==","rawSha512":"ApkE1v4Yk6bRQPq8Aqjlir7mWmukAlhMvqrDAtsY0kYgemEal0U8o9kGdehabLF6gZ+TpbQyzSo58xCLHreiNw=="},"labExtra":{"version":2,"rows":9480,"rawBytes":8044099,"compressedBytes":3027207,"stringCount":98247,"stringBytes":1927032,"maxStringBytes":83,"sequenceCount":93169,"sequenceEntries":1491510,"maxSequenceLength":47,"stats":{"labels":{"keys":67482,"entries":68125,"runs":36},"words":{"keys":27631,"entries":234541,"runs":1894},"body":{"keys":30861,"entries":1166637,"runs":34231},"focus":{"keys":18666,"entries":721226,"runs":12698}},"sha512":"SFiT/l74zigdaU5sQKrG1gDX1klr6eqQ6eq0+apQJTqk/cgRwlX+yNz1MjHbT30TQBWiGOqyue9lHKt66q8CyQ==","rawSha512":"apX1kxRTKIIwY4YxOwZtI6S3O/sLOt8vtALC6qvilddY3P4X2f+syNc1DK1F8GaJIhaR0bFNniz8wZ9ZjWFvvw=="},"newLab":{"version":2,"rows":5597,"rawBytes":2250066,"compressedBytes":1010102,"stringCount":62762,"stringBytes":1178045,"maxStringBytes":110,"sequenceCount":11194,"sequenceEntries":181165,"maxSequenceLength":37,"stats":{"labels":{"keys":43474,"entries":60447,"runs":675},"words":{"keys":23237,"entries":120718,"runs":2933},"body":{"keys":26665,"entries":3082363,"runs":35987},"focus":{"keys":25052,"entries":235604,"runs":8718}},"sha512":"gOZ9XVoHQQtmXfk8hWVQy+/B+HnwEuuMyXt/Ac3xwOY+UjGhxRMMyh4sDJFitGXSgoVrnOwk9rJKAgTHLahJmA==","rawSha512":"bFWY9pEQRP2GjF+WlvXqyBzAGj9psqPCMSRyI0dmYTESI9/wTZnTgFGgsyUKmdXBU3GjCEdGlJN+PaiD95CJ7A=="},"newPerfume":{"version":2,"rows":3834,"rawBytes":1500137,"compressedBytes":624739,"stringCount":36030,"stringBytes":735797,"maxStringBytes":94,"sequenceCount":7668,"sequenceEntries":94914,"maxSequenceLength":40,"stats":{"labels":{"keys":27172,"entries":34956,"runs":497},"words":{"keys":13262,"entries":59958,"runs":2476},"body":{"keys":15105,"entries":1941709,"runs":38057},"focus":{"keys":14146,"entries":122157,"runs":4644}},"sha512":"SXXAPpTEAn6yp0wgSp1QPCqr5nlMGB1K8EvyeuMdTnoUmNtS0sBjlZFw6J78oe4Pv1pRxFVw5MYyMN3f9/+3vQ==","rawSha512":"r7vnoKGhlLGmNokdglJy367kKGz45ivJhmU6Yb9N01Fv93wsJo+yudufCwpE9pIUPe/pKhdmJZZmb6iUS7YN3A=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43157,"sha512":"Bv3jcOWqjT+a/PMyo3Gj6JNX2k5RtJV1r4FA9OukGrFdRa3qPElgrIzhEbHM1xEyYD+9CMKGFqOuMZG3dsxXuw=="},"catalog":{"bytes":159742,"sha512":"lO+/W1EZW3YgyhiQdeLbIT09UpQrkw/0ZDf9cF8KF/D1xsGGuM7kfwUq1OJQS3dzBHiI1ji3AkcRJlNmfioOlA=="},"locale":{"bytes":95045,"sha512":"Hgbe9VonsVpRkt0lyecdSBUiIccVB5RPidsuvn7HTNpyELhpKPz/LP+YLee6X4JAXSNDMobeuETtCL/4NHE9Cw=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"trLOJH+7clB0B5Ue4oOsvVgshEjdbg9LDpFKdpJtv1YQpm5QHreEWxswG5Rrpc3yF/gz9iHyly5/rkkosX6ABA=="},"catalog":{"bytes":60328,"sha512":"Clmp5jcwmXpVjk/DRF9I9VNrl04FK/zuo/nYfHWVJMP+O38T+IQqvJMTO1T5Pu1rc9UO5pjNcRkoMx3bE46jrg=="},"locale":{"bytes":142232,"sha512":"GIDQZCqu7Zu8S4sF2k1UaUZg2A3oo87pT1pLPqBPkg5nxKWIValw6D0LSaULxYvodUVqWVelZVYZmPhZdpDEDQ=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"CchS773E0EyVgxTnKYGykZ6Ho+GGPpKv6+MpWl+TFumAoqqswWYt4GqHkqgvka2o6DYeymhfbgvv53RTyvukkg=="},"catalog":{"bytes":60331,"sha512":"1afd8ysLKWZ5wxmDHcN1PkupQO2E0DnL0wl6wbzthK6Z549u4mIdZ84CZogEgoOS33cabMWAoUTRS/5AbkAb+Q=="},"locale":{"bytes":145106,"sha512":"MTyG0Y1Uzj/jii96EOmEkVILKBftt2pp4Eq08ALcWcUu/Z5dX6xsPz5GbTgqJJ6GyEemFceAiWkAjH7PXSX7bA=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"KFkbqbXlX/h0I/WwuJT4K2/rubI7fERkNPBFgwAG3+S54eaDhXTrLv0lN6OY7PlfTtB8IUp6gqxjqs/g3nUQyA=="},"catalog":{"bytes":60328,"sha512":"f/xzFN6Hl37cVKR8i04hBvEBG2rn+tLwK50thkgrQtLVaMUkavYL1Pgk7cnMzug2eHShnpQU7xMzvJfuP0TApw=="},"locale":{"bytes":145436,"sha512":"vSJ/nitOJsvDA6pdXadrPvbmTtdjhVQHBKv6bhl778XZ5y/MrCjP5ZsiDXCqiB4RJCPBSfUshBi2WguocKqjAQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"7f89UtqMdpOSzEB66r69H9hBCOIxnieE4/P2jmqEctSL8lbzlHCLJY+6OmoN0F/6iUyKUhGWOXhJmtLDUVA/mg=="},"catalog":{"bytes":60335,"sha512":"X+45DAsvBQ4ht5kNNQFW77yfT2d1qqTpB/gANlduj5+E/Fl5+P4nkWHfd1ZZhfW640CHIh2agb9VRPaVsZbiwg=="},"locale":{"bytes":145954,"sha512":"NNl1GGsJnm9xdVb1XHZ97Zcpj64Y425Ik0SrGzUqklw2BXUmxUPYUPGymhUTTZPQoN2snqtxYVMCkj+1Qsvhyw=="}}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43157,"sha512":"Bv3jcOWqjT+a/PMyo3Gj6JNX2k5RtJV1r4FA9OukGrFdRa3qPElgrIzhEbHM1xEyYD+9CMKGFqOuMZG3dsxXuw=="},"catalog":{"bytes":159940,"sha512":"5syPhpB02kqMQ6+qUWCtzOqyKMr7d1zeJhsZNAx39i1PdUaJK1liwqskWl4OlcH8ZzukPYj5EFSu/2mbjpJN3A=="},"locale":{"bytes":95045,"sha512":"Hgbe9VonsVpRkt0lyecdSBUiIccVB5RPidsuvn7HTNpyELhpKPz/LP+YLee6X4JAXSNDMobeuETtCL/4NHE9Cw=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"trLOJH+7clB0B5Ue4oOsvVgshEjdbg9LDpFKdpJtv1YQpm5QHreEWxswG5Rrpc3yF/gz9iHyly5/rkkosX6ABA=="},"catalog":{"bytes":60328,"sha512":"Clmp5jcwmXpVjk/DRF9I9VNrl04FK/zuo/nYfHWVJMP+O38T+IQqvJMTO1T5Pu1rc9UO5pjNcRkoMx3bE46jrg=="},"locale":{"bytes":142232,"sha512":"GIDQZCqu7Zu8S4sF2k1UaUZg2A3oo87pT1pLPqBPkg5nxKWIValw6D0LSaULxYvodUVqWVelZVYZmPhZdpDEDQ=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"CchS773E0EyVgxTnKYGykZ6Ho+GGPpKv6+MpWl+TFumAoqqswWYt4GqHkqgvka2o6DYeymhfbgvv53RTyvukkg=="},"catalog":{"bytes":60331,"sha512":"1afd8ysLKWZ5wxmDHcN1PkupQO2E0DnL0wl6wbzthK6Z549u4mIdZ84CZogEgoOS33cabMWAoUTRS/5AbkAb+Q=="},"locale":{"bytes":145106,"sha512":"MTyG0Y1Uzj/jii96EOmEkVILKBftt2pp4Eq08ALcWcUu/Z5dX6xsPz5GbTgqJJ6GyEemFceAiWkAjH7PXSX7bA=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"KFkbqbXlX/h0I/WwuJT4K2/rubI7fERkNPBFgwAG3+S54eaDhXTrLv0lN6OY7PlfTtB8IUp6gqxjqs/g3nUQyA=="},"catalog":{"bytes":60328,"sha512":"f/xzFN6Hl37cVKR8i04hBvEBG2rn+tLwK50thkgrQtLVaMUkavYL1Pgk7cnMzug2eHShnpQU7xMzvJfuP0TApw=="},"locale":{"bytes":145436,"sha512":"vSJ/nitOJsvDA6pdXadrPvbmTtdjhVQHBKv6bhl778XZ5y/MrCjP5ZsiDXCqiB4RJCPBSfUshBi2WguocKqjAQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"7f89UtqMdpOSzEB66r69H9hBCOIxnieE4/P2jmqEctSL8lbzlHCLJY+6OmoN0F/6iUyKUhGWOXhJmtLDUVA/mg=="},"catalog":{"bytes":60335,"sha512":"X+45DAsvBQ4ht5kNNQFW77yfT2d1qqTpB/gANlduj5+E/Fl5+P4nkWHfd1ZZhfW640CHIh2agb9VRPaVsZbiwg=="},"locale":{"bytes":145954,"sha512":"NNl1GGsJnm9xdVb1XHZ97Zcpj64Y425Ik0SrGzUqklw2BXUmxUPYUPGymhUTTZPQoN2snqtxYVMCkj+1Qsvhyw=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -7104,9 +7105,9 @@ const copyHead=value=>{
 const parts=value.trim().split(/[\r\n]+|\s+[—–]\s+|\s*:\s+/,2);
 return parts[1]?.match(/\p{L}{2,}/gu)?.length>=3?parts[0]:'';
 };
-const titlePrefixes=text=>{
+const titlePrefixes=(text,limit=40)=>{
 const words=normalize(text).split(' ');
-return words.slice(0,Math.min(40,words.length-3)).map((_,i)=>words.slice(0,i+1).join(' ')).reverse();
+return words.slice(0,Math.min(limit,words.length-3)).map((_,i)=>words.slice(0,i+1).join(' ')).reverse();
 };
 const trailingReference=value=>/\s+r[eé]f\.\s+([a-z]{0,16}\d{1,10})$/iu.exec(value);
   let setCardSource;
@@ -7143,20 +7144,22 @@ const wh=key=>{const lists=[];for(const word of new Set(key.split(' '))){if(!wor
 const th=key=>nt.get(key)||null;
 const exact=key=>th(key)||aliases.get(key);
 const matcher=globalThis.DiracCatalogMatcher;
-const plain=key=>exact(key)||wh(key);
+const plain=key=>aliases.get(key)||th(key)||wh(key);
 const clean=value=>value.replace(/(?<=[\p{L}-])[!@#$%^&*?_~\d]{1,10}(?=[\p{L}-])/gu,'')
 .replace(/\b\d+(?:[.,]\d+)?\s*(?:ml|ul|µl|pcs|mL|l)?\b/giu,' ');
-const fuzzy=(value,limit=10)=>{
+let aliasShapes;
+const fuzzy=(value,limit=10,combine=false)=>{
 const key=normalize(value),length=key.replaceAll(' ','').length;
 if(length<6||length>100)return null;
 const max=Math.min(limit,Math.max(1,Math.floor(length/3))),distance=matcher.titleDistance(key,max);
-let best=max,tied=false,result;
-aliases.keys.forEach(name=>{
-if(Math.abs(name.length-key.length)>best||/\d/u.test(key)!==/\d/u.test(name))return;
+const digits=key.replace(/\D/g,'');let best=max,tied=false,result;
+(aliasShapes??=aliases.keys.map(name=>[name,name.replace(/\D/g,'')])).forEach(([name,signature])=>{
+if(Math.abs(name.length-key.length)>best||digits!==signature)return;
 const score=distance(name);
 if(score>best)return;
 const list=aliases.get(name);
 if(score<best||!result){best=score;result=list;tied=false;}
+else if(combine)result=new Set([...result,...list]);
 else if(list!==result&&(list.size!==result.size||Array.from(list).some(n=>!result.has(n))))tied=true;
 });
 return tied?null:result;
@@ -7174,15 +7177,15 @@ return (raw,af=false,lo=false)=>{
 const ref=globalThis.DiracLabSetRouting.reference(raw),key=normalize(raw);
 if(ref>=0)return {rows:[row(ref)],direct:true};
 if(key.length<2)return null;
-const copied=nc.get(key),named=th(key);
+let prefixes;
+const copied=nc.get(key)||(key.length>250&&(nc.get(normalize(raw.match(/^.*?[.!?](?=\s|$)/su)?.[0]))||nc.get((prefixes=titlePrefixes(copyNoise(raw),44)).find(prefix=>nc.has(prefix))))),named=th(key);
 if(copied?.size)return {rows:Array.from(new Set([...(named||[]),...copied]),row),literal:true,captionExact:true,description:true,direct:true};
-if(named?.size)return {rows:Array.from(named,row),literal:true,exactTitle:true,direct:true};
+const alias=aliases.get(key);
+if(named||alias)return {rows:Array.from(named&&alias?new Set([...named,...alias]):named||alias,row),literal:true,exactTitle:!!named,direct:!!named};
 if(lo)return null;
-const direct=key.length<=250&&/[·/]/u.test(raw)&&th(key),hit=direct||exact(key);
-if(hit)return {rows:Array.from(hit,row),direct:Boolean(direct),literal:true};
 const head=copyNoise(copyHead(raw));
 let found=head&&(th(normalize(head))||repair(head));
-if(!found&&key.length>250)titlePrefixes(copyNoise(raw)).some(key=>Boolean(found=th(key)));
+if(!found&&prefixes)prefixes.some(key=>Boolean(found=th(key)));
 if(found?.size||found?.length)return {rows:Array.from(found,row),direct:true,corrected:true};
 if(key.length>250)return null;
 const key2=normalize(clean(raw));
@@ -7199,7 +7202,7 @@ const m=new Set(),seen=new Set();
 for(const title of aliases.keys)for(const word of title.split(' '))if(word.startsWith(key)&&!seen.has(word)){seen.add(word);for(const n of words.get(word)||[])m.add(n);}
 if(m.size)return {rows:Array.from(m,row),literal:true};
 }
-const sep=/\s+(?:[·/]|dan|and|et|y)\s+/giu,pcs=raw.split(sep),joins=raw.match(sep)||[],multi=pcs.length>1;
+const sep=af&&/\s+[·/]\s+/u.test(raw)?/\s+[·/]\s+/gu:/\s+(?:[·/]|dan|and|et|y)\s+/giu,pcs=raw.split(sep),joins=raw.match(sep)||[],multi=pcs.length>1;
 const header=multi&&globalThis.DiracLabSetRouting.header(raw,th,normalize,matcher);
 if(header)return {rows:Array.from(header,row),direct:true,corrected:true};
 const fixPart=part=>{
@@ -7207,12 +7210,12 @@ const cache=af+'|'+part;
 if(parts.has(cache))return parts.get(cache);
 const name=part.replace(/^(?:set(?: of)?|ensemble|conjunto)\s+/i,'');
 const literal=plain(normalize(name));
-const found=literal?.size||literal?.length?literal:repair(name)||(af&&fuzzy(name));
+const found=literal?.size||literal?.length?literal:(af&&fuzzy(name,10,multi))||repair(name);
 const m=found?new Set(found):null;
 if(parts.size<10000)parts.set(cache,m);
 return m;
 };
-let combined=multi?ix(pcs.filter(part=>normalize(part)&&!noise.test(normalize(part))).map(fixPart)):null;
+let combined=multi?ix(pcs.filter(part=>normalize(part)&&!noise.test(normalize(part))&&(!af||part!==pcs[0]||!['ensemble','conjunto'].some(word=>matcher.titleDistance(normalize(part),1)(word)<=1))).map(fixPart)):null;
 if(!combined?.length&&pcs.length>2&&pcs.length<=12){
 const paths=new Array(pcs.length+1);paths[0]=true;
 for(let start=0;start<pcs.length;start++){
@@ -7228,8 +7231,8 @@ if(m?.length){if(!paths[end])paths[end]=new Set();m.forEach(n=>paths[end].add(n)
 }
 combined=paths[pcs.length];
 }
-if(combined?.length||combined?.size)return {rows:Array.from(combined,row),direct:multi};
-const rec=repair(raw)||(key2!==key&&repair(key2))||(af&&fuzzy(key2||raw));
+if(combined?.length||combined?.size)return {rows:Array.from(combined,row),direct:multi,corrected:af};
+const rec=(af&&fuzzy(key2||raw))||repair(raw)||(key2!==key&&repair(key2));
 return rec?.length||rec?.size?{rows:Array.from(rec,row),corrected:true}:null;
 };
 }
@@ -7371,10 +7374,11 @@ return setSearchIndex(payload);
 setTitleTask.catch(()=>{setTitleTask=null;});
 }
 const task=setTitleTask.then(search=>{
-const result=search(raw,false,literalOnly);
+let result=search(raw,false,literalOnly);
 if(literalOnly||result?.exactTitle&&/[·/]/u.test(raw)||globalThis.DiracLabSetRouting.reference(raw)>=0||normalize(raw).length<2)return result;
 return setDescriptions(raw,allowFuzzy).then(d=>{
-if(!d?.rows.length)return result||(allowFuzzy?search(raw,true):null);
+if(!result&&(allowFuzzy||d?.corrected)&&(!d?.rows.length||d.corrected))result=search(raw,true);
+if(!d?.rows.length)return result;
 if(!result)return d;
 const first=d.direct?d.rows:result.rows,other=d.direct?result.rows:d.rows,seen=new Set(first.map(r=>r.id));
 return {...result,direct:result.direct||d.direct,description:true,captionExact:Boolean(result.captionExact||d.captionExact)&&!result.corrected,rows:first.concat(other.filter(r=>!seen.has(r.id)))};
@@ -7673,6 +7677,14 @@ const shortCopyBytes=unpack(shortCopyRelease[kind]),shortCopyView=new DataView(s
 function shortCopy(key){if(key.split(' ').length>=4)return false;const hash=copyHash(key);let lo=0,hi=shortCopyView.byteLength/4;while(lo<hi){const mid=(lo+hi)>>>1;if(shortCopyView.getUint32(mid*4,true)<hash)lo=mid+1;else hi=mid;}return lo<shortCopyView.byteLength/4&&shortCopyView.getUint32(lo*4,true)===hash;}
 function visibleCopyRows(raw){const key=titleText(raw);return copySharedHits.get(key)||copyHits.get(key)||[];}
 function copyHash(key){let value=2166136261;for(let i=0;i<key.length;i++)value=Math.imul(value^key.charCodeAt(i),16777619);return value>>>0;}
+let kitVocabulary;
+function kitName(query){
+if(!query.includes(' '))return false;
+const words=query.split(' ').filter(word=>!photoStop.has(word));
+if(words.length<2||words.length>12)return false;
+const bits=kitVocabulary??=atob('AjIA5FAKVR2IYCABAC42mCNCC/UPFZEFGFAJAEg5BBCBgCMxcAQqqAEiCAiQJeDFQEAUYTUkEABBAIUAEQzRBIJQgAAgZQGCsADkwgDgWOsgFMIAgUJkAGISMCIJgiBDAAAshAcAFoJACBAAAHIiAAAATIAchlIBAEAgCI69TUpDEUAIaAEyAiACFACACDgZgCAiMIABEJQAAFgkYCL0ZgIwJskQNECAiKihAwMkUWBGmmEYGACIhmFADRAEDMVQUAEGCZCqAsBAISAwImIwkEmAAPlAAQihCCEABAKAEKNIGoBSEEAoABAIlSIkkRIIgmNAAQABAAAgBCFhECXBCQ==');
+return words.every(word=>{const h=copyHash(word);return [h&2047,(h>>>16)&2047].every(i=>bits.charCodeAt(i>>>3)&(1<<(i&7)));});
+}
 async function copyPacket(position){
  let task=copyPackets.get(position);if(!task){task=(async()=>{
  const [name,size,digest,folder,wireSize,wireHash]=copyRelease.parts[position];
@@ -7895,6 +7907,10 @@ if(exact.length&&query.includes(' '))continue;
 append(rows,row=>includesWords(row,term));
 if(!family&&query.includes(' '))append(rows);
 }
+if(kind==='lab'&&!result.length&&!family&&labDescriptionAlias.test(query)){
+const alternate=alternateWords(raw,query);
+if(alternate)append(wordHits(alternate),row=>permitted(row,scope));
+}
 const stripped=withoutCategory(raw);if(stripped!==raw)append(orderedExact(stripped,titleText(stripped)));
 return result;
 }
@@ -7961,7 +7977,7 @@ if(!family&&exact.length&&query.includes(' ')&&(titleText(copyNoise(raw))===quer
 if(direct.length){hits=direct;broader=false;paint();return;}
 }
 if(!ref?.file){
-const fixed=copyNoise(raw).replace(/(\d)(?=(?:cm|mm|m)[²³](?![\p{L}\p{N}]))/giu,'$1 ');
+const fixed=copyNoise(raw).replace(/(\d)(\s*)(?=(?:cm|mm|m)[²³](?![\p{L}\p{N}]))/giu,(_,digit,gap)=>digit+(gap?'':' '));
 const key=titleText(fixed),mark=ref?.explicit?referenceInput(fixed):null;
 if(key!==query&&(!ref?.explicit||mark?.key===ref.key&&mark.filter!==ref.filter)){
 await readTitles(titleRoute|refRoute|tokenMask(key,table));
@@ -7988,6 +8004,7 @@ if(wordCount>=4&&query.length>=2){if(await checkCopies()||!valid())return;}
 if(useSets&&!family&&query.includes(' ')){
 await readSets();if(!valid())return;
 if(sets?.captionExact&&!sets.corrected){present([]);return;}
+if(sets?.rows.length&&!hits)present([],false,true);
 }
 if(!family){
 let proofRoute=all;
@@ -8055,7 +8072,11 @@ if(found.length){hits=found;tentative=true;broader=true;paint();}
 if(kind==='lab'&&!ref?.explicit){
 const corrected=await setTitles(raw,true);
 if(!valid())return;
-if(corrected?.rows.length){description=Boolean(corrected.description);if(description)remember(search,true);hits=corrected.rows;tentative=true;broader=false;paint();return;}
+if(corrected?.rows.length){
+const closest=corrected.corrected?(found.length?found:await nearestTitles(index,query,token,true)):[];
+if(!valid())return;
+description=Boolean(corrected.description);if(description)remember(search,true);hits=closest.concat(corrected.rows);tentative=true;broader=false;paint();return;
+}
 }
 await readTitles(all);
 if(!valid())return;
@@ -8093,6 +8114,33 @@ if(eligible.length||!ids.length){hits=eligible;broader=false;paint();return;}
 }
 await expandFields(token);
 }finally{
+if(valid()&&kind==='perfume'&&!ref?.explicit&&(!fieldsComplete||!hits?.length)){
+const [,component]=perfumeComponentText(raw);
+const quantities=/\d/.test(raw)?quantityTerms(raw):[];
+const named=!component&&!quantities.length&&kitName(query);
+if((quantities.length||component||named)&&fieldQuery(raw)){
+const subject=normalize(unitText(raw).replace(searchUnits,' ')).split(' ').filter(word=>word.length>2&&!photoStop.has(word)).join(' ');
+const seen=new Set(hits),kit=row=>row&&/\b(?:gift set|bundle)\b/i.test(row.names[1]+' '+cardText(cardField(row,0),1,row.names[1],row.previewDictionary,(row.preview?.[7]||0)&2));
+if(subject&&!hits?.some(row=>kit(row)&&row.terms.includes(query))&&(component||named||wordHits(subject).some(row=>!seen.has(row)&&kit(row)))){
+try{
+await readTitles(all);
+const ids=await earlyFields(kind,raw,index.rows,valid,index.words);
+if(valid()&&ids?.length){
+const scope=scopeOf(raw);let documented;
+const proof=()=>documented??=globalThis.DiracCatalogMatcher.seriesVariants(quantities.join(' ').replaceAll('@',' '));
+const members=ids.map(id=>index.byId.get(id)).filter(row=>{
+if(!kit(row)||seen.has(row))return false;
+if(permitted(row,scope,false,proof))return true;
+const text=cardText(cardField(row,2),1,row.names[1],row.previewDictionary,(row.preview?.[7]||0)&2048);
+const target=/ \u00b7 (men|women|unisex)$/.exec(text);
+return target&&permitted({...row,terms:[...row.terms,'for '+target[1]]},scope,false,proof);
+});
+if(members.length){hits=(hits||[]).concat(members);paint();}
+}
+}catch{}
+}
+}
+}
 if(valid()){
 const extra=useSets&&!ref?.explicit&&!ref?.file&&globalThis.DiracLabSetRouting.reference(raw)<0?(pending?await pending:hits?.length&&query.length>3?await setDescriptions(raw,false,true):await readSets()):null;
 if(!lookupOnly&&valid()&&extra?.rows.length&&!setCardSource)await setTitles(raw,false,true);
@@ -8111,6 +8159,7 @@ if(key!==replayFirst){replaySecond=replayFirst;replayFirst=key;}
 }
 }).catch(()=>{
 if(!active||token!==version)return;
+if(!grid.dataset.searchPreview)grid.replaceChildren();
 grid.inert=false;grid.setAttribute('aria-busy','false');status.classList.remove('catalogue-search-busy');
 globalThis.DiracProductSearch.unavailable(status,()=>{
 const retry=++version;
@@ -8151,7 +8200,7 @@ if(grid.dataset.searchPreview){delete grid.dataset.searchPreview;grid.replaceChi
 return;
 }
 paintedDetached=mayReusePaintedCards();
-delete grid.dataset.searchPreview;grid.replaceChildren();grid.inert=true;grid.setAttribute('aria-busy','true');
+delete grid.dataset.searchPreview;grid.inert=true;grid.setAttribute('aria-busy','true');
 status.classList.add('catalogue-search-busy');status.textContent=copy[language()][2];
 previous.disabled=true;next.disabled=true;if(pageLabel)pageLabel.textContent='';
 const replayKey=kind==='perfume'&&search.value.length<=512?language()+'\0'+search.value:'';
@@ -8291,9 +8340,22 @@ const text=String(raw||'').trim(),terms=queryTerms(text).filter(term=>!photoStop
 // A single numeric signature cannot establish a ratio, range, or multi-dimensional specification.
 return text.length<=8192&&terms.length&&terms.length<=128&&terms.some(t=>t.length>=3)&&!/\d\s*[-–—/⁄×x:]\s*\d/u.test(text)?{text,terms}:null;
 }
+const perfumeComponentText=(raw,components)=>{
+let component=false;
+const text=raw.replace(/\b(miniatur(?:e|a)?s?)\b|\b(shower gels?|gel (?:mandi(?:an)?|(?:de )?douche|de ducha))\b|\b(body lotion|lo[st]ion tubuh|losen badan|lotion corporelle|loci[oó]n corporal)\b|\b(body cream|krim (?:tubuh|badan)|cr[eè]me corporelle|crema corporal)\b|\b(shaving balm|balsam cukur|baume (?:de|apr[eè]s) rasage|b[aá]lsamo de afeitar)\b|\b(travel sprays?|semprotan perjalanan|semburan perjalanan|vaporisateur de voyage|spray de viaje)\b/giu,(label,mini,gel,lotion,cream,balm)=>{
+component=true;
+const key=mini?'miniatur':gel?'gel mandi':lotion?'losion tubuh':cream?'krim tubuh':balm?'balsam cukur':'semprotan perjalanan';
+const original=normalize(label);
+if(components&&original!==key)components.set(original,key);
+return key;
+});
+return [text,component];
+};
 async function earlyFields(kind,raw,titleRows,valid,words){
 const query=fieldQuery(raw);if(!valid()||!words||!query)return null;
-const {text,terms}=query;
+const {text}=query,components=new Map();
+const alias=kind==='perfume'?perfumeComponentText(raw,components)[0]:raw;
+const terms=alias===raw?query.terms:fieldQuery(alias)?.terms||query.terms;
 let task=verifiedFields.get(titleRows);
 if(!task){
 task=readFieldIndex(kind,titleRows);
@@ -8301,14 +8363,22 @@ verifiedFields.set(titleRows,task);
 task.catch(()=>{if(verifiedFields.get(titleRows)===task)verifiedFields.delete(titleRows);});
 }
 const data=await task;if(!valid())return null;
-const groups=[],titleScores=new Map();
-for(const term of terms){
+const groups=[],titleScores=new Map(),equivalents=new Map();
+const posting=(term,rank)=>{
 const hits=new Set();
 for(const row of words.get(term)||[]){
 const i=data.positions.get(row);if(i===undefined)continue;
-hits.add(i);titleScores.set(i,(titleScores.get(i)||0)+1);
+hits.add(i);if(rank)titleScores.set(i,(titleScores.get(i)||0)+1);
 }
-data.add(term,hits);
+data.add(term,hits);return hits;
+};
+components.forEach((key,original)=>{
+const [first,...rest]=original.split(' ').filter(term=>!photoStop.has(term)).map(term=>posting(term,false));
+const hits=Array.from(first).filter(i=>rest.every(p=>p.has(i)));
+key.split(' ').forEach(term=>{let list=equivalents.get(term);if(!list)equivalents.set(term,list=new Set());hits.forEach(i=>list.add(i));});
+});
+for(const term of terms){
+const hits=posting(term,true);equivalents.get(term)?.forEach(i=>hits.add(i));
 if(!hits.size)return [];
 groups.push(hits);
 }
@@ -9029,6 +9099,17 @@ const seals=searchIndexSourceSeals[page],asset=searchIndexAssets[assetKey];
     const word=prefix.toLowerCase();
     return word!=='on'&&distance(word,'non',1)<=1?'non-':text;
   });
+  const labDescriptionAliases=[
+    ['plastic','plastics','plastik','plastique','plastiques','plastico','plasticos','plastica','plasticas'],
+    ['sample','echantillon','d echantillon','muestra'],
+    ['graduated','berskala','bergraduasi','gradue','graduee','graduado','graduada'],
+    ['purple','ungu','violet','violette','morado','morada','purpura','violeta'],
+    ['dot','dots','titik','point','points','punto','puntos'],
+    ['each','masing masing','per buah','seunit','a l unite','l unite','por unidad'],
+    ['tube','tubes','tabung','tiub','tubo','tubos'],
+    ['cap','caps','tutup','penutup','tudung','bouchon','bouchons','tapa','tapas']
+  ];
+  const labDescriptionAlias=new RegExp('(?:^| )(?:'+labDescriptionAliases.flatMap(words=>words.slice(1)).join('|')+')(?: |$)');
   const identityWords=(()=>{
     const lab=/\/laboratorium(?:\.html)?\/?$/.test(location.pathname);
     const wordAliases=new Map(),phraseWidths=new Map(),ignoredWords=new Set('a an the of de du des la le les el los las del for pour para untuk en in di dengan dan and dan et con un une'.split(' '));
@@ -9040,9 +9121,11 @@ const seals=searchIndexSourceSeals[page],asset=searchIndexAssets[assetKey];
           ['men','man','homme','hombre','pria','lelaki'],['spray','semprotan','pulverisateur','pulverizador'],
           ['bnib','brand new in box','brand new in the box'],['sealed','segel','tersegel','scelle','sellado']]:[]),
         ...(lab?[[ 'laboratory','laboratorium','laboratoire','laboratorio','lab','labo','makmal'],[ 'stainless steel','ss','inox','acier inoxydable','acero inoxidable','keluli tahan karat','baja tahan karat','keluli stainless steel','baja stainless steel'],
+          ...labDescriptionAliases,
           ['sample','sampel',...(globalThis.DiracProductLocales?.labSearchWords?.('sampel')||[])],
+          ['with','dengan','avec','con'],['and','dan','serta','et','y'],
           ['polypropylene','pp','polipropileno','polypropylene','polipropilena'],['high density polyethylene','hdpe'],[ 'blue','biru','bleu','bleue','azul' ],['sterile','steril','stérile','esteril'],
-          ['racked','in a rack','dalam rak','en gradilla','sur portoir'],['tip','tips'],['tube','tubes'],['cap','caps'],['bag','bags'],['sheet','sheets'],['pack','packs']]:[])
+          ['racked','in a rack','dalam rak','en gradilla','sur portoir'],['tip','tips'],['bag','bags'],['sheet','sheets'],['pack','packs']]:[])
       ];
       if(lab){
         for(const names of [...labNames,...(globalThis.DiracProductLocales?.labSearchFamilies?.()||[])])groups.push([names[1],...names]);
