@@ -341,9 +341,15 @@
         const numberTerms=terms.filter(term=>/\d/.test(term));
         const numeric=/\d/.test(compactQuery);
         for(const item of index){
-          if (!DiracCatalogMatcher.seriesAllowsVariant(variants,item.variants)&&!DiracCatalogMatcher.seriesAllowsDescribedVariant(variants,item.variants,item.detailText)) continue;
-          const precise=item.exactNames.has(exactName);
-          const score=scoreTitle(item.names),text=' '+item.text+' ';
+          const text=' '+item.text+' ';
+          const compatible=DiracCatalogMatcher.seriesAllowsVariant(variants,item.variants)||DiracCatalogMatcher.seriesAllowsDescribedVariant(variants,item.variants,item.detailText);
+          const exactCopy=!compatible&&query.length>=48&&terms.every(term=>text.includes(' '+term+' '))&&languages.some(code=>{
+            const entry=item.record.locales[code],description=entry.description.join(' ');
+            return [description,entry.name+' '+description,entry.name+' '+entry.summary+' '+description,...entry.description].some(copy=>normalize(copy,lang)===query);
+          });
+          if(!compatible&&!exactCopy)continue;
+          const precise=exactCopy||item.exactNames.has(exactName);
+          const score=scoreTitle(item.names);
           const literal=item.names.some(name=>name.includes(compactQuery))&&(!numeric||numberTerms.every(term=>text.includes(' '+term+' ')));
           const body=terms.every(term=>text.includes(' '+term+' '));
           if(literal||body||score<=10)ranked.push([item,precise?-4:score===0?-3:literal?-2:score===1?-.5:body?0:score]);
