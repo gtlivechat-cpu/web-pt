@@ -7061,7 +7061,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
   const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081984,"compressedBytes":2869418,"stringCount":122410,"stringBytes":3166225,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582033,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297420,"runs":10047},"body":{"keys":42592,"entries":8247562,"runs":128085},"focus":{"keys":39234,"entries":689086,"runs":15493}},"sha512":"7eLdtZn0nJ5fS7XSnU3oAcS7lEK64CNPYWOuaUPioWSDcF4WTh3B+K/+H2OTMFqRZfFpIlEveJaXd56ib2wb7w==","rawSha512":"ApkE1v4Yk6bRQPq8Aqjlir7mWmukAlhMvqrDAtsY0kYgemEal0U8o9kGdehabLF6gZ+TpbQyzSo58xCLHreiNw=="},"labExtra":{"version":2,"rows":9480,"rawBytes":8044099,"compressedBytes":3027207,"stringCount":98247,"stringBytes":1927032,"maxStringBytes":83,"sequenceCount":93169,"sequenceEntries":1491510,"maxSequenceLength":47,"stats":{"labels":{"keys":67482,"entries":68125,"runs":36},"words":{"keys":27631,"entries":234541,"runs":1894},"body":{"keys":30861,"entries":1166637,"runs":34231},"focus":{"keys":18666,"entries":721226,"runs":12698}},"sha512":"SFiT/l74zigdaU5sQKrG1gDX1klr6eqQ6eq0+apQJTqk/cgRwlX+yNz1MjHbT30TQBWiGOqyue9lHKt66q8CyQ==","rawSha512":"apX1kxRTKIIwY4YxOwZtI6S3O/sLOt8vtALC6qvilddY3P4X2f+syNc1DK1F8GaJIhaR0bFNniz8wZ9ZjWFvvw=="},"newLab":{"version":2,"rows":5597,"rawBytes":2250066,"compressedBytes":1010102,"stringCount":62762,"stringBytes":1178045,"maxStringBytes":110,"sequenceCount":11194,"sequenceEntries":181165,"maxSequenceLength":37,"stats":{"labels":{"keys":43474,"entries":60447,"runs":675},"words":{"keys":23237,"entries":120718,"runs":2933},"body":{"keys":26665,"entries":3082363,"runs":35987},"focus":{"keys":25052,"entries":235604,"runs":8718}},"sha512":"gOZ9XVoHQQtmXfk8hWVQy+/B+HnwEuuMyXt/Ac3xwOY+UjGhxRMMyh4sDJFitGXSgoVrnOwk9rJKAgTHLahJmA==","rawSha512":"bFWY9pEQRP2GjF+WlvXqyBzAGj9psqPCMSRyI0dmYTESI9/wTZnTgFGgsyUKmdXBU3GjCEdGlJN+PaiD95CJ7A=="},"newPerfume":{"version":2,"rows":3834,"rawBytes":1500137,"compressedBytes":624739,"stringCount":36030,"stringBytes":735797,"maxStringBytes":94,"sequenceCount":7668,"sequenceEntries":94914,"maxSequenceLength":40,"stats":{"labels":{"keys":27172,"entries":34956,"runs":497},"words":{"keys":13262,"entries":59958,"runs":2476},"body":{"keys":15105,"entries":1941709,"runs":38057},"focus":{"keys":14146,"entries":122157,"runs":4644}},"sha512":"SXXAPpTEAn6yp0wgSp1QPCqr5nlMGB1K8EvyeuMdTnoUmNtS0sBjlZFw6J78oe4Pv1pRxFVw5MYyMN3f9/+3vQ==","rawSha512":"r7vnoKGhlLGmNokdglJy367kKGz45ivJhmU6Yb9N01Fv93wsJo+yudufCwpE9pIUPe/pKhdmJZZmb6iUS7YN3A=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43157,"sha512":"Gdnudl3HOfp3G8pNWZjlYMV0Y57UCkGWzw2s8DKFwArdzcQjK0IwF4GcB1KsyQjitl34CqZ3zffeegtuOREWyQ=="},"catalog":{"bytes":159742,"sha512":"lO+/W1EZW3YgyhiQdeLbIT09UpQrkw/0ZDf9cF8KF/D1xsGGuM7kfwUq1OJQS3dzBHiI1ji3AkcRJlNmfioOlA=="},"locale":{"bytes":95045,"sha512":"Hgbe9VonsVpRkt0lyecdSBUiIccVB5RPidsuvn7HTNpyELhpKPz/LP+YLee6X4JAXSNDMobeuETtCL/4NHE9Cw=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"trLOJH+7clB0B5Ue4oOsvVgshEjdbg9LDpFKdpJtv1YQpm5QHreEWxswG5Rrpc3yF/gz9iHyly5/rkkosX6ABA=="},"catalog":{"bytes":60328,"sha512":"Clmp5jcwmXpVjk/DRF9I9VNrl04FK/zuo/nYfHWVJMP+O38T+IQqvJMTO1T5Pu1rc9UO5pjNcRkoMx3bE46jrg=="},"locale":{"bytes":142232,"sha512":"GIDQZCqu7Zu8S4sF2k1UaUZg2A3oo87pT1pLPqBPkg5nxKWIValw6D0LSaULxYvodUVqWVelZVYZmPhZdpDEDQ=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"CchS773E0EyVgxTnKYGykZ6Ho+GGPpKv6+MpWl+TFumAoqqswWYt4GqHkqgvka2o6DYeymhfbgvv53RTyvukkg=="},"catalog":{"bytes":60331,"sha512":"1afd8ysLKWZ5wxmDHcN1PkupQO2E0DnL0wl6wbzthK6Z549u4mIdZ84CZogEgoOS33cabMWAoUTRS/5AbkAb+Q=="},"locale":{"bytes":145106,"sha512":"MTyG0Y1Uzj/jii96EOmEkVILKBftt2pp4Eq08ALcWcUu/Z5dX6xsPz5GbTgqJJ6GyEemFceAiWkAjH7PXSX7bA=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"KFkbqbXlX/h0I/WwuJT4K2/rubI7fERkNPBFgwAG3+S54eaDhXTrLv0lN6OY7PlfTtB8IUp6gqxjqs/g3nUQyA=="},"catalog":{"bytes":60328,"sha512":"f/xzFN6Hl37cVKR8i04hBvEBG2rn+tLwK50thkgrQtLVaMUkavYL1Pgk7cnMzug2eHShnpQU7xMzvJfuP0TApw=="},"locale":{"bytes":145436,"sha512":"vSJ/nitOJsvDA6pdXadrPvbmTtdjhVQHBKv6bhl778XZ5y/MrCjP5ZsiDXCqiB4RJCPBSfUshBi2WguocKqjAQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"7f89UtqMdpOSzEB66r69H9hBCOIxnieE4/P2jmqEctSL8lbzlHCLJY+6OmoN0F/6iUyKUhGWOXhJmtLDUVA/mg=="},"catalog":{"bytes":60335,"sha512":"X+45DAsvBQ4ht5kNNQFW77yfT2d1qqTpB/gANlduj5+E/Fl5+P4nkWHfd1ZZhfW640CHIh2agb9VRPaVsZbiwg=="},"locale":{"bytes":145954,"sha512":"NNl1GGsJnm9xdVb1XHZ97Zcpj64Y425Ik0SrGzUqklw2BXUmxUPYUPGymhUTTZPQoN2snqtxYVMCkj+1Qsvhyw=="}}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43157,"sha512":"Bv3jcOWqjT+a/PMyo3Gj6JNX2k5RtJV1r4FA9OukGrFdRa3qPElgrIzhEbHM1xEyYD+9CMKGFqOuMZG3dsxXuw=="},"catalog":{"bytes":159742,"sha512":"lO+/W1EZW3YgyhiQdeLbIT09UpQrkw/0ZDf9cF8KF/D1xsGGuM7kfwUq1OJQS3dzBHiI1ji3AkcRJlNmfioOlA=="},"locale":{"bytes":95045,"sha512":"Hgbe9VonsVpRkt0lyecdSBUiIccVB5RPidsuvn7HTNpyELhpKPz/LP+YLee6X4JAXSNDMobeuETtCL/4NHE9Cw=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"trLOJH+7clB0B5Ue4oOsvVgshEjdbg9LDpFKdpJtv1YQpm5QHreEWxswG5Rrpc3yF/gz9iHyly5/rkkosX6ABA=="},"catalog":{"bytes":60328,"sha512":"Clmp5jcwmXpVjk/DRF9I9VNrl04FK/zuo/nYfHWVJMP+O38T+IQqvJMTO1T5Pu1rc9UO5pjNcRkoMx3bE46jrg=="},"locale":{"bytes":142232,"sha512":"GIDQZCqu7Zu8S4sF2k1UaUZg2A3oo87pT1pLPqBPkg5nxKWIValw6D0LSaULxYvodUVqWVelZVYZmPhZdpDEDQ=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"CchS773E0EyVgxTnKYGykZ6Ho+GGPpKv6+MpWl+TFumAoqqswWYt4GqHkqgvka2o6DYeymhfbgvv53RTyvukkg=="},"catalog":{"bytes":60331,"sha512":"1afd8ysLKWZ5wxmDHcN1PkupQO2E0DnL0wl6wbzthK6Z549u4mIdZ84CZogEgoOS33cabMWAoUTRS/5AbkAb+Q=="},"locale":{"bytes":145106,"sha512":"MTyG0Y1Uzj/jii96EOmEkVILKBftt2pp4Eq08ALcWcUu/Z5dX6xsPz5GbTgqJJ6GyEemFceAiWkAjH7PXSX7bA=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"KFkbqbXlX/h0I/WwuJT4K2/rubI7fERkNPBFgwAG3+S54eaDhXTrLv0lN6OY7PlfTtB8IUp6gqxjqs/g3nUQyA=="},"catalog":{"bytes":60328,"sha512":"f/xzFN6Hl37cVKR8i04hBvEBG2rn+tLwK50thkgrQtLVaMUkavYL1Pgk7cnMzug2eHShnpQU7xMzvJfuP0TApw=="},"locale":{"bytes":145436,"sha512":"vSJ/nitOJsvDA6pdXadrPvbmTtdjhVQHBKv6bhl778XZ5y/MrCjP5ZsiDXCqiB4RJCPBSfUshBi2WguocKqjAQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"7f89UtqMdpOSzEB66r69H9hBCOIxnieE4/P2jmqEctSL8lbzlHCLJY+6OmoN0F/6iUyKUhGWOXhJmtLDUVA/mg=="},"catalog":{"bytes":60335,"sha512":"X+45DAsvBQ4ht5kNNQFW77yfT2d1qqTpB/gANlduj5+E/Fl5+P4nkWHfd1ZZhfW640CHIh2agb9VRPaVsZbiwg=="},"locale":{"bytes":145954,"sha512":"NNl1GGsJnm9xdVb1XHZ97Zcpj64Y425Ik0SrGzUqklw2BXUmxUPYUPGymhUTTZPQoN2snqtxYVMCkj+1Qsvhyw=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -7233,100 +7233,102 @@ const rec=repair(raw)||(key2!==key&&repair(key2))||(af&&fuzzy(key2||raw));
 return rec?.length||rec?.size?{rows:Array.from(rec,row),corrected:true}:null;
 };
 }
-const setDescriptionRelease=["katalog-laboratorium-set-descriptions.json",9259671,"yhesID2KYOCaxSnL6sJDXS5r0tGyWbUdmobRYHtjns+OKROQkcjJraGBk74yBz652lijwwc78a+XSt2S4zy0SA==",1537416,15000];
+const setDescriptionRelease=["katalog-laboratorium-set-descriptions.json",9317905,"4vSvgyckul3Gho7fRWn5EVCbWDx0m138ZdmsIp5b9O1XmxicHQYZtLhOdBmtsYMdOng9emroOAe/UTsdy+6pJQ==",1498736,15000];
 const unpackSetBytes=value=>{if(Uint8Array.fromBase64)return Uint8Array.fromBase64(value);const source=atob(value),bytes=new Uint8Array(source.length);for(let i=0;i<source.length;i++)bytes[i]=source.charCodeAt(i);return bytes;};
 let setDescriptionTask;
-const setBits=atob('5P08Z/U3tNupJx/3i/4g2+u/f31//7/fu//uutfr0+bx//z9azv97Pyp/c3c13wDz9K3l8fp//R8l+/2/1d9xtm7t7/lf/668+vnvf+vUvsq3LVu+3X3P99z/j7/u/O0255CPp//Le53eenem/d/nf/Pvf33KTV+39/ir2+8n50e/797lPbP578/v391bf961/9bf+UP0fxPvivtvfu/+/cv6P/7+qO7Edu29k/HPb8P1317+Y/P+Nvvf/bfOyd9/7X//5/3MPWe/bu///6vuMtnd+dZ30U/+p39fdan//8fs+d/Wu7rT63PTv7+3zvd743/AR7+r93f2lM378tm+21dPL19nr/Xz934/70e/72o/r+/H71br9X9fxh59/TeNl8/u33dt/Pv20+z+9f3+Zj3H0Lz3vtXksMXb/mb1Xfnf/tv9zeYfoh8Z3bkyyz7++Nf9/2+6297l8+d+vc9tggzWWnLnzNETh/P/x7+8xnpbmy08Xtv32/XL8k//uf7f3Yv+F/fnjX73j80u+f329bt/ZbubOX3ib83dv9/o9bf0SX//K286dz+/7/Pr1/6ItH6njtvv+7P174bPm//9hdn/7/v5+d979ft1DnfhTJra87c7nX9Et2EX/ul9F8f2V/2Xd9F3tyfjr/s1/fvFP+eZmx/m7vFn/k//z3+SN8='),setStop=/^(?:an?|the|of|for|and|with|set|alat|dan|dengan|yang|de[ls]?|du|l(?:a|es?|os|as)|et|en|con|y|ensemble|conjunto|makmal|laborator(?:y|io|ium)|laboratoire|une?|el|avec|aux?|(?:ber)?warna|colou?r(?:ed)?|couleur)$/;
+const setBits=atob('5v0+b/W3tN+pNx/36/6g2++/f33//7/fu//u/t/r0+fx//z9ezv9/P+p/c3c130T3963t8fp//Z8l+/2/1f9xtm7/7//f/668/vnvf+vUvsq3L1u+333P//7/v7/u/O+259WPp//Lf9/eenem/9/vf/Pvf3/aT1+/9/iv2++n90e/797lPbv/78/v3/9bf9+1/9bf/cv1fzPvrvtvfu/+/8v6P/7+qO/Edu29t/Pfb9f3317+Y/P+Nv/f/bfO6d9/7X//5/3cv3f/b+///6vuOtvd+dd39W/+p39fdbv//9fu+d/3u7rT63PTv/+3zvd/+//AR/+r93f2lc//8tm/+9dPL/93r/3z/35//9e/72o/r//n71br93/f1h59/T+N38/u33dt/Pv21+7+/f3+Zj3v0L73vvXmscXf/m713/nf/vv9zfYf4j8b3bkyyz7++Nf9/2+6297l9+d+vd9t4wze3nLvzN8Tt/P/x/+9znpf2y08Xvv/3/XL+k//uf7f/8/+F//nj373n+0u+f3+/ft/7bu7PX3mb9/dv9/o9bf8WX//K396d3+/7/P73/7Mtv/nrtvv+7f176bPv//9p9v/7/v5+d979ft1Dnfhzvra87//vX9Et+OX/ul9F9f2d/2fd9V/9yfjr/s3//vHP+eb+5/2/vFn/u////+WN8='),setStop=/^(?:an?|the|of|for|and|with|set|alat|dan|dengan|yang|de[ls]?|du|l(?:a|es?|os|as)|et|en|con|y|ensemble|conjunto|makmal|laborator(?:y|io|ium)|laboratoire|une?|el|avec|aux?|(?:ber)?warna|colou?r(?:ed)?|couleur)$/;
 function setPossible(key){return key.split(' ').every(w=>{if(setStop.test(w)||photoStop.has(w))return true;let h=2166136261;for(let i=0;i<w.length;i++)h=Math.imul(h^w.charCodeAt(i),16777619);return setBits.charCodeAt((h&4095)>>>3)&(1<<(h&7));});}
-function setDescriptionIndex(payload){
-const {row}=globalThis.DiracLabSetRouting.lookup(payload,normalize,true),[terms,es]=payload;
-const ba=new Map(),bw=new Map(),pos=terms.map(()=>[]);
-const add=(map,key,i)=>{let a=map.get(key);if(!a)map.set(key,a=[]);a.push(i);};
-terms.forEach((t,i)=>{t.split('\x1e').map(normalize).forEach(k=>add(ba,k,i));new Set(normalize(t).split(' ')).forEach(w=>add(bw,w,i));});
-es.forEach(([labels,others],n)=>new Set(labels.flat().concat(others)).forEach(i=>pos[i].push(n)));
-pos.forEach((list,i)=>pos[i]=Uint16Array.from(list));
-const w32=Math.ceil(es.length/32),dense=new Map();
-const post=bits=>{let size=0;for(let b of bits)while(b){b&=b-1;size++;}return {bits,size,has:n=>Boolean(bits[n>>>5]&(1<<(n&31))),*[Symbol.iterator](){for(let i=0;i<bits.length;i++){let b=bits[i];while(b){const low=b&-b;yield i*32+31-Math.clz32(low);b^=low;}}}};};
-const packed=(gs,limit)=>{const cache=new Map();return {get(key){
-if(cache.has(key))return cache.get(key);const list=gs.get(key);if(!list)return null;
-const bits=new Uint32Array(w32);for(const i of list){let d=dense.get(i);if(!d&&pos[i].length>w32){d=new Uint32Array(w32);for(const n of pos[i])d[n>>>5]|=1<<(n&31);dense.set(i,d);}if(d){for(let j=0;j<w32;j++)bits[j]|=d[j];}else for(const n of pos[i])bits[n>>>5]|=1<<(n&31);}
-const value=post(bits);if(cache.size>=limit)cache.delete(cache.keys().next().value);cache.set(key,value);return value;
+function setDescriptionIndex(_q){
+const {row}=globalThis.DiracLabSetRouting.lookup(_q,normalize,true),[_u,es]=_q;
+const ba=new Map(),bw=new Map(),_F=_u.map(()=>[]);
+const _W=(_X,_d,i)=>{let a=_X.get(_d);if(!a)_X.set(_d,a=[]);a.push(i);};
+_u.forEach((t,i)=>{t.split('\x1e').map(normalize).forEach(k=>_W(ba,k,i));new Set(normalize(t).split(' ')).forEach(w=>_W(bw,w,i));});
+es.forEach(([_C,_D],n)=>new Set(_C.flat().concat(_D)).forEach(i=>_F[i].push(n)));
+_F.forEach((_b,i)=>_F[i]=Uint16Array.from(_b));
+const _G=Math.ceil(es.length/32),_y=new Map();
+const _H=bits=>{let size=0;for(let b of bits)while(b){b&=b-1;size++;}return {bits,size,has:n=>Boolean(bits[n>>>5]&(1<<(n&31))),*[Symbol.iterator](){for(let i=0;i<bits.length;i++){let b=bits[i];while(b){const _Y=b&-b;yield i*32+31-Math.clz32(_Y);b^=_Y;}}}};};
+const _v=(gs,_I)=>{const _g=new Map();return {get(_d){
+if(_g.has(_d))return _g.get(_d);const _b=gs.get(_d);if(!_b)return null;
+const bits=new Uint32Array(_G);for(const i of _b){let d=_y.get(i);if(!d&&_F[i].length>_G){d=new Uint32Array(_G);for(const n of _F[i])d[n>>>5]|=1<<(n&31);_y.set(i,d);}if(d){for(let j=0;j<_G;j++)bits[j]|=d[j];}else for(const n of _F[i])bits[n>>>5]|=1<<(n&31);}
+const _h=_H(bits);if(_g.size>=_I)_g.delete(_g.keys().next().value);_g.set(_d,_h);return _h;
 }};};
-const aliases=packed(ba,128),words=packed(bw,4096);
-const stop=setStop;
+const _r=_v(ba,128),_s=_v(bw,4096);
+const _E=setStop;
 const qty=/^(?:\d+(?:ml|ul|l|g|kg|mg|cm|mm|pcs)?|ml|ul|l|g|kg|mg|cm|mm|pcs)$/;
-const matcher=globalThis.DiracCatalogMatcher;
-const voc=new Set(bw.keys());
+const _j=globalThis.DiracCatalogMatcher;
+const _M=new Set(bw.keys());
 const rc=new Map();
-const rw=(word,sem=true)=>{
-const ck=Number(sem)+'|'+word;
+const rw=(_a,_t=true)=>{
+const ck=Number(_t)+'|'+_a;
 if(rc.has(ck))return rc.get(ck);
-if(word.length<3||word.length>48||/\d/u.test(word))return null;
-const ins=matcher.recoverCatalogueTitle(word,normalize,key=>(sem?voc.has(key):bw.has(key))?[key]:null);
-if(ins?.length===1){const hit=sem?sw(ins[0]):words.get(ins[0]);if(rc.size<2048)rc.set(ck,hit);return hit;}
-let best=Math.min(10,Math.max(1,Math.floor(word.length/3)));const sel=new Map();
-const dist=matcher.titleDistance(word,best);
-voc.forEach(cand=>{
-if(!cand||Math.abs(cand.length-word.length)>best||/\d/u.test(cand))return;
-const score=dist(cand);
-if(score>best)return;
-if(score<best){best=score;sel.clear();}
-sel.set(sem?syn.get(cand)||cand:cand,sem?sw(cand):words.get(cand));
+if(_a.length<3||_a.length>48||/\d/u.test(_a))return null;
+const _N=_j.recoverCatalogueTitle(_a,normalize,_d=>(_t?_M.has(_d):bw.has(_d))?[_d]:null);
+if(_N?.length===1){const _k=_t?sw(_N[0]):_s.get(_N[0]);if(rc.size<2048)rc.set(ck,_k);return _k;}
+let _l=Math.min(10,Math.max(1,Math.floor(_a.length/3)));const _O=new Map();
+const _P=_j.titleDistance(_a,_l);
+_M.forEach(_m=>{
+if(!_m||Math.abs(_m.length-_a.length)>_l||/\d/u.test(_m))return;
+const _n=_P(_m);
+if(_n>_l)return;
+if(_n<_l){_l=_n;_O.clear();}
+_O.set(_t?_Z.get(_m)||_m:_m,_t?sw(_m):_s.get(_m));
 });
-const ls=[...sel.values()].filter(hit=>hit?.size);
-const hit=!ls.length?null:ls.length===1?ls[0]:{ambiguous:true,size:ls.reduce((sum,list)=>sum+list.size,0),has:n=>ls.some(list=>list.has(n)),*[Symbol.iterator](){yield*new Set(ls.flatMap(list=>Array.from(list)));}};
-if(rc.size<2048)rc.set(ck,hit);
-return hit;
+const ls=[..._O.values()].filter(_k=>_k?.size);
+const _k=!ls.length?null:ls.length===1?ls[0]:{ambiguous:true,size:ls.reduce((_Q,_b)=>_Q+_b.size,0),has:n=>ls.some(_b=>_b.has(n)),*[Symbol.iterator](){yield*new Set(ls.flatMap(_b=>Array.from(_b)));}};
+if(rc.size<2048)rc.set(ck,_k);
+return _k;
 };
-const syn=new Map(),sc=new Map(),eq=new Map();
+const _Z=new Map(),sc=new Map(),eq=new Map();
 const vg=[['jeriken','jerrycan','jerrican','bidon'],['porselen','porselin','porcelain','porcelaine','porcelana'],['bibir','lip','rim','borde'],['tuang','pour','poured','pouring','verseur','vertedor'],['cawan','cup','dish','capsule','piring','coupelle','taza'],['mini','small','petit','pequeno','kecil'],['cekung','concave','concavo','concava'],['grafit','graphite','grafito']];
-for(const group of [...photoLexicon,...vg]){
-const values=[...new Set(group.map(normalize).filter(word=>word&&!word.includes(' ')))];
-for(const word of values){
-syn.set(word,values[0]);
-let rel=eq.get(word);if(!rel)eq.set(word,rel=new Set());
-values.forEach(value=>rel.add(value));
+for(const _J of [...photoLexicon,...vg]){
+const _p=[...new Set(_J.map(normalize).filter(_a=>_a&&!_a.includes(' ')))];
+for(const _a of _p){
+_Z.set(_a,_p[0]);
+let _K=eq.get(_a);if(!_K)eq.set(_a,_K=new Set());
+_p.forEach(_h=>_K.add(_h));
 }
 }
-for(const [word,rel] of eq)if([...rel].some(key=>bw.has(key)))voc.add(word);
-const sw=word=>{
-if(sc.has(word))return sc.get(word);
-const ls=[...new Set([word,...(eq.get(word)||[])])].map(key=>words.get(key)).filter(hit=>hit?.size);
-let res=ls[0]||null;if(ls.length>1){const bits=new Uint32Array(w32);for(const list of ls)for(let i=0;i<w32;i++)bits[i]|=list.bits[i];res=post(bits);}
-if(sc.size<128)sc.set(word,res);
-return res;
+for(const [_a,_K] of eq)if([..._K].some(_d=>bw.has(_d)))_M.add(_a);
+const sw=_a=>{
+if(sc.has(_a))return sc.get(_a);
+const ls=[...new Set([_a,...(eq.get(_a)||[])])].map(_d=>_s.get(_d)).filter(_k=>_k?.size);
+let _R=ls[0]||null;if(ls.length>1){const bits=new Uint32Array(_G);for(const _b of ls)for(let i=0;i<_G;i++)bits[i]|=_b.bits[i];_R=_H(bits);}
+if(sc.size<128)sc.set(_a,_R);
+return _R;
 };
-const lookup=(key,fuzzy=false,iq=false,sem=false)=>{
-const exact=aliases.get(key);
-const ts=[...new Set(key.split(' ').filter(w=>w&&!stop.test(w)&&(!iq||!qty.test(w))&&(bw.has(w)||!photoStop.has(w))))];
-if(!ts.length||!fuzzy&&ts.some(w=>sem?!voc.has(w):!bw.has(w)))return exact;
-const ls=[];for(const word of ts){const list=(sem?sw(word):words.get(word))||(fuzzy?rw(word,sem):null);if(!list?.size)return exact;ls.push(list);}
-if(ls.some(list=>list.ambiguous)&&ls.filter(list=>!list.ambiguous).length<2)return exact;
+const _c=(_d,_z=false,iq=false,_t=false)=>{
+const _o=_r.get(_d);
+const ts=[...new Set(_d.split(' ').filter(w=>w&&!_E.test(w)&&(!iq||!qty.test(w))&&(bw.has(w)||!photoStop.has(w))))];
+if(!ts.length||!_z&&ts.some(w=>_t?!_M.has(w):!bw.has(w)))return _o;
+const ls=[];for(const _a of ts){const _b=(_t?sw(_a):_s.get(_a))||(_z?rw(_a,_t):null);if(!_b?.size)return _o;ls.push(_b);}
+if(ls.some(_b=>_b.ambiguous)&&ls.filter(_b=>!_b.ambiguous).length<2)return _o;
 ls.sort((a,b)=>a.size-b.size);
-const first=ls.shift(),all=ls.length?Array.from(first).filter(n=>ls.every(list=>list.has(n))):Array.from(first);return exact?.size?[...new Set([...exact,...all])]:all;
+const _A=ls.shift(),all=ls.length?Array.from(_A).filter(n=>ls.every(_b=>_b.has(n))):Array.from(_A);return _o?.size?[...new Set([..._o,...all])]:all;
 };
-return (raw,af=false,so=false)=>{
-if(raw.length>8192)return null;
-const key=normalize(raw);
-if(key.length<2)return null;
-const hit=lookup(key)||null;
-if(so){const found=hit?.length||hit?.size?hit:lookup(key,false,false,true);return found?.size||found?.length?{rows:Array.from(found,row),description:true}:null;}
-const clean=normalize(raw.replace(/(?<=\p{L})[!@#$%^&*?_~\d]{1,10}(?=\p{L})/gu,''));
-const proof=copyNoise(raw)!==raw?null:hit?.size||hit?.length?hit:lookup(key,false,false,true);
-const strict=hit?.size||hit?.length?hit:lookup(clean,false,true);
-const tr=strict?.size||strict?.length?strict:lookup(clean,false,true,true);
-const fix=af&&!(tr?.size||tr?.length)?matcher.recoverCatalogueTitle(clean,normalize,key=>ba.has(key)?[key]:null):null;
-const sem=af&&!(tr?.size||tr?.length)&&!fix?.length?lookup(clean,true,true,true):null;
-const rec=tr?.size||tr?.length?tr:fix?.length?aliases.get(fix[0]):sem?.size||sem?.length?sem:af?lookup(clean,true,true):null;
-if(!(rec?.size||rec?.length))return null;
-const lc=key.length>80||/[\r\n]/u.test(raw)||(/,/.test(raw)&&key.split(' ').length>=4);
-let ms=Array.from(rec);
-if(lc&&ms.length>1&&(proof?.size||proof?.length)){
-const req=[...new Set(key.split(' ').filter(word=>word&&!stop.test(word)&&!photoStop.has(word)))];
-const score=n=>{const src=new Set(normalize(terms[es[n][1].at(-1)]||'').split(' '));return req.reduce((sum,word)=>sum+Number(src.has(word)||[...(eq.get(word)||[])].some(value=>src.has(value))),0);};
-ms=ms.map(n=>[n,score(n)]).sort((a,b)=>b[1]-a[1]).map(pair=>pair[0]);
+return (_B,af=false,so=false)=>{
+if(_B.length>8192)return null;
+const _d=normalize(_B);
+if(_d.length<2)return null;
+const _k=_c(_d)||null;
+if(so){const _w=_k?.length||_k?.size?_k:_c(_d,false,false,true);return _w?.size||_w?.length?{rows:Array.from(_w,row),description:true}:null;}
+const _e=normalize(_B.replace(/(?<=\p{L})[!@#$%^&*?_~\d]{1,10}(?=\p{L})/gu,''));
+const _i=copyNoise(_B)!==_B?null:_k?.size||_k?.length?_k:_c(_d,false,false,true);
+const _f=_k?.size||_k?.length?_k:_c(_e,false,true);
+const tr=_f?.size||_f?.length?_f:_c(_e,false,true,true);
+const _S=()=>{const w=[...new Set(_e.split(' ').filter(x=>x&&!_E.test(x)&&!photoStop.has(x)))],_L=w.length-Math.min(2,Math.floor(w.length/5));if(w.length<5||w.length>40||/\d/u.test(_e))return null;const ls=w.map(sw).filter(x=>x?.size);if(ls.length<_L)return null;const c=new Uint8Array(es.length),a=new Uint8Array(es.length);for(const l of ls)for(const n of l){c[n]++;a[n]+=Number(l.size<=3000);}let _l=_L,r=[];for(let n=0;n<c.length;n++)if(c[n]>=_l&&a[n]>=2){if(c[n]>_l){_l=c[n];r=[];}r.push(n);}return r.length?r:null;};
+const _x=!(tr?.size||tr?.length)&&/(?:[,;\n]|\b(?:with|dengan|avec|con)\b)/iu.test(_B)?_S():null;
+const _T=af&&!(tr?.size||tr?.length)&&!_x?_j.recoverCatalogueTitle(_e,normalize,_d=>ba.has(_d)?[_d]:null):null;
+const _t=af&&!(tr?.size||tr?.length)&&!_x&&!_T?.length?_c(_e,true,true,true):null;
+const _U=tr?.size||tr?.length?tr:_x||(_T?.length?_r.get(_T[0]):_t?.size||_t?.length?_t:af?_c(_e,true,true):null);
+if(!(_U?.size||_U?.length))return null;
+const lc=_d.length>80||/[\r\n]/u.test(_B)||(/,/.test(_B)&&_d.split(' ').length>=4);
+let ms=Array.from(_U);
+if(lc&&ms.length>1&&(_i?.size||_i?.length)){
+const req=[...new Set(_d.split(' ').filter(_a=>_a&&!_E.test(_a)&&!photoStop.has(_a)))];
+const _n=n=>{const src=new Set(normalize(_u[es[n][1].at(-1)]||'').split(' '));return req.reduce((_Q,_a)=>_Q+Number(src.has(_a)||[...(eq.get(_a)||[])].some(_h=>src.has(_h))),0);};
+ms=ms.map(n=>[n,_n(n)]).sort((a,b)=>b[1]-a[1]).map(_V=>_V[0]);
 }
-return {rows:ms.map(row),captionExact:Boolean(lc&&(proof?.size||proof?.length)),direct:Boolean(lc&&(proof?.size||proof?.length||strict?.size||strict?.length)),description:true,corrected:!(tr?.size||tr?.length)};
+return {rows:ms.map(row),captionExact:Boolean(lc&&(_i?.size||_i?.length)),direct:Boolean(lc&&(_i?.size||_i?.length||_f?.size||_f?.length)),description:true,corrected:!(tr?.size||tr?.length)};
 };
 }
 function setDescriptions(raw,allowFuzzy,strictOnly){
