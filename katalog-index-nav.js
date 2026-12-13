@@ -61,6 +61,9 @@ const diracNewText=(()=>{
     if(l!==1&&i!==5&&i!==13&&i!==16){
       target=target.replace(generic,m=>{const y=trans(m);return m[0]===m[0].toUpperCase()?firstUpper(y):y});
     }
+    if(l!==1&&row[8]){
+      target=row[8][l===0?0:l-1];sp=extra='';
+    }
     const title=l===1?raw:i===17?heading+' · '+raw.replace(' Buffer',''):[heading,target,sp,extra].filter(Boolean).join(' · ');
     if(brief)return {title,category,pack,notice,description:''};
     const p=n=>presentation[n][l];
@@ -78,10 +81,11 @@ const diracNewText=(()=>{
   };
 })();
 
-const model=(fields,id)=>{
+const model=(fields,id,caption)=>{
  const a=asset(id);
  if(!a||!Array.isArray(fields)||fields.length!==5||fields.some(v=>typeof v!=='string'||v.length>700))throw Error('Invalid lab record');
- const [sku,name,category,pack,brand]=fields,row=[a.folder,'',a.file,...fields];
+ if(caption!==undefined&&(!Array.isArray(caption)||caption.length!==4||caption.some(v=>typeof v!=='string'||!v||v.length>700)))throw Error('Invalid catalogue translation');
+ const [sku,name,category,pack,brand]=fields,row=[a.folder,'',a.file,...fields,caption];
  const locale=i=>{
   const lang=langs[i],t=diracNewText(row,lang,true);
   return {title:t.title,subcategory:t.category,unit:t.pack,notice:t.notice,category:['Bahan','Materials','Bahan','Matériaux','Materiales'][i],
@@ -114,7 +118,11 @@ async function group(payload,k){
  if(!complete)throw Error('Incomplete series');
  const rows=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(out));
  if(!Array.isArray(rows)||rows.length!==1000)throw Error('Incomplete series data');
- const products=rows.map((r,n)=>model(r,first+1000*k+n));
+ const suppliedNames=payload[payload.length-1].batchText;
+ const products=rows.map((r,n)=>{
+  const id=first+1000*k+n;
+  return model(r,id,suppliedNames&&Object.prototype.hasOwnProperty.call(suppliedNames,id)?suppliedNames[id]:undefined);
+ });
  cache.set(pair,products);return products;
 }
 const load=(payload,id)=>group(payload,has(id)?Math.floor((id-first)/1000):-1);
@@ -135,7 +143,7 @@ const DiracLabWithdrawn = (() => {
 Object.defineProperty(globalThis,'DiracLabWithdrawn',{value:DiracLabWithdrawn});
 (() => {
   'use strict';
-  const groups = /* DIRAC archive groups */ {"BERUBAH_01":"+2index-nav.js|+1tambahan-02b=|+019=|+1tambahan-03=|+1hutanlab-02=|+007=|+020=|+1tambahan-02=|parfum-lokal!|produk!|sitemap!|laboratorium!|parfum-designer!|parfum-timur-tengah!","BERUBAH_02":"parfum-niche!|+2bayulab-2!|+2arunalab-2!|+2bayulab!|+2jamlab!|+2arunalab!|+2ombaklab-2!|+2rantalab!|+2rantalab-2!|_worker.js|+2pijarlab!|+2ombaklab!|+2kayulab-2!|+2jendelalab!","BERUBAH_03":"+2langitlab!|+2batulab-2!|+2ularlab!|+2kapaslab-2!|+2mentarilab-2!|+2pijarlab-2!|+2mentarilab!|+2embunlab!|+2jendelalab-2!|+2ularlab-2!|+2cahayalab!|+2daunalab!|+2embunlab-2!|+2bumilab!|+2hutanlab-2!|+2batulab!|+2cahayalab-2!","BERUBAH_04":"+2jam-2!|+2langitlab-2!|+2hutanlab!|+2kayulab!|+2awanlab-2!|+2kapaslab!|+2bumilab-2!|+2awanlab!|+2daunalab-2!|+2parfum!|+2parfum-2!|+2kursilab-2!|+2kursilab!|+2jamlab-2!|+4en-10.xml|+4es-10.xml|+4fr-10.xml|+4ms-10.xml|+4en-14.xml","BERUBAH_05":"+4es-14.xml|+4fr-14.xml|+4ms-14.xml|+2jam!|+2wifilab!|+2wifilab-2!|+2tubelab-2!|+2tubelab!|+4id-12.xml|+4id-14.xml","TIDAK_BERUBAH_01":"+303.xml|+308.xml|+4en-03.xml|+4es-03.xml|+4fr-03.xml|+4ms-03.xml|+302.xml|+307.xml|+2jendelalab-data=|+023=|+028=|+031=|+003=|robots.txt","TIDAK_BERUBAH_02":"+032=|+035=|+037=|+038=|+041=|+043=|+305.xml|+2hutanlab-data=|+2pijarlab-data=|portfolio!|+2kayulab-data=|pengetahuan!|+304.xml","TIDAK_BERUBAH_03":"+2embunlab-2-data=|+2jendelalab-2-data=|index!|cara-mendirikan-pt!|+2kursilab-data=|+2tubelab-data=|+2batulab-2-data=|+2awanlab-2-data=|+2kapaslab-data=|+2ularlab-data=|+2bumilab-2-data=|+2wifilab-data=|+008=|sitemap.xml|hadith-nasai-01-fc6d8699d094835e=","TIDAK_BERUBAH_04":"+2langitlab-2-data=|+2kapaslab-2-data=|+2mentarilab-data=|+2jamlab-data=|+2kayulab-2-data=|+2daunalab-2-data=|+5portfolio=|+2hutanlab-2-data=|+2langitlab-data=|+2cahayalab-2-data=|pt-perorangan!|layanan!|+306.xml|+2seri.css","TIDAK_BERUBAH_05":"+6pelengkap=|+4en-08.xml|+4es-08.xml|+4fr-08.xml|+4ms-08.xml|+5berita-detail=|berita!|perbedaan-pt-dan-cv!|kemitraan!|faq!|info-loker!|brief-website!|+001=|hadith-ibnmajah-01-6907f146a5b787b5=","TIDAK_BERUBAH_06":"+015=|+2search-lab-01=|+2search-lab-02=|+5cara-mendirikan-cv=|+016=|top-up-game!|+033=|+042=|+029=|+4en-17.xml|+4es-17.xml|+4fr-17.xml|+4ms-17.xml|referensi-laboratorium-3-en!","TIDAK_BERUBAH_07":"+039=|+309.xml|dukungan!|+312.xml|+040=|indeks-pengetahuan=|berita-detail!|cara-mendirikan-cv!|+4en-12.xml|+4es-12.xml|+4fr-12.xml|+4ms-12.xml|partner!|+002=|+6halaman-produk=","TIDAK_BERUBAH_08":"panduan-reseller-parfum!|+027=|+030=|tentang-kami!|+4en-13.xml|+4es-13.xml|+4fr-13.xml|+4ms-13.xml|biaya-beli-domain!|kebijakan-editorial!|+2mentarilab-2-data=|+5jual-beli-domain=|+2arunalab-data=|+011=|bacaan-direktur-founder=|apple-touch-icon.png","TIDAK_BERUBAH_09":"parfum-murah-berkualitas!|al-quran!|reseller-parfum!|legalitas-perusahaan!|+009=|+2ombaklab-2-data=|+6editorial-lengkap=|+2search-lab-03=|cara-memilih-parfum!|direktur-founder!|trust-center!|+2awanlab-data=|+2ombaklab-data=|+010=|keamanan!|+5parfum-timur-tengah=|_routes=|+4katalog-laboratorium.xml","TIDAK_BERUBAH_10":"+2batulab-data=|+2cahayalab-data=|+034=|jual-beli-domain!|+2bumilab-data=|jasa-pembuatan-website!|+5404=|+1set-descriptions=|arsip-kontak-01=|+2pijarlab-2-data=|berita-panduan-parfum!|berita-checklist-domain!|+026=|+2ularlab-2-data=|arsip-parfum-lokal-01=|arsip-parfum-niche-01=|+5pengaduan=","TIDAK_BERUBAH_11":"berita-brief-website!|cara-membuat-nib-oss!|sunnah-nabi!|kebijakan-transaksi!|syarat-ketentuan!|transfer-domain!|kebijakan-privasi!|+2embunlab-data=|dokumentasi-keamanan!|+004=|+4en.xml|+4es.xml|+4fr.xml|+4ms.xml|+5parfum-murah-berkualitas=|+2rantalab-data=|tambahan-parfum=|+5sitemap=|editorial-motion.css","TIDAK_BERUBAH_12":"+5perbedaan-pt-dan-cv=|pengaduan!|+4id.xml|kontak!|+5berita=|arsip-parfum-timur-tengah-01=|alat-file!|+5kontak=|+018=|+013=|+014=|+021=|+006=|+005=|+036=|+2daunalab-data=|+310.xml|+4en-16.xml|+4es-16.xml|+5produk=","TIDAK_BERUBAH_13":"+4fr-16.xml|+4ms-16.xml|+2parfum-designer=|referensi-laboratorium-2!|+4en-07.xml|+4es-07.xml|+4fr-07.xml|+4ms-07.xml|referensi-laboratorium-2-es!|referensi-laboratorium-2-fr!|+2parfum-timur-tengah=|+022=|referensi-laboratorium-1-es!|referensi-laboratorium-1-fr!|+2jam-data=|arsip-kontak-02=|referensi-laboratorium-2-en!|referensi-laboratorium-1!|+2parfum-niche=|+311.xml|+4en-02.xml|+4katalog-jamlab.xml","TIDAK_BERUBAH_14":"+4es-02.xml|+4fr-02.xml|+4ms-02.xml|+2parfum-data=|referensi-laboratorium-1-en!|+2parfum-lokal=|+5brief-website=|referensi-laboratorium-2-ms!|arsip-parfum-designer-01=|referensi-laboratorium-1-ms!|+4id-15.xml|+5cara-memilih-parfum=|+4id-16.xml|+2bayulab-data=|+5biaya-beli-domain=|referensi-laboratorium-4!|+5panduan-reseller-parfum=|+2bayulab-2-data=|+5pt-perorangan=|pencarian-berita-01b=|+5cara-membuat-nib-oss=|+2detail-produk-02=|+4en-06.xml|+2baru.css","TIDAK_BERUBAH_15":"pencarian-berita-02b=|+2arunalab-2-data=|+5reseller-parfum=|pencarian-berita-02=|+2rantalab-2-data=|+5partner=|+5kemitraan=|+5transfer-domain=|+5jasa-pembuatan-website=|pencarian-berita-01=|referensi-laboratorium-4-fr!|referensi-laboratorium-4-es!|+5tentang-kami=|+2detail-produk=|404!|referensi-laboratorium-4-ms!|referensi-laboratorium-4-en!|+1tambahan-04=|+5cara-mendirikan-pt=|bacaan-info-loker=|+4en-15.xml|+4es-15.xml|+4fr-15.xml|+4ms-15.xml|+4id-11.xml|+4es-06.xml|+2seri.js","TIDAK_BERUBAH_16":"+5parfum-lokal=|referensi-laboratorium-3!|referensi-laboratorium-3-fr!|referensi-laboratorium-3-es!|bacaan-top-up-game=|+5parfum-niche=|referensi-laboratorium-3-ms!|+5laboratorium=|+301.xml|+4fr-06.xml|+4ms-06.xml|+4en-05.xml|+4es-05.xml|+4fr-05.xml|+4ms-05.xml|+4id-06.xml|+4id-05.xml|+5pengetahuan=|bacaan-kebijakan-editorial=|+017=|+6katalog-parfum=|bacaan-trust-center=|bacaan-keamanan=|+4en-09.xml|+4es-09.xml|+4fr-09.xml|+4ms-09.xml|+025=|+4en-11.xml|+4es-11.xml|+4fr-11.xml|+4ms-11.xml|+024=|+012=|+4en-04.xml|+5trust-center=","TIDAK_BERUBAH_17":"+4es-04.xml|+4fr-04.xml|+4ms-04.xml|+4id-04.xml|+4id-09.xml|+4id-10.xml|bacaan-layanan=|+4id-02.xml|bacaan-kebijakan-transaksi=|+1tambahan-05=|+6tambahan-brief-website=|bacaan-syarat-ketentuan=|bacaan-kebijakan-privasi=|+4id-07.xml|+1ombaklab=|bacaan-dokumentasi-keamanan=|bacaan-index=|+2global-search.js|+5parfum-designer=|quran-30-8f6c73de0357c87d=|quran-29-a374a22043e6856f=|bacaan-pengaduan=|+4id-08.xml|quran-23-8f825257402e3f6b=|quran-27-03908699d99e603e=|+6tambahan-cara-mendirikan-cv=|+4id-13.xml|quran-19-c4085254284f6e16=|quran-16-9af9196e6c12791f=|+4id-03.xml|quran-25-67d15bc1480cb529=|+6laboratorium=|+6umum=|+6beranda=|+6antarmuka-produk=|bacaan-berita-panduan-parfum=|quran-15-f1eb1f46fbbe4ea8=|quran-26-ee46cb10e4907584=|bacaan-berita-checklist-domain=|quran-14-51c3c94dc97ac36d=|quran-18-3b526c81b2d2361e=|quran-21-20f37cf1843527a8=|+6detail-produk=|quran-07-277589c4b3f92cb4=|bacaan-berita-brief-website=|quran-22-680ccfd5251dad13=|quran-01-f8f9da3284818c5a=|quran-02-0871b5624cc6430d=|quran-12-d9146a4c43f189d4=|quran-28-461e3ca6591b9ffa=|quran-11-2c931f548c780cfa=|quran-13-76413c483985bd3a=|quran-17-94666f6fd2cf2ad4=|quran-04-5c5dd7c6b9a57308=|quran-05-ecd663c408428a80=|quran-03-3fa99d66d68c7802=|hadith-bukhari-01-78587f4a8eff86ca=|quran-09-ef2d0b003986fb8d=|quran-20-0910c2343b0803a0=|quran-24-3df9d7adbc68cd5f=|quran-10-e0752abb52ec1e3d=|quran-08-a97b958b8a44ac00=|bacaan-dukungan=|quran-06-561cb6f29b651184=|+6tambahan-cara-mendirikan-pt=|bacaan-pengetahuan=|hadith-tirmidhi-01-9140a2a72e3862ca=","TIDAK_BERUBAH_18":"bacaan-faq=|bacaan-berita=|+6tambahan-pt-perorangan=|arsip-sitemap-01=|hadith-muslim-01-1a2e7c229947387c=|+4katalog-arunalab-2.xml|+4katalog-rantalab-2.xml|+4katalog-ombaklab-2.xml|+4katalog-bayulab-2.xml|+4katalog-pijarlab.xml|+4katalog-arunalab.xml|+4katalog-rantalab.xml|+4katalog-parfum-2.xml|+4katalog-bayulab.xml|+4katalog-parfum.xml|+4katalog-kursilab-2.xml|+5syarat-ketentuan=|+4katalog-ombaklab.xml|+4katalog-kursilab.xml|+4katalog-mentarilab-2.xml|+4katalog-jendelalab.xml|+4katalog-jendelalab-2.xml|+4katalog-jamlab-2.xml|+4katalog-langitlab.xml|+4katalog-mentarilab.xml|+4katalog-kayulab-2.xml|+4katalog-kapaslab-2.xml|+4katalog-batulab-2.xml|+4katalog-cahayalab-2.xml|+4katalog-langitlab-2.xml|+4katalog-embunlab-2.xml|+4katalog-cahayalab.xml|+4katalog-embunlab.xml|+4katalog-pijarlab-2.xml|+4katalog-hutanlab-2.xml|+4katalog-ularlab.xml|+4katalog-daunalab-2.xml|+4katalog-ularlab-2.xml|+4katalog-daunalab.xml|+4katalog-awanlab-2.xml|+4katalog-hutanlab.xml|+4katalog-bumilab-2.xml|+4katalog-kapaslab.xml|+4katalog-bumilab.xml|+4katalog-kayulab.xml|+4katalog-batulab.xml|+4katalog-awanlab.xml|+4katalog-tubelab-2.xml|+4katalog-wifilab-2.xml|+5info-loker=|+4katalog-wifilab.xml|+5faq=|+4katalog-tubelab.xml|+1hutanlab-01=|+1kapaslab-01=|+1langitlab-01=|+1kayulab-01=|+1mentarilab-01=|+1kayulab-02=|+1kapaslab-02=|+1langitlab-02=|+1mentarilab-02=|+4katalog-jam.xml|+2shell.css|logo-din-foundation.webp|+1tambahan-01=|+5index=|+5berita-brief-website=|favicon.png|+2laboratorium=|+5berita-panduan-parfum=|+5layanan=|+5berita-checklist-domain=|+5kebijakan-privasi=|logo-cv-multi-usaha-mandiri.webp|+5dokumentasi-keamanan=|+5keamanan=|+5kebijakan-transaksi=|+5direktur-founder=|+2baru.js|+4katalog-jam-2.xml|+5top-up-game=|hadith-abudawud-01-a2250eee837ca64b=|+5kebijakan-editorial=|+5dukungan="};
+  const groups = /* DIRAC archive groups */ {"BERUBAH_01":"+2index-nav.js|parfum-lokal!|+020=|laboratorium!|produk!|sitemap!|parfum-designer!|parfum-timur-tengah!|+2bayulab-2!|+2arunalab-2!|+2bayulab!|parfum-niche!|+2rantalab!","BERUBAH_02":"+007=|+2jamlab!|+2arunalab!|+2ombaklab-2!|+2rantalab-2!|_worker.js|+2pijarlab!|+2ombaklab!|+2kayulab-2!|+2jendelalab!|+2langitlab!|+2batulab-2!|+2ularlab!|+2kapaslab-2!|+2mentarilab-2!","BERUBAH_03":"+2pijarlab-2!|+2mentarilab!|+2embunlab!|+2jendelalab-2!|+2ularlab-2!|+2cahayalab!|+2daunalab!|+2embunlab-2!|+2bumilab!|+2hutanlab-2!|+2batulab!|+2cahayalab-2!|+2jam-2!|+2langitlab-2!|+2hutanlab!|+2kayulab!|+2awanlab-2!","BERUBAH_04":"+2kapaslab!|+2bumilab-2!|+2awanlab!|+2daunalab-2!|+2parfum!|+2parfum-2!|+2kursilab-2!|+2kursilab!|+2jamlab-2!|+2jam!|+2wifilab!|+2wifilab-2!|+2tubelab-2!|+2tubelab!","TIDAK_BERUBAH_01":"+303.xml|+308.xml|+4en-03.xml|+4es-03.xml|+4fr-03.xml|+4ms-03.xml|+302.xml|+307.xml|+2jendelalab-data=|+023=|+028=|+031=|+4en-16.xml|+5trust-center=|+4katalog-laboratorium.xml","TIDAK_BERUBAH_02":"+032=|+035=|+037=|+038=|+041=|+043=|+305.xml|+2hutanlab-data=|+2pijarlab-data=|portfolio!|+2kayulab-data=|pengetahuan!|+4es-16.xml|+5kebijakan-editorial=|sitemap.xml","TIDAK_BERUBAH_03":"+2embunlab-2-data=|+2jendelalab-2-data=|index!|cara-mendirikan-pt!|+2kursilab-data=|+2tubelab-data=|+2batulab-2-data=|+2awanlab-2-data=|+2kapaslab-data=|+2ularlab-data=|+2bumilab-2-data=|+2wifilab-data=|+008=|_routes=","TIDAK_BERUBAH_04":"+2langitlab-2-data=|+2kapaslab-2-data=|+2mentarilab-data=|+2jamlab-data=|+2kayulab-2-data=|+2daunalab-2-data=|+5portfolio=|+2hutanlab-2-data=|+2langitlab-data=|+2cahayalab-2-data=|pt-perorangan!|layanan!|arsip-parfum-timur-tengah-01=|robots.txt","TIDAK_BERUBAH_05":"+6pelengkap=|+4en-08.xml|+4es-08.xml|+4fr-08.xml|+4ms-08.xml|+5berita-detail=|berita!|perbedaan-pt-dan-cv!|kemitraan!|faq!|info-loker!|brief-website!|tentang-kami!|+6halaman-produk=|hadith-nasai-01-fc6d8699d094835e=","TIDAK_BERUBAH_06":"+015=|+1tambahan-02b=|+2search-lab-01=|+2search-lab-02=|+5cara-mendirikan-cv=|+016=|+019=|top-up-game!|+033=|+042=|+029=|+4en-17.xml|+4es-17.xml|+4en-06.xml|+5direktur-founder=","TIDAK_BERUBAH_07":"+4fr-17.xml|+4ms-17.xml|+039=|+309.xml|dukungan!|+1tambahan-03=|+312.xml|+040=|indeks-pengetahuan=|berita-detail!|cara-mendirikan-cv!|+4en-12.xml|+4es-12.xml|+003=","TIDAK_BERUBAH_08":"+4fr-12.xml|+4ms-12.xml|partner!|panduan-reseller-parfum!|+027=|+001=|+030=|+4en-13.xml|+4es-13.xml|+4fr-13.xml|+4ms-13.xml|biaya-beli-domain!|+1hutanlab-02=|kebijakan-editorial!|+1hutanlab-01=","TIDAK_BERUBAH_09":"+2mentarilab-2-data=|+5jual-beli-domain=|+2arunalab-data=|+011=|parfum-murah-berkualitas!|al-quran!|reseller-parfum!|legalitas-perusahaan!|+009=|+2ombaklab-2-data=|+6editorial-lengkap=|+2search-lab-03=|cara-memilih-parfum!|direktur-founder!|trust-center!|+4en-11.xml|editorial-motion.css","TIDAK_BERUBAH_10":"+2awanlab-data=|+2ombaklab-data=|+010=|keamanan!|+2batulab-data=|+2cahayalab-data=|+034=|jual-beli-domain!|+2bumilab-data=|jasa-pembuatan-website!|+5404=|+1set-descriptions=|arsip-kontak-01=|+2pijarlab-2-data=|berita-panduan-parfum!|+5perbedaan-pt-dan-cv=|+2baru.css","TIDAK_BERUBAH_11":"berita-checklist-domain!|+026=|+2ularlab-2-data=|arsip-parfum-lokal-01=|arsip-parfum-niche-01=|berita-brief-website!|cara-membuat-nib-oss!|sunnah-nabi!|kebijakan-transaksi!|syarat-ketentuan!|transfer-domain!|kebijakan-privasi!|+2embunlab-data=|dokumentasi-keamanan!|+004=|+4en.xml|+013=","TIDAK_BERUBAH_12":"+4es.xml|+4fr.xml|+4ms.xml|+5parfum-murah-berkualitas=|+2rantalab-data=|tambahan-parfum=|pengaduan!|+4id.xml|+002=|kontak!|+5berita=|+306.xml|alat-file!|+5kontak=|+018=|+014=|+021=|+006=|+024=","TIDAK_BERUBAH_13":"+005=|+036=|+2daunalab-data=|+304.xml|+310.xml|+4fr-16.xml|+4ms-16.xml|+2parfum-designer=|referensi-laboratorium-2!|+4en-07.xml|+4es-07.xml|+4fr-07.xml|+4ms-07.xml|referensi-laboratorium-2-es!|referensi-laboratorium-2-fr!|+2parfum-timur-tengah=|+022=|referensi-laboratorium-1-es!|referensi-laboratorium-1-fr!|+2jam-data=|+4es-06.xml|+5dukungan=|hadith-ibnmajah-01-6907f146a5b787b5=","TIDAK_BERUBAH_14":"arsip-kontak-02=|referensi-laboratorium-2-en!|referensi-laboratorium-1!|+2parfum-niche=|+311.xml|+4en-02.xml|+4es-02.xml|+4fr-02.xml|+4ms-02.xml|+2parfum-data=|referensi-laboratorium-1-en!|+2parfum-lokal=|+5brief-website=|referensi-laboratorium-2-ms!|arsip-parfum-designer-01=|referensi-laboratorium-1-ms!|+4en-10.xml|+4es-10.xml|+4fr-10.xml|+4ms-10.xml|+4id-15.xml|+4en-14.xml|apple-touch-icon.png","TIDAK_BERUBAH_15":"+4es-14.xml|+4fr-14.xml|+4ms-14.xml|+5cara-memilih-parfum=|+4id-16.xml|+2bayulab-data=|+5biaya-beli-domain=|referensi-laboratorium-4!|+5panduan-reseller-parfum=|+2bayulab-2-data=|+5pt-perorangan=|pencarian-berita-01b=|+5cara-membuat-nib-oss=|+2detail-produk-02=|pencarian-berita-02b=|+2arunalab-2-data=|+5reseller-parfum=|pencarian-berita-02=|+2rantalab-2-data=|+5partner=|+5kemitraan=|+5transfer-domain=|+5jasa-pembuatan-website=|+4fr-06.xml|+2seri.css","TIDAK_BERUBAH_16":"pencarian-berita-01=|referensi-laboratorium-4-fr!|referensi-laboratorium-4-es!|+5tentang-kami=|+2detail-produk=|404!|referensi-laboratorium-4-ms!|referensi-laboratorium-4-en!|+1tambahan-04=|+5cara-mendirikan-pt=|bacaan-info-loker=|+4en-15.xml|+4es-15.xml|+4fr-15.xml|+4ms-15.xml|+4id-11.xml|+5parfum-lokal=|referensi-laboratorium-3!|referensi-laboratorium-3-fr!|referensi-laboratorium-3-es!|bacaan-top-up-game=|+5parfum-niche=|+5parfum-timur-tengah=|referensi-laboratorium-3-en!|referensi-laboratorium-3-ms!|+5laboratorium=|+301.xml|+1ombaklab=","TIDAK_BERUBAH_17":"+4ms-06.xml|+4en-05.xml|+4es-05.xml|+4fr-05.xml|+4ms-05.xml|+4id-06.xml|+4id-05.xml|+5pengetahuan=|bacaan-kebijakan-editorial=|+017=|+4id-12.xml|+4id-14.xml|+6katalog-parfum=|bacaan-direktur-founder=|bacaan-trust-center=|bacaan-keamanan=|+4en-09.xml|+4es-09.xml|+4fr-09.xml|+4ms-09.xml|+025=|+4es-11.xml|+4fr-11.xml|+4ms-11.xml|+012=|+4en-04.xml|+4es-04.xml|+4fr-04.xml|+4ms-04.xml|+4id-04.xml|+4id-09.xml|+4id-10.xml|+1tambahan-02=|bacaan-layanan=|+4id-02.xml|bacaan-kebijakan-transaksi=|+1tambahan-05=|+6tambahan-brief-website=|bacaan-syarat-ketentuan=|bacaan-kebijakan-privasi=|+4id-07.xml","TIDAK_BERUBAH_18":"+5sitemap=|bacaan-dokumentasi-keamanan=|bacaan-index=|+2global-search.js|+5parfum-designer=|quran-30-8f6c73de0357c87d=|quran-29-a374a22043e6856f=|bacaan-pengaduan=|+4id-08.xml|quran-23-8f825257402e3f6b=|quran-27-03908699d99e603e=|+6tambahan-cara-mendirikan-cv=|+4id-13.xml|quran-19-c4085254284f6e16=|quran-16-9af9196e6c12791f=|+4id-03.xml|quran-25-67d15bc1480cb529=|+6laboratorium=|+6umum=|+6beranda=|+6antarmuka-produk=|bacaan-berita-panduan-parfum=|quran-15-f1eb1f46fbbe4ea8=|quran-26-ee46cb10e4907584=|bacaan-berita-checklist-domain=|quran-14-51c3c94dc97ac36d=|quran-18-3b526c81b2d2361e=|quran-21-20f37cf1843527a8=|+6detail-produk=|quran-07-277589c4b3f92cb4=|bacaan-berita-brief-website=|quran-22-680ccfd5251dad13=|quran-01-f8f9da3284818c5a=|quran-02-0871b5624cc6430d=|quran-12-d9146a4c43f189d4=|quran-28-461e3ca6591b9ffa=|quran-11-2c931f548c780cfa=|quran-13-76413c483985bd3a=|quran-17-94666f6fd2cf2ad4=|quran-04-5c5dd7c6b9a57308=|quran-05-ecd663c408428a80=|quran-03-3fa99d66d68c7802=|hadith-bukhari-01-78587f4a8eff86ca=|quran-09-ef2d0b003986fb8d=|quran-20-0910c2343b0803a0=|quran-24-3df9d7adbc68cd5f=|quran-10-e0752abb52ec1e3d=|+5produk=|quran-08-a97b958b8a44ac00=|bacaan-dukungan=|quran-06-561cb6f29b651184=|+6tambahan-cara-mendirikan-pt=|bacaan-pengetahuan=|bacaan-faq=|bacaan-berita=|+6tambahan-pt-perorangan=|arsip-sitemap-01=|hadith-muslim-01-1a2e7c229947387c=|+4katalog-arunalab-2.xml|+4katalog-rantalab-2.xml|+4katalog-ombaklab-2.xml|+4katalog-bayulab-2.xml|+4katalog-pijarlab.xml|+4katalog-arunalab.xml|+4katalog-rantalab.xml|+4katalog-parfum-2.xml|+4katalog-bayulab.xml|+4katalog-parfum.xml|+4katalog-kursilab-2.xml|+5syarat-ketentuan=|+4katalog-ombaklab.xml|+4katalog-kursilab.xml|+4katalog-mentarilab-2.xml|+4katalog-jendelalab.xml|+4katalog-jendelalab-2.xml|+4katalog-jamlab-2.xml|+4katalog-langitlab.xml|+4katalog-mentarilab.xml|+4katalog-kayulab-2.xml|+4katalog-kapaslab-2.xml|+4katalog-batulab-2.xml|+4katalog-cahayalab-2.xml|+4katalog-langitlab-2.xml|+4katalog-embunlab-2.xml|+4katalog-cahayalab.xml|+4katalog-embunlab.xml|+4katalog-pijarlab-2.xml|+4katalog-jam.xml","TIDAK_BERUBAH_19":"+4katalog-jamlab.xml|+4katalog-hutanlab-2.xml|+4katalog-ularlab.xml|+4katalog-daunalab-2.xml|+4katalog-ularlab-2.xml|+4katalog-daunalab.xml|+4katalog-awanlab-2.xml|+4katalog-hutanlab.xml|+4katalog-bumilab-2.xml|+4katalog-kapaslab.xml|+4katalog-bumilab.xml|+4katalog-kayulab.xml|+4katalog-batulab.xml|+4katalog-awanlab.xml|+4katalog-tubelab-2.xml|+4katalog-wifilab-2.xml|+5info-loker=|+4katalog-wifilab.xml|+5faq=|+4katalog-tubelab.xml|+1kapaslab-01=|+1langitlab-01=|+1kayulab-01=|+1mentarilab-01=|+1kayulab-02=|+1kapaslab-02=|+1langitlab-02=|+1mentarilab-02=|+2shell.css|logo-din-foundation.webp|+1tambahan-01=|+5pengaduan=|+5index=|+5berita-brief-website=|favicon.png|hadith-tirmidhi-01-9140a2a72e3862ca=|+2laboratorium=|+5berita-panduan-parfum=|+5layanan=|+5berita-checklist-domain=|+5kebijakan-privasi=|logo-cv-multi-usaha-mandiri.webp|+2seri.js|+5dokumentasi-keamanan=|+5keamanan=|+5kebijakan-transaksi=|+2baru.js|+4katalog-jam-2.xml|+5top-up-game=|hadith-abudawud-01-a2250eee837ca64b="};
   const archivePrefixes = ["katalog-laboratorium-generated-","katalog-laboratorium-","katalog-","sitemap-laboratorium-","sitemap-","teks-","bahasa-"];
   const directory = location.pathname.split('/').slice(-2, -1)[0] || '';
   const nested = /^(?:BERUBAH|TIDAK_BERUBAH)_\d{2}$/.test(directory);
@@ -7472,7 +7480,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
   // A release-pinned derivative of the existing, already-verified public catalogue.
   // The original data/locale guards finish before this optional one-attempt shortcut.
   const searchIndexAssets = {"lab":{"version":2,"rows":41416,"rawBytes":22386828,"compressedBytes":9943445,"stringCount":348361,"stringBytes":6825148,"maxStringBytes":520,"sequenceCount":151727,"sequenceEntries":1906205,"maxSequenceLength":71,"stats":{"labels":{"keys":267682,"entries":268244,"runs":0},"words":{"keys":147422,"entries":595233,"runs":7632},"body":{"keys":154630,"entries":30821012,"runs":252451},"focus":{"keys":117769,"entries":2978290,"runs":39030}},"sha512":"PnKdgYH6nCE+2gi2DWFbs8dgaqemz/g1RaufpVyyGqwyzQugIbC7QxzA+/OCesPoCGGiVdN0OrmShIKeH0VBeg==","rawSha512":"X5wt8+AQG2rSVIMmX3Al6lwhOycE5fUyPQjczbtIjOfbWWzuSD4yVNW1A6mplnk1bIt6wx4nCPKxUTRt+0KhDQ=="},"perfume":{"version":2,"rows":14986,"rawBytes":9081984,"compressedBytes":2869418,"stringCount":122410,"stringBytes":3166225,"maxStringBytes":117,"sequenceCount":91110,"sequenceEntries":1582033,"maxSequenceLength":41,"stats":{"labels":{"keys":94030,"entries":126272,"runs":1066},"words":{"keys":38243,"entries":297420,"runs":10047},"body":{"keys":42592,"entries":8247562,"runs":128085},"focus":{"keys":39234,"entries":689086,"runs":15493}},"sha512":"7eLdtZn0nJ5fS7XSnU3oAcS7lEK64CNPYWOuaUPioWSDcF4WTh3B+K/+H2OTMFqRZfFpIlEveJaXd56ib2wb7w==","rawSha512":"ApkE1v4Yk6bRQPq8Aqjlir7mWmukAlhMvqrDAtsY0kYgemEal0U8o9kGdehabLF6gZ+TpbQyzSo58xCLHreiNw=="},"labExtra":{"version":2,"rows":9480,"rawBytes":8044099,"compressedBytes":3027207,"stringCount":98247,"stringBytes":1927032,"maxStringBytes":83,"sequenceCount":93169,"sequenceEntries":1491510,"maxSequenceLength":47,"stats":{"labels":{"keys":67482,"entries":68125,"runs":36},"words":{"keys":27631,"entries":234541,"runs":1894},"body":{"keys":30861,"entries":1166637,"runs":34231},"focus":{"keys":18666,"entries":721226,"runs":12698}},"sha512":"SFiT/l74zigdaU5sQKrG1gDX1klr6eqQ6eq0+apQJTqk/cgRwlX+yNz1MjHbT30TQBWiGOqyue9lHKt66q8CyQ==","rawSha512":"apX1kxRTKIIwY4YxOwZtI6S3O/sLOt8vtALC6qvilddY3P4X2f+syNc1DK1F8GaJIhaR0bFNniz8wZ9ZjWFvvw=="},"newLab":{"version":2,"rows":5597,"rawBytes":2250066,"compressedBytes":1010102,"stringCount":62762,"stringBytes":1178045,"maxStringBytes":110,"sequenceCount":11194,"sequenceEntries":181165,"maxSequenceLength":37,"stats":{"labels":{"keys":43474,"entries":60447,"runs":675},"words":{"keys":23237,"entries":120718,"runs":2933},"body":{"keys":26665,"entries":3082363,"runs":35987},"focus":{"keys":25052,"entries":235604,"runs":8718}},"sha512":"gOZ9XVoHQQtmXfk8hWVQy+/B+HnwEuuMyXt/Ac3xwOY+UjGhxRMMyh4sDJFitGXSgoVrnOwk9rJKAgTHLahJmA==","rawSha512":"bFWY9pEQRP2GjF+WlvXqyBzAGj9psqPCMSRyI0dmYTESI9/wTZnTgFGgsyUKmdXBU3GjCEdGlJN+PaiD95CJ7A=="},"newPerfume":{"version":2,"rows":3834,"rawBytes":1500137,"compressedBytes":624739,"stringCount":36030,"stringBytes":735797,"maxStringBytes":94,"sequenceCount":7668,"sequenceEntries":94914,"maxSequenceLength":40,"stats":{"labels":{"keys":27172,"entries":34956,"runs":497},"words":{"keys":13262,"entries":59958,"runs":2476},"body":{"keys":15105,"entries":1941709,"runs":38057},"focus":{"keys":14146,"entries":122157,"runs":4644}},"sha512":"SXXAPpTEAn6yp0wgSp1QPCqr5nlMGB1K8EvyeuMdTnoUmNtS0sBjlZFw6J78oe4Pv1pRxFVw5MYyMN3f9/+3vQ==","rawSha512":"r7vnoKGhlLGmNokdglJy367kKGz45ivJhmU6Yb9N01Fv93wsJo+yudufCwpE9pIUPe/pKhdmJZZmb6iUS7YN3A=="}};
-  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43171,"sha512":"FaPDMDL9kv7eZMlfW4nGAvLcv9eCFwEfg8aGJ2cMCycwxZBmmWlxE4XoBSbn+oVoWKPtkNfLK/d9PAML3aWMyA=="},"catalog":{"bytes":184509,"sha512":"2H8YCPuj5x483Ej439GlwtUfyT2J5xRG4G9cfwSr7bzr35mONdO7kpv85SZAeKn+/6XsyKAIpbqnfeBbtGbdfw=="},"locale":{"bytes":100785,"sha512":"EZHFxT5umXlJxeLKZirmSjKISrBEYDuF9hMkWBFgdhHMwHoz1bbV6OBdSVVavZVCcWAe3ARhQFOjt628eLE7sA=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"K0P6t+0/9xg1vC+mn08SGr3UBTyId+wHYwL4nPAjL/aHTwgSlIYl0YjLrnYKnT/nLwbbine3623rNOq1zEO4lw=="},"catalog":{"bytes":60400,"sha512":"yDsRszWsz3Rqx4nA7XRJyQTa7Hehf7EsphUV4NqvD298HmO4D18n3GuyU+a67s5OfFFd6AxVbeaLzWRFzFqM3w=="},"locale":{"bytes":148363,"sha512":"eUACGuyMRo7VAfOoyVgggl6Q8kE7MHq7ZAN0bCU4WM9Timl1nd4vcs5q/RmCKqnxKavM42iOiKyDxkdSH0EtvA=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"PZ41uMwYsL85TJC8KmEjCJZKeAuxUpdqRQivgGnn6mztj6b/Con2u0Mn2p9ItRrRdcvJAm66kShlPjId0Lsy5Q=="},"catalog":{"bytes":60403,"sha512":"GGTSXT0O8ikGkEDuShEdjbrdHu3c5ZCUcUcI4YENJkgMrfVIBgXmoMmACw7jUW8BfCzVNc5jx2J4/BXI7g+LQQ=="},"locale":{"bytes":151551,"sha512":"iQpPtS99n94SZeqdG6C0mi6M2sAJcz2zAmO25NYxsvu8VtnimpvJ45b6qX6KwXlR02rOZDQcV7SPiK1PCNzErQ=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"Cti0v5YSAmFjTeYDrOSNdxlhEDs3lqDhPqdXhtFJgogcmMUDjYOFx8ADwwUXk3gbiM39i0/LSZe/Ec673vH0RA=="},"catalog":{"bytes":60400,"sha512":"3U8w29wEc6vs4O2RqJXk7/f6862xxlJ4RSamb/wvI6ncqIq2YtOtwXg+j/31PRlFcsdoe37OHpqP26N8XCLVkQ=="},"locale":{"bytes":151284,"sha512":"6dQeRuL2eOdDZNTvb+Ythyl944R/aLqx+7eEQF3FwjkGWfzgo5Oq9V5pAQ5TaYZhMOgqnPtd8ljKUO686X6hYQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"fk7aysJ3X74+Lqcwzj30qnOaGT3JNWJlVeyaIirp2KA03BTu8YN6CrP9W69Zka9xp791+QFhGsfmmkCRpUZQuQ=="},"catalog":{"bytes":60407,"sha512":"UaSRdnhvYp/zbIndIU9gdH9lKY8vMwHJUHUKRZXuKbnJ6R+p9tb7fRg793Rw1Gf0ngssY1nkBn0wVHcWtzs44Q=="},"locale":{"bytes":152065,"sha512":"pzblYUPz3l6UsZcgZDZNkioli5fSurvCclVkfEJ9p/dYY9baEcfZZQZZdgFh3sups7rzlMpXpUTYwpLV6H2gNA=="}}};
+  const searchIndexSourceSeals = {"laboratorium.html":{"json":{"bytes":43171,"sha512":"UJSezD8lPHjlhtRQCqkBQER4bH4jqRmCFn7kSZU+DrtUFIJKv2Z+VoCEMU7C4SFSYDQD5sphSXiPxTBoCiT7qA=="},"catalog":{"bytes":204138,"sha512":"VXRcf1Lod1nJrqz8bzkp897KwDvpAw+LDAzxJ3Hvejj6iTaX6T2SfxutP9ZOFcVQRFXoNYGKwCA4O0mQ9XuTsw=="},"locale":{"bytes":100901,"sha512":"SmczxVmyePzCQlRm5vXs1aafsNncT7PzhYPYLxdFEy2vF2tfhGNAM1bXTDdvwRMp7B+9TVXrlb/Hk6Fz68X6Tg=="}},"parfum-lokal.html":{"json":{"bytes":6644,"sha512":"K0P6t+0/9xg1vC+mn08SGr3UBTyId+wHYwL4nPAjL/aHTwgSlIYl0YjLrnYKnT/nLwbbine3623rNOq1zEO4lw=="},"catalog":{"bytes":60400,"sha512":"yDsRszWsz3Rqx4nA7XRJyQTa7Hehf7EsphUV4NqvD298HmO4D18n3GuyU+a67s5OfFFd6AxVbeaLzWRFzFqM3w=="},"locale":{"bytes":148363,"sha512":"eUACGuyMRo7VAfOoyVgggl6Q8kE7MHq7ZAN0bCU4WM9Timl1nd4vcs5q/RmCKqnxKavM42iOiKyDxkdSH0EtvA=="}},"parfum-designer.html":{"json":{"bytes":7355,"sha512":"PZ41uMwYsL85TJC8KmEjCJZKeAuxUpdqRQivgGnn6mztj6b/Con2u0Mn2p9ItRrRdcvJAm66kShlPjId0Lsy5Q=="},"catalog":{"bytes":60403,"sha512":"GGTSXT0O8ikGkEDuShEdjbrdHu3c5ZCUcUcI4YENJkgMrfVIBgXmoMmACw7jUW8BfCzVNc5jx2J4/BXI7g+LQQ=="},"locale":{"bytes":151551,"sha512":"iQpPtS99n94SZeqdG6C0mi6M2sAJcz2zAmO25NYxsvu8VtnimpvJ45b6qX6KwXlR02rOZDQcV7SPiK1PCNzErQ=="}},"parfum-niche.html":{"json":{"bytes":7343,"sha512":"Cti0v5YSAmFjTeYDrOSNdxlhEDs3lqDhPqdXhtFJgogcmMUDjYOFx8ADwwUXk3gbiM39i0/LSZe/Ec673vH0RA=="},"catalog":{"bytes":60400,"sha512":"3U8w29wEc6vs4O2RqJXk7/f6862xxlJ4RSamb/wvI6ncqIq2YtOtwXg+j/31PRlFcsdoe37OHpqP26N8XCLVkQ=="},"locale":{"bytes":151284,"sha512":"6dQeRuL2eOdDZNTvb+Ythyl944R/aLqx+7eEQF3FwjkGWfzgo5Oq9V5pAQ5TaYZhMOgqnPtd8ljKUO686X6hYQ=="}},"parfum-timur-tengah.html":{"json":{"bytes":7371,"sha512":"fk7aysJ3X74+Lqcwzj30qnOaGT3JNWJlVeyaIirp2KA03BTu8YN6CrP9W69Zka9xp791+QFhGsfmmkCRpUZQuQ=="},"catalog":{"bytes":60407,"sha512":"UaSRdnhvYp/zbIndIU9gdH9lKY8vMwHJUHUKRZXuKbnJ6R+p9tb7fRg793Rw1Gf0ngssY1nkBn0wVHcWtzs44Q=="},"locale":{"bytes":152065,"sha512":"pzblYUPz3l6UsZcgZDZNkioli5fSurvCclVkfEJ9p/dYY9baEcfZZQZZdgFh3sups7rzlMpXpUTYwpLV6H2gNA=="}}};
 
   async function searchIndexDigest(bytes) {
     const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-512',bytes));
@@ -8031,8 +8039,10 @@ function markSharedLabels(body, kind, id) {
 }
 // Match only against catalogue text and IDs from the signed release.
 // The abbreviated caption hashes are routing hints, never proof of identity.
-const fastData={"perfume":[["katalog-laboratorium-generated-07.json","BERUBAH_01",1527683,"U7zLt1k1bZP22dEivzeJLtV4lr0gElzbJfvx9tdAZ8VROLRMErVCIlWTocC0stc3UqHORU8xQ7C2E81NsH5JSw==",3771293,"Mdv9k0ravdrY0clCJ32CuxkAJopfYHNiBnssxCjA/k4IU2/dofvLDj9u7xctDN+UhUSzh/4StOdz6OxwbyGAzg=="]],"lab":[["katalog-laboratorium-tambahan-02b.json","BERUBAH_01",1800474,"5nDg9o+vbQXmDN2auiw2cfQLBChwbYBk51M9daMOMFwAJLAu4ufycioFQXSqp+aD5XQmD1Q5cleQ67OMF7kGAQ==",4771318,"aEcWnFC63NFsXas2+zKMyjDTHtt724gY7TItQCZnFG1UhEdklftHnmQDpErN4aqlCeNl93wCrKOhRSuF1bunNA=="],["katalog-laboratorium-tambahan-03.json","BERUBAH_01",1759178,"a+u7SvC65tfmig5SboyYc8hPlri2eHdkFED1FS94MTjwMLJSG2usBT8hxH+TTFI08Imi+cT+I58GkiGsajd2dQ==",4370715,"+N5flgaZlmpZj7k9Nrobzep4zvu1JZhrO+cKp76Z9lN731YWjSatHES8paF6RjKDpeqUZLT/gYZhTCG83YT4xA=="],["katalog-laboratorium-generated-19.json","BERUBAH_01",1782611,"67ASXwdM/xMV9MF8wHlbqhgEK3LzENskFhrqlLgpjMd90XweIBhOrq98MJyteeiTrzk/XPRTlV3oX7bFvURGog==",6301273,"dVr5KW5NgJSrwM2cwy1NzkPIZJixLYK2DXjDDM05UnIt9I3CdnebdVNhco1OCAef6vNHOr6FRduFWw/NbJDcLA=="]],"new":["katalog-laboratorium-generated-20.json","BERUBAH_01",1465811,"MpssNDIKcoiCFn2hy6Ry+jwg6u052IAxjrh1KxS3TUDYwtnI3LQ89iefvdhFLAld3GKJOL2+NXZtFLPXbEn1fQ==",3267338,"2+lxoQRvWuvFqzFh3GbA86PX8UWL6YwF18X4A5nisPhgUFg47PI1gu0AYlvyabI9jWzfpYdpTtFoU233ylWe1w=="],"summaries":["katalog-laboratorium-hutanlab-02.json","BERUBAH_01",1645099,"i5ZXljHR4E0iQCtwN+4FESgL9imywjXsMoLE4O8iYznJuobVM7mWF2nf3gsyGbCfFkqwZNf9TJ/uDxMLB8Ke5w==",1263954,"guxyd52qcZGi3nLTHqtS0iur0ZcODdWKbV/Wvs02P43/i3Z39SLs245IBFgzPW0BQ3SOy9i6QA7bPESOIRbgFw=="]};
+const fastData={"perfume":[["katalog-laboratorium-generated-07.json","BERUBAH_01",1755611,"UHrGRDuDRwbKVzoroUfwa9fwdOBxbTd8F37o2Tnneq3O3CJYqozSDRFhyHR1e3LY9Lep0ne7NTsImBJ3sjfw5A==",5658632,"ZbshqLxuN46LDCj4dLpMVBgIVACKQEoTVmPePz4XPuRt8FJ8QXkjXGP+nKmOghWJ99OZDIcGjDSCa1+yuWtt8w=="]],"lab":[["katalog-laboratorium-tambahan-02b.json","BERUBAH_01",1800474,"5nDg9o+vbQXmDN2auiw2cfQLBChwbYBk51M9daMOMFwAJLAu4ufycioFQXSqp+aD5XQmD1Q5cleQ67OMF7kGAQ==",4771318,"aEcWnFC63NFsXas2+zKMyjDTHtt724gY7TItQCZnFG1UhEdklftHnmQDpErN4aqlCeNl93wCrKOhRSuF1bunNA=="],["katalog-laboratorium-tambahan-03.json","BERUBAH_01",1759178,"a+u7SvC65tfmig5SboyYc8hPlri2eHdkFED1FS94MTjwMLJSG2usBT8hxH+TTFI08Imi+cT+I58GkiGsajd2dQ==",4370715,"+N5flgaZlmpZj7k9Nrobzep4zvu1JZhrO+cKp76Z9lN731YWjSatHES8paF6RjKDpeqUZLT/gYZhTCG83YT4xA=="],["katalog-laboratorium-generated-19.json","BERUBAH_01",1782611,"67ASXwdM/xMV9MF8wHlbqhgEK3LzENskFhrqlLgpjMd90XweIBhOrq98MJyteeiTrzk/XPRTlV3oX7bFvURGog==",6301273,"dVr5KW5NgJSrwM2cwy1NzkPIZJixLYK2DXjDDM05UnIt9I3CdnebdVNhco1OCAef6vNHOr6FRduFWw/NbJDcLA=="]],"new":["katalog-laboratorium-generated-20.json","BERUBAH_01",1892431,"7hm4NqA1bv85dxFyALEsSZ9GnOd16WefgHCZv4UYAAne5B8R3JUAQB0ffeCX3u9mDh7k5xq0V4xGkMwN6dlbGQ==",6171153,"fzuPBULMlHArbn0kgHb61Elr0+kDp30DlcV1TpCmKdFMVKqdiAUa2s4MHPHA0LiPqvt/q04szJHWetfyJ6/nPw=="],"summaries":["katalog-laboratorium-hutanlab-02.json","BERUBAH_01",1645099,"i5ZXljHR4E0iQCtwN+4FESgL9imywjXsMoLE4O8iYznJuobVM7mWF2nf3gsyGbCfFkqwZNf9TJ/uDxMLB8Ke5w==",1263954,"guxyd52qcZGi3nLTHqtS0iur0ZcODdWKbV/Wvs02P43/i3Z39SLs245IBFgzPW0BQ3SOy9i6QA7bPESOIRbgFw=="]};
 function keyText(value,literal){
+ // Plain ASCII without decimal separators or spelled-out units has no Unicode or unit conversions.
+ if(typeof value==='string'&&!/[^\x00-\x7f]|\d[.,~]\d|mil|lit/i.test(value))return value.toLowerCase().replace(/[^a-z0-9]+/g,'');
  const text=String(value||'').replace(/\s+[\/#|·_~]+\s+/g,' ').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[αβγδεκλ]/g,c=>({'α':'alpha','β':'beta','γ':'gamma','δ':'delta','ε':'epsilon','κ':'kappa','λ':'lambda'})[c]).replace(/[µμ]/g,'u').replace(/×/g,'x').replace(/ß/g,'ss').replace(/œ/g,'oe');
  const scaled=literal===true?text:text.replace(/(\d)\s*(?:millilit(?:er|re)s?|mililit(?:er|ro)s?|mililitre[s]?|mililiter)\b/g,'$1ml').replace(/(\d)\s*(?:lit(?:er|re|ro)s?)\b/g,'$1l').replace(/(\d)\s*(?:milligram(?:me)?s?|miligram(?:os?)?)\b/g,'$1mg');
  return scaled.replace(/(\d)[.,](?=\d)/g,'$1~').replace(/\./g,'').replace(/(\d)~(?=\d)/g,'$1.').replace(/[^a-z0-9.]+/g,'').replace(/(?<!\d)\.|\.(?!\d)/g,'');
@@ -8068,12 +8078,14 @@ function indexText(map,k,e){
  else if(v!==e){if(Array.isArray(v)){if(v[v.length-1]!==e)v.push(e);}else map.set(k,[v,e]);}
 }
 const many=v=>v?(Array.isArray(v)?v:[v]):[];
+// A missing length bit rules out a prefix. Always check the complete signed key.
+function lengthSlot(s){return ((s.charCodeAt(0)*1451+s.charCodeAt(1)*37+s.charCodeAt(2))&8191)*10;}
 function fastDirectory(kind){
  if(kind!=='lab'&&kind!=='perfume')throw Error('Unknown catalogue');
  return loadOnce(kind,async()=>{
  const pins=kind==='lab'?[...fastData.lab,fastData.new]:fastData.perfume;
- const pages=await Promise.all(pins.map(async pin=>new TextDecoder('utf-8',{fatal:true}).decode(await fastBytes(pin))));
- const entries=[],ids=new Map(),exact=new Map(),codes=new Map();
+ const pages=await Promise.all(pins.map(async pin=>pin===fastData.new?newPage():new TextDecoder('utf-8',{fatal:true}).decode(await fastBytes(pin))));
+ const entries=[],ids=new Map(),exact=new Map(),codes=new Map(),widths=new Uint32Array(81920);
  let notes,tags,hi=[];
  if(kind==='lab')pages.slice(0,3).forEach((page,i)=>{const a=page.lastIndexOf('\n@');if(a<0)throw Error('Missing caption keys');hi.push(fastBinary(page.slice(a+2)));pages[i]=page.slice(0,a);});
  if(kind==='perfume'){
@@ -8092,8 +8104,11 @@ function fastDirectory(kind){
    if(!id||ids.has(id)||!Number.isInteger(packet)||packet>7||(kind==='lab'&&DiracLabWithdrawn(id)))throw Error('Invalid catalogue entry');
    const e={id,packet,labels:labels.split(' '),keys:keys?keys.split(' '):[],brand,pack};
    ids.set(id,e);entries.push(e);
-   e.labels.forEach(k=>indexText(exact,k,e));
-   e.keys.forEach(k=>indexText(codes,k,e));
+   e.labels.forEach(k=>{
+    indexText(exact,k,e);
+    if(k.length>=3&&k.length<=320)widths[lengthSlot(k)+((k.length-1)>>>5)]|=1<<((k.length-1)&31);
+   });
+   e.keys.forEach((k,j)=>{if(kind==='perfume'&&k[0]==='~'){k=k.slice(1);e.keys[j]=k;e.labels.push(k);}indexText(codes,k,e);});
    if((i&1023)===1023&&performance.now()>tick){await yieldSearchWork();tick=performance.now()+15;}
   }
  }
@@ -8102,7 +8117,11 @@ function fastDirectory(kind){
   notes=new Uint8Array(hi.reduce((n,a)=>n+a.length,0));
   let at=0;hi.forEach(a=>{notes.set(a,at);at+=a.length;});
  }
- return {entries,ids,exact,codes,notes,tags,kind};
+ if(kind==='perfume')for(const [code,refs] of Object.entries({"8":["p9432"],"50":["p9480","p9529","p10638","p10879","p10917"],"57":["057"],"85":["085"],"93":["p7430"],"30":["p9604","p9606","p10882","p10900","p10915"],"25":["p9644"],"90":["p9645","090","p10252"],"75":["p9753","p9754","p10205","p10230","p10294","p10295","p10296","p10297","p10298","p10299","p10300","p10998"],"91":["091"],"88":["088"],"80":["p10982"],"76":["076"],"79":["079"]}))for(const ref of refs){
+  const row=ids.get(ref);if(row)indexText(codes,code,row);
+ }
+ if(kind==='lab'){batchReady=true;fastPending.delete('lab-first');fastPending.delete('lab-page');}
+ return {entries,ids,exact,codes,notes,tags,kind,widths};
  });
 }
 function fastCaptionTable(db){
@@ -8133,8 +8152,8 @@ function fastAffix(db,k){
  if(k.length<5||k.length>480)return [];
  const found=[];
  for(let i=1;i<=Math.min(20,k.length-3);i++){
-  if(noiseQty.test(k.slice(-i)))found.push(...many(db.exact.get(k.slice(0,-i))),...many(db.codes.get(k.slice(0,-i))));
-  if(noiseQty.test(k.slice(0,i)))found.push(...many(db.exact.get(k.slice(i))));
+  if(k.charCodeAt(k.length-i)<=57&&noiseQty.test(k.slice(-i))&&!(/\d/.test(k[k.length-i-1])&&/^\d+$/.test(k.slice(-i))))found.push(...many(db.exact.get(k.slice(0,-i))),...many(db.codes.get(k.slice(0,-i))));
+  if(k.charCodeAt(0)<=57&&noiseQty.test(k.slice(0,i)))found.push(...many(db.exact.get(k.slice(i))));
  }
  return found;
 }
@@ -8155,50 +8174,97 @@ function supplierMatch(db,raw,k){
 function fastEdge(db){
  if(db.edge)return db.edge;
  const b=1<<18,head=new Int32Array(b),len=db.entries.reduce((n,e)=>n+e.labels.length,0);
- const next=new Int32Array(len*4+1),owners=new Uint32Array(len+1),ids=new Uint16Array(len+1);
- let n=0;
- const bucket=(k,side)=>{
-  if(side===3)return labelHash(k.slice(0,3)+k.slice(-3)+k.length+'|'+k.replace(/\D/g,''))&(b-1);
+ const next=new Int32Array(len*4+1),owners=new Uint32Array(len),ids=new Uint16Array(len),numbers=new Uint32Array(len);
+ const bucket=(k,side,num)=>{
   const width=k.length<12?2:k.length<20?4:6;
-  const s=side===0?k.slice(0,width):side===1?k.slice(-width):k.slice(Math.max(0,(k.length>>1)-(width>>1)),(k.length>>1)+(width>>1));
-  return (labelHash(s)+side*113)&(b-1);
+  const s=side===0?k.slice(0,width):side===1?k.slice(-width):side===2?k.slice((k.length-width)>>1,(k.length+width)>>1):k.slice(0,3)+k.slice(-3)+k.length;
+  return (labelHash(s)+side*113+Math.imul(num,63689))&(b-1);
  };
- db.entries.forEach((e,i)=>e.labels.forEach((k,j)=>{
-  owners[n]=i;ids[n]=j;
-  for(let side=0;side<4;side++){
-   const h=bucket(k,side),p=n*4+side+1;
-   next[p]=head[h];head[h]=p;
+ let n=0;
+ for(let i=0;i<db.entries.length;i++){
+  const labels=db.entries[i].labels;
+  for(let j=0;j<labels.length;j++){
+   const k=labels[j],num=labelHash(k.replace(/\D/g,''));
+   owners[n]=i;ids[n]=j;numbers[n]=num;
+   for(let side=0;side<4;side++){
+    const h=bucket(k,side,num),p=n*4+side+1;
+    next[p]=head[h];head[h]=p;
+   }
+   n++;
   }
-  n++;
- }));
- return db.edge={bucket,head,next,owners,ids};
+ }
+ return db.edge={bucket,head,next,owners,ids,numbers,recent:new Map()};
+}
+// A compact positional filter routes scattered edits. Only authenticated
+// titles within the normal edit limit and with identical digits can qualify.
+function scattered(db,k,num,cap,test){
+ const edge=db.edge,{owners,ids,numbers}=edge;
+ const size=owners.length;
+ const signature=(s,i)=>((s.charCodeAt(i)&31)|((s.charCodeAt(i+1)&31)<<5)|((s.charCodeAt(i+2)&31)<<10)|((s.charCodeAt(i+3)&31)<<15)|((s.charCodeAt(i+4)&31)<<20)|((s.charCodeAt(i+5)&31)<<25));
+ const slot=(length,key)=>(length+Math.imul(key,7919))&65535;
+ if(!edge.groups){
+  const groups=new Uint32Array(65537),data=new Uint32Array(size*6);
+  for(let j=0;j<size;j++)groups[slot(db.entries[owners[j]].labels[ids[j]].length,numbers[j])+1]++;
+  for(let j=1;j<groups.length;j++)groups[j]+=groups[j-1];
+  const pos=groups.slice();
+  for(let j=0;j<size;j++){
+   const s=db.entries[owners[j]].labels[ids[j]],at=6*pos[slot(s.length,numbers[j])]++;
+   data[at]=j;
+   for(let x=0;x<5;x++)data[at+x+1]=signature(s,x*6);
+  }
+  edge.groups=groups;edge.data=data;
+ }
+ const {groups,data}=edge,patterns=new Int32Array(15);
+ for(let i=0;i<5;i++)for(let j=0;j<3;j++)patterns[3*i+j]=signature(k,i*6+j-1);
+ const mismatch=x=>(x|(x>>>1)|(x>>>2)|(x>>>3)|(x>>>4))&0x2108421;
+ for(const delta of [0,1,-1]){
+  const length=k.length+delta,b=slot(length,num),n=Math.min(5,Math.ceil(length/6));
+  for(let at=6*groups[b],end=6*groups[b+1];at<end;at+=6){
+   let errors=0;
+   for(let i=0;i<n;i++){
+    const a=data[at+i+1],p=3*i;
+    let bits=mismatch(a^patterns[p+1])&mismatch(a^patterns[p])&mismatch(a^patterns[p+2]);
+    bits-=bits>>>1&0x55555555;
+    bits=(bits&0x33333333)+(bits>>>2&0x33333333);
+    errors+=Math.imul((bits+(bits>>>4))&0x0f0f0f0f,0x01010101)>>>24;
+    if(errors>cap)break;
+   }
+   if(errors<=cap)test(data[at]);
+  }
+ }
 }
 function fastTypo(db,k){
  if(k.length<4||k.length>320||!/[a-z]/.test(k))return [];
- const cap=Math.min(10,Math.max(1,Math.floor(k.length/3))),digits=k.replace(/\D/g,''),measure=DiracCatalogMatcher.titleDistance(k,cap);
- const {bucket,head,next,owners,ids}=fastEdge(db),scored=new Map(),seen=new Set();
+ const {bucket,head,next,owners,ids,numbers,recent}=fastEdge(db);
+ if(recent.has(k))return recent.get(k).slice();
+ const cap=Math.min(10,Math.max(1,Math.floor((k.length+1)/3))),digits=k.replace(/\D/g,''),num=labelHash(digits),measure=DiracCatalogMatcher.titleDistance(k,cap);
+ const scored=new Map(),seen=new Set();
  let best=cap;
+ function test(at){
+  if(numbers[at]!==num||seen.has(at))return;
+  const e=db.entries[owners[at]],s=e.labels[ids[at]];
+  if(Math.abs(s.length-k.length)>Math.min(cap,best+2)||s.length<4||s.replace(/\D/g,'')!==digits)return;
+  seen.add(at);
+  let diff=0;
+  if(s.length===k.length){
+   for(let i=0;i<s.length&&diff<=best;i++)if(s[i]!==k[i])diff++;
+  }else diff=best+1;
+  if(diff>1)diff=measure(s);
+  if(diff>cap||diff>Math.max(1,Math.floor(Math.min(k.length+1,s.length)/3)))return;
+  best=Math.min(diff,best);
+  if(!scored.has(e)||diff<scored.get(e))scored.set(e,diff);
+ }
  for(const side of [3,2,0,1]){
-  const slot=bucket(k,side);
-  for(let p=head[slot];p>0;p=next[p]){
-   const at=Math.floor((p-1)/4);
-   if(seen.has(at))continue;
-   const e=db.entries[owners[at]],s=e.labels[ids[at]];
-   if(Math.abs(s.length-k.length)>Math.min(cap,best+2)||s.length<4||s.replace(/\D/g,'')!==digits)continue;
-   seen.add(at);
-   let diff=0;
-   if(s.length===k.length){
-    for(let i=0;i<s.length&&diff<=best;i++)if(s[i]!==k[i])diff++;
-   }else diff=best+1;
-   if(diff>1)diff=measure(s);
-   if(diff>cap||diff>Math.max(1,Math.floor(Math.min(k.length,s.length)/3)))continue;
-   best=Math.min(diff,best);
-   if(!scored.has(e)||diff<scored.get(e))scored.set(e,diff);
-  }
+  const h=bucket(k,side,num);
+  for(let p=head[h];p>0;p=next[p])test((p-1)>>>2);
   if(side===3&&scored.size&&(best<=1||[...scored.keys()].some(e=>e.labels.some(s=>s.length===k.length&&s.slice(0,3)===k.slice(0,3)&&s.slice(-3)===k.slice(-3)))))break;
  }
- const margin=best<2?0:best<5?1:2;
- return [...scored.keys()].reverse().filter(e=>scored.get(e)<=best+margin).sort((a,b)=>scored.get(a)-scored.get(b));
+ if(!scored.size||best===1&&k.length>=7&&k.length<=10||best>=2&&!scored.keys().next().value.labels.some(s=>s.length===k.length&&s.slice(0,3)===k.slice(0,3)&&s.slice(-3)===k.slice(-3)))scattered(db,k,num,cap,test);
+ const margin=best<2?(k.length>=7&&k.length<=10&&best===1?1:0):best<5?1:2;
+ const result=[...scored.keys()].reverse().filter(e=>scored.get(e)<=best+margin).sort((a,b)=>scored.get(a)-scored.get(b));
+ if(recent.size>=8)recent.delete(recent.keys().next().value);
+ recent.set(k,result.slice());
+ return result;
 }
 const specialKeys=[["l5730", "red", "bin"], ["l8128", "yellow", "bin"], ["l1359", "red", "cabinet"]];
 function namedFamily(db,k){
@@ -8214,18 +8280,30 @@ function namedFamily(db,k){
     const productName=s=>s.replace(/^(?:parfum|perfume|fragrance)(?!decant)/,'');
     if(!db.brandRoots){
      const roots=new Map();
-     for(const e of db.entries)for(const label of e.labels){
-      const name=productName(label);
+     for(const e of db.entries){
+      e.brandNames=e.labels.map(productName);
+      for(const name of e.brandNames){
       indexText(roots,name.slice(0,3),e);
       if(name.length>=8)indexText(roots,name.slice(0,8),e);
+      if(name.length>=16)indexText(roots,name.slice(0,16),e);
+      }
      }
      db.brandRoots=roots;
     }
-    const pool=many(db.brandRoots.get(stem.slice(0,stem.length>=8?8:3)));
-    for(const e of pool)if(e.labels.some(label=>{const s=productName(label);return s.startsWith(stem)&&(!suffix||s.endsWith(suffix)&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|eaudetoilette|[0-9])/.test(s.slice(stem.length)))}))rows.push(e);
+    const pool=many(db.brandRoots.get(stem.slice(0,stem.length>=16?16:stem.length>=8?8:3)));
+    for(const e of pool)if(e.brandNames.some(s=>{return s.startsWith(stem)&&(!suffix||s.endsWith(suffix)&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|eaudetoilette|[0-9])/.test(s.slice(stem.length)))}))rows.push(e);
     if(!rows.length&&stem.length>7&&suffix){
-     const edit=DiracCatalogMatcher.titleDistance(stem,1);
-     for(const e of many(db.brandRoots.get(stem.slice(0,3))))if(e.labels.some(label=>{const s=productName(label);return s.endsWith(suffix)&&edit(s.slice(0,stem.length))<=1&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|[0-9])/.test(s.slice(stem.length))}))rows.push(e);
+     // Equal-length prefixes at distance one differ at one letter or one adjacent transposition.
+     const close=s=>{
+      if(s.length<stem.length)return false;
+      let i=0;
+      while(i<stem.length&&stem[i]===s[i])i++;
+      if(i===stem.length)return true;
+      if(i+1<stem.length&&s[i]===stem[i+1]&&s[i+1]===stem[i])i++;
+      for(i++;i<stem.length;i++)if(stem[i]!==s[i])return false;
+      return true;
+     };
+     for(const e of many(db.brandRoots.get(stem.slice(0,3))))if(e.brandNames.some(s=>{return s.endsWith(suffix)&&close(s)&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|[0-9])/.test(s.slice(stem.length))}))rows.push(e);
     }
     if(rows.length)return rows.sort((a,b)=>a.labels[0].length-b.labels[0].length);
    }
@@ -8241,7 +8319,7 @@ function namedFamily(db,k){
    rows=specialKeys.slice().reverse().filter(([id,shade,group])=>shade===color&&(!type||type===group)).map(r=>db.ids.get(r[0])).filter(Boolean);
   }
  }
- if(!rows.length&&/rs232/.test(k)&&/turbid|kekeruh|turbiet|turbidez/.test(k))rows=db.entries.filter(e=>e.labels.some(v=>v.includes('rs232')&&/turbid|kekeruh/.test(v))&&e.labels.some(v=>/cable|kabel/.test(v))===/cable|kabel/.test(k));
+ if(!rows.length&&/rs232/.test(k)&&/turbid|kekeruh|turbiet|turbidez/.test(k))rows=(db.serialMeters??=db.entries.filter(e=>e.labels.some(v=>v.includes('rs232')&&/turbid|kekeruh/.test(v)))).filter(e=>e.labels.some(v=>/cable|kabel/.test(v))===/cable|kabel/.test(k));
  return rows;
 }
 function collectBatch(db,k){
@@ -8262,33 +8340,78 @@ function fastListResult(rows,more={}){
 async function batchMatches(value){
  return collectBatch(await fastDirectory('lab'),keyText(value)).map(row=>row.id);
 }
+const missingBatch=Error('Verified catalogue unavailable');
+let batchReady=false;
+const newPage=()=>loadOnce('lab-page',async()=>new TextDecoder('utf-8',{fatal:true}).decode(await fastBytes(fastData.new)));
+async function recoverBatch(q,valid,rescue=true){
+ const api=globalThis.DiracLabQuery;
+ if(!api)return null;
+ const db=await loadOnce(rescue?'lab-rescue':'lab-first',async()=>api.directory(rescue?await DiracBatchLab.all(await DiracJSON.read(DiracBatchLab.source)):await newPage(),keyText));
+ return valid()?fastListResult(api.select(db,keyText(q.replace(/\.webp$/i,'')))):null;
+}
 async function fastList(kind,raw,valid=()=>true){
  const input=String(raw||'').trim();
  if(!input||input.length>8192)return null;
- const db=await fastDirectory(kind);
+ let db;
+ try{db=await fastDirectory(kind);}catch(e){
+  if(kind!=='lab'||!valid())throw e;
+  return recoverBatch(input,valid).catch(()=>{throw missingBatch;});
+ }
  if(!valid())return null;
  const k=keyText(input.replace(/\.webp$/i,''));
  if(!k)return null;
- const id=/^(?:#|lab[- ]?)?([a-z]*\d+)$/i.exec(input)?.[1]?.toLowerCase();
- if(id&&db.ids.has(id))return fastListResult([db.ids.get(id)]);
- const suffix=/·\s*#([a-z]*\d+)\s*$/i.exec(input);
- if(suffix){
-  const owner=db.ids.get(suffix[1].toLowerCase());
-  if(owner)return fastListResult([owner]);
+ const byID=id=>db.ids.get(id)||db.ids.get(id.toUpperCase())||db.ids.get(id.toLowerCase());
+ const code=/^(#|lab[- ]?)?([a-z]*\d+)$/i.exec(input),owner=code?byID(code[2]):/^[a-z]+\d+$/.test(k)?byID(k):null;
+ if(owner&&code?.[1])return fastListResult([owner]);
+ if(input.includes('#')){
+  let marked;
+  for(const m of input.matchAll(/·\s*#([a-z]*\d+)(?=$|[\s·.,;:!?\/])/gi)){
+   const row=byID(m[1]);
+   if(!row||marked&&row!==marked){marked=null;break;}
+   marked=row;
+  }
+  if(marked)return fastListResult([marked]);
  }
  const exact=many(db.exact.get(k)),codes=many(db.codes.get(k));
- if(kind==='lab'&&/^(?:turbidimet(?:er|re|ro)|turbiditymeter|kekeruhan|turbidity|turbidez|turbidite)$/.test(k)){
-  const related=db.entries.filter(e=>e.labels.some(v=>/turbidimet|turbidity|kekeruhan|turbidez|turbidite/.test(v)));
-  if(related.length)return fastListResult([...exact,...related]);
+ if(owner)return fastListResult([owner,...exact,...codes]);
+ if(kind==='lab'&&k.length<85&&/turbid|turbiet|kekeruh|nephelomet|nefelomet/.test(k)&&!input.includes('·')){
+  const probe=k.replace(/\d+(?:pcs?|pieces?|buah|units?|biji|piezas?|unites?|unidades?)$/,'');
+  const portable=/portab(?:le|el)|portati[fl]|mudahalih|handheld|pocket|genggam/;
+  const rest=probe.replace(/(?:air|water|deleau|delagua)$/,'').replace(/(?:alat)?(?:pengukur|penguji|ukur|uji|meter)?(?:kekeruhan|turbiditas)|turbidi?met(?:er|re|ro)|turbidity(?:met(?:er|re)|tester|monitor)?|(?:medidorde)?turbidez|turbidite|nephelometer|nefelomet(?:er|ro)/g,'').replace(portable,'').replace(/(?:standar[d]?|piawaian|norm[ae])?iso/,'');
+  if(!rest){
+   const group=db.meters??=db.entries.filter(e=>e.labels.some(v=>/turbidimet|turbidity|kekeruhan|turbidez|turbidite|nephelomet|nefelomet/.test(v)));
+   const mobile=portable.test(probe),iso=probe.includes('iso');
+   const related=group.filter(e=>(!mobile||e.labels.some(v=>portable.test(v)))&&(!iso||e.labels.some(v=>v.includes('iso'))));
+   if(related.length)return fastListResult([...exact,...codes,...related]);
+  }
+ }
+ if(kind==='lab'&&globalThis.DiracLabQuery&&k.length<=320&&(!exact.length||exact.length>1||/elisa|himedia|biologix|btlab|elabscience|\d(?:g|ml|mg|ul|ug|tests?|tes)$/.test(k))){
+  const preferred=DiracLabQuery.find(db,k,exact,codes);
+  if(preferred.length)return fastListResult([...preferred,...exact,...codes]);
  }
  if(exact.length||codes.length)return fastListResult([...exact,...codes]);
  const named=input.replace(/^(?:judul|nama produk|product name|product title|title|titre|nom du produit|t[ií]tulo|nombre del producto|tajuk|deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu,'').replace(/\s+(?:deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu,' ');
- const clean=named===input?k:keyText(named);
+ let clean=named===input?k:keyText(named);
  if(clean!==k&&db.exact.has(clean))return fastListResult(many(db.exact.get(clean)));
 
  if(kind==='lab'&&/^(?:fireproof|fireporrf|tahanapi|fireresistant|ignifuge|ignifugo)$/.test(clean)){
-  const hits=db.entries.filter(e=>e.labels.some(v=>/fireproof|fireresistant|tahanapi|ignifug/.test(v)));
+  const hits=db.fire??=db.entries.filter(e=>e.labels.some(v=>/fireproof|fireresistant|tahanapi|ignifug/.test(v)));
   if(hits.length)return fastListResult(hits);
+ }
+ const reference=/^(?:(?:sku|ref(?:erence)?|kode(?: produk)?|product code|code(?: produit)?|código|kod(?: produk)?|référence)\s*[:#-]?\s+|#)?([a-z]*[- ]?\d+|[a-z0-9]+[-./_][a-z0-9.-]+)(?:[\s,;|/!]+(?:x\s*)?\d+(?:[.,]\d+)?\s*(?:pcs?|ml|ul|µl|mg|kg|g|mm|cm|l|buah|units?|biji|pieces?|tests?|tes)?)?$/iu.exec(named);
+ if(reference){
+  const ref=keyText(reference[1]),v=byID(ref),rows=[...many(db.exact.get(ref)),...many(db.codes.get(ref))];
+  if(v||rows.length)return fastListResult(v?[v,...rows]:rows);
+ }
+ const counted=named.replace(/\s+(?:[x×]\s*\d+|\d+\s*(?:pcs?|pieces?|units?|buah|unit[ée]s?|unidades?|biji|piezas?))\.?\s*$/iu,'');
+ const stem=counted===named?clean:keyText(counted);
+ if(stem&&stem!==clean){
+  const v=byID(stem),a=[...many(db.exact.get(stem)),...many(db.codes.get(stem))];
+  if(v||a.length)return fastListResult(v?[v,...a]:a);
+
+ }
+ if(kind==='lab'&&clean.length<95&&!input.includes('·')&&/(?:firepr|firepo|fireresist|tahanapi|ignifug|coupefeu|antifuego|rs232)/.test(clean)){
+  const rows=namedFamily(db,clean);if(rows.length)return fastListResult(rows);
  }
  const affix=fastAffix(db,clean);
  if(affix.length){
@@ -8306,7 +8429,9 @@ async function fastList(kind,raw,valid=()=>true){
  if(direct.length)return fastListResult(direct,{detail:true});
  if(clean.length>=4&&clean.length<=1100){
   const prefixes=[];
+  const baseSlot=lengthSlot(clean);
   if(clean.length>9)for(let i=Math.min(clean.length-3,320);i>=3;i--){
+   if(!(db.widths[baseSlot+((i-1)>>>5)]&(1<<((i-1)&31))))continue;
    const a=clean.slice(0,i),r=db.exact.get(a);
    if(!r)continue;
    const tail=clean.slice(i);
@@ -8330,7 +8455,11 @@ async function fastList(kind,raw,valid=()=>true){
    prefixes.push([many(r),tail]);
   }
   if(db.kind==='perfume'||prefixes.length||clean.length>=8){
-   const table=await fastCaptionTable(db);
+   let table;
+   try{table=await fastCaptionTable(db);}catch(e){
+    if(kind!=='lab'||!valid())throw e;
+    return recoverBatch(input,valid).catch(()=>{throw missingBatch;});
+   }
    if(!valid())return null;
    for(const [candidates,tail]of prefixes){
     const keys=new Set(table(tail)),matched=candidates.filter(e=>keys.has(e));
@@ -8338,8 +8467,25 @@ async function fastList(kind,raw,valid=()=>true){
    }
    const signed=table(clean);
    if(signed.length)return fastListResult(signed,{caption:clean});
+   if(stem!==clean&&stem.length>=4){
+    const short=table(stem);
+    if(short.length)return fastListResult(short,{caption:stem});
+    for(const [candidates,tail] of prefixes){
+     const cut=stem.slice(clean.length-tail.length);
+     if(!cut)continue;
+     const keys=new Set(table(cut)),matched=candidates.filter(e=>keys.has(e));
+     if(matched.length)return fastListResult(matched,{caption:cut});
+    }
+   }
   }
  }
+ const correctedRows=rows=>{
+  if(kind==='lab'&&globalThis.DiracLabQuery){
+   rows=DiracLabQuery.restrict(input,rows);
+   if(!rows.length)rows=DiracLabQuery.approximate(db,input,stem);
+  }
+  return fastListResult(rows,{typo:true});
+ };
  if(kind==='lab'){
   const typedPack=/^(.{4,}?)(\d+(?:[.]\d+)?(?:mg|kg|g|ml|ul|l|tests?|tes))$/.exec(clean);
   if(typedPack){
@@ -8350,19 +8496,23 @@ async function fastList(kind,raw,valid=()=>true){
    }
    if(near.length)return fastListResult(near.sort((a,b)=>a.labels[0].length-b.labels[0].length));
    const full=fastTypo(db,clean),match=fastTypo(db,base).filter(e=>e.pack===pack);
-   if(match.length||full.length)return fastListResult([...full,...match],{typo:true});
+   if(match.length||full.length)return correctedRows([...full,...match]);
   }
  }
  if(/[a-z][@$!](?=[a-z])/i.test(named)){
   const normal=keyText(named.replace(/([a-z])([@$!])(?=[a-z])/gi,(_,a,c)=>a+(c==='@'?'a':c==='$'?'s':'i')));
   const literalHit=many(db.exact.get(normal));
-  if(literalHit.length)return fastListResult(literalHit,{typo:true});
+  if(literalHit.length)return correctedRows(literalHit);
  }
- const family=namedFamily(db,clean);
+ const family=namedFamily(db,stem);
  if(family.length)return fastListResult(family);
- const literal=keyText(named,true);
- const similar=literal!==clean?[...fastTypo(db,literal),...fastTypo(db,clean)]:fastTypo(db,clean);
- if(similar.length)return fastListResult(similar,{typo:true});
+ const literal=keyText(counted,true);
+ const similar=literal!==stem?[...fastTypo(db,literal),...fastTypo(db,stem)]:fastTypo(db,stem);
+ if(counted!==named&&(!similar.length||!/[!#|／~]$/.test(counted.trim()))){
+  const packaged=fastTypo(db,clean);
+  if(packaged.length)return correctedRows([...packaged,...similar]);
+ }
+ if(similar.length||kind==='lab')return correctedRows(similar);
  return null;
 }
 
@@ -8718,7 +8868,7 @@ const localized=globalThis.DiracProductLocales.localizedLabel;
 const [visibleName, visibleNote] = cardLabels(kind, row.id, localized(kind,title,locale), localized(kind,fields[2],locale));
 image.alt=localized(kind,title,locale);
 link.setAttribute('aria-label', copy[2] + ' · ' + visibleName);
-cardTextContent(kicker,fields[0]);cardTextContent(heading,visibleName);cardTextContent(brand,fields[1]);
+cardTextContent(kicker,kind==='perfume'&&fields[0]==='Parfum'?copy[1]:fields[0]);cardTextContent(heading,visibleName);cardTextContent(brand,fields[1]);
 if(fields[1]){if(brand.parentNode!==body)body.insertBefore(brand,notes);}else brand.remove();
 cardTextContent(notes,visibleNote);cardTextContent(price,fields[3]);cardTextContent(stock,fields[4]);stock.hidden=!fields[4];cardTextContent(cta,copy[2]);return article;
 };
@@ -8973,7 +9123,10 @@ const ownsPaintedCards=()=>grid.children.length===paintedCards.length&&paintedCa
 const mayReusePaintedCards=()=>ownsPaintedCards()||paintedDetached&&!grid.children.length&&paintedCards.every(card=>card.parentNode===null);
 
 const paint=()=>{
-if(kind==='lab'&&hits)hits=hits.filter(row=>!DiracLabWithdrawn(row.id));
+if(kind==='lab'&&hits){
+ hits=hits.filter(row=>!DiracLabWithdrawn(row.id));
+ if(globalThis.DiracLabQuery&&(tentative||broader||/porcine|cerdo|babi/i.test(search.value)))hits=DiracLabQuery.restrict(search.value,hits);
+}
 if(lookupOnly)return;
 const lang=language(),locale=searchLanguages.indexOf(lang),labels=copy[lang];
 const resultLabel=tentative?['nama produk serupa','similar product names','nama produk yang serupa','noms de produits similaires','nombres de productos similares'][locale]:labels[0];
@@ -9915,13 +10068,18 @@ function alternateMeasure(raw) {
     });
 }
 let quickSets;
-const newCards=new Map();
+const newCards=new Map(),recentRows=new Map(),batchNames=new WeakMap(),printed=new WeakMap();
+function hasCaption(r,k){
+ let a=printed.get(r);
+ if(!a)printed.set(r,a=[]);
+ return r.names.some((_,i)=>(a[i]??=keyText(DiracProductLocales.localizedLabel(kind,summaryFor(r,i),i)))===k);
+}
 async function fastRows(entries,valid){
  let mask=0,sets=false;
  const groups=new Map();
  for(const e of entries){
   if(e.packet===6)sets=true;
-  else if(e.packet===7)groups.set(Math.floor((+e.id-68403)/1000),+e.id);
+  else if(e.packet===7){const g=Math.floor((+e.id-68403)/1000);if(!newCards.has(g))groups.set(g,+e.id);}
   else mask|=1<<e.packet;
  }
  const jobs=[];
@@ -9955,19 +10113,57 @@ async function fastRows(entries,valid){
   if(e.packet===7){
    const n=+e.id-68403,batchLab=newCards.get(Math.floor(n/1000))?.[n%1000];
    if(!batchLab||batchLab.id!==+e.id)throw Error('Invalid verified product');
-   return {id:e.id,batchLab,file:batchLab.imageFile,names:searchLanguages.map(lang=>batchLab.locales[lang].title)};
+   if(!batchNames.has(batchLab))batchNames.set(batchLab,searchLanguages.map(lang=>batchLab.locales[lang].title));
+   return {id:e.id,batchLab,file:batchLab.imageFile,names:batchNames.get(batchLab)};
   }
   return index.byId.get(e.id)||access[e.packet]?.(e.id);
  }).filter(Boolean);
 }
 async function fastShow(typed,valid){
+ if(kind==='perfume'&&!cardPackets.size&&!packets.size&&!fastPending.has(kind)){
+  const first=loadPacket(0,true);cardPackets.set(0,first);
+  first.catch(()=>{if(cardPackets.get(0)===first)cardPackets.delete(0);});
+ }
+ const prev=recentRows.get(typed);
+ if(prev&&valid()){
+  hits=prev.slice();tentative=broader=description=fieldsComplete=false;
+  if(hits.length===1)lastUnique=hits[0].id;
+  paint();return true;
+ }
  const photo=kind==='lab'?DiracBatchLab.imageId(typed):null;
- const result=photo?{entries:[{id:String(photo),packet:7}]}:await fastList(kind,typed,valid);
+ let result=photo?{entries:[{id:String(photo),packet:7}]}:null;
+ if(!result&&kind==='lab'&&fastPending.has('lab-rescue'))result=await recoverBatch(typed,valid);
+ if(!result&&kind==='lab'&&!batchReady&&globalThis.DiracLabQuery?.likely(typed)){
+  void DiracJSON.read(DiracBatchLab.source).catch(()=>{});
+  result=await recoverBatch(typed,valid,false).catch(()=>null);
+  if(!valid())return false;
+ }
+ result??=await fastList(kind,typed,valid);
  if(!result||!valid())return false;
- let rows=await fastRows(result.entries,valid);
+ let rows;
+ try{rows=await fastRows(result.entries,valid);}catch(e){if(result.entries.some(r=>r.packet===7))throw missingBatch;throw e;}
  if(!valid())return false;
- if(result.caption)rows=rows.filter(r=>r.names.some((_,i)=>keyText(DiracProductLocales.localizedLabel(kind,summaryFor(r,i),i))===result.caption));
+ if(result.caption)rows=rows.filter(r=>hasCaption(r,result.caption));
  if(!rows.length)return false;
+ if(rows.length>1&&rows.length<=120&&!result.typo&&!result.caption){
+  const raw=typed.trim(),lower=raw.toLowerCase();
+  if(!/^(?:#|lab[- ]?)?[a-z]*\d+$/i.test(raw)){
+   const rank=r=>{
+    let value=2;
+    for(let i=0;i<r.names.length;i++){
+     const text=DiracProductLocales.localizedLabel(kind,kind==='perfume'?DiracProductLocales.collectionName(r.names[i],i):r.names[i],i);
+     if(text===raw)return 0;
+     if(text?.toLowerCase()===lower)value=1;
+    }
+    return value;
+   };
+   rows=rows.map(r=>[r,rank(r)]).sort((a,b)=>a[1]-b[1]||(a[1]===0?Number(!!b[0].batchLab)-Number(!!a[0].batchLab):0)).map(x=>x[0]);
+  }
+ }
+ if(!result.typo&&typed.length<=512&&rows.length<=12){
+  if(recentRows.size>=64)recentRows.clear();
+  recentRows.set(typed,rows.slice());
+ }
  hits=rows;tentative=!!result.typo;broader=description=fieldsComplete=false;
  if(hits.length===1)lastUnique=hits[0].id;
  paint();return true;
@@ -9976,14 +10172,14 @@ async function fastShow(typed,valid){
 async function show(token, query) {
   const ok=()=>active&&!handed&&token===version;
   const input=search.value.trim();
-  const instrument=kind==='lab'&&input!==DiracProductLocales.originalInstrument(input)&&!fastPending.has(kind);
+  const instrument=kind==='lab'&&!fastPending.has(kind)&&input!==DiracProductLocales.originalInstrument(input);
   if(instrument){
     await showPrevious(token,query);
     if(!ok()||hits?.length)return;
   }
   try{
     if(await fastShow(input,ok)||!ok())return;
-  }catch(error){if(!ok())return;}
+  }catch(error){if(!ok())return;if(error===missingBatch)throw error;}
   if(!instrument)await showPrevious(token,query);
   if(kind==='lab'&&ok()){
     const db=await fastDirectory(kind).catch(()=>null);
@@ -10653,9 +10849,9 @@ delete grid.dataset.searchPreview;grid.inert=true;grid.setAttribute('aria-busy',
 status.classList.add('catalogue-search-busy');status.textContent=copy[language()][2];
 previous.disabled=true;next.disabled=true;if(pageLabel)pageLabel.textContent='';
 const replayKey=kind==='perfume'&&search.value.length<=512?language()+'\0'+search.value:'';
-const delay=event?.inputType==='insertFromPaste'?0:
+const delay=event?.inputType==='insertFromPaste'||!event?0:
   replayInput&&replayKey&&(replayKey===replayFirst||replayKey===replaySecond)&&replayReady()?16:
-  index.rows.length===totalRows && index.exact.has(query)?12:kind==='lab'?32:40;
+  index.rows.length===totalRows && index.exact.has(query)?12:kind==='lab'?24:28;
 timer=setTimeout(()=>runSearch(token,query),delay);
 };
 if(lookupOnly)return {async lookup(raw,valid){
@@ -10669,7 +10865,7 @@ search.addEventListener('input',onInput);onInput();
 function suspend(paused=true){filtered=paused;++version;clearTimeout(timer);hits=null;lastQuery='';replayToken=0;replayFirst='';replaySecond='';replayInputAt=0;}
 function handoff(){
 if(handed)return;
-handoffQuery=search.value;handoffLanguage=language();
+recentRows.clear();handoffQuery=search.value;handoffLanguage=language();
 retainedRows=grid.dataset.searchPreview===handoffQuery&&hits?hits.slice(offset,offset+pageSize()):null;
 handed=true;suspend(false);previous.disabled=true;next.disabled=true;
 verifiedFields.delete(index.rows);index.rows.length=0;index.byId.clear();index.exact.clear();index.refs.clear();index.words.clear();
