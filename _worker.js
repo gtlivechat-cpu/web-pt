@@ -1046,6 +1046,73 @@ function missingSeoMeta(values, found) {
   return Object.entries(values).filter(([name,value]) => value && !found.has(name)).map(([name,value]) =>
     '<meta ' + (/^(og|article):/.test(name) ? 'property' : 'name') + '="' + name + '" content="' + escapeMarkup(value) + '">').join('');
 }
+// Localize complete catalogue labels. A spare part or a probe mentioning a
+// meter is not itself a meter. Keep the exact supplier name and identifiers.
+const instrumentBrands = new Set(Object.values(laboratoryBrandTopics).map(row => row[0].toLowerCase()));
+const instrumentNames = {
+  'turbidity meter':['Alat Ukur Kekeruhan (Turbidimeter)','Turbidimeter','Meter kekeruhan (turbidimeter)','Turbidimètre','Turbidímetro'],
+  'ph meter':['Alat ukur pH','','Meter pH','pH-mètre','Medidor de pH'],
+  'orp meter':['Alat ukur ORP','','Meter ORP','Oxydoréductimètre','Medidor de ORP'],
+  'tds meter':['Alat ukur TDS','','Meter TDS','Mesureur de TDS','Medidor de TDS'],
+  'conductivity meter':['Konduktometer','','Meter kekonduksian','Conductimètre','Conductímetro'],
+  'salinity meter':['Alat ukur salinitas','','Meter kemasinan','Salinomètre','Salinómetro'],
+  'dissolved oxygen meter':['Alat ukur oksigen terlarut','','Meter oksigen terlarut','Oxymètre pour oxygène dissous','Medidor de oxígeno disuelto'],
+  'water quality meter':['Alat ukur kualitas air','','Meter kualiti air','Appareil de mesure de la qualité de l’eau','Medidor de calidad del agua'],
+  'moisture analyzer':['Alat analisis kadar air','','Penganalisis kelembapan','Analyseur d’humidité','Analizador de humedad'],
+  'refractometer':['Refraktometer','','Refraktometer','Réfractomètre','Refractómetro'],
+  'spectrophotometer':['Spektrofotometer','','Spektrofotometer','Spectrophotomètre','Espectrofotómetro'],
+  'spectrometer':['Spektrometer','','Spektrometer','Spectromètre','Espectrómetro'],
+  'colorimeter':['Kolorimeter','','Kolorimeter','Colorimètre','Colorímetro'],
+  'hygrometer':['Higrometer','','Higrometer','Hygromètre','Higrómetro'],
+  'thermometer':['Termometer','','Termometer','Thermomètre','Termómetro'],
+  'barometer':['Barometer','','Barometer','Baromètre','Barómetro'],
+  'anemometer':['Anemometer','','Anemometer','Anémomètre','Anemómetro'],
+  'tachometer':['Takometer','','Takometer','Tachymètre','Tacómetro'],
+  'viscometer':['Viskometer','','Viskometer','Viscosimètre','Viscosímetro'],
+  'lux meter':['Alat ukur intensitas cahaya','','Meter luks','Luxmètre','Luxómetro'],
+  'sound level meter':['Alat ukur tingkat kebisingan','','Meter aras bunyi','Sonomètre','Sonómetro'],
+  'flow meter':['Pengukur laju aliran','','Meter aliran','Débitmètre','Caudalímetro'],
+  'pressure gauge':['Pengukur tekanan','','Tolok tekanan','Manomètre','Manómetro'],
+  'data logger':['Perekam data','','Perakam data','Enregistreur de données','Registrador de datos'],
+  'analytical balance':['Neraca analitik','','Neraca analisis','Balance analytique','Balanza analítica'],
+  'balance':['Neraca','','Neraca','Balance','Balanza'],
+  'multimeter':['Multimeter','','Multimeter','Multimètre','Multímetro'],
+  'caliper':['Jangka sorong','','Angkup','Pied à coulisse','Calibre'],
+  'magnetic stirrer':['Pengaduk magnetik','','Pengacau magnet','Agitateur magnétique','Agitador magnético'],
+  'overhead stirrer':['Pengaduk poros atas','','Pengacau beraci atas','Agitateur à hélice','Agitador de varilla'],
+  'hot plate':['Pelat pemanas','','Plat pemanas','Plaque chauffante','Placa calefactora'],
+  'water bath':['Penangas air','','Kukus air','Bain-marie','Baño de agua'],
+  'laboratory oven':['Oven laboratorium','','Ketuhar makmal','Étuve de laboratoire','Estufa de laboratorio'],
+  'centrifuge':['Sentrifus','','Pengempar','Centrifugeuse','Centrífuga'],
+  'vortex mixer':['Pengaduk vorteks','','Pengadun vorteks','Agitateur vortex','Mezclador vórtex'],
+  'micropipette':['Mikropipet','','Mikropipet','Micropipette','Micropipeta'],
+  'vacuum pump':['Pompa vakum','','Pam vakum','Pompe à vide','Bomba de vacío'],
+  'dosing pump':['Pompa dosis','','Pam pemeteran','Pompe doseuse','Bomba dosificadora']
+};
+const instrumentPattern = new RegExp('^(?:(.{1,48}?) )??(?:(portable|handheld|benchtop|digital) )?(?:(ISO) )?('+
+  Object.keys(instrumentNames).join('|')+')(?: with (RS[- ]?232C?|RS[- ]?485|USB))?$', 'iu');
+function instrumentAlias(source,lang){
+  if(!source || source.length>128)return '';
+  // Remove the brand only after confirming it against the catalogue.
+  const match=instrumentPattern.exec(source);
+  if(!match)return '';
+  const [,brand,style,iso,noun,port]=match;
+  if(brand && !instrumentBrands.has(brand.toLowerCase()))return '';
+  const i=languages.indexOf(lang);
+  const name=instrumentNames[noun.toLowerCase()]?.[i];
+  if(!name)return '';
+  const size=style && ({
+    portable:['Portabel','Portable','mudah alih','portable','portátil'],
+    handheld:['genggam','Handheld','pegang tangan','de poche','de mano'],
+    benchtop:['meja','Benchtop','atas meja','de paillasse','de sobremesa'],
+    digital:['digital','Digital','digital','numérique','digital']
+  })[style.toLowerCase()][i];
+  const standard=iso && ['Standar ISO','ISO','piawaian ISO','norme ISO','norma ISO'][i];
+  const connection=port && ['dengan ','with ','dengan ','avec ','con '][i]+port;
+  const parts=i===1?[brand,size,standard,name,connection]:[brand,name,size,standard,connection];
+  const alias=parts.filter(Boolean).join(' ');
+  return alias.toLowerCase()===source.toLowerCase()?'':alias;
+}
 function renderPreview(source, url, page, detail, record, translations) {
   const {key, code, lang} = detail;
   const localize = text => record.localized || lang === 'id' ? text : asText(translations.get(text)?.[languages.indexOf(lang)-1]);
@@ -1064,7 +1131,9 @@ function renderPreview(source, url, page, detail, record, translations) {
   const sku = asText(record.code);
   const variant = [record.searchSize, record.searchConcentration, sku].filter(value =>
     asText(value) && !title.toLowerCase().replace(/\s+/g,'').includes(value.toLowerCase().replace(/\s+/g,'')));
-  const qualified = record.productEntry?.title || [title, ...new Set(variant), 'PT DINCORP INOVASI ASIA'].join(' | ');
+  const instrument = page === 'laboratorium' && key === 'produk' && title === rawTitle ? instrumentAlias(title,lang) : '';
+  const qualifiedSource = record.productEntry?.title || [title, ...new Set(variant), 'PT DINCORP INOVASI ASIA'].join(' | ');
+  const qualified = instrument && lang !== 'en' && qualifiedSource.startsWith(title+' | ') ? instrument + qualifiedSource.slice(title.length) : qualifiedSource;
   const canonical = new URL('/' + (record.page || page) + '.html', url.origin);
   canonical.searchParams.set(key, code);
   if ((detail.illustrationTopic || detail.brandTopic) && detail.topicPage > 1) canonical.searchParams.set('halaman', String(detail.topicPage));
@@ -1087,8 +1156,10 @@ function renderPreview(source, url, page, detail, record, translations) {
       'twitter:image':articleImage,'twitter:image:alt':articleAlt,'twitter:card':'summary_large_image'} : {})} : {};
   const facts = article ? date : sku;
   const productView = !article && !record.workbookTopic && !detail.illustrationTopic;
-  const factualTerms = productView ? [...new Set([title, record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
-  const description = record.productEntry?.summary || summary || [title, facts].filter(Boolean).join(' · ');
+  const factualTerms = productView ? [...new Set([title, instrument, record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
+  const originalSummary = record.productEntry?.summary || summary || [title, facts].filter(Boolean).join(' · ');
+  const description = instrument ? descriptionSnippet([instrument,record.searchRef,originalSummary].filter(Boolean).join(' · ')) : originalSummary;
+  const instrumentName = instrument ? '<p itemprop="alternateName">' + escapeMarkup(instrument) + '</p>' : '';
   const contactLabel = ['Hubungi tim di Sidoarjo', 'Contact the team in Sidoarjo', 'Hubungi pasukan di Sidoarjo', 'Contacter notre équipe à Sidoarjo', 'Contactar con el equipo en Sidoarjo'][languages.indexOf(lang)];
   const contact = '<p><a href="./kontak.html' + (lang === 'id' ? '' : '?lang=' + lang) + '">' + contactLabel + '</a></p>';
   const entry = record.productEntry;
@@ -1106,7 +1177,7 @@ function renderPreview(source, url, page, detail, record, translations) {
     (section ? '<meta itemprop="articleSection" content="' + escapeMarkup(section) + '">' : '') +
     (articleImage ? '<img itemprop="image" src="' + escapeMarkup(articleImage) + '" alt="' + escapeMarkup(articleAlt) + '" width="640" height="360" loading="lazy" decoding="async">' : '') : '';
   const preview = record.illustrationTopicBody || (record.workbookTopic ? workbookTopicPreview(record.workbookTopic,lang,href) : '<noscript><article lang="' + lang + '" itemscope itemtype="https://schema.org/' + (article ? 'Article' : 'Product') + '"' + (productView || article ? ' itemid="' + href + (article ? '#article' : '#product') + '"' : '') + '><h1' + (!localizedTitle && article ? ' lang="id"' : '') + ' itemprop="' +
-    (article ? 'headline' : 'name') + '">' + escapeMarkup(title) + '</h1>' + articleIdentity + productImage + (entry ? alternateName + fullDescription + workbookNote + productFacts + groupLink : (readable ? '<p itemprop="description">' + escapeMarkup(readable) + '</p>' : '')) + notes +
+    (article ? 'headline' : 'name') + '">' + escapeMarkup(title) + '</h1>' + instrumentName + articleIdentity + productImage + (entry ? alternateName + fullDescription + workbookNote + productFacts + groupLink : (readable ? '<p itemprop="description">' + escapeMarkup(readable) + '</p>' : '')) + notes +
     (!entry ? '<link itemprop="url" href="' + href + '">' : '') +
     (date ? '<time itemprop="datePublished" datetime="' + date + '">' + date + '</time>' : '') +
     (!entry && record.brand ? '<p itemprop="brand">' + escapeMarkup(record.brand) + '</p>' : '') +
