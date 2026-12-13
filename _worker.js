@@ -917,6 +917,11 @@ function verifiedLabRecord(item, lang) {
   ];
   if (local.unit) facts.push([['Kemasan','Pack size','Saiz pek','Conditionnement','Presentación'][i],local.unit,'']);
   const labKeywordAlias = (source,title) => {
+    if (/^Recombinant /i.test(source)) {
+      const m=/^Recombinant (Human|Mouse|Rat|Rabbit|Canine|Bovine|Porcine|Guinea Pig|Rhesus Macaque|Cynomolgus) (.+?) protein(\s*\(.+\))?$/i.exec(source);
+      if(!m)return '';
+      return title===source ? m[1]+' '+m[2]+' recombinant protein'+(m[3]||'') : title.replace(/ · /g,' ');
+    }
     if (!/ELISA Kit$/i.test(source)) return '';
     const [,localized,species] = title.split(' · ');
     let name = localized || source.replace(/(?:\s*ELISA){1,2}\s+Kit$/i,'').replace(/^(?:Mini Sample|High Sensitivity|Uncoated|QuicKey Pro|General) /,'');
