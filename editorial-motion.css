@@ -11,3 +11,35 @@
   @keyframes dirac-editorial-sheen-in{0%{opacity:0;transform:translateX(-15%)}40%{opacity:1}100%{opacity:0;transform:translateX(18%)}}
   @keyframes dirac-editorial-sheen-out{0%,12%{opacity:0;transform:translateX(18%)}48%{opacity:.8}100%{opacity:0;transform:translateX(-16%)}}
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  main :is(.hero-copy, .section-head, .lab-detail-copy) .kicker::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: min(3.5rem, 9vw);
+    height: 1px;
+    margin: 1.55em 0 0;
+    background: linear-gradient(90deg, currentColor, transparent);
+    transform-origin: left center;
+    animation: dirac-gold-thread 5.2s cubic-bezier(.22,.61,.36,1) .25s 1 both;
+  }
+  @keyframes dirac-gold-thread {
+    from { opacity: 0; transform: scaleX(.08); }
+    42% { opacity: .75; }
+    to { opacity: 0; transform: scaleX(1); }
+  }
+  .dirac-editorial-arrival::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 30%;
+    width: 14%;
+    background: linear-gradient(90deg, transparent, #ebce94, transparent);
+    animation: dirac-gold-glint 3.6s ease-in-out 1 both;
+  }
+  @keyframes dirac-gold-glint {
+    from { opacity: 0; transform: translateX(-80%); }
+    45% { opacity: .85; }
+    to { opacity: 0; transform: translateX(230%); }
+  }
+}
