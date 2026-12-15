@@ -1032,5426 +1032,21 @@ function nativeCatalogPath(key, lang) {
 }
 'use strict';
 (() => {
-const nouns = {
- "tutup": [
-  "closure",
-  "Lid",
-  "Tudung",
-  "Couvercle",
-  "Tapa"
- ],
- "rak": [
-  "support",
-  "Rack",
-  "Rak",
-  "Portoir",
-  "Gradilla"
- ],
- "dudukan": [
-  "support",
-  "Holder",
-  "Pemegang",
-  "Support",
-  "Soporte"
- ],
- "wadah": [
-  "contain",
-  "Container",
-  "Bekas",
-  "Récipient",
-  "Recipiente"
- ],
- "kotak": [
-  "contain",
-  "Box",
-  "Kotak",
-  "Boîte",
-  "Caja"
- ],
- "tabung": [
-  "contain",
-  "Tube",
-  "Tiub",
-  "Tube",
-  "Tubo"
- ],
- "adaptor": [
-  "flow",
-  "Adapter",
-  "Penyesuai",
-  "Adaptateur",
-  "Adaptador"
- ],
- "labu": [
-  "contain",
-  "Flask",
-  "Kelalang",
-  "Ballon de laboratoire",
-  "Matraz"
- ],
- "pelat": [
-  "mechanic",
-  "Plate",
-  "Plat",
-  "Plaque",
-  "Placa"
- ],
- "baki": [
-  "contain",
-  "Tray",
-  "Dulang",
-  "Plateau",
-  "Bandeja"
- ],
- "botol": [
-  "contain",
-  "Bottle",
-  "Botol",
-  "Flacon",
-  "Frasco"
- ],
- "pipet": [
-  "flow",
-  "Pipette",
-  "Pipet",
-  "Pipette",
-  "Pipeta"
- ],
- "pompa": [
-  "flow",
-  "Pump",
-  "Pam",
-  "Pompe",
-  "Bomba"
- ],
- "filter": [
-  "filter",
-  "Filter",
-  "Penuras",
-  "Filtre",
-  "Filtro"
- ],
- "selang": [
-  "flow",
-  "Hose",
-  "Hos",
-  "Tuyau souple",
-  "Manguera"
- ],
- "batang": [
-  "mechanic",
-  "Rod",
-  "Batang",
-  "Tige",
-  "Varilla"
- ],
- "pengaduk": [
-  "mix",
-  "Stirrer",
-  "Pengacau",
-  "Agitateur",
-  "Agitador"
- ],
- "kabel": [
-  "electric",
-  "Cable",
-  "Kabel",
-  "Câble",
-  "Cable"
- ],
- "troli": [
-  "support",
-  "Trolley",
-  "Troli",
-  "Chariot",
-  "Carro"
- ],
- "kantong": [
-  "contain",
-  "Bag",
-  "Beg",
-  "Sachet",
-  "Bolsa"
- ],
- "sambungan": [
-  "flow",
-  "Fitting",
-  "Penyambung",
-  "Raccord",
-  "Racor"
- ],
- "dispenser": [
-  "flow",
-  "Dispenser",
-  "Pendispens",
-  "Distributeur",
-  "Dispensador"
- ],
- "kartrid": [
-  "general",
-  "Cartridge",
-  "Kartrij",
-  "Cartouche",
-  "Cartucho"
- ],
- "cawan": [
-  "contain",
-  "Dish",
-  "Piring makmal",
-  "Coupelle",
-  "Cápsula"
- ],
- "unit": [
-  "general",
-  "Unit",
-  "Unit",
-  "Unité",
-  "Unidad"
- ],
- "vial": [
-  "contain",
-  "Vial",
-  "Vial",
-  "Fiole",
-  "Vial"
- ],
- "sumbat": [
-  "closure",
-  "Stopper",
-  "Penyumbat",
-  "Bouchon",
-  "Tapón"
- ],
- "pita": [
-  "surface",
-  "Tape",
-  "Pita",
-  "Ruban",
-  "Cinta"
- ],
- "cincin": [
-  "mechanic",
-  "Ring",
-  "Gelang",
-  "Anneau",
-  "Anillo"
- ],
- "probe": [
-  "meter",
-  "Probe",
-  "Prob",
-  "Sonde",
-  "Sonda"
- ],
- "rotor": [
-  "mechanic",
-  "Rotor",
-  "Rotor",
-  "Rotor",
-  "Rotor"
- ],
- "penutup": [
-  "closure",
-  "Cover",
-  "Penutup",
-  "Capot",
-  "Cubierta"
- ],
- "pengukur": [
-  "meter",
-  "Gauge",
-  "Alat ukur",
-  "Instrument de mesure",
-  "Instrumento de medida"
- ],
- "klem": [
-  "support",
-  "Clamp",
-  "Pengapit",
-  "Pince de fixation",
-  "Abrazadera"
- ],
- "katup": [
-  "flow",
-  "Valve",
-  "Injap",
-  "Vanne",
-  "Válvula"
- ],
- "pipa": [
-  "flow",
-  "Pipe",
-  "Paip",
-  "Conduite",
-  "Conducto"
- ],
- "ujung": [
-  "general",
-  "Tip",
-  "Hujung",
-  "Embout",
-  "Punta"
- ],
- "sensor": [
-  "meter",
-  "Sensor",
-  "Penderia",
-  "Capteur",
-  "Sensor"
- ],
- "alas": [
-  "support",
-  "Base",
-  "Tapak",
-  "Base",
-  "Base"
- ],
- "penyangga": [
-  "support",
-  "Support",
-  "Penyokong",
-  "Support",
-  "Soporte"
- ],
- "meja": [
-  "support",
-  "Table",
-  "Meja",
-  "Table",
-  "Mesa"
- ],
- "bola": [
-  "mechanic",
-  "Ball",
-  "Bebola",
-  "Bille",
-  "Bola"
- ],
- "pelindung": [
-  "general",
-  "Guard",
-  "Pelindung",
-  "Protection",
-  "Protector"
- ],
- "kaca": [
-  "general",
-  "Glass component",
-  "Komponen kaca",
-  "Élément en verre",
-  "Componente de vidrio"
- ],
- "kepala": [
-  "general",
-  "Head",
-  "Kepala",
-  "Tête",
-  "Cabezal"
- ],
- "konektor": [
-  "general",
-  "Connector",
-  "Penyambung",
-  "Connecteur",
-  "Conector"
- ],
- "kabinet": [
-  "contain",
-  "Cabinet",
-  "Kabinet",
-  "Armoire",
-  "Armario"
- ],
- "bak": [
-  "contain",
-  "Basin",
-  "Takung",
-  "Bac",
-  "Cubeta"
- ],
- "kondensor": [
-  "thermal",
-  "Condenser",
-  "Pemeluwap",
-  "Réfrigérant",
-  "Condensador"
- ],
- "sisipan": [
-  "general",
-  "Insert",
-  "Sisipan",
-  "Insert",
-  "Inserto"
- ],
- "blok": [
-  "mechanic",
-  "Block",
-  "Blok",
-  "Bloc",
-  "Bloque"
- ],
- "segel": [
-  "closure",
-  "Seal",
-  "Pengedap",
-  "Joint",
-  "Sello"
- ],
- "tangki": [
-  "contain",
-  "Tank",
-  "Tangki",
-  "Réservoir",
-  "Depósito"
- ],
- "lemari": [
-  "contain",
-  "Cabinet",
-  "Almari",
-  "Armoire",
-  "Armario"
- ],
- "modul": [
-  "general",
-  "Module",
-  "Modul",
-  "Module",
-  "Módulo"
- ],
- "penjepit": [
-  "tool",
-  "Clamp",
-  "Penyepit",
-  "Pince",
-  "Pinza"
- ],
- "ember": [
-  "contain",
-  "Bucket",
-  "Baldi",
-  "Seau",
-  "Cubo"
- ],
- "corong": [
-  "flow",
-  "Funnel",
-  "Corong",
-  "Entonnoir",
-  "Embudo"
- ],
- "manifold": [
-  "flow",
-  "Manifold",
-  "Manifold",
-  "Collecteur",
-  "Colector"
- ],
- "lampu": [
-  "electric",
-  "Lamp",
-  "Lampu",
-  "Lampe",
-  "Lámpara"
- ],
- "lembar": [
-  "surface",
-  "Sheet",
-  "Kepingan",
-  "Feuille",
-  "Lámina"
- ],
- "lembaran": [
-  "surface",
-  "Sheet",
-  "Kepingan",
-  "Feuille",
-  "Lámina"
- ],
- "pinset": [
-  "tool",
-  "Tweezers",
-  "Penyepit halus",
-  "Brucelles",
-  "Pinzas de precisión"
- ],
- "gasket": [
-  "closure",
-  "Gasket",
-  "Gasket",
-  "Joint",
-  "Junta"
- ],
- "paking": [
-  "closure",
-  "Gasket",
-  "Gasket",
-  "Joint",
-  "Junta"
- ],
- "panel": [
-  "general",
-  "Panel",
-  "Panel",
-  "Panneau",
-  "Panel"
- ],
- "papan": [
-  "support",
-  "Board",
-  "Papan",
-  "Panneau",
-  "Tablero"
- ],
- "mikroskop": [
-  "optic",
-  "Microscope",
-  "Mikroskop",
-  "Microscope",
-  "Microscopio"
- ],
- "klip": [
-  "support",
-  "Clip",
-  "Klip",
-  "Clip",
-  "Clip"
- ],
- "gulungan": [
-  "general",
-  "Roll",
-  "Gulungan",
-  "Rouleau",
-  "Rollo"
- ],
- "nosel": [
-  "flow",
-  "Nozzle",
-  "Muncung",
-  "Buse",
-  "Boquilla"
- ],
- "sarung": [
-  "wear",
-  "Covering",
-  "Sarung",
-  "Enveloppe de protection",
-  "Funda de protección"
- ],
- "kunci": [
-  "tool",
-  "Key or wrench",
-  "Kunci",
-  "Clé",
-  "Llave"
- ],
- "pengendali": [
-  "general",
-  "Controller",
-  "Pengawal",
-  "Contrôleur",
-  "Controlador"
- ],
- "pengontrol": [
-  "general",
-  "Controller",
-  "Pengawal",
-  "Contrôleur",
-  "Controlador"
- ],
- "pengatur": [
-  "general",
-  "Controller",
-  "Pengawal",
-  "Contrôleur",
-  "Controlador"
- ],
- "gelas": [
-  "contain",
-  "Laboratory glassware",
-  "Peralatan kaca makmal",
-  "Verrerie de laboratoire",
-  "Material de vidrio"
- ],
- "sikat": [
-  "tool",
-  "Brush",
-  "Berus",
-  "Brosse",
-  "Cepillo"
- ],
- "mesin": [
-  "general",
-  "Machine",
-  "Mesin",
-  "Machine",
-  "Máquina"
- ],
- "silinder": [
-  "general",
-  "Cylinder",
-  "Silinder",
-  "Cylindre",
-  "Cilindro"
- ],
- "kaset": [
-  "contain",
-  "Cassette",
-  "Kaset",
-  "Cassette",
-  "Casete"
- ],
- "selubung": [
-  "general",
-  "Sleeve",
-  "Sarung",
-  "Gaine",
-  "Funda"
- ],
- "selongsong": [
-  "general",
-  "Sleeve",
-  "Sarung",
-  "Gaine",
-  "Funda"
- ],
- "ruang": [
-  "contain",
-  "Chamber",
-  "Kebuk",
-  "Chambre",
-  "Cámara"
- ],
- "alu": [
-  "tool",
-  "Pestle",
-  "Alu",
-  "Pilon",
-  "Pistilo"
- ],
- "pengocok": [
-  "mix",
-  "Shaker",
-  "Penggoncang",
-  "Agitateur",
-  "Agitador"
- ],
- "keranjang": [
-  "contain",
-  "Basket",
-  "Bakul",
-  "Panier",
-  "Cesta"
- ],
- "stoples": [
-  "contain",
-  "Jar",
-  "Balang",
-  "Bocal",
-  "Tarro"
- ],
- "sendok": [
-  "tool",
-  "Spoon",
-  "Sudu",
-  "Cuillère",
-  "Cuchara"
- ],
- "tas": [
-  "contain",
-  "Bag",
-  "Beg",
-  "Sac",
-  "Bolsa"
- ],
- "cakram": [
-  "mechanic",
-  "Disc",
-  "Cakera",
-  "Disque",
-  "Disco"
- ],
- "tudung": [
-  "closure",
-  "Hood",
-  "Tudung",
-  "Capot",
-  "Cubierta"
- ],
- "braket": [
-  "support",
-  "Bracket",
-  "Pendakap",
-  "Équerre de fixation",
-  "Soporte de fijación"
- ],
- "keran": [
-  "flow",
-  "Tap",
-  "Pili",
-  "Robinet",
-  "Llave de paso"
- ],
- "meter": [
-  "meter",
-  "Meter",
-  "Meter",
-  "Appareil de mesure",
-  "Medidor"
- ],
- "lup": [
-  "optic",
-  "Magnifier",
-  "Kanta pembesar",
-  "Loupe",
-  "Lupa"
- ],
- "sekop": [
-  "tool",
-  "Scoop",
-  "Pencedok",
-  "Pelle de prélèvement",
-  "Pala de muestreo"
- ],
- "rumah": [
-  "general",
-  "Housing",
-  "Perumah",
-  "Boîtier",
-  "Carcasa"
- ],
- "penggiling": [
-  "mix",
-  "Grinder",
-  "Pengisar",
-  "Broyeur",
-  "Molino"
- ],
- "pendingin": [
-  "thermal",
-  "Cooling device",
-  "Alat penyejuk",
-  "Dispositif de refroidissement",
-  "Dispositivo de refrigeración"
- ],
- "elektrode": [
-  "meter",
-  "Electrode",
-  "Elektrod",
-  "Électrode",
-  "Electrodo"
- ],
- "elektroda": [
-  "meter",
-  "Electrode",
-  "Elektrod",
-  "Électrode",
-  "Electrodo"
- ],
- "rangka": [
-  "support",
-  "Frame",
-  "Rangka",
-  "Bâti",
-  "Bastidor"
- ],
- "pemanas": [
-  "thermal",
-  "Heater",
-  "Pemanas",
-  "Élément chauffant",
-  "Calentador"
- ],
- "penguji": [
-  "meter",
-  "Tester",
-  "Penguji",
-  "Appareil d’essai",
-  "Equipo de ensayo"
- ],
- "catu": [
-  "electric",
-  "Power supply",
-  "Bekalan kuasa",
-  "Alimentation électrique",
-  "Fuente de alimentación"
- ],
- "pemotong": [
-  "tool",
-  "Cutter",
-  "Pemotong",
-  "Outil de coupe",
-  "Herramienta de corte"
- ],
- "pengambil": [
-  "tool",
-  "Sampler",
-  "Pensampel",
-  "Outil de prélèvement",
-  "Muestreador"
- ],
- "buret": [
-  "flow",
-  "Burette",
-  "Buret",
-  "Burette",
-  "Bureta"
- ],
- "kapiler": [
-  "flow",
-  "Capillary",
-  "Kapilari",
-  "Capillaire",
-  "Capilar"
- ],
- "platform": [
-  "support",
-  "Platform",
-  "Pelantar",
-  "Plateforme",
-  "Plataforma"
- ],
- "film": [
-  "surface",
-  "Film",
-  "Filem",
-  "Film",
-  "Película"
- ],
- "poros": [
-  "mechanic",
-  "Shaft",
-  "Aci",
-  "Arbre",
-  "Eje"
- ],
- "mangkuk": [
-  "contain",
-  "Bowl",
-  "Mangkuk",
-  "Bol",
-  "Cuenco"
- ],
- "bilah": [
-  "mechanic",
-  "Blade",
-  "Bilah",
-  "Lame",
-  "Hoja"
- ],
- "inkubator": [
-  "thermal",
-  "Incubator",
-  "Inkubator",
-  "Incubateur",
-  "Incubadora"
- ],
- "sel": [
-  "general",
-  "Cell",
-  "Sel",
-  "Cellule",
-  "Celda"
- ],
- "saringan": [
-  "filter",
-  "Filter",
-  "Penapis",
-  "Filtre",
-  "Filtro"
- ],
- "penyaring": [
-  "filter",
-  "Filter",
-  "Penapis",
-  "Filtre",
-  "Filtro"
- ],
- "roda": [
-  "mechanic",
-  "Wheel",
-  "Roda",
-  "Roue",
-  "Rueda"
- ],
- "pengering": [
-  "thermal",
-  "Dryer",
-  "Pengering",
-  "Dispositif de séchage",
-  "Secador"
- ],
- "ayakan": [
-  "filter",
-  "Sieve",
-  "Ayak",
-  "Tamis",
-  "Tamiz"
- ],
- "membran": [
-  "general",
-  "Membrane",
-  "Membran",
-  "Membrane",
-  "Membrana"
- ],
- "gayung": [
-  "contain",
-  "Dipper",
-  "Pencedok",
-  "Louche",
-  "Cucharón"
- ],
- "kolom": [
-  "general",
-  "Column",
-  "Turus",
-  "Colonne",
-  "Columna"
- ],
- "badan": [
-  "general",
-  "Body",
-  "Badan",
-  "Corps",
-  "Cuerpo"
- ],
- "jas": [
-  "wear",
-  "Coat",
-  "Kot",
-  "Blouse",
-  "Bata"
- ],
- "rakitan": [
-  "general",
-  "Assembly",
-  "Pemasangan",
-  "Ensemble",
-  "Conjunto"
- ],
- "kain": [
-  "surface",
-  "Fabric",
-  "Kain",
-  "Tissu",
-  "Tejido"
- ],
- "jaring": [
-  "surface",
-  "Mesh",
-  "Jejaring",
-  "Filet",
-  "Malla"
- ],
- "sakelar": [
-  "electric",
-  "Switch",
-  "Suis",
-  "Interrupteur",
-  "Interruptor"
- ],
- "kuvet": [
-  "optic",
-  "Cuvette",
-  "Kuvet",
-  "Cuve optique",
-  "Cubeta óptica"
- ],
- "kaki": [
-  "support",
-  "Foot or leg",
-  "Kaki",
-  "Pied",
-  "Pie"
- ],
- "statif": [
-  "support",
-  "Laboratory stand",
-  "Kaki retort",
-  "Statif",
-  "Soporte de laboratorio"
- ],
- "mikropipet": [
-  "flow",
-  "Micropipette",
-  "Mikropipet",
-  "Micropipette",
-  "Micropipeta"
- ],
- "jeriken": [
-  "contain",
-  "Jerrycan",
-  "Jerikan",
-  "Bidon",
-  "Bidón"
- ],
- "penganalisis": [
-  "meter",
-  "Analyzer",
-  "Penganalisis",
-  "Analyseur",
-  "Analizador"
- ],
- "ambalan": [
-  "support",
-  "Shelf",
-  "Para",
-  "Étagère",
-  "Estante"
- ],
- "sepatu": [
-  "wear",
-  "Footwear",
-  "Kasut",
-  "Chaussures",
-  "Calzado"
- ],
- "monitor": [
-  "meter",
-  "Monitor",
-  "Pemantau",
-  "Moniteur",
-  "Monitor"
- ],
- "bantalan": [
-  "mechanic",
-  "Pad or bearing",
-  "Pelapik atau galas",
-  "Élément d’appui",
-  "Elemento de apoyo"
- ],
- "pengikis": [
-  "tool",
-  "Scraper",
-  "Pengikis",
-  "Grattoir",
-  "Rascador"
- ],
- "kertas": [
-  "surface",
-  "Paper",
-  "Kertas",
-  "Papier",
-  "Papel"
- ],
- "kaleng": [
-  "contain",
-  "Can",
-  "Tin",
-  "Boîte",
-  "Lata"
- ],
- "pegangan": [
-  "mechanic",
-  "Handle",
-  "Pemegang",
-  "Poignée",
-  "Mango"
- ],
- "gagang": [
-  "mechanic",
-  "Handle",
-  "Pemegang",
-  "Poignée",
-  "Mango"
- ],
- "pengisi": [
-  "flow",
-  "Filler",
-  "Pengisi",
-  "Dispositif de remplissage",
-  "Dispositivo de llenado"
- ],
- "celemek": [
-  "wear",
-  "Apron",
-  "Apron",
-  "Tablier",
-  "Delantal"
- ],
- "lengan": [
-  "mechanic",
-  "Arm",
-  "Lengan",
-  "Bras",
-  "Brazo"
- ],
- "perangkap": [
-  "general",
-  "Trap",
-  "Perangkap",
-  "Piège",
-  "Trampa"
- ],
- "rel": [
-  "support",
-  "Rail",
-  "Rel",
-  "Rail",
-  "Carril"
- ],
- "tali": [
-  "general",
-  "Cord",
-  "Tali",
-  "Cordon",
-  "Cordón"
- ],
- "reservoir": [
-  "contain",
-  "Reservoir",
-  "Takungan",
-  "Réservoir",
-  "Depósito"
- ],
- "elemen": [
-  "general",
-  "Element",
-  "Elemen",
-  "Élément",
-  "Elemento"
- ],
- "sekrup": [
-  "mechanic",
-  "Screw",
-  "Skru",
-  "Vis",
-  "Tornillo"
- ],
- "baju": [
-  "wear",
-  "Garment",
-  "Pakaian",
-  "Vêtement",
-  "Prenda"
- ],
- "pembuka": [
-  "tool",
-  "Opener",
-  "Pembuka",
-  "Outil d’ouverture",
-  "Herramienta de apertura"
- ],
- "bejana": [
-  "contain",
-  "Vessel",
-  "Bejana",
-  "Récipient",
-  "Recipiente"
- ],
- "oven": [
-  "thermal",
-  "Oven",
-  "Ketuhar",
-  "Étuve",
-  "Estufa de laboratorio"
- ],
- "pencuci": [
-  "general",
-  "Washer",
-  "Pencuci",
-  "Dispositif de lavage",
-  "Dispositivo de lavado"
- ],
- "dongkrak": [
-  "support",
-  "Jack",
-  "Bicu",
-  "Cric",
-  "Gato elevador"
- ],
- "rol": [
-  "mechanic",
-  "Roller",
-  "Penggelek",
-  "Rouleau",
-  "Rodillo"
- ],
- "bingkai": [
-  "support",
-  "Frame",
-  "Bingkai",
-  "Cadre",
-  "Marco"
- ],
- "paket": [
-  "general",
-  "Set",
-  "Set",
-  "Ensemble",
-  "Juego"
- ],
- "koper": [
-  "contain",
-  "Case",
-  "Beg peralatan",
-  "Mallette",
-  "Maletín"
- ],
- "magnet": [
-  "mechanic",
-  "Magnet",
-  "Magnet",
-  "Aimant",
-  "Imán"
- ],
- "penahan": [
-  "support",
-  "Retainer",
-  "Penahan",
-  "Dispositif de retenue",
-  "Retenedor"
- ],
- "strip": [
-  "surface",
-  "Strip",
-  "Jalur",
-  "Bande",
-  "Tira"
- ],
- "soket": [
-  "general",
-  "Socket",
-  "Soket",
-  "Douille",
-  "Receptáculo"
- ],
- "spatula": [
-  "tool",
-  "Spatula",
-  "Spatula",
-  "Spatule",
-  "Espátula"
- ],
- "spuit": [
-  "flow",
-  "Syringe",
-  "Picagari",
-  "Seringue",
-  "Jeringa"
- ],
- "pena": [
-  "general",
-  "Pen",
-  "Pen",
-  "Stylo",
-  "Bolígrafo"
- ],
- "penangas": [
-  "thermal",
-  "Bath",
-  "Mandian",
-  "Bain",
-  "Baño"
- ],
- "impeler": [
-  "mix",
-  "Impeller",
-  "Pendesak",
-  "Turbine",
-  "Impulsor"
- ],
- "penggerak": [
-  "mechanic",
-  "Drive",
-  "Pemacu",
-  "Entraînement",
-  "Accionamiento"
- ],
- "motor": [
-  "mechanic",
-  "Drive",
-  "Pemacu",
-  "Entraînement",
-  "Accionamiento"
- ],
- "mixer": [
-  "mix",
-  "Mixer",
-  "Pengadun",
-  "Mélangeur",
-  "Mezclador"
- ],
- "kontainer": [
-  "contain",
-  "Container",
-  "Bekas",
-  "Conteneur",
-  "Contenedor"
- ],
- "penerima": [
-  "general",
-  "Receiver",
-  "Penerima",
-  "Récepteur",
-  "Receptor"
- ],
- "sabuk": [
-  "mechanic",
-  "Belt",
-  "Tali sawat",
-  "Courroie",
-  "Correa"
- ],
- "penetes": [
-  "flow",
-  "Dropper",
-  "Penitis",
-  "Compte-gouttes",
-  "Cuentagotas"
- ],
- "fotometer": [
-  "meter",
-  "Photometer",
-  "Fotometer",
-  "Photomètre",
-  "Fotómetro"
- ],
- "sterilisator": [
-  "general",
-  "Sterilizer",
-  "Pensteril",
-  "Stérilisateur",
-  "Esterilizador"
- ],
- "lensa": [
-  "optic",
-  "Lens",
-  "Kanta",
-  "Lentille",
-  "Lente"
- ],
- "regulator": [
-  "general",
-  "Regulator",
-  "Pengawal selia",
-  "Régulateur",
-  "Regulador"
- ],
- "pemberat": [
-  "mechanic",
-  "Weight",
-  "Pemberat",
-  "Poids",
-  "Pesa"
- ],
- "aspirator": [
-  "flow",
-  "Aspirator",
-  "Aspirator",
-  "Aspirateur",
-  "Aspirador"
- ],
- "tisu": [
-  "surface",
-  "Wipe",
-  "Tisu",
-  "Lingette",
-  "Toallita"
- ],
- "kerucut": [
-  "general",
-  "Cone",
-  "Kon",
-  "Cône",
-  "Cono"
- ],
- "tempat": [
-  "contain",
-  "Holder or receptacle",
-  "Bekas atau tempat letak",
-  "Support ou récipient",
-  "Soporte o recipiente"
- ],
- "kopling": [
-  "mechanic",
-  "Coupling",
-  "Gandingan",
-  "Accouplement",
-  "Acoplamiento"
- ],
- "perangkat": [
-  "general",
-  "Device",
-  "Peranti",
-  "Dispositif",
-  "Dispositivo"
- ],
- "stasiun": [
-  "general",
-  "Station",
-  "Stesen",
-  "Station",
-  "Estación"
- ],
- "baterai": [
-  "electric",
-  "Battery",
-  "Bateri",
-  "Batterie",
-  "Batería"
- ],
- "krus": [
-  "contain",
-  "Crucible",
-  "Krusibel",
-  "Creuset",
-  "Crisol"
- ],
- "tiang": [
-  "support",
-  "Post",
-  "Tiang",
-  "Montant",
-  "Columna de soporte"
- ],
- "ekstraktor": [
-  "general",
-  "Extractor",
-  "Pengekstrak",
-  "Extracteur",
-  "Extractor"
- ],
- "ampul": [
-  "contain",
-  "Ampoule",
-  "Ampul",
-  "Ampoule",
-  "Ampolla"
- ]
-};
-const specifics = {
- "kotak penyimpanan": [
-  "contain",
-  "Storage box",
-  "Kotak penyimpanan",
-  "Boîte de rangement",
-  "Caja de almacenamiento"
- ],
- "kantong sampel": [
-  "contain",
-  "Sample bag",
-  "Beg sampel",
-  "Sachet de prélèvement",
-  "Bolsa para muestras"
- ],
- "ujung pipet": [
-  "flow",
-  "Pipette tip",
-  "Tip pipet",
-  "Embout de pipette",
-  "Punta de pipeta"
- ],
- "pengaduk magnetik": [
-  "mix",
-  "Magnetic stirrer",
-  "Pengacau magnet",
-  "Agitateur magnétique",
-  "Agitador magnético"
- ],
- "labu kaca": [
-  "contain",
-  "Glass flask",
-  "Kelalang kaca",
-  "Ballon en verre",
-  "Matraz de vidrio"
- ],
- "kartrid filter": [
-  "filter",
-  "Filter cartridge",
-  "Kartrij penuras",
-  "Cartouche filtrante",
-  "Cartucho filtrante"
- ],
- "tutup wadah": [
-  "closure",
-  "Container lid",
-  "Penutup bekas",
-  "Couvercle de récipient",
-  "Tapa de recipiente"
- ],
- "tutup botol": [
-  "closure",
-  "Bottle cap",
-  "Penutup botol",
-  "Bouchon de flacon",
-  "Tapón de frasco"
- ],
- "pipet tetes": [
-  "flow",
-  "Dropping pipette",
-  "Pipet penitis",
-  "Pipette compte-gouttes",
-  "Pipeta cuentagotas"
- ],
- "blok pemanas": [
-  "thermal",
-  "Heating block",
-  "Blok pemanas",
-  "Bloc chauffant",
-  "Bloque calefactor"
- ],
- "tabung kaca": [
-  "contain",
-  "Glass tube",
-  "Tiub kaca",
-  "Tube en verre",
-  "Tubo de vidrio"
- ],
- "kondensor kaca": [
-  "thermal",
-  "Glass condenser",
-  "Pemeluwap kaca",
-  "Réfrigérant en verre",
-  "Condensador de vidrio"
- ],
- "dudukan tabung": [
-  "support",
-  "Tube holder",
-  "Pemegang tiub",
-  "Support de tube",
-  "Soporte para tubos"
- ],
- "wadah sampel": [
-  "contain",
-  "Sample container",
-  "Bekas sampel",
-  "Récipient à échantillon",
-  "Recipiente para muestras"
- ],
- "rak ujung pipet": [
-  "support",
-  "Pipette tip rack",
-  "Rak tip pipet",
-  "Portoir pour embouts de pipette",
-  "Gradilla para puntas de pipeta"
- ],
- "sensor suhu": [
-  "meter",
-  "Temperature sensor",
-  "Penderia suhu",
-  "Capteur de température",
-  "Sensor de temperatura"
- ],
- "vial kaca": [
-  "contain",
-  "Glass vial",
-  "Vial kaca",
-  "Flacon en verre",
-  "Vial de vidrio"
- ],
- "botol kaca": [
-  "contain",
-  "Glass bottle",
-  "Botol kaca",
-  "Bouteille en verre",
-  "Botella de vidrio"
- ],
- "cincin segel": [
-  "closure",
-  "Sealing ring",
-  "Gelang pengedap",
-  "Joint annulaire",
-  "Anillo de sellado"
- ],
- "kotak pendingin": [
-  "thermal",
-  "Cool box",
-  "Kotak penyejuk",
-  "Glacière",
-  "Nevera portátil"
- ],
- "bak cuci": [
-  "contain",
-  "Sink",
-  "Sinki",
-  "Évier",
-  "Fregadero"
- ],
- "sendok sampel": [
-  "tool",
-  "Sampling spoon",
-  "Sudu pengambilan sampel",
-  "Cuillère de prélèvement",
-  "Cuchara de muestreo"
- ],
- "sekop sampel": [
-  "tool",
-  "Sampling scoop",
-  "Pencedok sampel",
-  "Pelle de prélèvement",
-  "Pala de muestreo"
- ],
- "konektor selang": [
-  "flow",
-  "Hose connector",
-  "Penyambung hos",
-  "Raccord pour tuyau souple",
-  "Conector de manguera"
- ],
- "sambungan selang": [
-  "flow",
-  "Hose fitting",
-  "Penyambung hos",
-  "Raccord pour tuyau souple",
-  "Racor para manguera"
- ],
- "adaptor daya": [
-  "electric",
-  "Power adapter",
-  "Penyesuai kuasa",
-  "Adaptateur d’alimentation",
-  "Adaptador de alimentación"
- ],
- "tutup kotak": [
-  "closure",
-  "Box lid",
-  "Penutup kotak",
-  "Couvercle de boîte",
-  "Tapa de caja"
- ],
- "rotor sentrifus": [
-  "mechanic",
-  "Centrifuge rotor",
-  "Rotor empar",
-  "Rotor de centrifugeuse",
-  "Rotor de centrífuga"
- ],
- "poros pengaduk": [
-  "mix",
-  "Stirrer shaft",
-  "Aci pengacau",
-  "Arbre d’agitateur",
-  "Eje de agitación"
- ],
- "rak kawat": [
-  "support",
-  "Wire rack",
-  "Rak dawai",
-  "Support en fil métallique",
-  "Rejilla de alambre"
- ],
- "rak mikrotabung": [
-  "support",
-  "Microtube rack",
-  "Rak mikrotiub",
-  "Portoir pour microtubes",
-  "Gradilla para microtubos"
- ],
- "kabel daya": [
-  "electric",
-  "Power cable",
-  "Kabel kuasa",
-  "Câble d’alimentation",
-  "Cable de alimentación"
- ],
- "baki pewarnaan": [
-  "contain",
-  "Staining tray",
-  "Dulang pewarnaan",
-  "Bac de coloration",
-  "Cubeta de tinción"
- ],
- "unit filtrasi": [
-  "filter",
-  "Filtration unit",
-  "Unit penurasan",
-  "Unité de filtration",
-  "Unidad de filtración"
- ],
- "kotak ujung pipet": [
-  "contain",
-  "Pipette tip box",
-  "Kotak tip pipet",
-  "Boîte à embouts de pipette",
-  "Caja para puntas de pipeta"
- ],
- "kotak angkut": [
-  "contain",
-  "Transport box",
-  "Kotak pengangkutan",
-  "Boîte de transport",
-  "Caja de transporte"
- ],
- "lampu uv": [
-  "optic",
-  "UV lamp",
-  "Lampu UV",
-  "Lampe UV",
-  "Lámpara UV"
- ],
- "rumah filter": [
-  "filter",
-  "Filter housing",
-  "Perumah penuras",
-  "Corps de filtre",
-  "Carcasa de filtro"
- ],
- "troli rak": [
-  "support",
-  "Shelving trolley",
-  "Troli berpara",
-  "Chariot à étagères",
-  "Carro con estantes"
- ],
- "rak pipet": [
-  "support",
-  "Pipette rack",
-  "Rak pipet",
-  "Portoir pour pipettes",
-  "Soporte para pipetas"
- ],
- "selang pompa": [
-  "flow",
-  "Pump tubing",
-  "Tiub pam",
-  "Tuyau de pompe",
-  "Tubo de bomba"
- ],
- "sambungan kaca": [
-  "flow",
-  "Glass joint",
-  "Sambungan kaca",
-  "Raccord en verre",
-  "Unión de vidrio"
- ],
- "cakram filter": [
-  "filter",
-  "Filter disc",
-  "Cakera penuras",
-  "Disque filtrant",
-  "Disco filtrante"
- ],
- "troli platform": [
-  "support",
-  "Platform trolley",
-  "Troli platform",
-  "Chariot à plateau",
-  "Carro de plataforma"
- ],
- "labu schlenk": [
-  "contain",
-  "Schlenk flask",
-  "Kelalang Schlenk",
-  "Ballon de Schlenk",
-  "Matraz de Schlenk"
- ],
- "pengisi pipet": [
-  "flow",
-  "Pipette filler",
-  "Pengisi pipet",
-  "Propipette",
-  "Auxiliar de pipeteo"
- ],
- "pinset presisi": [
-  "tool",
-  "Precision tweezers",
-  "Penyepit jitu",
-  "Pince de précision",
-  "Pinzas de precisión"
- ],
- "wadah vakum": [
-  "contain",
-  "Vacuum vessel",
-  "Bekas vakum",
-  "Enceinte à vide",
-  "Recipiente de vacío"
- ],
- "sikat pembersih": [
-  "tool",
-  "Cleaning brush",
-  "Berus pembersih",
-  "Brosse de nettoyage",
-  "Cepillo de limpieza"
- ],
- "dudukan filter": [
-  "filter",
-  "Filter holder",
-  "Pemegang penuras",
-  "Porte-filtre",
-  "Portafiltros"
- ],
- "modul sensor": [
-  "meter",
-  "Sensor module",
-  "Modul penderia",
-  "Module de capteur",
-  "Módulo sensor"
- ],
- "gayung sampel": [
-  "tool",
-  "Sampling dipper",
-  "Pencedok sampel",
-  "Louche de prélèvement",
-  "Cazo de muestreo"
- ],
- "elemen pemanas": [
-  "thermal",
-  "Heating element",
-  "Elemen pemanas",
-  "Élément chauffant",
-  "Elemento calefactor"
- ],
- "dudukan pipet": [
-  "support",
-  "Pipette holder",
-  "Pemegang pipet",
-  "Support de pipette",
-  "Soporte para pipetas"
- ],
- "tas angkut": [
-  "contain",
-  "Carrying bag",
-  "Beg pembawa",
-  "Sac de transport",
-  "Bolsa de transporte"
- ],
- "kantong limbah": [
-  "contain",
-  "Waste bag",
-  "Beg sisa",
-  "Sac à déchets",
-  "Bolsa para residuos"
- ],
- "jas laboratorium": [
-  "wear",
-  "Laboratory coat",
-  "Kot makmal",
-  "Blouse de laboratoire",
-  "Bata de laboratorio"
- ],
- "wadah penyimpanan": [
-  "contain",
-  "Storage container",
-  "Bekas penyimpanan",
-  "Récipient de stockage",
-  "Recipiente de almacenamiento"
- ],
- "ember laboratorium": [
-  "contain",
-  "Laboratory bucket",
-  "Baldi makmal",
-  "Seau de laboratoire",
-  "Cubo de laboratorio"
- ],
- "tabung mikro": [
-  "contain",
-  "Microtube",
-  "Mikrotiub",
-  "Microtube",
-  "Microtubo"
- ],
- "probe ph": [
-  "meter",
-  "pH probe",
-  "Prob pH",
-  "Sonde de pH",
-  "Sonda de pH"
- ],
- "adaptor kaca": [
-  "flow",
-  "Glass adapter",
-  "Penyesuai kaca",
-  "Adaptateur en verre",
-  "Adaptador de vidrio"
- ],
- "ampul kaca": [
-  "contain",
-  "Glass ampoule",
-  "Ampul kaca",
-  "Ampoule en verre",
-  "Ampolla de vidrio"
- ],
- "pengocok vorteks": [
-  "mix",
-  "Vortex mixer",
-  "Pengadun vorteks",
-  "Agitateur vortex",
-  "Agitador vórtex"
- ],
- "kapiler kaca": [
-  "flow",
-  "Glass capillary",
-  "Kapilari kaca",
-  "Capillaire en verre",
-  "Capilar de vidrio"
- ],
- "wadah dewar": [
-  "thermal",
-  "Dewar vessel",
-  "Bekas Dewar",
-  "Vase de Dewar",
-  "Vaso Dewar"
- ],
- "rak pengering": [
-  "support",
-  "Drying rack",
-  "Rak pengering",
-  "Égouttoir de séchage",
-  "Gradilla de secado"
- ],
- "dudukan mikroskop": [
-  "support",
-  "Microscope stand",
-  "Penyangga mikroskop",
-  "Support de microscope",
-  "Soporte para microscopio"
- ],
- "tutup krus": [
-  "closure",
-  "Crucible lid",
-  "Penutup mangkuk pijar",
-  "Couvercle de creuset",
-  "Tapa de crisol"
- ],
- "membran filter": [
-  "filter",
-  "Filter membrane",
-  "Membran penuras",
-  "Membrane filtrante",
-  "Membrana filtrante"
- ],
- "dudukan corong": [
-  "support",
-  "Funnel holder",
-  "Pemegang corong",
-  "Support pour entonnoir",
-  "Soporte para embudo"
- ],
- "sel konduktivitas": [
-  "meter",
-  "Conductivity cell",
-  "Sel kekonduksian",
-  "Cellule de conductivité",
-  "Celda de conductividad"
- ],
- "labu kultur": [
-  "contain",
-  "Culture flask",
-  "Kelalang kultur",
-  "Flacon de culture",
-  "Matraz de cultivo"
- ],
- "tutup silikon": [
-  "closure",
-  "Silicone cap",
-  "Penutup silikon",
-  "Bouchon en silicone",
-  "Tapón de silicona"
- ],
- "sambungan pipa": [
-  "flow",
-  "Pipe joint",
-  "Sambungan paip",
-  "Raccord de tuyauterie",
-  "Unión de tubería"
- ],
- "botol semprot": [
-  "contain",
-  "Spray bottle",
-  "Botol semburan",
-  "Flacon pulvérisateur",
-  "Frasco pulverizador"
- ],
- "segel vakum": [
-  "closure",
-  "Vacuum seal",
-  "Pengedap vakum",
-  "Joint d’étanchéité pour vide",
-  "Junta de vacío"
- ],
- "pipet volumetrik": [
-  "flow",
-  "Volumetric pipette",
-  "Pipet volumetrik",
-  "Pipette jaugée",
-  "Pipeta aforada"
- ],
- "stoples kaca": [
-  "contain",
-  "Glass jar",
-  "Balang kaca",
-  "Bocal en verre",
-  "Tarro de vidrio"
- ],
- "selang spiral": [
-  "flow",
-  "Spiral hose",
-  "Hos berlingkar",
-  "Tuyau spiralé",
-  "Manguera en espiral"
- ],
- "corong kaca": [
-  "flow",
-  "Glass funnel",
-  "Corong kaca",
-  "Entonnoir en verre",
-  "Embudo de vidrio"
- ],
- "kolom distilasi": [
-  "flow",
-  "Distillation column",
-  "Turus penyulingan",
-  "Colonne de distillation",
-  "Columna de destilación"
- ],
- "penggerak pompa": [
-  "mechanic",
-  "Pump drive",
-  "Pemacu pam",
-  "Entraînement de pompe",
-  "Accionamiento de bomba"
- ],
- "pengocok orbital": [
-  "mix",
-  "Orbital shaker",
-  "Penggoncang orbit",
-  "Agitateur orbital",
-  "Agitador orbital"
- ],
- "filter optik": [
-  "optic",
-  "Optical filter",
-  "Penuras optik",
-  "Filtre optique",
-  "Filtro óptico"
- ],
- "pencuci pipet": [
-  "tool",
-  "Pipette washer",
-  "Pencuci pipet",
-  "Lave-pipettes",
-  "Lavapipetas"
- ],
- "pemancar tekanan": [
-  "meter",
-  "Pressure transmitter",
-  "Pemancar tekanan",
-  "Transmetteur de pression",
-  "Transmisor de presión"
- ],
- "silinder ukur": [
-  "meter",
-  "Graduated cylinder",
-  "Silinder penyukat",
-  "Éprouvette graduée",
-  "Probeta graduada"
- ],
- "wadah timbang": [
-  "contain",
-  "Weighing container",
-  "Bekas penimbangan",
-  "Récipient de pesée",
-  "Recipiente para pesaje"
- ],
- "kolom kromatografi": [
-  "flow",
-  "Chromatography column",
-  "Turus kromatografi",
-  "Colonne de chromatographie",
-  "Columna cromatográfica"
- ],
- "pengering vakum": [
-  "thermal",
-  "Vacuum dryer",
-  "Pengering vakum",
-  "Sécheur sous vide",
-  "Secador al vacío"
- ],
- "pengukur aliran": [
-  "meter",
-  "Flow meter",
-  "Meter aliran",
-  "Débitmètre",
-  "Caudalímetro"
- ],
- "kepala pompa": [
-  "flow",
-  "Pump head",
-  "Kepala pam",
-  "Tête de pompe",
-  "Cabezal de bomba"
- ],
- "pengikis sel": [
-  "tool",
-  "Cell scraper",
-  "Pengikis sel",
-  "Grattoir à cellules",
-  "Raspador celular"
- ],
- "buret kaca": [
-  "flow",
-  "Glass burette",
-  "Buret kaca",
-  "Burette en verre",
-  "Bureta de vidrio"
- ],
- "tutup desikator": [
-  "closure",
-  "Desiccator lid",
-  "Penutup desikator",
-  "Couvercle de dessiccateur",
-  "Tapa de desecador"
- ],
- "elektroda ph": [
-  "meter",
-  "pH electrode",
-  "Elektrod pH",
-  "Électrode de pH",
-  "Electrodo de pH"
- ],
- "pengatur waktu": [
-  "meter",
-  "Timer",
-  "Pemasa",
-  "Minuterie",
-  "Temporizador"
- ],
- "kuvet kuarsa": [
-  "optic",
-  "Quartz cuvette",
-  "Kuvet kuarza",
-  "Cuve en quartz",
-  "Cubeta de cuarzo"
- ],
- "kotak limbah": [
-  "contain",
-  "Waste box",
-  "Kotak sisa",
-  "Boîte à déchets",
-  "Caja para residuos"
- ],
- "wadah reaksi": [
-  "contain",
-  "Reaction vessel",
-  "Bekas tindak balas",
-  "Récipient de réaction",
-  "Recipiente de reacción"
- ],
- "rak tabung sentrifus": [
-  "support",
-  "Centrifuge tube rack",
-  "Rak tiub empar",
-  "Portoir pour tubes à centrifuger",
-  "Gradilla para tubos de centrífuga"
- ],
- "catu daya elektroforesis": [
-  "electric",
-  "Electrophoresis power supply",
-  "Bekalan kuasa elektroforesis",
-  "Générateur pour électrophorèse",
-  "Fuente de alimentación para electroforesis"
- ],
- "unit filtrasi vakum": [
-  "filter",
-  "Vacuum filtration unit",
-  "Unit penurasan vakum",
-  "Unité de filtration sous vide",
-  "Unidad de filtración al vacío"
- ],
- "pompa vakum manual": [
-  "flow",
-  "Hand-operated vacuum pump",
-  "Pam vakum tangan",
-  "Pompe à vide manuelle",
-  "Bomba de vacío manual"
- ],
- "selang pompa peristaltik": [
-  "flow",
-  "Peristaltic pump tubing",
-  "Tiub pam peristaltik",
-  "Tuyau de pompe péristaltique",
-  "Tubo para bomba peristáltica"
- ],
- "kertas saring kualitatif": [
-  "filter",
-  "Qualitative filter paper",
-  "Kertas turas kualitatif",
-  "Papier filtre qualitatif",
-  "Papel de filtro cualitativo"
- ],
- "sarung tangan kriogenik": [
-  "wear",
-  "Cryogenic gloves",
-  "Sarung tangan kriogenik",
-  "Gants cryogéniques",
-  "Guantes criogénicos"
- ],
- "sarung tangan tahan sayat": [
-  "wear",
-  "Cut-resistant gloves",
-  "Sarung tangan tahan potong",
-  "Gants résistants aux coupures",
-  "Guantes resistentes a los cortes"
- ],
- "sarung tangan tahan dingin": [
-  "wear",
-  "Cold-resistant gloves",
-  "Sarung tangan tahan sejuk",
-  "Gants de protection contre le froid",
-  "Guantes de protección contra el frío"
- ],
- "lensa objektif": [
-  "optic",
-  "Objective lens",
-  "Kanta objektif",
-  "Objectif optique",
-  "Lente objetivo"
- ],
- "meja aliran laminar": [
-  "general",
-  "Laminar flow bench",
-  "Meja aliran lamina",
-  "Poste à flux laminaire",
-  "Cabina de flujo laminar"
- ],
- "ruang uji iklim": [
-  "general",
-  "Climatic test chamber",
-  "Kebuk ujian iklim",
-  "Enceinte d’essais climatiques",
-  "Cámara de ensayos climáticos"
- ],
- "penguji titik leleh": [
-  "meter",
-  "Melting point tester",
-  "Alat uji takat lebur",
-  "Appareil de mesure du point de fusion",
-  "Aparato de punto de fusión"
- ],
- "kolom distilasi vigreux": [
-  "flow",
-  "Vigreux distillation column",
-  "Turus penyulingan Vigreux",
-  "Colonne à distiller de Vigreux",
-  "Columna de destilación Vigreux"
- ],
- "filter serat kaca": [
-  "filter",
-  "Glass fibre filter",
-  "Penuras gentian kaca",
-  "Filtre en fibres de verre",
-  "Filtro de fibra de vidrio"
- ],
- "batang pengaduk magnetik": [
-  "mix",
-  "Magnetic stir bar",
-  "Bar pengacau magnet",
-  "Barreau agitateur magnétique",
-  "Barra de agitación magnética"
- ],
- "bola pengisap pipet": [
-  "flow",
-  "Pipette bulb",
-  "Bebuli penyedut pipet",
-  "Poire à pipeter",
-  "Pera para pipeta"
- ],
- "tabung sampel nmr": [
-  "contain",
-  "NMR sample tube",
-  "Tiub sampel NMR",
-  "Tube à échantillon pour RMN",
-  "Tubo de muestras para RMN"
- ],
- "klem buret ganda": [
-  "support",
-  "Double burette clamp",
-  "Pengapit buret berganda",
-  "Pince double pour burettes",
-  "Pinza doble para buretas"
- ],
- "kartrid pemurni air": [
-  "filter",
-  "Water purification cartridge",
-  "Kartrij penulen air",
-  "Cartouche de purification d’eau",
-  "Cartucho de purificación de agua"
- ],
- "kertas saring silinder": [
-  "filter",
-  "Cylindrical filter paper",
-  "Kertas turas silinder",
-  "Papier filtre cylindrique",
-  "Papel de filtro cilíndrico"
- ],
- "sarung tangan": [
-  "wear",
-  "Gloves",
-  "Sarung tangan",
-  "Gants",
-  "Guantes"
- ],
- "gelas ukur": [
-  "meter",
-  "Graduated cylinder",
-  "Silinder penyukat",
-  "Éprouvette graduée",
-  "Probeta graduada"
- ],
- "labu ukur": [
-  "meter",
-  "Volumetric flask",
-  "Kelalang volumetrik",
-  "Fiole jaugée",
-  "Matraz aforado"
- ],
- "labu erlenmeyer": [
-  "contain",
-  "Erlenmeyer flask",
-  "Kelalang Erlenmeyer",
-  "Fiole Erlenmeyer",
-  "Matraz Erlenmeyer"
- ],
- "cawan petri": [
-  "contain",
-  "Petri dish",
-  "Piring Petri",
-  "Boîte de Petri",
-  "Placa de Petri"
- ],
- "batang pengaduk": [
-  "mix",
-  "Stirring rod",
-  "Batang pengacau",
-  "Baguette d’agitation",
-  "Varilla agitadora"
- ],
- "rak mikropipet": [
-  "support",
-  "Micropipette rack",
-  "Rak mikropipet",
-  "Portoir pour micropipettes",
-  "Gradilla para micropipetas"
- ],
- "tabung sentrifus": [
-  "contain",
-  "Centrifuge tube",
-  "Tiub empar",
-  "Tube à centrifuger",
-  "Tubo de centrífuga"
- ],
- "kondensor kaca spiral": [
-  "thermal",
-  "Spiral glass condenser",
-  "Pemeluwap kaca berpilin",
-  "Réfrigérant en verre à serpentin",
-  "Condensador de vidrio con serpentín"
- ],
- "gelas beker": [
-  "contain",
-  "Beaker",
-  "Bikar",
-  "Bécher",
-  "Vaso de precipitados"
- ],
- "kaca objek": [
-  "optic",
-  "Microscope slide",
-  "Slaid mikroskop",
-  "Lame porte-objet",
-  "Portaobjetos"
- ],
- "kaca penutup preparat": [
-  "optic",
-  "Microscope coverslip",
-  "Kaca penutup slaid",
-  "Lamelle couvre-objet",
-  "Cubreobjetos"
- ],
- "kaca pembesar": [
-  "optic",
-  "Magnifying glass",
-  "Kanta pembesar",
-  "Loupe",
-  "Lupa"
- ],
- "alat ukur": [
-  "meter",
-  "Measuring instrument",
-  "Alat ukur",
-  "Instrument de mesure",
-  "Instrumento de medida"
- ],
- "alat uji": [
-  "meter",
-  "Testing instrument",
-  "Alat uji",
-  "Appareil d’essai",
-  "Equipo de ensayo"
- ],
- "rak tabung": [
-  "support",
-  "Tube rack",
-  "Rak tiub",
-  "Portoir pour tubes",
-  "Gradilla para tubos"
- ],
- "kotak sarung tangan": [
-  "contain",
-  "Glove box",
-  "Kotak sarung tangan",
-  "Boîte à gants",
-  "Caja de guantes"
- ],
- "tabung sampel": [
-  "contain",
-  "Sample tube",
-  "Tiub sampel",
-  "Tube à échantillon",
-  "Tubo de muestras"
- ],
- "pengambil sampel": [
-  "tool",
-  "Sampler",
-  "Pensampel",
-  "Préleveur",
-  "Muestreador"
- ],
- "kaki tiga": [
-  "support",
-  "Tripod",
-  "Kaki tiga",
-  "Trépied",
-  "Trípode"
- ],
- "cawan timbang": [
-  "contain",
-  "Weighing dish",
-  "Piring timbang",
-  "Coupelle de pesée",
-  "Cápsula de pesada"
- ],
- "sumbat karet": [
-  "closure",
-  "Rubber stopper",
-  "Penyumbat getah",
-  "Bouchon en caoutchouc",
-  "Tapón de goma"
- ],
- "pompa vakum": [
-  "flow",
-  "Vacuum pump",
-  "Pam vakum",
-  "Pompe à vide",
-  "Bomba de vacío"
- ],
- "pelat sumur": [
-  "contain",
-  "Well plate",
-  "Plat telaga",
-  "Plaque à puits",
-  "Placa de pocillos"
- ],
- "pipet ukur": [
-  "flow",
-  "Graduated pipette",
-  "Pipet bersenggat",
-  "Pipette graduée",
-  "Pipeta graduada"
- ],
- "kertas saring": [
-  "filter",
-  "Filter paper",
-  "Kertas turas",
-  "Papier filtre",
-  "Papel de filtro"
- ],
- "tutup ulir": [
-  "closure",
-  "Screw cap",
-  "Penutup skru",
-  "Bouchon à vis",
-  "Tapón de rosca"
- ],
- "catu daya": [
-  "electric",
-  "Power supply",
-  "Bekalan kuasa",
-  "Alimentation électrique",
-  "Fuente de alimentación"
- ],
- "rak penyimpanan": [
-  "support",
-  "Storage rack",
-  "Rak penyimpanan",
-  "Rayonnage",
-  "Estantería"
- ],
- "tabung reaksi": [
-  "contain",
-  "Test tube",
-  "Tabung uji",
-  "Tube à essai",
-  "Tubo de ensayo"
- ],
- "corong pisah": [
-  "flow",
-  "Separating funnel",
-  "Corong pemisah",
-  "Ampoule à décanter",
-  "Embudo de decantación"
- ],
- "jas lab": [
-  "wear",
-  "Laboratory coat",
-  "Kot makmal",
-  "Blouse de laboratoire",
-  "Bata de laboratorio"
- ],
- "kacamata": [
-  "wear",
-  "Eyewear",
-  "Cermin mata",
-  "Lunettes",
-  "Gafas"
- ],
- "termometer": [
-  "meter",
-  "Thermometer",
-  "Termometer",
-  "Thermomètre",
-  "Termómetro"
- ],
- "termokopel": [
-  "meter",
-  "Thermocouple",
-  "Termogandingan",
-  "Thermocouple",
-  "Termopar"
- ],
- "homogenizer": [
-  "mix",
-  "Homogenizer",
-  "Penghomogen",
-  "Homogénéisateur",
-  "Homogeneizador"
- ],
- "spatula": [
-  "tool",
-  "Spatula",
-  "Spatula",
-  "Spatule",
-  "Espátula"
- ],
- "mikroplat": [
-  "contain",
-  "Microplate",
-  "Mikroplat",
-  "Microplaque",
-  "Microplaca"
- ],
- "fotometer": [
-  "meter",
-  "Photometer",
-  "Fotometer",
-  "Photomètre",
-  "Fotómetro"
- ]
-};
-const families = {
- "contain": [
-  "Wadah",
-  "Container",
-  "Bekas",
-  "Récipient",
-  "Recipiente"
- ],
- "support": [
-  "Penyangga",
-  "Support",
-  "Penyokong",
-  "Support",
-  "Soporte"
- ],
- "closure": [
-  "Penutup",
-  "Closure",
-  "Penutup",
-  "Fermeture",
-  "Cierre"
- ],
- "flow": [
-  "Komponen aliran",
-  "Fluid-path component",
-  "Komponen aliran",
-  "Composant de circuit fluidique",
-  "Componente de circuito de fluidos"
- ],
- "filter": [
-  "Komponen penyaringan",
-  "Filtration component",
-  "Komponen penurasan",
-  "Composant de filtration",
-  "Componente de filtración"
- ],
- "meter": [
-  "Peralatan pengukuran",
-  "Measurement equipment",
-  "Peralatan pengukuran",
-  "Matériel de mesure",
-  "Equipo de medición"
- ],
- "thermal": [
-  "Peralatan terkait suhu",
-  "Temperature-related equipment",
-  "Peralatan berkaitan suhu",
-  "Matériel thermique",
-  "Equipo térmico"
- ],
- "mix": [
-  "Peralatan pencampuran",
-  "Mixing equipment",
-  "Peralatan pencampuran",
-  "Matériel de mélange",
-  "Equipo de mezcla"
- ],
- "optic": [
-  "Peralatan optik",
-  "Optical equipment",
-  "Peralatan optik",
-  "Matériel optique",
-  "Equipo óptico"
- ],
- "wear": [
-  "Perlengkapan pakai",
-  "Wearable item",
-  "Kelengkapan untuk dipakai",
-  "Article à porter",
-  "Artículo para uso personal"
- ],
- "electric": [
-  "Komponen listrik",
-  "Electrical component",
-  "Komponen elektrik",
-  "Composant électrique",
-  "Componente eléctrico"
- ],
- "tool": [
-  "Perkakas",
-  "Hand tool",
-  "Perkakas tangan",
-  "Outil à main",
-  "Herramienta manual"
- ],
- "surface": [
-  "Bahan atau komponen lembaran",
-  "Sheet or surface component",
-  "Bahan atau komponen kepingan",
-  "Matériau en feuille ou élément de surface",
-  "Material en lámina o componente de superficie"
- ],
- "mechanic": [
-  "Komponen mekanis",
-  "Mechanical component",
-  "Komponen mekanikal",
-  "Composant mécanique",
-  "Componente mecánico"
- ],
- "general": [
-  "Perlengkapan laboratorium",
-  "Laboratory item",
-  "Kelengkapan makmal",
-  "Article de laboratoire",
-  "Artículo de laboratorio"
- ]
-};
-const profiles = {
- "contain": [
-  "Bentuk bagian dalam menentukan cara benda ini menampung isi. Bibir, leher dan alas membantu membedakan wadah yang tampak serupa dari luar. Ukuran bukaan juga dapat berbeda pada dua wadah dengan kapasitas nominal yang sama. Kapasitas total, kapasitas kerja dan volume yang ditunjukkan garis ukur menjelaskan tiga hal berbeda; masing-masing memerlukan nilai tersendiri.",
-  "The vessel's interior determines the space available for its contents. Its rim, neck and base help distinguish containers that look alike in a front view. Two vessels with the same nominal capacity can have different openings. Total capacity, working volume and the value at a graduation mark describe different quantities, so each calls for its own specification.",
-  "Bentuk bahagian dalam menentukan ruang untuk kandungan. Bibir, leher dan tapak membezakan bekas yang kelihatan serupa dari hadapan. Dua bekas dengan kapasiti nominal yang sama boleh mempunyai bukaan berlainan. Kapasiti penuh, isi padu kerja dan nilai pada tanda senggatan membawa maksud berbeza serta memerlukan angka tersendiri.",
-  "La forme intérieure détermine la place disponible pour le contenu. Le bord, le col et le fond permettent de distinguer des récipients semblables vus de face. À capacité nominale égale, deux ouvertures peuvent avoir des dimensions différentes. La capacité totale, le volume utile et la valeur d’une graduation désignent trois grandeurs distinctes qui demandent chacune une indication propre.",
-  "La forma interior determina el espacio disponible para el contenido. El borde, el cuello y la base permiten distinguir recipientes parecidos de frente. Dos modelos con la misma capacidad nominal pueden tener aberturas diferentes. La capacidad total, el volumen útil y el valor de una marca de graduación describen tres magnitudes distintas, cada una con su propia especificación."
- ],
- "support": [
-  "Bagian penopang menghubungkan benda yang ditopang dengan alas atau titik pemasangan. Lebar permukaan kontak, jarak antardudukan dan ruang bebas di sekeliling memengaruhi kecocokan fisik. Lebar luar yang sama dapat menyembunyikan pola dudukan yang berbeda. Foto memperlihatkan susunan tersebut dari satu arah, sedangkan gambar berdimensi menetapkan jarak antartitik dan tinggi efektif.",
-  "The support forms the physical interface between an item and its base or mounting point. Contact width, spacing between positions and clearance around them affect fit. Two supports of equal external width can have different mounting patterns. A photograph shows the layout from one angle; a dimensioned drawing gives the spacing and effective height.",
-  "Bahagian penyokong menjadi perantara antara objek dengan tapak atau titik pemasangannya. Lebar sentuhan, jarak antara kedudukan dan ruang di sekeliling menentukan kesesuaian fizikal. Dua penyokong yang sama lebar boleh mempunyai corak pemasangan berbeza. Foto menunjukkan susunannya dari satu sudut, manakala lukisan berdimensi memberikan jarak dan ketinggian sebenar.",
-  "Le support relie l’objet à sa base ou à son point de fixation. La largeur de contact, l’espacement et le dégagement disponible influent sur l’ajustement. Deux supports de même largeur extérieure peuvent présenter des implantations différentes. La photographie montre la disposition sous un angle, tandis que le dessin coté indique l’entraxe et la hauteur utile.",
-  "El soporte une el objeto con su base o punto de fijación. El ancho de contacto, la distancia entre posiciones y el espacio libre alrededor afectan al ajuste. Dos soportes igual de anchos pueden tener patrones de montaje distintos. La fotografía muestra la disposición desde un ángulo, mientras que el plano acotado indica la separación y la altura útil."
- ],
- "closure": [
-  "Bidang kontak pada penutup mengikuti bentuk pasangannya. Diameter luar saja belum menentukan apakah dua penutup dapat saling menggantikan karena letak bibir, kedalaman dudukan dan jenis sambungan juga berperan. Penampilan rapat dalam ilustrasi menunjukkan posisi relatif bagian-bagian tersebut. Nilai kekedapan atau ketahanan tekanan memerlukan spesifikasi terpisah untuk pasangan yang tepat.",
-  "A closure meets a corresponding seat or opening. External diameter alone does not establish interchangeability because the lip, seating depth and connection type also matter. A close fit in an illustration shows the relative position of the parts. A claim about leakage or pressure resistance requires a separate specification for the particular closure and its counterpart.",
-  "Penutup bersentuhan dengan dudukan atau bukaan pasangannya. Diameter luar sahaja belum menentukan keserasian kerana bibir, kedalaman dudukan dan jenis sambungan turut mempengaruhinya. Kedudukan yang rapat dalam ilustrasi menunjukkan hubungan fizikal antara bahagian. Nilai kekedapan atau ketahanan tekanan memerlukan spesifikasi bagi pasangan yang tepat.",
-  "Une fermeture prend appui sur une portée ou une ouverture correspondante. Le diamètre extérieur seul ne démontre pas l’interchangeabilité, car la lèvre, la profondeur d’appui et le type de raccord comptent aussi. L’illustration montre la position relative des pièces. Une valeur d’étanchéité ou de tenue en pression exige une spécification propre à la fermeture et à sa contrepartie.",
-  "El cierre se apoya en un asiento o una abertura correspondiente. El diámetro exterior por sí solo no demuestra que dos piezas sean intercambiables, pues también cuentan el reborde, la profundidad del asiento y el tipo de conexión. La ilustración muestra la posición relativa de las piezas. La estanqueidad y la resistencia a la presión requieren especificaciones para la combinación concreta."
- ],
- "flow": [
-  "Pada komponen aliran, jalur di bagian dalam dan ujung sambungan menjelaskan hal yang berbeda. Diameter luar membantu mengidentifikasi bentuk, tetapi diameter dalam menentukan luas lintasan yang tersedia. Sambungan yang tampak serupa juga dapat memiliki ulir atau dudukan yang berlainan. Laju alir, volume takaran atau batas tekanan hanya berlaku bila pabrikan mencantumkan nilainya untuk konfigurasi itu.",
-  "For fluid-path components, the internal passage and the end connection describe different features. Outer diameter helps identify the shape, while inner diameter defines the available passage area. Similar-looking ends can use different threads or seats. A flow rate, a delivered volume or a pressure limit applies only when the manufacturer specifies it for that particular configuration.",
-  "Bagi komponen aliran, laluan di dalam dan hujung sambungan menerangkan dua ciri berlainan. Diameter luar membantu mengenal bentuk, manakala diameter dalam menentukan luas laluan. Sambungan yang serupa boleh menggunakan ulir atau dudukan berlainan. Kadar alir, isi padu penghantaran atau had tekanan bergantung pada nilai yang pengilang nyatakan bagi konfigurasi tersebut.",
-  "Dans un composant fluidique, le passage intérieur et le raccord terminal décrivent deux caractéristiques distinctes. Le diamètre extérieur aide à reconnaître la forme, tandis que le diamètre intérieur détermine la section de passage. Des raccords visuellement proches peuvent avoir des filetages différents. Le débit, le volume délivré ou la limite de pression dépendent de la configuration spécifiée par le fabricant.",
-  "En un componente de circulación de fluidos, el paso interior y la conexión terminal describen características distintas. El diámetro exterior ayuda a reconocer la forma, mientras que el interior determina la sección de paso. Dos extremos de aspecto similar pueden tener roscas diferentes. Un caudal, un volumen dispensado o un límite de presión solo se aplican a la configuración que especifica el fabricante."
- ],
- "filter": [
-  "Dalam kelompok penyaringan, media, rumah dan penyangga memiliki peran berlainan meskipun semuanya dapat mengikuti bentuk cakram atau tabung. Ukuran fisik komponen menentukan dudukannya. Ukuran pori atau bukaan efektif merupakan karakteristik lain yang perlu nilai dan satuan tersendiri. Warna atau pola yang tampak pada gambar tidak mengidentifikasi kelas penyaringan.",
-  "In filtration, the medium, its housing and its support have different roles even when all three share a disc or cylindrical outline. The physical size of a component determines how it sits in its holder. Pore size or effective aperture is a separate property with its own unit and value. Colour and visible surface pattern do not identify a filtration grade.",
-  "Dalam penurasan, medium, perumah dan penyokong mempunyai fungsi berlainan walaupun semuanya mungkin berbentuk cakera atau silinder. Saiz luaran menentukan kedudukan komponen dalam pemegang. Saiz liang atau bukaan berkesan memerlukan nilai dan unit tersendiri. Warna dan corak permukaan pada gambar tidak menentukan gred penurasan.",
-  "En filtration, le milieu filtrant, son boîtier et son support remplissent des fonctions distinctes même s’ils ont tous une forme cylindrique ou circulaire. La dimension extérieure détermine l’ajustement au support. La taille des pores ou l’ouverture effective demande sa propre valeur et son unité. La couleur et le motif de surface ne permettent pas d’attribuer un grade de filtration.",
-  "En filtración, el medio filtrante, su carcasa y su soporte cumplen funciones distintas aunque compartan un contorno circular o cilíndrico. Las dimensiones externas determinan el ajuste al alojamiento. El tamaño de poro o la abertura efectiva constituyen una propiedad aparte, con su valor y unidad. El color y el dibujo de la superficie no identifican un grado de filtración."
- ],
- "meter": [
-  "Dalam pengukuran, besaran yang diamati, satuannya, rentang dan resolusi mempunyai arti masing-masing. Tampilan digital atau adanya skala hanya membantu mengenali cara membaca hasil. Jumlah digit, jarak tanda dan bentuk sensor belum menetapkan ketelitian, status kalibrasi atau ketidakpastian pengukuran. Data itu mengikuti model beserta konfigurasi yang tercantum dalam lembar teknisnya.",
-  "In measurement, the quantity, its unit, the range and the resolution each have a distinct meaning. A digital display or a graduated scale helps identify how a result is read. The number of digits, spacing between marks or shape of a sensor does not establish accuracy, calibration status or measurement uncertainty. Those data belong to a particular model and configuration.",
-  "Dalam pengukuran, kuantiti, unit, julat dan resolusi membawa makna masing-masing. Paparan digital atau skala bersenggat mengenal pasti cara membaca hasil. Bilangan digit, jarak antara tanda atau bentuk penderia tidak menentukan kejituan, status penentukuran atau ketidakpastian pengukuran. Data tersebut merujuk model dan konfigurasi tertentu dalam helaian teknikalnya.",
-  "En métrologie, la grandeur, son unité, l’étendue et la résolution ont chacune un sens distinct. Un afficheur ou une échelle graduée indique le mode de lecture. Le nombre de chiffres, l’espacement des traits ou la forme du capteur ne caractérisent pas l’exactitude, l’état d’étalonnage ou l’incertitude. Ces données correspondent à un modèle précis dans une configuration donnée.",
-  "En medición, la magnitud, la unidad, el intervalo y la resolución tienen significados distintos. Una pantalla o una escala graduada indica el modo de lectura. El número de dígitos, la separación entre marcas o la forma del sensor no determinan la exactitud, el estado de calibración ni la incertidumbre. Estos datos corresponden al modelo y la configuración que identifica su ficha técnica."
- ],
- "thermal": [
-  "Peralatan terkait suhu dapat memindahkan panas, menampung benda selama perubahan suhu atau menjadi bagian dari rakitan termal. Bentuk permukaan kontak membedakan berbagai konfigurasi. Suhu permukaan, suhu isi dan angka setelan menyatakan besaran yang berlainan. Luas area kerja dan batas suhu juga memerlukan angka dari model yang tepat; keduanya tidak dapat dihitung dari jumlah tombol atau warna bahan.",
-  "Temperature-related equipment may transfer heat, hold an object during a temperature change or form part of a thermal assembly. The contact surface helps distinguish configurations. Surface temperature, content temperature and a controller setting represent different quantities. The working area and temperature limits need model-specific values; neither follows from the number of controls or the colour of a surface.",
-  "Peralatan berkaitan suhu boleh memindahkan haba, memegang objek sewaktu perubahan suhu atau menjadi sebahagian daripada pemasangan terma. Permukaan sentuhan membezakan konfigurasi. Suhu permukaan, suhu kandungan dan nilai tetapan membawa maksud berlainan. Luas kerja dan had suhu memerlukan nilai bagi model tepat; bilangan tombol atau warna permukaan tidak menentukan kedua-duanya.",
-  "Le matériel thermique peut transférer de la chaleur, maintenir un objet pendant une variation de température ou appartenir à un ensemble plus vaste. La surface de contact distingue les configurations. La température de surface, celle du contenu et la consigne désignent des grandeurs différentes. La zone utile et les limites thermiques demandent des valeurs propres au modèle, indépendamment de l’aspect des commandes.",
-  "El material térmico puede transferir calor, sostener un objeto durante un cambio de temperatura o formar parte de un conjunto. La superficie de contacto distingue configuraciones. La temperatura de la superficie, la del contenido y la consigna designan magnitudes diferentes. El área útil y los límites térmicos requieren valores propios del modelo y no se pueden deducir del número de mandos ni del color."
- ],
- "mix": [
-  "Bagian yang bergerak, bagian yang memegang wadah dan penggerak menunjukkan bagian berbeda dari sebuah sistem pencampuran. Bentuk kepala atau dudukan membantu membedakan varian yang menggunakan prinsip gerak serupa. Kecepatan, lintasan atau kapasitas yang sesuai bergantung pada rakitan lengkap. Gambar satu bagian tidak menentukan nilai tersebut ataupun memastikan bahwa penggerak termasuk dalam kemasan.",
-  "The moving element, the vessel holder and the drive play different roles in a mixing system. The head or mounting shape helps distinguish variants that share a motion principle. Speed, travel and capacity depend on the complete assembly. An image of one component establishes none of these values, and does not establish whether the drive comes with that component.",
-  "Elemen bergerak, pemegang bekas dan pemacu mempunyai peranan berbeza dalam sistem pencampuran. Bentuk kepala atau dudukan membezakan varian yang menggunakan prinsip gerakan serupa. Kelajuan, jarak gerakan dan kapasiti bergantung pada pemasangan lengkap. Gambar satu komponen tidak menetapkan nilai itu atau mengesahkan bahawa pembungkusan turut mengandungi pemacu.",
-  "L’élément mobile, le porte-récipient et l’entraînement jouent des rôles différents dans un système de mélange. La forme de la tête ou de la fixation distingue des variantes qui partagent un principe de mouvement. Vitesse, course et capacité dépendent de l’ensemble complet. L’image d’une seule pièce ne donne pas ces valeurs et ne confirme pas la présence de l’entraînement dans le conditionnement.",
-  "El elemento móvil, el soporte del recipiente y el accionamiento cumplen funciones distintas en un sistema de mezcla. La forma del cabezal o del montaje distingue variantes con el mismo principio de movimiento. La velocidad, el recorrido y la capacidad dependen del conjunto completo. La imagen de una pieza no establece esos valores ni confirma que el accionamiento forme parte de la presentación."
- ],
- "optic": [
-  "Dalam sebuah sistem optik, jalur cahaya menghubungkan objek, permukaan optik dan posisi pengamatan. Bentuk bingkai serta cara komponen duduk pada pasangannya membantu mengenali model. Ukuran bidang pandang, jarak kerja dan pembesaran merupakan data yang berbeda. Sebuah tampilan bening atau tepi lensa yang melengkung tidak menetapkan nilai untuk ketiganya.",
-  "In an optical system, the light path links the object, the optical surfaces and the viewing position. The frame and the way the component meets its holder help identify the model. Field of view, working distance and magnification are distinct properties. A transparent surface or a curved lens edge does not supply a value for any of them.",
-  "Dalam sistem optik, laluan cahaya menghubungkan objek, permukaan optik dan kedudukan pemerhatian. Bingkai serta padanan komponen dengan pemegang membantu mengenal pasti model. Medan pandangan, jarak kerja dan pembesaran ialah sifat yang berbeza. Permukaan lutsinar atau pinggir kanta yang melengkung tidak memberikan nilai bagi sifat tersebut.",
-  "Dans un système optique, le trajet lumineux relie l’objet, les surfaces optiques et la position d’observation. La monture et la manière dont la pièce s’y insère aident à identifier le modèle. Le champ de vision, la distance de travail et le grossissement décrivent des propriétés distinctes. Une surface transparente ou un bord de lentille courbe ne suffit pas à les quantifier.",
-  "En un sistema óptico, el trayecto de la luz une el objeto, las superficies ópticas y la posición de observación. La montura y el ajuste con el soporte ayudan a identificar el modelo. El campo de visión, la distancia de trabajo y el aumento describen propiedades distintas. Una superficie transparente o el borde curvo de una lente no permiten cuantificarlas."
- ],
- "wear": [
-  "Untuk barang yang dipakai atau menjadi lapisan luar, bentuk bukaan, tepi dan bagian yang menutupi permukaan membedakan satu varian dari varian lain. Ukuran nominal dan ukuran bagian yang benar-benar tertutup merupakan dua hal yang berbeda. Tekstur atau warna pada ilustrasi hanya membantu identifikasi visual. Kelas perlindungan, bila ada, memerlukan keterangan khusus untuk model tersebut.",
-  "For a wearable item or an outer covering, the opening, edge and area covered help distinguish one variant from another. Nominal size and actual coverage are different dimensions. Texture and colour in the illustration are visual identifiers only. A protection class, if applicable, requires an explicit model-specific statement.",
-  "Bagi barang yang dipakai atau lapisan luar, bentuk bukaan, tepi dan kawasan litupan membezakan varian. Saiz nominal dan ukuran kawasan yang dilitupi ialah dua perkara berlainan. Tekstur serta warna dalam ilustrasi hanya membantu pengecaman visual. Kelas perlindungan, jika berkenaan, memerlukan kenyataan khusus bagi model tersebut.",
-  "Pour un article à porter ou une enveloppe externe, l’ouverture, le bord et la zone couverte distinguent les variantes. La taille nominale et la surface réellement couverte sont deux informations différentes. La texture et la couleur de l’illustration servent au repérage visuel. Une classe de protection éventuelle exige une indication explicite propre au modèle.",
-  "En un artículo que se lleva puesto o en una funda externa, la abertura, el borde y la zona cubierta distinguen variantes. La talla nominal y la cobertura real describen dimensiones diferentes. La textura y el color de la ilustración solo sirven como referencias visuales. Una clase de protección, si corresponde, exige una indicación explícita del modelo."
- ],
- "electric": [
-  "Komponen listrik memiliki identitas mekanis dan identitas kelistrikan. Bentuk konektor, posisi kontak dan penempatan komponen membantu mengenali bentuk fisik. Tegangan, arus dan jenis sinyal membutuhkan keterangan terpisah. Dua komponen yang memiliki bentuk muka serupa dapat memakai spesifikasi berbeda, sehingga foto tidak memberikan dasar untuk menyatakan keduanya dapat dipertukarkan.",
-  "An electrical component has both a mechanical identity and an electrical specification. Connector shape, contact position and arrangement help identify the physical form. Voltage, current and signal type need separate information. Two components with similar faces can have different ratings, so a photograph cannot establish interchangeability.",
-  "Komponen elektrik mempunyai identiti mekanikal serta spesifikasi elektrik. Bentuk penyambung, kedudukan sesentuh dan susunan bahagian membantu pengecaman fizikal. Voltan, arus dan jenis isyarat memerlukan maklumat berasingan. Dua komponen yang serupa rupa boleh mempunyai kadaran berlainan, maka foto tidak dapat mengesahkan kesalingbolehtukaran.",
-  "Un composant électrique possède une identité mécanique et une spécification électrique. La forme du connecteur, la position des contacts et la disposition des pièces aident à reconnaître son aspect matériel. Tension, courant et type de signal demandent des indications distinctes. Des éléments de même apparence peuvent avoir des caractéristiques différentes.",
-  "Un componente eléctrico tiene una identidad mecánica y una especificación eléctrica. La forma del conector, la posición de los contactos y la disposición ayudan a reconocer su configuración física. La tensión, la corriente y el tipo de señal requieren datos separados. Dos componentes de aspecto similar pueden tener valores distintos, por lo que una imagen no prueba la intercambiabilidad."
- ],
- "tool": [
-  "Bentuk ujung kerja menentukan bagian objek yang dapat disentuh atau dijangkau sebuah perkakas. Panjang total, lebar ujung dan panjang efektif menjelaskan dimensi yang berbeda. Pegangan pada ilustrasi membantu mengenali orientasi perkakas, tetapi sudut pandang dapat membuat panjangnya tampak lebih pendek. Perbandingan antarmodel perlu menggunakan dimensi yang mengacu pada titik ukur yang sama.",
-  "The shape of a tool's working end determines which part of an object it can reach or contact. Overall length, tip width and effective reach are different dimensions. A handle in an illustration helps show orientation, but perspective can shorten its apparent length. Comparisons between models require dimensions measured between the same reference points.",
-  "Bentuk hujung kerja menentukan bahagian objek yang dapat dicapai atau disentuh oleh perkakas. Panjang keseluruhan, lebar hujung dan jangkauan berkesan ialah ukuran berlainan. Pemegang dalam ilustrasi menunjukkan orientasi tetapi perspektif boleh menyingkatkan panjang yang kelihatan. Perbandingan antara model memerlukan ukuran daripada titik rujukan yang sama.",
-  "La forme de l’extrémité active d’un outil détermine les parties de l’objet qu’il peut atteindre ou toucher. La longueur totale, la largeur de pointe et la portée utile sont des dimensions différentes. La poignée aide à situer l’orientation, mais la perspective raccourcit parfois la longueur apparente. Une comparaison réclame des dimensions mesurées entre les mêmes repères.",
-  "La forma del extremo de trabajo determina qué parte de un objeto puede alcanzar o tocar una herramienta. La longitud total, el ancho de la punta y el alcance útil son dimensiones distintas. El mango orienta al lector en la imagen, aunque la perspectiva puede acortar su longitud aparente. La comparación entre modelos requiere dimensiones con los mismos puntos de referencia."
- ],
- "surface": [
-  "Pada komponen berbentuk lembaran, dimensi bidang dan ketebalan menjelaskan ukuran yang berlainan. Tekstur muka, bentuk tepi dan pola pada permukaan membantu membedakan varian, terutama bila bentuk luarnya sama. Potongan yang tampak di foto juga belum menunjukkan panjang satu gulung atau jumlah lembar dalam satu kemasan. Nilai tersebut mengikuti satuan kemasan untuk referensi yang tepat.",
-  "For sheet and surface components, in-plane dimensions and thickness describe different measurements. Face texture, edge form and surface pattern help distinguish variants with similar outlines. A piece in an illustration does not establish the length of a roll or the number of sheets per pack. These values belong to the package specification for the individual reference.",
-  "Bagi komponen kepingan, ukuran permukaan dan ketebalan menerangkan dimensi berlainan. Tekstur muka, bentuk tepi dan corak permukaan membezakan varian yang serupa garis luarnya. Sekeping bahan dalam ilustrasi tidak menetapkan panjang segulung atau bilangan kepingan sebungkus. Nilai tersebut bergantung pada spesifikasi pembungkusan bagi rujukan berkenaan.",
-  "Pour les articles en feuille, les dimensions dans le plan et l’épaisseur décrivent des mesures différentes. Texture de face, forme du bord et motif de surface distinguent des variantes au contour similaire. Un fragment figuré ne donne pas la longueur du rouleau ni le nombre de feuilles par emballage. Ces valeurs relèvent du conditionnement de la référence précise.",
-  "En componentes en lámina, las dimensiones en el plano y el espesor son medidas distintas. La textura, la forma del borde y el patrón superficial distinguen variantes con contornos parecidos. Un fragmento en la ilustración no establece la longitud de un rollo ni las hojas por envase. Esos valores corresponden a la presentación de la referencia concreta."
- ],
- "mechanic": [
-  "Pada komponen mekanis, bentuk badan dan bagian yang bersentuhan dengan pasangannya perlu dibaca secara terpisah. Komponen yang tampak sama besar dapat berbeda pada diameter lubang, panjang efektif atau posisi bidang kontak. Ciri ini membantu membedakan suatu bagian dari rakitan tempatnya digunakan. Dimensi nominal dan toleransi memerlukan keterangan model, bukan perkiraan dari perspektif gambar.",
-  "For a mechanical component, body shape and the mating surfaces describe different features. Parts of similar overall size can differ in bore diameter, effective length or contact position. Those features help distinguish one component from the assembly in which it belongs. Nominal dimensions and tolerances require model data rather than an estimate from image perspective.",
-  "Bagi komponen mekanikal, bentuk badan dan permukaan yang bertemu pasangannya menerangkan ciri berlainan. Bahagian yang sama besar boleh berbeza pada diameter lubang, panjang berkesan atau kedudukan sentuhan. Ciri ini membantu membezakan sesuatu komponen daripada pemasangan lengkap. Dimensi nominal dan toleransi memerlukan data model, bukan anggaran daripada perspektif gambar.",
-  "Pour un composant mécanique, la forme du corps et les surfaces en contact avec la pièce associée se décrivent séparément. Des éléments de taille voisine peuvent différer par l’alésage, la longueur utile ou la position de l’appui. Ces critères distinguent une pièce de l’ensemble auquel elle appartient. Cotes nominales et tolérances nécessitent des données propres au modèle.",
-  "En un componente mecánico, la forma del cuerpo y las superficies de unión describen características diferentes. Piezas de tamaño parecido pueden variar en el diámetro interior, la longitud útil o el punto de apoyo. Estos rasgos distinguen una pieza del conjunto al que pertenece. Las dimensiones nominales y las tolerancias requieren datos del modelo y no una estimación visual."
- ],
- "general": [
-  "Perlengkapan ini memiliki identitas tersendiri dalam daftar laboratorium. Nama lengkapnya membedakan jenis barang, bagian pengganti dan varian yang secara visual berdekatan. Saat satu gambar memperlihatkan beberapa bagian, susunan itu menjelaskan hubungannya dalam tampilan, tetapi belum menetapkan daftar isi kemasan. Nomor model dan rincian komponennya menentukan apa yang termasuk dalam satu unit.",
-  "This item has its own identity in the laboratory inventory. The full designation helps distinguish an instrument, a replacement component and a visually related variant. When several parts appear together, their arrangement explains the view without defining package contents. The model reference and its component list determine what belongs to one supplied unit.",
-  "Kelengkapan ini mempunyai identiti tersendiri dalam senarai makmal. Nama penuhnya membantu membezakan alat, komponen ganti dan varian yang hampir serupa. Apabila sebuah gambar memaparkan beberapa bahagian, susunan itu menerangkan rupa bentuk tetapi tidak menentukan isi pembungkusan. Nombor model dan senarai komponennya menentukan perkara yang termasuk dalam satu unit.",
-  "Cet article possède sa propre identité dans l’inventaire du laboratoire. La désignation complète distingue un instrument, une pièce de rechange et une variante voisine. Lorsque plusieurs éléments apparaissent ensemble, leur disposition explique la vue mais ne définit pas le contenu du conditionnement. La référence du modèle et sa nomenclature précisent la composition d’une unité.",
-  "Este artículo tiene su propia identidad en el inventario de laboratorio. La denominación completa distingue un instrumento, un repuesto y una variante de aspecto próximo. Si aparecen varias piezas juntas, su disposición describe la vista sin definir el contenido del envase. La referencia del modelo y la lista de componentes determinan qué incluye una unidad."
- ]
-};
-const categories = {
- "Perlengkapan Laboratorium Penelitian": [
-  "Perlengkapan Laboratorium Penelitian",
-  "Research laboratory supplies",
-  "Kelengkapan makmal penyelidikan",
-  "Fournitures de laboratoire de recherche",
-  "Material de laboratorio de investigación"
- ],
- "Alat Gelas, Resin, Wadah Logam": [
-  "Alat Gelas, Resin, Wadah Logam",
-  "Glassware, resinware and metal containers",
-  "Peralatan kaca, resin dan bekas logam",
-  "Verrerie, matériel en résine et récipients métalliques",
-  "Material de vidrio, resina y recipientes metálicos"
- ],
- "Penyimpanan, Peralatan, Fasilitas Laboratorium": [
-  "Penyimpanan, Peralatan, Fasilitas Laboratorium",
-  "Storage, equipment and laboratory facilities",
-  "Penyimpanan, peralatan dan kemudahan makmal",
-  "Rangement, équipement et installations de laboratoire",
-  "Almacenamiento, equipos e instalaciones de laboratorio"
- ],
- "Pengaduk, Penghancur, Pencampur": [
-  "Pengaduk, Penghancur, Pencampur",
-  "Stirring, grinding and mixing",
-  "Pengacauan, pengisaran dan pencampuran",
-  "Agitation, broyage et mélange",
-  "Agitación, trituración y mezcla"
- ],
- "Alat Ukur, Dispenser Pipet, Suntikan": [
-  "Alat Ukur, Dispenser Pipet, Suntikan",
-  "Measuring equipment, pipette dispensers and syringes",
-  "Alat ukur, pendispens pipet dan picagari",
-  "Instruments de mesure, distributeurs de pipettes et seringues",
-  "Instrumentos de medida, dispensadores de pipetas y jeringas"
- ],
- "Fraksinasi, Separasi, Ekstraksi, Filtrasi": [
-  "Fraksinasi, Separasi, Ekstraksi, Filtrasi",
-  "Fractionation, separation, extraction and filtration",
-  "Pemeringkatan, pemisahan, pengekstrakan dan penurasan",
-  "Fractionnement, séparation, extraction et filtration",
-  "Fraccionamiento, separación, extracción y filtración"
- ],
- "Pemanas, Pendingin, Kotak Pendingin": [
-  "Pemanas, Pendingin, Kotak Pendingin",
-  "Heating, cooling and insulated boxes",
-  "Pemanasan, penyejukan dan kotak berpenebat",
-  "Chauffage, refroidissement et glacières",
-  "Calefacción, refrigeración y cajas isotérmicas"
- ],
- "Bioteknologi": [
-  "Bioteknologi",
-  "Biotechnology",
-  "Bioteknologi",
-  "Biotechnologie",
-  "Biotecnología"
- ],
- "Meja, Lemari Area Bersih": [
-  "Meja, Lemari Area Bersih",
-  "Tables and cabinets for clean areas",
-  "Meja dan kabinet untuk kawasan bersih",
-  "Tables et armoires pour zones propres",
-  "Mesas y armarios para zonas limpias"
- ],
- "Peralatan Analisa Lingkungan": [
-  "Peralatan Analisa Lingkungan",
-  "Environmental analysis equipment",
-  "Peralatan analisis alam sekitar",
-  "Matériel d’analyse environnementale",
-  "Equipos de análisis ambiental"
- ],
- "Uji Air, Tanah": [
-  "Uji Air, Tanah",
-  "Water and soil testing",
-  "Pengujian air dan tanah",
-  "Analyse de l’eau et des sols",
-  "Análisis de aguas y suelos"
- ],
- "Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan": [
-  "Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan",
-  "Cleaning, sterilization, sanitation and waste disposal",
-  "Pembersihan, pensterilan, sanitasi dan pelupusan sisa",
-  "Nettoyage, stérilisation, assainissement et élimination des déchets",
-  "Limpieza, esterilización, saneamiento y eliminación de residuos"
- ],
- "Pemurnian Air, Produk Terkait": [
-  "Pemurnian Air, Produk Terkait",
-  "Water purification and related products",
-  "Penulenan air dan produk berkaitan",
-  "Purification de l’eau et produits associés",
-  "Purificación de agua y productos relacionados"
- ],
- "Alat dan Perlengkapan Laboratorium": [
-  "Alat dan Perlengkapan Laboratorium",
-  "Laboratory instruments and supplies",
-  "Peralatan dan kelengkapan makmal",
-  "Instruments et fournitures de laboratoire",
-  "Instrumentos y suministros de laboratorio"
- ]
-};
-const traits = [
- [
-  "bening transparan",
-  "bening",
-  "transparent",
-  "lutsinar",
-  "transparent",
-  "transparente"
- ],
- [
-  "translusen",
-  "translusen",
-  "translucent",
-  "lut cahaya",
-  "translucide",
-  "translúcido"
- ],
- [
-  "hitam",
-  "hitam",
-  "black",
-  "hitam",
-  "noir",
-  "negro"
- ],
- [
-  "putih",
-  "putih",
-  "white",
-  "putih",
-  "blanc",
-  "blanco"
- ],
- [
-  "biru",
-  "biru",
-  "blue",
-  "biru",
-  "bleu",
-  "azul"
- ],
- [
-  "merah",
-  "merah",
-  "red",
-  "merah",
-  "rouge",
-  "rojo"
- ],
- [
-  "hijau",
-  "hijau",
-  "green",
-  "hijau",
-  "vert",
-  "verde"
- ],
- [
-  "ungu",
-  "ungu",
-  "purple",
-  "ungu",
-  "violet",
-  "violeta"
- ],
- [
-  "krem",
-  "krem",
-  "cream",
-  "krim",
-  "crème",
-  "crema"
- ],
- [
-  "oranye jingga",
-  "jingga",
-  "orange",
-  "jingga",
-  "orange",
-  "naranja"
- ],
- [
-  "kuning",
-  "kuning",
-  "yellow",
-  "kuning",
-  "jaune",
-  "amarillo"
- ],
- [
-  "cokelat coklat",
-  "cokelat",
-  "brown",
-  "coklat",
-  "brun",
-  "marrón"
- ],
- [
-  "abu-abu kelabu abu",
-  "abu-abu",
-  "grey",
-  "kelabu",
-  "gris",
-  "gris"
- ],
- [
-  "gelap",
-  "gelap",
-  "dark",
-  "gelap",
-  "foncé",
-  "oscuro"
- ],
- [
-  "mengilap mengkilap berkilau",
-  "permukaan mengilap",
-  "glossy surface",
-  "permukaan berkilat",
-  "surface brillante",
-  "superficie brillante"
- ],
- [
-  "spiral",
-  "spiral",
-  "spiral",
-  "lingkaran berpilin",
-  "spirale",
-  "espiral"
- ],
- [
-  "persegi panjang",
-  "persegi panjang",
-  "rectangle",
-  "segi empat tepat",
-  "rectangle",
-  "rectángulo"
- ],
- [
-  "persegi",
-  "persegi",
-  "quadrilateral outline",
-  "bentuk segi empat",
-  "contour quadrangulaire",
-  "contorno cuadrangular"
- ],
- [
-  "bundar bulat",
-  "bentuk bulat",
-  "round profile",
-  "bentuk bulat",
-  "profil rond",
-  "perfil redondo"
- ],
- [
-  "silinder silindris",
-  "bentuk silinder",
-  "cylinder",
-  "bentuk silinder",
-  "cylindre",
-  "cilindro"
- ],
- [
-  "oval lonjong",
-  "bentuk oval",
-  "oval profile",
-  "bentuk bujur",
-  "profil ovale",
-  "perfil ovalado"
- ],
- [
-  "kerucut konis",
-  "bentuk kerucut",
-  "conical profile",
-  "bentuk kon",
-  "profil conique",
-  "perfil cónico"
- ],
- [
-  "beralur alur",
-  "alur",
-  "grooves",
-  "alur",
-  "rainures",
-  "ranuras"
- ],
- [
-  "berulir ulir",
-  "ulir",
-  "thread",
-  "ulir",
-  "filetage",
-  "rosca"
- ],
- [
-  "berengsel engsel",
-  "engsel",
-  "hinge",
-  "engsel",
-  "charnière",
-  "bisagra"
- ],
- [
-  "berlubang lubang",
-  "lubang",
-  "openings",
-  "bukaan",
-  "ouvertures",
-  "aberturas"
- ],
- [
-  "pegangan gagang",
-  "gagang",
-  "handle",
-  "pemegang",
-  "poignée",
-  "mango"
- ],
- [
-  "kenop",
-  "kenop",
-  "knob",
-  "tombol putar",
-  "molette",
-  "mando giratorio"
- ],
- [
-  "layar",
-  "layar",
-  "display",
-  "paparan",
-  "écran",
-  "pantalla"
- ],
- [
-  "kabel",
-  "kabel",
-  "cable",
-  "kabel",
-  "câble",
-  "cable"
- ],
- [
-  "tombol",
-  "tombol",
-  "button",
-  "butang",
-  "bouton",
-  "botón"
- ],
- [
-  "nosel",
-  "nosel",
-  "nozzle",
-  "muncung",
-  "buse",
-  "boquilla"
- ],
- [
-  "konektor",
-  "konektor",
-  "connector",
-  "penyambung",
-  "connecteur",
-  "conector"
- ],
- [
-  "port",
-  "port",
-  "port",
-  "port",
-  "orifice de raccordement",
-  "puerto"
- ],
- [
-  "cincin",
-  "cincin",
-  "ring",
-  "gelang",
-  "anneau",
-  "anillo"
- ],
- [
-  "keran",
-  "keran",
-  "tap",
-  "pili",
-  "robinet",
-  "llave de paso"
- ],
- [
-  "klem",
-  "klem",
-  "clamp",
-  "pengapit",
-  "pince de fixation",
-  "abrazadera"
- ],
- [
-  "tutup",
-  "tutup",
-  "lid",
-  "tudung",
-  "couvercle",
-  "tapa"
- ],
- [
-  "sumbat",
-  "sumbat",
-  "stopper",
-  "penyumbat",
-  "bouchon",
-  "tapón"
- ],
- [
-  "sekrup",
-  "sekrup",
-  "screw",
-  "skru",
-  "vis",
-  "tornillo"
- ],
- [
-  "skala",
-  "skala",
-  "scale markings",
-  "tanda skala",
-  "graduations",
-  "graduaciones"
- ],
- [
-  "rak",
-  "rak",
-  "rack",
-  "rak",
-  "portoir",
-  "gradilla"
- ],
- [
-  "baki",
-  "baki",
-  "tray",
-  "dulang",
-  "plateau",
-  "bandeja"
- ],
- [
-  "kisi",
-  "kisi",
-  "grid",
-  "kekisi",
-  "grille",
-  "rejilla"
- ],
- [
-  "pelat",
-  "pelat",
-  "plate",
-  "plat",
-  "plaque",
-  "placa"
- ],
- [
-  "pintu",
-  "pintu",
-  "door",
-  "pintu",
-  "porte",
-  "puerta"
- ],
- [
-  "ruang",
-  "ruang",
-  "chamber",
-  "ruang",
-  "compartiment",
-  "compartimento"
- ],
- [
-  "cabang",
-  "cabang",
-  "branch",
-  "cabang",
-  "ramification",
-  "derivación"
- ],
- [
-  "kaki",
-  "kaki",
-  "supporting feet",
-  "kaki",
-  "pieds",
-  "patas"
- ],
- [
-  "bibir",
-  "bibir",
-  "rim",
-  "bibir",
-  "rebord",
-  "borde"
- ],
- [
-  "cerat",
-  "cerat",
-  "spout",
-  "muncung tuang",
-  "bec verseur",
-  "pico vertedor"
- ],
- [
-  "leher",
-  "leher",
-  "neck",
-  "leher",
-  "col",
-  "cuello"
- ],
- [
-  "batang",
-  "batang",
-  "shaft or stem",
-  "batang",
-  "tige",
-  "vástago"
- ],
- [
-  "jari",
-  "jari",
-  "finger section",
-  "bahagian jari",
-  "partie pour les doigts",
-  "sección de los dedos"
- ],
- [
-  "manset",
-  "manset",
-  "cuff",
-  "manset",
-  "manchette",
-  "puño"
- ],
- [
-  "alas",
-  "alas",
-  "base",
-  "tapak",
-  "base",
-  "base"
- ],
- [
-  "bingkai rangka",
-  "rangka",
-  "frame",
-  "rangka",
-  "cadre",
-  "marco"
- ],
- [
-  "logam",
-  "tampilan logam",
-  "metallic appearance",
-  "rupa logam",
-  "aspect métallique",
-  "aspecto metálico"
- ],
- [
-  "kaca",
-  "tampilan kaca",
-  "glass-like appearance",
-  "rupa kaca",
-  "aspect du verre",
-  "aspecto de vidrio"
- ],
- [
-  "plastik",
-  "tampilan plastik",
-  "plastic-like appearance",
-  "rupa plastik",
-  "aspect plastique",
-  "aspecto plástico"
- ],
- [
-  "kain",
-  "tampilan tekstil",
-  "textile appearance",
-  "rupa tekstil",
-  "aspect textile",
-  "aspecto textil"
- ],
- [
-  "keramik porselen",
-  "tampilan keramik",
-  "ceramic appearance",
-  "rupa seramik",
-  "aspect céramique",
-  "aspecto cerámico"
- ]
-];
-const modifiers = [
- [
-  "kaca",
-  "glass",
-  "kaca",
-  "verre",
-  "vidrio"
- ],
- [
-  "laboratorium lab",
-  "laboratory",
-  "makmal",
-  "laboratoire",
-  "laboratorio"
- ],
- [
-  "tabung",
-  "tube",
-  "tiub",
-  "tube",
-  "tubo"
- ],
- [
-  "pipet",
-  "pipette",
-  "pipet",
-  "pipette",
-  "pipeta"
- ],
- [
-  "sampel",
-  "sample",
-  "sampel",
-  "échantillon",
-  "muestra"
- ],
- [
-  "mikropipet",
-  "micropipette",
-  "mikropipet",
-  "micropipette",
-  "micropipeta"
- ],
- [
-  "botol",
-  "bottle",
-  "botol",
-  "flacon",
-  "frasco"
- ],
- [
-  "meja",
-  "table",
-  "meja",
-  "table",
-  "mesa"
- ],
- [
-  "logam",
-  "metal",
-  "logam",
-  "métal",
-  "metal"
- ],
- [
-  "vakum",
-  "vacuum",
-  "vakum",
-  "vide",
-  "vacío"
- ],
- [
-  "ujung",
-  "tip",
-  "hujung",
-  "embout",
-  "punta"
- ],
- [
-  "pelindung",
-  "guard",
-  "pelindung",
-  "protection",
-  "protección"
- ],
- [
-  "air",
-  "water",
-  "air",
-  "eau",
-  "agua"
- ],
- [
-  "tutup bertutup",
-  "lid",
-  "penutup",
-  "couvercle",
-  "tapa"
- ],
- [
-  "filter filtrasi",
-  "filtration",
-  "penurasan",
-  "filtration",
-  "filtración"
- ],
- [
-  "ruang",
-  "chamber",
-  "kebuk",
-  "chambre",
-  "cámara"
- ],
- [
-  "bening",
-  "transparent",
-  "lutsinar",
-  "transparent",
-  "transparente"
- ],
- [
-  "persegi",
-  "quadrangular",
-  "segi empat",
-  "quadrangulaire",
-  "cuadrangular"
- ],
- [
-  "kantong",
-  "bag",
-  "beg",
-  "sachet",
-  "bolsa"
- ],
- [
-  "vial",
-  "vial",
-  "vial",
-  "fiole",
-  "vial"
- ],
- [
-  "pendingin",
-  "cooling",
-  "penyejukan",
-  "refroidissement",
-  "refrigeración"
- ],
- [
-  "kabel",
-  "cable",
-  "kabel",
-  "câble",
-  "cable"
- ],
- [
-  "segel",
-  "seal",
-  "pengedap",
-  "joint",
-  "sello"
- ],
- [
-  "pemanas",
-  "heating",
-  "pemanasan",
-  "chauffage",
-  "calefacción"
- ],
- [
-  "mikroskop",
-  "microscope",
-  "mikroskop",
-  "microscope",
-  "microscopio"
- ],
- [
-  "baja",
-  "steel",
-  "keluli",
-  "acier",
-  "acero"
- ],
- [
-  "pipa",
-  "pipe",
-  "paip",
-  "tube",
-  "tubo"
- ],
- [
-  "penyimpanan",
-  "storage",
-  "penyimpanan",
-  "stockage",
-  "almacenamiento"
- ],
- [
-  "katup",
-  "valve",
-  "injap",
-  "vanne",
-  "válvula"
- ],
- [
-  "bola",
-  "ball",
-  "bebola",
-  "bille",
-  "bola"
- ],
- [
-  "kepala",
-  "head",
-  "kepala",
-  "tête",
-  "cabezal"
- ],
- [
-  "bundar bulat",
-  "round",
-  "bulat",
-  "rond",
-  "redondo"
- ],
- [
-  "silinder",
-  "cylindrical",
-  "silinder",
-  "cylindrique",
-  "cilíndrico"
- ],
- [
-  "rotor",
-  "rotor",
-  "rotor",
-  "rotor",
-  "rotor"
- ],
- [
-  "plastik",
-  "plastic",
-  "plastik",
-  "plastique",
-  "plástico"
- ],
- [
-  "klem",
-  "clamp",
-  "pengapit",
-  "pince",
-  "abrazadera"
- ],
- [
-  "mikro",
-  "micro",
-  "mikro",
-  "micro",
-  "micro"
- ],
- [
-  "ulir",
-  "thread",
-  "ulir",
-  "filetage",
-  "rosca"
- ],
- [
-  "karet",
-  "rubber",
-  "getah",
-  "caoutchouc",
-  "goma"
- ],
- [
-  "sentrifus",
-  "centrifuge",
-  "empar",
-  "centrifugeuse",
-  "centrífuga"
- ],
- [
-  "suhu",
-  "temperature",
-  "suhu",
-  "température",
-  "temperatura"
- ],
- [
-  "daya",
-  "power",
-  "kuasa",
-  "alimentation",
-  "alimentación"
- ],
- [
-  "pengganti",
-  "replacement part",
-  "alat ganti",
-  "pièce de rechange",
-  "repuesto"
- ],
- [
-  "preparat",
-  "microscope slide",
-  "slaid mikroskop",
-  "lame de microscope",
-  "portaobjetos"
- ],
- [
-  "genggam",
-  "handheld",
-  "genggam",
-  "à main",
-  "de mano"
- ],
- [
-  "digital",
-  "digital",
-  "digital",
-  "numérique",
-  "digital"
- ],
- [
-  "silikon",
-  "silicone",
-  "silikon",
-  "silicone",
-  "silicona"
- ],
- [
-  "magnetik",
-  "magnetic",
-  "magnet",
-  "magnétique",
-  "magnético"
- ],
- [
-  "keramik",
-  "ceramic",
-  "seramik",
-  "céramique",
-  "cerámica"
- ],
- [
-  "kerucut konis",
-  "conical",
-  "kon",
-  "conique",
-  "cónico"
- ],
- [
-  "spiral",
-  "spiral",
-  "berpilin",
-  "spirale",
-  "espiral"
- ],
- [
-  "manual",
-  "manual",
-  "manual",
-  "manuel",
-  "manual"
- ],
- [
-  "elektrik listrik",
-  "electric",
-  "elektrik",
-  "électrique",
-  "eléctrico"
- ],
- [
-  "elektronik",
-  "electronic",
-  "elektronik",
-  "électronique",
-  "electrónico"
- ],
- [
-  "otomatis",
-  "automatic",
-  "automatik",
-  "automatique",
-  "automático"
- ],
- [
-  "porselen",
-  "porcelain",
-  "porselin",
-  "porcelaine",
-  "porcelana"
- ],
- [
-  "pipih datar",
-  "flat",
-  "rata",
-  "plat",
-  "plano"
- ],
- [
-  "benang",
-  "thread",
-  "benang",
-  "fil",
-  "hilo"
- ],
- [
-  "aluminium aluminum",
-  "aluminium",
-  "aluminium",
-  "aluminium",
-  "aluminio"
- ],
- [
-  "polipropilena",
-  "polypropylene",
-  "polipropilena",
-  "polypropylène",
-  "polipropileno"
- ],
- [
-  "kriogenik",
-  "cryogenic",
-  "kriogenik",
-  "cryogénie",
-  "criogenia"
- ],
- [
-  "binokular",
-  "binocular",
-  "binokular",
-  "binoculaire",
-  "binocular"
- ],
- [
-  "steril",
-  "sterile",
-  "steril",
-  "stérile",
-  "estéril"
- ],
- [
-  "kecil mini",
-  "small",
-  "kecil",
-  "petit format",
-  "formato pequeño"
- ],
- [
-  "panjang",
-  "long",
-  "panjang",
-  "long",
-  "largo"
- ],
- [
-  "pendek",
-  "short",
-  "pendek",
-  "court",
-  "corto"
- ],
- [
-  "besar",
-  "large",
-  "besar",
-  "grand format",
-  "formato grande"
- ],
- [
-  "perak",
-  "silver-coloured",
-  "warna perak",
-  "argenté",
-  "plateado"
- ],
- [
-  "biru",
-  "blue",
-  "biru",
-  "bleu",
-  "azul"
- ],
- [
-  "hijau",
-  "green",
-  "hijau",
-  "vert",
-  "verde"
- ],
- [
-  "merah",
-  "red",
-  "merah",
-  "rouge",
-  "rojo"
- ],
- [
-  "hitam",
-  "black",
-  "hitam",
-  "noir",
-  "negro"
- ],
- [
-  "putih",
-  "white",
-  "putih",
-  "blanc",
-  "blanco"
- ],
- [
-  "pH",
-  "pH",
-  "pH",
-  "pH",
-  "pH"
- ],
- [
-  "PTFE",
-  "PTFE",
-  "PTFE",
-  "PTFE",
-  "PTFE"
- ],
- [
-  "PVC",
-  "PVC",
-  "PVC",
-  "PVC",
-  "PVC"
- ],
- [
-  "NMR",
-  "NMR",
-  "NMR",
-  "RMN",
-  "RMN"
- ],
- [
-  "PFA",
-  "PFA",
-  "PFA",
-  "PFA",
-  "PFA"
- ],
- [
-  "PP",
-  "PP",
-  "PP",
-  "PP",
-  "PP"
- ]
-];
-const formats = {
- "Decant": [
-  "Parfum dekant",
-  "Decant",
-  "Wangian dekant",
-  "Décant de parfum",
-  "Decant de perfume"
- ],
- "Botol Reguler": [
-  "Botol reguler",
-  "Regular bottle",
-  "Botol biasa",
-  "Flacon standard",
-  "Frasco estándar"
- ],
- "Tester": [
-  "Tester",
-  "Tester",
-  "Penguji wangian",
-  "Testeur",
-  "Probador"
- ],
- "Vial / Sample": [
-  "Vial sampel",
-  "Sample vial",
-  "Vial sampel",
-  "Échantillon en fiole",
-  "Vial de muestra"
- ],
- "Miniatur": [
-  "Miniatur",
-  "Miniature",
-  "Miniatur",
-  "Miniature",
-  "Miniatura"
- ],
- "Gift Set": [
-  "Set hadiah",
-  "Gift set",
-  "Set hadiah",
-  "Coffret cadeau",
-  "Estuche de regalo"
- ],
- "Deodoran": [
-  "Deodoran",
-  "Deodorant",
-  "Deodoran",
-  "Déodorant",
-  "Desodorante"
- ],
- "Body Mist": [
-  "Semprotan tubuh",
-  "Body mist",
-  "Semburan badan",
-  "Brume corporelle",
-  "Bruma corporal"
- ],
- "Hair Mist": [
-  "Semprotan rambut",
-  "Hair mist",
-  "Semburan rambut",
-  "Brume capillaire",
-  "Bruma capilar"
- ],
- "Segel Rusak": [
-  "Segel rusak",
-  "Damaged seal",
-  "Pengedap rosak",
-  "Scellé endommagé",
-  "Precinto dañado"
- ],
- "Kotak Rusak": [
-  "Kotak rusak",
-  "Damaged carton",
-  "Kotak rosak",
-  "Boîte endommagée",
-  "Caja dañada"
- ],
- "Designer": [
-  "Parfum desainer",
-  "Designer fragrance",
-  "Wangian pereka",
-  "Parfum de créateur",
-  "Perfume de diseñador"
- ],
- "Niche": [
-  "Parfum niche",
-  "Niche fragrance",
-  "Wangian khusus",
-  "Parfum de niche",
-  "Perfume de nicho"
- ],
- "Lokal": [
-  "Parfum lokal",
-  "Local fragrance",
-  "Wangian tempatan",
-  "Parfum de la catégorie locale",
-  "Perfume de categoría local"
- ],
- "Timur Tengah": [
-  "Parfum Timur Tengah",
-  "Middle Eastern fragrance",
-  "Wangian Timur Tengah",
-  "Parfum du Moyen-Orient",
-  "Perfume de Oriente Medio"
- ],
- "Luxury Fragrance": [
-  "Parfum mewah",
-  "Luxury fragrance",
-  "Wangian mewah",
-  "Parfum de luxe",
-  "Perfume de lujo"
- ],
- "Miniso": [
-  "Parfum Miniso",
-  "Miniso fragrance",
-  "Wangian Miniso",
-  "Parfum Miniso",
-  "Perfume Miniso"
- ],
- "Parfum": [
-  "Parfum",
-  "Fragrance",
-  "Wangian",
-  "Parfum",
-  "Perfume"
- ],
- "Aksesoris": [
-  "Aksesori parfum",
-  "Fragrance accessory",
-  "Aksesori wangian",
-  "Accessoire de parfumerie",
-  "Accesorio de perfumería"
- ],
- "Bundle": [
-  "Paket gabungan",
-  "Bundle",
-  "Pakej gabungan",
-  "Lot",
-  "Lote"
- ]
-};
-const fragranceProfiles = {
- "decant": [
-  "Dekant merupakan sebagian isi parfum yang dipindahkan dari wadah asal ke wadah lain. Nama parfum mengidentifikasi wewangiannya, sedangkan volume dekant mengidentifikasi porsinya. Bentuk wadah kecil dapat berbeda dari desain flakon reguler. Wadah itu sendiri tidak memberi informasi tentang ukuran botol asal, jenis tutup aslinya atau jumlah unit yang pernah dihasilkan dari botol tersebut.",
-  "A decant is a portion of fragrance transferred from its original container into a separate vessel. The fragrance name identifies the scent, while the decant volume identifies the portion. The smaller container can differ from the retail flacon. It does not identify the source bottle's size, the original closure or the number of portions taken from that bottle.",
-  "Dekant ialah sebahagian wangian yang dipindahkan daripada bekas asal ke bekas lain. Nama wangian mengenal pasti harumannya, manakala isi padu dekant mengenal pasti bahagiannya. Botol kecil boleh berbeza daripada flakon runcit. Bekas tersebut tidak menerangkan saiz botol asal, jenis penutup asal atau jumlah bahagian yang diambil daripada botol itu.",
-  "Un décant correspond à une portion de parfum transvasée du contenant initial dans un autre récipient. Le nom identifie la fragrance et le volume identifie la portion. Le petit contenant peut différer du flacon de vente. Sa forme ne renseigne ni sur la taille du flacon d’origine, ni sur sa fermeture, ni sur le nombre de portions prélevées.",
-  "Un decant es una porción de perfume trasladada desde el envase original a otro recipiente. El nombre identifica la fragancia y el volumen identifica la porción. El recipiente pequeño puede diferir del frasco comercial. Su forma no indica el tamaño del frasco de origen, su cierre ni el número de porciones extraídas."
- ],
- "regular": [
-  "Botol reguler mengacu pada penyajian parfum dalam flakon untuk varian yang tercantum. Satu nama parfum dapat mencakup beberapa ukuran flakon. Bentuk luar atau perbandingan tinggi botol dengan tutupnya membantu mengenali keluarga kemasan, tetapi tidak menetapkan isi bersih. Keterangan botol reguler juga tidak menetapkan bentuk dus, sistem isi ulang atau jumlah semprotan per botol.",
-  "A regular bottle identifies the presentation of the listed variant in a retail flacon. A fragrance name can appear on several bottle sizes. The outline and the height of the cap relative to the body may identify a packaging family, but do not establish net contents. The regular-bottle designation alone says nothing about the carton, refill mechanism or sprays per bottle.",
-  "Botol biasa merujuk persembahan varian wangian dalam flakon runcit. Satu nama wangian boleh hadir dalam beberapa saiz botol. Garis luar dan tinggi penutup berbanding badan membantu mengecam keluarga pembungkusan tetapi tidak menetapkan kandungan bersih. Keterangan botol biasa juga tidak menetapkan bentuk kotak, mekanisme isi semula atau bilangan semburan.",
-  "Le flacon standard désigne la présentation commerciale de la variante indiquée. Un nom de parfum peut figurer sur plusieurs contenances. La silhouette et la hauteur du bouchon par rapport au corps aident à reconnaître une gamme d’emballages, sans établir le contenu net. La mention du flacon standard ne précise ni l’étui, ni le mécanisme de recharge, ni le nombre de pulvérisations.",
-  "El frasco estándar identifica la presentación comercial de la variante. Un mismo nombre puede aparecer en varios tamaños de frasco. La silueta y la altura del tapón respecto al cuerpo ayudan a reconocer una familia de envases, pero no establecen el contenido neto. Esta designación tampoco precisa el estuche, el mecanismo de recarga ni el número de pulverizaciones."
- ],
- "tester": [
-  "Sebutan tester menjelaskan peruntukan unit sebagai contoh pengenalan produk. Penamaan ini terpisah dari nama varian, konsentrasi dan volume. Bentuk botol dapat menyerupai flakon reguler, sementara rincian tutup, dus atau penanda pada kemasan bergantung pada edisinya. Kata tester saja tidak menunjukkan tingkat isi, kondisi segel atau perubahan pada formulanya.",
-  "The tester designation identifies a unit intended to demonstrate a product. It is separate from the variant name, concentration and volume. Its bottle may resemble the regular flacon, while the cap, carton or marking depends on the edition. The term tester by itself does not establish the fill level, seal condition or a change of formula.",
-  "Istilah penguji menerangkan tujuan unit untuk memperkenalkan produk. Istilah ini berasingan daripada nama varian, kepekatan dan isi padu. Botolnya boleh menyerupai flakon biasa, tetapi penutup, kotak dan penandaan bergantung pada edisi. Istilah penguji sahaja tidak menentukan tahap isian, keadaan pengedap atau perubahan formula.",
-  "La mention testeur identifie une unité destinée à la présentation du produit. Elle se distingue du nom de la variante, de la concentration et du volume. Le flacon peut ressembler à la présentation standard, tandis que le bouchon, l’étui et le marquage dépendent de l’édition. Cette mention ne précise à elle seule ni le niveau de remplissage, ni l’état du scellé, ni une modification de formule.",
-  "La denominación probador identifica una unidad destinada a presentar el producto. Es independiente del nombre de la variante, la concentración y el volumen. El frasco puede parecerse al estándar, mientras que el tapón, el estuche y las marcas dependen de la edición. El término probador no establece por sí solo el nivel de llenado, el estado del precinto ni cambios de fórmula."
- ],
- "sample": [
-  "Vial sampel merupakan penyajian contoh dalam wadah kecil. Nama parfum mengacu pada wewangian di dalamnya, sedangkan istilah vial menjelaskan wadah contoh. Bentuk penerapan dapat berbeda antarvial dan tidak selalu mengikuti mekanisme flakon reguler. Keterangan vial juga tidak menetapkan bahwa sampel ini merupakan miniatur dengan desain botol yang sama atau bahwa ada dus tertentu.",
-  "A sample vial presents a small fragrance sample. The perfume name identifies the scent, while vial describes the sample container. Application mechanisms can vary and need not follow the regular flacon. The vial designation does not establish that this sample is a miniature replica of the full-size bottle or that it includes a particular carton.",
-  "Vial sampel membentangkan contoh wangian dalam bekas kecil. Nama wangian merujuk harumannya, manakala vial merujuk bekas sampel. Kaedah pemakaian boleh berlainan dan tidak semestinya mengikut mekanisme flakon biasa. Istilah vial tidak bermakna botol itu salinan miniatur botol biasa atau dilengkapi kotak tertentu.",
-  "L’échantillon en fiole présente une petite quantité de fragrance. Le nom de parfum identifie la fragrance et le mot fiole décrit le récipient. Le mode d’application peut varier et ne suit pas nécessairement celui du flacon standard. La mention de fiole n’implique ni une réplique miniature du grand flacon, ni la présence d’un étui déterminé.",
-  "Un vial presenta una pequeña muestra de fragancia. El nombre identifica el perfume, mientras que vial describe el recipiente de muestra. El modo de aplicación puede variar y no tiene por qué reproducir el del frasco estándar. La mención de vial no establece que sea una réplica en miniatura del frasco grande ni que incluya un estuche concreto."
- ],
- "mini": [
-  "Miniatur menjelaskan ukuran penyajian yang lebih kecil dalam lini parfum. Istilah ini membantu membedakannya dari dekant yang berasal dari pemindahan isi botol. Bentuk miniatur bisa mengikuti tema flakon reguler, tetapi mekanisme penutup, skala hiasan dan cara pengeluaran isi dapat berbeda. Nama miniatur sendiri tidak memberikan volume dalam mililiter.",
-  "A miniature is a smaller presentation within a fragrance line. The term distinguishes it from a decant transferred out of another bottle. A miniature can echo the regular flacon's design while differing in closure, scale of decoration or dispensing mechanism. The word miniature alone does not specify a millilitre volume.",
-  "Miniatur menerangkan persembahan bersaiz kecil dalam satu barisan wangian. Istilah ini membezakannya daripada dekant yang dipindahkan daripada botol lain. Bentuk miniatur mungkin menyerupai flakon biasa, namun penutup, skala hiasan dan mekanisme pengeluaran isi boleh berbeza. Nama miniatur sahaja tidak memberikan angka mililiter.",
-  "Une miniature est une présentation réduite d’une ligne de parfum. Ce terme la distingue d’un décant transvasé depuis un autre flacon. Elle peut reprendre le dessin du grand flacon avec une fermeture, une échelle décorative ou un système de distribution différents. Le mot miniature ne définit pas à lui seul le volume en millilitres.",
-  "Una miniatura es una presentación pequeña dentro de una línea de perfumes. Se distingue de un decant trasvasado desde otro frasco. Puede reproducir el diseño del frasco estándar con cambios de cierre, escala decorativa o dosificación. La palabra miniatura por sí sola no identifica un volumen en mililitros."
- ],
- "set": [
-  "Dalam satu set, nama parfum dapat menamai keseluruhan paket, sementara tiap komponen mempunyai jenis dan volume sendiri. Penulisan dengan tanda tambah mengelompokkan beberapa isi, dan angka perkalian menyatakan jumlah unit dengan ukuran yang sama. Jumlah unit, volume tiap unit dan total isi menjawab pertanyaan berbeda. Satu angka pada judul tidak cukup untuk menetapkan ukuran seluruh komponen.",
-  "In a set, the fragrance name may identify the whole presentation while each component has its own type and volume. A plus sign groups components and a multiplication sign indicates multiple units of a stated size. Unit count, volume per unit and total content describe different things. A single number in the title cannot determine the size of every component.",
-  "Dalam satu set, nama wangian boleh menamakan seluruh pakej sedangkan setiap komponen mempunyai jenis dan isi padu sendiri. Tanda tambah menghimpunkan komponen dan tanda darab menandakan beberapa unit pada saiz tertentu. Bilangan unit, isi padu setiap unit dan jumlah kandungan membawa maksud berlainan. Satu angka dalam tajuk tidak menentukan saiz semua komponen.",
-  "Dans un coffret, le nom du parfum peut désigner l’ensemble alors que chaque composant possède sa nature et sa contenance. Un signe plus sépare les composants et une multiplication indique plusieurs unités d’un volume donné. Le nombre de pièces, le volume unitaire et le contenu total répondent à des questions distinctes. Un chiffre isolé dans le titre ne définit pas toutes les contenances.",
-  "En un estuche, el nombre del perfume puede identificar el conjunto mientras que cada componente tiene su tipo y volumen. El signo más agrupa componentes y la multiplicación indica varias unidades del tamaño escrito. El número de unidades, el volumen unitario y el contenido total describen cosas distintas. Una cifra aislada en el título no determina el tamaño de todos los componentes."
- ],
- "other": [
-  "Sebutan pada entri mengidentifikasi satu varian dalam kelompok wewangian dan produk terkait. Nama lini yang sama dapat muncul pada beberapa bentuk kemasan, ukuran atau produk pendamping. Keterangan kategori menyebutkan cara sumber mengelompokkan barang. Kategori itu sendiri tidak menetapkan model botol, isi suatu set, jenis aplikator atau kondisi fisik kemasan.",
-  "The designation identifies one variant among fragrances and related products. A line name can appear on different presentations, sizes or accompanying articles. The category records how the source groups the item. That category alone does not establish the bottle design, contents of a set, applicator type or physical condition of the packaging.",
-  "Nama ini mengenal pasti satu varian dalam kumpulan wangian dan produk berkaitan. Nama barisan yang sama boleh muncul pada bentuk pembungkusan, saiz atau produk pelengkap berlainan. Kategori menyatakan cara sumber mengelaskan item. Kategori itu sahaja tidak menetapkan reka bentuk botol, isi set, jenis aplikator atau keadaan pembungkusan.",
-  "La désignation identifie une variante parmi les parfums et articles associés. Une même ligne peut apparaître sous plusieurs présentations, tailles ou produits complémentaires. La catégorie reprend le classement de l’article dans la source. Elle ne définit pas à elle seule le dessin du flacon, le contenu d’un coffret, le type d’applicateur ou l’état de l’emballage.",
-  "La denominación identifica una variante entre perfumes y productos relacionados. Una línea puede incluir distintas presentaciones, tamaños o artículos complementarios. La categoría recoge la clasificación del artículo en la fuente. Por sí sola no establece el diseño del frasco, el contenido del estuche, el tipo de aplicador ni el estado del envase."
- ],
- "condition": [
-  "Keterangan kondisi melekat pada kemasan yang disebut dalam nama varian. Kondisi segel dan kondisi kotak menjelaskan bagian berbeda. Keterangan tersebut tidak mengidentifikasi adanya kehilangan isi, perubahan cairan atau kerusakan flakon. Nama parfum, volume dan konsentrasi tetap merupakan bidang identitas yang perlu dibaca secara terpisah.",
-  "The condition note applies to the packaging element named for this variant. A seal and a carton are separate elements. The note does not establish loss of contents, a change in the liquid or damage to the flacon. The fragrance name, volume and concentration remain distinct elements of the variant's identity.",
-  "Catatan keadaan merujuk bahagian pembungkusan yang dinamakan bagi varian ini. Pengedap dan kotak ialah unsur berlainan. Catatan tersebut tidak menetapkan kehilangan kandungan, perubahan cecair atau kerosakan flakon. Nama wangian, isi padu dan kepekatan merupakan unsur identiti berasingan.",
-  "La mention d’état s’applique à l’élément d’emballage nommé pour cette variante. Le scellé et l’étui sont distincts. La mention n’établit ni perte de contenu, ni modification du liquide, ni détérioration du flacon. Le nom de parfum, le volume et la concentration restent des éléments d’identité séparés.",
-  "La nota de estado se refiere al elemento de envase citado en la variante. El precinto y la caja son elementos distintos. La nota no establece pérdida de contenido, cambios en el líquido ni daños en el frasco. El nombre, el volumen y la concentración siguen siendo elementos independientes de la identidad."
- ],
- "mist": [
-  "Istilah semprotan merujuk pada bentuk penyajian produk. Nama varian membedakan produk rambut dari produk tubuh walaupun dua barang dalam satu lini dapat menggunakan tema kemasan serupa. Bentuk kepala semprot menjelaskan wadah dan mekanisme keluarnya isi. Bentuk tersebut sendiri tidak mengidentifikasi formula, ukuran tetesan atau konsentrasi bahan pewangi.",
-  "The mist designation identifies the product presentation. The variant name distinguishes a hair product from a body product even when both share a packaging theme within one line. The spray head concerns the container and delivery mechanism. Its form does not identify the formula, droplet size or concentration of fragrance material.",
-  "Istilah semburan mengenal pasti bentuk persembahan produk. Nama varian membezakan produk rambut daripada produk badan walaupun kedua-duanya mempunyai tema pembungkusan sama. Kepala semburan menerangkan bekas dan mekanisme penghantaran. Bentuknya tidak menentukan formula, saiz titisan atau kepekatan bahan wangian.",
-  "La mention de brume identifie une présentation. Le nom de variante distingue un produit capillaire d’un produit corporel, même s’ils partagent un thème d’emballage. La tête de pulvérisation relève du contenant et du système de distribution. Sa forme n’indique ni la formule, ni la taille des gouttelettes, ni la concentration en substances parfumantes.",
-  "La mención de bruma identifica una presentación. El nombre de variante distingue un producto capilar de uno corporal aunque compartan diseño de envase. El cabezal pulverizador corresponde al recipiente y al mecanismo de distribución. Su forma no identifica la fórmula, el tamaño de las gotas ni la concentración de materias aromáticas."
- ],
- "accessory": [
-  "Aksesori perjalanan berhubungan dengan wadah atau cara membawa barang. Angka ukuran pada nama dapat menjelaskan kapasitas wadah. Kapasitas dan jumlah cairan yang termasuk merupakan dua informasi berbeda. Nama aksesori saja tidak menetapkan adanya isi parfum, bahan pewangi tertentu atau flakon utama dalam penyajian tersebut.",
-  "A travel accessory concerns a container or a way of carrying an item. A size in the designation can describe the capacity of a container. Capacity and the quantity of liquid included are different facts. The name of an accessory alone does not establish that fragrance liquid, a particular formula or a full-size flacon is included.",
-  "Aksesori perjalanan merujuk bekas atau cara membawa sesuatu barang. Saiz dalam nama boleh menerangkan kapasiti bekas. Kapasiti dan jumlah cecair yang disertakan ialah maklumat berlainan. Nama aksesori sahaja tidak menentukan sama ada persembahan termasuk wangian, formula tertentu atau flakon bersaiz biasa.",
-  "Un accessoire de voyage concerne un contenant ou un mode de transport. Une taille dans la désignation peut exprimer la capacité d’un récipient. La capacité et la quantité de liquide incluse sont distinctes. Le nom d’accessoire seul ne confirme ni la présence de parfum liquide, ni une formule particulière, ni un grand flacon.",
-  "Un accesorio de viaje se refiere a un recipiente o a una forma de transportar un artículo. El tamaño indicado puede describir la capacidad del envase. La capacidad y la cantidad de líquido incluida son datos distintos. El nombre de un accesorio no establece que incluya perfume, una fórmula determinada ni un frasco de tamaño estándar."
- ],
- "deodorant": [
-  "Deodoran dalam lini wewangian mempunyai nama produk sendiri, walaupun dapat memakai nama lini yang sama dengan parfum. Penamaan stik, bila tercantum, menjelaskan bentuk penyajian. Massa bersih dalam gram dan volume cairan dalam mililiter merupakan besaran berbeda. Desain wadah, jenis penutup dan mekanisme dasar tidak memberikan ukuran untuk komposisi atau kinerja produk.",
-  "A deodorant in a fragrance line is a separate product even when it shares the perfume's line name. Where the designation specifies a stick, that word describes its presentation. Net mass in grams and liquid volume in millilitres are different quantities. The container, closure or base mechanism does not quantify composition or performance.",
-  "Deodoran dalam barisan wangian merupakan produk tersendiri walaupun menggunakan nama barisan yang sama. Istilah stik, apabila dinyatakan, menerangkan bentuk persembahan. Jisim bersih dalam gram dan isi padu cecair dalam mililiter ialah kuantiti berlainan. Bekas, penutup dan mekanisme tapak tidak mengukur komposisi atau prestasi produk.",
-  "Un déodorant d’une ligne parfumée constitue un produit à part entière même s’il reprend le nom de la ligne. Le mot stick, lorsqu’il figure dans la désignation, précise la présentation. Masse nette en grammes et volume liquide en millilitres sont des grandeurs distinctes. Le contenant, la fermeture et le mécanisme de base ne quantifient ni la composition ni la performance.",
-  "Un desodorante de una línea perfumada es un producto propio aunque comparta el nombre de la línea. La mención de barra, cuando aparece, describe su presentación. La masa neta en gramos y el volumen de líquido en mililitros son magnitudes distintas. El envase, el cierre y el mecanismo de la base no cuantifican la composición ni las prestaciones."
- ]
-};
-const copy = {
- "labIntro": [
-  "{name} termasuk dalam kelompok {cat}. Daftar produk memberikan nama rujukan “{source}” dan nomor {ref}. Nama rujukan menghubungkan istilah katalog dengan model atau kelompok varian yang tercantum pada sumber.",
-  "{name} belongs to the category {cat}. The product list gives the reference designation “{source}” and the reference {ref}. This wording links the catalogue label to the model or variant group in the source.",
-  "{name} tergolong dalam kategori {cat}. Senarai produk memberikan nama rujukan “{source}” dan nombor {ref}. Nama rujukan ini memadankan label katalog dengan model atau kumpulan varian dalam sumber.",
-  "{name} figure dans la catégorie « {cat} ». La liste de produits donne la désignation de référence « {source} » et le numéro {ref}. Cette désignation relie l’intitulé du catalogue au modèle ou au groupe de variantes de la source.",
-  "{name} figura en la categoría «{cat}». La lista de productos indica la denominación de referencia «{source}» y el número {ref}. Ese nombre vincula el título del catálogo con el modelo o el grupo de variantes de la fuente."
- ],
- "features": [
-  "Ciri yang disebut pada keterangan gambar mencakup {features}.",
-  "The illustration description identifies the following visual features: {features}.",
-  "Keterangan ilustrasi menyenaraikan ciri visual berikut: {features}.",
-  "La description de l’illustration relève les caractéristiques visuelles suivantes : {features}.",
-  "La descripción de la ilustración identifica estos rasgos visibles: {features}."
- ],
- "visualBasis": [
-  "Ilustrasi katalog membantu membedakan bentuk keseluruhan, batas antarkomponen dan orientasinya. Sudut pandang dan pencahayaan dapat mengubah kesan panjang atau warna. Gambar sumber merupakan rekonstruksi visual; ukuran gambar dalam piksel menjelaskan berkas ilustrasinya, sedangkan dimensi fisik produk memerlukan angka dan satuan ukuran pada spesifikasi model.",
-  "The catalogue illustration helps identify the outline, boundaries between parts and their orientation. Perspective and lighting can change apparent length or colour. The source image is a visual reconstruction. Its pixel dimensions describe the illustration file; physical dimensions require measurements with units in the model specification.",
-  "Ilustrasi katalog membantu mengenal garis luar, sempadan antara bahagian dan orientasi. Perspektif dan pencahayaan boleh mengubah panjang atau warna yang kelihatan. Gambar sumber merupakan binaan visual. Dimensi piksel menerangkan fail ilustrasi, manakala dimensi fizikal produk memerlukan ukuran berserta unit pada spesifikasi model.",
-  "L’illustration du catalogue renseigne sur la silhouette, les limites entre les pièces et leur orientation. Perspective et éclairage peuvent modifier la longueur ou la couleur apparente. L’image source est une reconstitution visuelle. Ses dimensions en pixels décrivent le fichier graphique ; les dimensions physiques nécessitent des mesures accompagnées de leurs unités dans la spécification du modèle.",
-  "La ilustración del catálogo ayuda a identificar el contorno, los límites entre piezas y su orientación. La perspectiva y la iluminación pueden modificar la longitud o el color aparentes. La fuente presenta una reconstrucción visual. Sus dimensiones en píxeles describen el archivo gráfico; las dimensiones físicas requieren medidas con unidades en la especificación del modelo."
- ],
- "labVariants": [
-  "Penamaan pemasok mempertahankan penanda seri, singkatan bahan atau kode varian bila sumber mencantumkannya. Saat membandingkan dengan nama yang mirip, periksa bagian setelah nama keluarga produk. Sufiks yang berbeda dapat mengidentifikasi bagian atau ukuran lain. Entri {code} merujuk pada nama dan nomor rujukan di atas sebagai satu kesatuan.",
-  "The supplier designation preserves series markers, material abbreviations or variant codes when the source includes them. When comparing similar names, consider the terms that follow the family name. A different suffix can identify a different component or size. Entry {code} refers to the combination of designation and reference number given above.",
-  "Penamaan pembekal mengekalkan tanda siri, singkatan bahan atau kod varian apabila sumber menyatakannya. Apabila membandingkan nama yang hampir serupa, perhatikan perkataan selepas nama keluarga produk. Akhiran berlainan boleh menandakan komponen atau saiz berbeza. Entri {code} merujuk gabungan nama dan nombor rujukan di atas.",
-  "La désignation du fournisseur conserve les repères de série, abréviations de matériau ou codes de variante présents dans la source. Pour rapprocher deux noms voisins, il faut aussi considérer les termes suivant le nom de famille du produit. Un autre suffixe peut distinguer une pièce ou une taille. L’entrée {code} correspond à l’association de la désignation et de la référence ci-dessus.",
-  "La denominación del proveedor conserva las marcas de serie, abreviaturas de materiales y códigos de variante presentes en la fuente. Al comparar nombres parecidos, también importan los términos posteriores al nombre de la familia. Un sufijo distinto puede distinguir otra pieza u otro tamaño. La entrada {code} corresponde a la combinación de denominación y referencia indicada arriba."
- ],
- "perfIntro": [
-  "{name}. Entri {code} menggunakan kategori “{cat}”. Identitas varian mencakup nama wewangian dan keterangan penyajiannya. Nama yang mirip pada botol, dekant, vial atau set hadiah dapat merujuk pada varian dengan ukuran atau konsentrasi berbeda.",
-  "{name}. Entry {code} uses the category “{cat}”. The variant identity combines its fragrance name with the presentation information. Similar names on a bottle, decant, sample vial or gift set can refer to presentations with different volumes or concentrations.",
-  "{name}. Entri {code} menggunakan kategori “{cat}”. Identiti varian menggabungkan nama wangian dengan maklumat persembahannya. Nama serupa pada botol, dekant, vial atau set hadiah boleh merujuk kepada varian dengan isi padu atau kepekatan berlainan.",
-  "{name}. L’entrée {code} relève de la catégorie « {cat} ». Le nom de la fragrance et les indications de présentation forment l’identité de la variante. Des noms proches sur un flacon, un décant, une fiole ou un coffret peuvent correspondre à des volumes ou des concentrations différents.",
-  "{name}. La entrada {code} utiliza la categoría «{cat}». El nombre de la fragancia y su presentación identifican la variante. Nombres parecidos en frascos, decants, viales o estuches pueden corresponder a volúmenes o concentraciones distintos."
- ],
- "volume": [
-  "Sumber mencantumkan isi {v}. Angka ini menjelaskan volume yang tertulis untuk penyajian tersebut. Ukuran luar wadah mencakup dinding, ruang di atas cairan dan elemen kemasan, sehingga tidak dapat menggantikan angka isi bersih.",
-  "The source lists the contents as {v}. This is the volume information for the stated presentation. The outside of a container includes its walls, headspace and packaging elements, so its dimensions cannot be substituted for a net-content figure.",
-  "Sumber mencatatkan isi {v}. Angka ini menerangkan isi padu bagi persembahan berkenaan. Ukuran luar bekas turut merangkumi dinding, ruang di atas cecair dan unsur pembungkusan, maka ukuran tersebut tidak boleh menggantikan nilai kandungan bersih.",
-  "La source indique un contenu de {v}. Cette indication de volume concerne la présentation décrite. Les dimensions extérieures englobent les parois, l’espace libre au-dessus du liquide et les éléments d’emballage ; elles ne remplacent donc pas l’indication du contenu net.",
-  "La fuente indica un contenido de {v}. Este dato de volumen corresponde a la presentación descrita. Las dimensiones externas incluyen las paredes, el espacio libre sobre el líquido y los elementos del envase, por lo que no sustituyen al contenido neto."
- ],
- "noVolume": [
-  "Sumber tidak memberikan nilai isi bersih yang berdiri sendiri pada kolom volume. Ukuran contoh atau botol yang tampak dalam ilustrasi tidak menetapkan berapa mililiter cairan yang dimuat. Karena itu tidak ada angka tambahan yang dapat dilekatkan pada varian ini berdasarkan kemiripan bentuk dengan kemasan lain.",
-  "The source gives no separate net-content value in its volume field. The apparent size of a sample or bottle in an illustration cannot establish the number of millilitres it contains. Resemblance to another presentation therefore provides no basis for assigning an additional volume to this variant.",
-  "Sumber tidak memberikan nilai kandungan bersih berasingan pada ruangan isi padu. Saiz sampel atau botol dalam ilustrasi tidak menentukan bilangan mililiter cecair. Oleh itu persamaan dengan bentuk pembungkusan lain tidak memberikan asas untuk menambah nilai isi padu bagi varian ini.",
-  "La source ne donne pas de valeur distincte de contenu net dans le champ du volume. La taille apparente d’une fiole ou d’un flacon dans l’illustration ne permet pas d’établir sa contenance. La ressemblance avec un autre conditionnement ne justifie donc aucune valeur de volume supplémentaire pour cette variante.",
-  "La fuente no proporciona un contenido neto independiente en el campo de volumen. El tamaño aparente de una muestra o un frasco en la ilustración no determina cuántos mililitros contiene. Por tanto, la semejanza con otro envase no justifica añadir una cifra de volumen a esta variante."
- ],
- "conc": [
-  "Penamaan konsentrasi pada data adalah {c}. Istilah tersebut membedakan penamaan formulanya dari ukuran isi dan jenis wadah. Nama konsentrasi tidak memberikan persentase bahan pewangi secara pasti, daftar komposisi, piramida aroma atau lama wangi pada kulit. Deskripsi ini hanya menggunakan penamaan yang menyertai varian tersebut.",
-  "The source gives the concentration designation {c}. This identifies the naming of the formulation separately from the amount and container type. A concentration name does not specify an exact percentage of aromatic material, a composition, a note pyramid or duration on the skin. The designation here belongs to the individual variant.",
-  "Data memberikan penamaan kepekatan {c}. Istilah ini membezakan penamaan formulasi daripada kuantiti dan jenis bekas. Nama kepekatan tidak memberikan peratus bahan aroma yang tepat, senarai ramuan, susunan nota wangian atau tempoh bau pada kulit. Penamaan di sini merujuk kepada varian berkenaan.",
-  "La source donne la désignation de concentration {c}. Cette mention distingue l’appellation de la formule de la quantité et du type de contenant. Une désignation de concentration ne donne pas de pourcentage aromatique exact, de composition, de pyramide olfactive ni de durée sur la peau. Elle se rapporte ici à la variante indiquée.",
-  "La fuente da la denominación de concentración {c}. Esta mención distingue el nombre de la formulación de la cantidad y del tipo de recipiente. Una denominación de concentración no establece el porcentaje aromático exacto, la composición, la pirámide olfativa ni la duración en la piel. Aquí corresponde a la variante indicada."
- ],
- "noConc": [
-  "Kolom konsentrasi tidak memberikan penamaan formula khusus untuk entri ini. Nama lini dan bentuk kemasan merupakan informasi yang terpisah dari penamaan formula. Menyamakan dengan konsentrasi dari barang lain yang memakai nama lini serupa dapat menghasilkan identifikasi varian yang keliru.",
-  "The concentration field gives no separate formulation designation for this entry. A line name and packaging format are distinct from the formulation name. Assigning a concentration from a similar name elsewhere in the line could therefore identify the wrong variant.",
-  "Ruangan kepekatan tidak memberikan nama formulasi khusus bagi entri ini. Nama barisan dan bentuk pembungkusan berbeza daripada penamaan formulasi. Menggunakan kepekatan item lain yang mempunyai nama serupa dalam barisan yang sama boleh menyebabkan varian tersalah dikenal pasti.",
-  "Le champ de concentration n’attribue pas de désignation distincte de formule à cette entrée. Le nom de ligne et le type d’emballage sont deux informations indépendantes de l’appellation de la formule. Reprendre la concentration d’un autre article au nom proche pourrait donc conduire à identifier la mauvaise variante.",
-  "El campo de concentración no da una denominación independiente de fórmula para esta entrada. El nombre de línea y el envase son datos distintos de la denominación de la fórmula. Asignar la concentración de otro artículo de nombre parecido podría llevar a identificar una variante equivocada."
- ],
- "seg": [
-  "Sumber mengelompokkan varian pada segmen {s}. Segmen menjelaskan pengelompokan katalog; nama tersebut tidak merinci komposisi atau daftar bahan.",
-  "The source classifies the variant in the {s} segment. This describes a catalogue grouping and does not identify an ingredient list or composition.",
-  "Sumber mengelaskan varian dalam segmen {s}. Segmen menerangkan pengelasan katalog dan tidak mengenal pasti senarai ramuan atau komposisinya.",
-  "La source classe la variante dans le segment « {s} ». Ce repère correspond au classement du catalogue et ne constitue ni une composition ni une liste d’ingrédients.",
-  "La fuente clasifica la variante en el segmento «{s}». Esta indicación describe una agrupación del catálogo y no identifica una lista de ingredientes ni una composición."
- ],
- "noSeg": [
-  "Kolom segmen tidak menetapkan kelompok pengguna tersendiri untuk entri ini. Nama varian tetap menjadi penanda untuk membedakannya dari penyajian lain dalam lini yang sama.",
-  "The segment field does not assign a separate audience group to this entry. The variant name remains the reference for distinguishing it from other presentations in the same line.",
-  "Ruangan segmen tidak menetapkan kumpulan pengguna tersendiri bagi entri ini. Nama varian kekal sebagai rujukan untuk membezakannya daripada persembahan lain dalam barisan sama.",
-  "Le champ de segment ne définit pas de groupe de public distinct pour cette entrée. Le nom de la variante reste le repère pour la distinguer des autres présentations de la même ligne.",
-  "El campo de segmento no asigna un grupo de público independiente a esta entrada. El nombre de la variante sigue siendo la referencia para distinguirla de otras presentaciones de la misma línea."
- ]
-};
-const labels = {
- "code": [
-  "Kode katalog",
-  "Catalogue code",
-  "Kod katalog",
-  "Code de catalogue",
-  "Código de catálogo"
- ],
- "topic": [
-  "Kategori",
-  "Category",
-  "Kategori",
-  "Catégorie",
-  "Categoría"
- ],
- "ref": [
-  "Referensi",
-  "Reference",
-  "Rujukan",
-  "Référence",
-  "Referencia"
- ],
- "model": [
-  "Penamaan sumber",
-  "Source designation",
-  "Nama dalam sumber",
-  "Désignation source",
-  "Denominación de origen"
- ],
- "visual": [
-  "Ciri ilustrasi",
-  "Illustration features",
-  "Ciri ilustrasi",
-  "Caractéristiques illustrées",
-  "Rasgos de la ilustración"
- ],
- "volume": [
-  "Isi",
-  "Contents",
-  "Kandungan",
-  "Contenu",
-  "Contenido"
- ],
- "concentration": [
-  "Konsentrasi",
-  "Concentration",
-  "Kepekatan",
-  "Concentration",
-  "Concentración"
- ],
- "segment": [
-  "Segmen",
-  "Segment",
-  "Segmen",
-  "Segment",
-  "Segmento"
- ],
- "catalog": [
-  "Katalog",
-  "Catalogue",
-  "Katalog",
-  "Catalogue",
-  "Catálogo"
- ],
- "fragrance": [
-  "Wewangian",
-  "Fragrances",
-  "Wangian",
-  "Parfumerie",
-  "Perfumería"
- ],
- "lab": [
-  "Laboratorium",
-  "Laboratory",
-  "Makmal",
-  "Laboratoire",
-  "Laboratorio"
- ],
- "pria": [
-  "pria",
-  "men",
-  "lelaki",
-  "homme",
-  "hombre"
- ],
- "wanita": [
-  "wanita",
-  "women",
-  "wanita",
-  "femme",
-  "mujer"
- ],
- "unisex": [
-  "uniseks",
-  "unisex",
-  "uniseks",
-  "mixte",
-  "unisex"
- ]
-};
-const pictureObjects = [
- [
-  "kondensor",
-  "kondensor",
-  "condenser",
-  "pemeluwap",
-  "réfrigérant",
-  "condensador"
- ],
- [
-  "rak",
-  "rak",
-  "rack",
-  "rak",
-  "portoir",
-  "gradilla"
- ],
- [
-  "lubang",
-  "lubang",
-  "opening",
-  "bukaan",
-  "ouverture",
-  "abertura"
- ],
- [
-  "nosel",
-  "nosel",
-  "nozzle",
-  "muncung",
-  "buse",
-  "boquilla"
- ],
- [
-  "konektor",
-  "konektor",
-  "connector",
-  "penyambung",
-  "connecteur",
-  "conector"
- ],
- [
-  "kaki",
-  "kaki",
-  "foot",
-  "kaki",
-  "pied",
-  "pata"
- ],
- [
-  "baris",
-  "baris",
-  "row",
-  "baris",
-  "rangée",
-  "fila"
- ],
- [
-  "pintu",
-  "pintu",
-  "door",
-  "pintu",
-  "porte",
-  "puerta"
- ],
- [
-  "port",
-  "port",
-  "port",
-  "port",
-  "orifice",
-  "puerto"
- ],
- [
-  "tombol",
-  "tombol",
-  "button",
-  "butang",
-  "bouton",
-  "botón"
- ],
- [
-  "cabang",
-  "cabang",
-  "branch",
-  "cabang",
-  "embranchement",
-  "derivación"
- ],
- [
-  "kenop",
-  "kenop",
-  "knob",
-  "tombol putar",
-  "molette",
-  "mando"
- ],
- [
-  "roda",
-  "roda",
-  "wheel",
-  "roda",
-  "roue",
-  "rueda"
- ],
- [
-  "slot",
-  "slot",
-  "slot",
-  "slot",
-  "fente",
-  "ranura"
- ],
- [
-  "sumur",
-  "sumur",
-  "well",
-  "telaga",
-  "puits",
-  "pocillo"
- ],
- [
-  "spiral",
-  "spiral",
-  "spiral",
-  "gegelung",
-  "spirale",
-  "espiral"
- ],
- [
-  "pegangan gagang",
-  "pegangan",
-  "handle",
-  "pemegang",
-  "poignée",
-  "mango"
- ],
- [
-  "tutup",
-  "tutup",
-  "lid",
-  "penutup",
-  "couvercle",
-  "tapa"
- ],
- [
-  "tabung",
-  "tabung",
-  "tube",
-  "tiub",
-  "tube",
-  "tubo"
- ],
- [
-  "layar",
-  "layar",
-  "screen",
-  "skrin",
-  "écran",
-  "pantalla"
- ],
- [
-  "panel",
-  "panel",
-  "panel",
-  "panel",
-  "panneau",
-  "panel"
- ],
- [
-  "pelat",
-  "pelat",
-  "plate",
-  "plat",
-  "plaque",
-  "placa"
- ],
- [
-  "alas",
-  "alas",
-  "base",
-  "tapak",
-  "base",
-  "base"
- ],
- [
-  "badan bodi",
-  "badan",
-  "body",
-  "badan",
-  "corps",
-  "cuerpo"
- ],
- [
-  "tuas",
-  "tuas",
-  "lever",
-  "tuil",
-  "levier",
-  "palanca"
- ],
- [
-  "sudut",
-  "sudut",
-  "corner",
-  "penjuru",
-  "angle",
-  "esquina"
- ],
- [
-  "batang",
-  "batang",
-  "rod",
-  "batang",
-  "tige",
-  "varilla"
- ],
- [
-  "ujung",
-  "ujung",
-  "tip",
-  "hujung",
-  "extrémité",
-  "extremo"
- ],
- [
-  "takik lekukan",
-  "lekukan",
-  "recess",
-  "lekukan",
-  "encoche",
-  "muesca"
- ],
- [
-  "pipa",
-  "pipa",
-  "pipe",
-  "paip",
-  "conduite",
-  "conducto"
- ],
- [
-  "leher",
-  "leher",
-  "neck",
-  "leher",
-  "col",
-  "cuello"
- ],
- [
-  "kabel",
-  "kabel",
-  "cable",
-  "kabel",
-  "câble",
-  "cable"
- ],
- [
-  "bingkai",
-  "bingkai",
-  "frame",
-  "bingkai",
-  "cadre",
-  "marco"
- ],
- [
-  "sekrup",
-  "sekrup",
-  "screw",
-  "skru",
-  "vis",
-  "tornillo"
- ],
- [
-  "tangkai",
-  "tangkai",
-  "stem",
-  "tangkai",
-  "tige",
-  "vástago"
- ],
- [
-  "jari",
-  "jari",
-  "finger",
-  "jari",
-  "doigt",
-  "dedo"
- ],
- [
-  "bibir",
-  "bibir",
-  "rim",
-  "bibir",
-  "bord",
-  "borde"
- ],
- [
-  "kisi",
-  "kisi",
-  "grid",
-  "kekisi",
-  "grille",
-  "rejilla"
- ],
- [
-  "sarung tangan",
-  "sarung tangan",
-  "glove",
-  "sarung tangan",
-  "gant",
-  "guante"
- ],
- [
-  "klem",
-  "klem",
-  "clamp",
-  "pengapit",
-  "pince",
-  "abrazadera"
- ],
- [
-  "manset",
-  "manset",
-  "cuff",
-  "manset",
-  "manchette",
-  "puño"
- ],
- [
-  "cincin",
-  "cincin",
-  "ring",
-  "gelang",
-  "anneau",
-  "anillo"
- ],
- [
-  "piringan cakram",
-  "cakram",
-  "disc",
-  "cakera",
-  "disque",
-  "disco"
- ],
- [
-  "vial",
-  "vial",
-  "vial",
-  "vial",
-  "fiole",
-  "vial"
- ],
- [
-  "sumbat",
-  "sumbat",
-  "stopper",
-  "penyumbat",
-  "bouchon",
-  "tapón"
- ],
- [
-  "baki",
-  "baki",
-  "tray",
-  "dulang",
-  "plateau",
-  "bandeja"
- ],
- [
-  "ceruk",
-  "ceruk",
-  "recess",
-  "lekuk",
-  "renfoncement",
-  "hueco"
- ],
- [
-  "baut",
-  "baut",
-  "bolt",
-  "bolt",
-  "boulon",
-  "perno"
- ],
- [
-  "rol",
-  "rol",
-  "roller",
-  "penggelek",
-  "rouleau",
-  "rodillo"
- ],
- [
-  "engsel",
-  "engsel",
-  "hinge",
-  "engsel",
-  "charnière",
-  "bisagra"
- ],
- [
-  "bukaan",
-  "bukaan",
-  "opening",
-  "bukaan",
-  "ouverture",
-  "abertura"
- ],
- [
-  "sirip",
-  "sirip",
-  "fin",
-  "sirip",
-  "ailette",
-  "aleta"
- ],
- [
-  "ruas",
-  "ruas",
-  "section",
-  "ruas",
-  "section",
-  "sección"
- ],
- [
-  "ruang",
-  "ruang",
-  "chamber",
-  "ruang",
-  "chambre",
-  "cámara"
- ],
- [
-  "nampan",
-  "nampan",
-  "tray",
-  "dulang",
-  "plateau",
-  "bandeja"
- ],
- [
-  "jarum",
-  "jarum",
-  "needle",
-  "jarum",
-  "aiguille",
-  "aguja"
- ],
- [
-  "lengan",
-  "lengan",
-  "arm",
-  "lengan",
-  "bras",
-  "brazo"
- ],
- [
-  "pijakan",
-  "pijakan",
-  "footrest",
-  "tempat pijak",
-  "repose-pieds",
-  "reposapiés"
- ],
- [
-  "tingkat",
-  "tingkat",
-  "tier",
-  "tingkat",
-  "niveau",
-  "nivel"
- ],
- [
-  "saluran",
-  "saluran",
-  "channel",
-  "saluran",
-  "canal",
-  "canal"
- ],
- [
-  "garis",
-  "garis",
-  "line",
-  "garis",
-  "ligne",
-  "línea"
- ],
- [
-  "bilah",
-  "bilah",
-  "blade",
-  "bilah",
-  "lame",
-  "hoja"
- ],
- [
-  "sambungan",
-  "sambungan",
-  "fitting",
-  "penyambung",
-  "raccord",
-  "racor"
- ],
- [
-  "tab",
-  "tab",
-  "tab",
-  "tab",
-  "languette",
-  "pestaña"
- ]
-];
-const appearanceWords = [
- [
-  "ulir berulir",
-  "berulir",
-  "threaded",
-  "berulir",
-  "filetage",
-  "rosca"
- ],
- [
-  "bergaris",
-  "bergaris",
-  "striped",
-  "berjalur",
-  "rayures",
-  "rayas"
- ],
- [
-  "beralur",
-  "beralur",
-  "grooved",
-  "beralur",
-  "rainures",
-  "ranuras"
- ],
- [
-  "berputar",
-  "berputar",
-  "rotating",
-  "berputar",
-  "rotation",
-  "giro"
- ],
- [
-  "vertikal tegak",
-  "tegak",
-  "upright",
-  "tegak",
-  "orientation verticale",
-  "orientación vertical"
- ],
- [
-  "miring",
-  "miring",
-  "inclined",
-  "condong",
-  "inclinaison",
-  "inclinación"
- ],
- [
-  "horizontal mendatar",
-  "mendatar",
-  "horizontal",
-  "mendatar",
-  "orientation horizontale",
-  "orientación horizontal"
- ],
- [
-  "tirus meruncing",
-  "tirus",
-  "tapered",
-  "menirus",
-  "forme effilée",
-  "forma ahusada"
- ],
- [
-  "panjang",
-  "panjang",
-  "long",
-  "panjang",
-  "grande longueur",
-  "gran longitud"
- ],
- [
-  "pendek",
-  "pendek",
-  "short",
-  "pendek",
-  "faible longueur",
-  "poca longitud"
- ],
- [
-  "kecil",
-  "kecil",
-  "small",
-  "kecil",
-  "petite taille",
-  "tamaño pequeño"
- ],
- [
-  "lebar",
-  "lebar",
-  "wide",
-  "lebar",
-  "grande largeur",
-  "gran anchura"
- ],
- [
-  "ramping",
-  "ramping",
-  "slender",
-  "langsing",
-  "profil élancé",
-  "perfil esbelto"
- ],
- [
-  "tebal",
-  "tebal",
-  "thick",
-  "tebal",
-  "forte épaisseur",
-  "gran espesor"
- ],
- [
-  "tipis",
-  "tipis",
-  "thin",
-  "nipis",
-  "faible épaisseur",
-  "poco espesor"
- ],
- [
-  "berengsel",
-  "berengsel",
-  "hinged",
-  "berengsel",
-  "charnière",
-  "bisagra"
- ],
- [
-  "persegi panjang",
-  "persegi panjang",
-  "rectangular",
-  "segi empat tepat",
-  "rectangle",
-  "rectángulo"
- ],
- [
-  "berbentuk U",
-  "bentuk U",
-  "U-shaped",
-  "bentuk U",
-  "forme en U",
-  "forma de U"
- ],
- [
-  "berbentuk T",
-  "bentuk T",
-  "T-shaped",
-  "bentuk T",
-  "forme en T",
-  "forma de T"
- ],
- [
-  "berbentuk L",
-  "bentuk L",
-  "L-shaped",
-  "bentuk L",
-  "forme en L",
-  "forma de L"
- ],
- [
-  "berbentuk Y",
-  "bentuk Y",
-  "Y-shaped",
-  "bentuk Y",
-  "forme en Y",
-  "forma de Y"
- ],
- [
-  "berbentuk V",
-  "bentuk V",
-  "V-shaped",
-  "bentuk V",
-  "forme en V",
-  "forma de V"
- ],
- [
-  "sejajar",
-  "sejajar",
-  "parallel",
-  "selari",
-  "parallèle",
-  "paralelo"
- ],
- [
-  "berjajar",
-  "berjajar",
-  "aligned",
-  "berjajar",
-  "alignement",
-  "alineación"
- ],
- [
-  "berujung kerucut",
-  "ujung kerucut",
-  "conical tip",
-  "hujung kon",
-  "extrémité conique",
-  "extremo cónico"
- ],
- [
-  "berpori",
-  "berpori",
-  "porous",
-  "berliang",
-  "porosité visible",
-  "porosidad visible"
- ],
- [
-  "fleksibel lentur",
-  "lentur",
-  "flexible",
-  "lentur",
-  "souple",
-  "flexible"
- ]
-];
-const principles = [
- [
-  "^kondensor",
-  "Pada kondensor, permukaan pertukaran panas memisahkan lintasan yang mengalami pendinginan dari lingkungan atau lintasan pendinginnya.",
-  "A condenser provides a heat-transfer surface between the path being cooled and its surroundings or a separate cooling path.",
-  "Pemeluwap mempunyai permukaan pemindahan haba antara laluan yang disejukkan dengan persekitaran atau laluan penyejuk.",
-  "Un réfrigérant dispose d’une surface d’échange thermique entre le trajet refroidi et le milieu ou circuit de refroidissement.",
-  "Un condensador dispone de una superficie de intercambio térmico entre el trayecto enfriado y el entorno o circuito de refrigeración."
- ],
- [
-  "^rak (tabung|mikro|pipet|vial)",
-  "Pada rak ini, jarak antarposisi dan bentuk penopang menentukan bagaimana beberapa unit tersusun tanpa saling menumpuk.",
-  "In this rack, spacing between positions and support shape determine how several items sit side by side.",
-  "Pada rak ini, jarak antara kedudukan dan bentuk penyokong menentukan susunan beberapa unit bersebelahan.",
-  "Sur ce portoir, l’espacement et la forme des appuis déterminent la disposition des articles côte à côte.",
-  "En esta gradilla, la separación y la forma de los apoyos determinan cómo se disponen varias piezas una junto a otra."
- ],
- [
-  "^tabung sentrifus",
-  "Tabung sentrifus mempunyai bagian badan untuk menampung sampel serta profil dasar yang membedakan varian dan dudukannya.",
-  "A centrifuge tube has a sample-holding body and a base profile that helps distinguish variants and their holders.",
-  "Tiub empar mempunyai badan untuk memuatkan sampel dan bentuk dasar yang membezakan varian serta pemegangnya.",
-  "Un tube à centrifuger comprend un corps de réception de l’échantillon et un fond dont le profil distingue les variantes et leurs supports.",
-  "Un tubo de centrífuga tiene un cuerpo para la muestra y un perfil de fondo que distingue las variantes y sus soportes."
- ],
- [
-  "^labu (ukur|volumetrik)",
-  "Pada labu volumetrik, nama alat merujuk pada volume rujukan. Penanda pada leher berbeda fungsinya dari satuan ukuran luar labu.",
-  "For a volumetric flask, the designation refers to a reference volume. A mark on the neck serves a different purpose from an external dimension.",
-  "Pada kelalang volumetrik, nama alat merujuk isi padu rujukan. Tanda pada leher berlainan fungsinya daripada ukuran luar kelalang.",
-  "Dans une fiole jaugée, le nom renvoie à un volume de référence. Le trait du col remplit un rôle distinct des dimensions extérieures.",
-  "En un matraz aforado, el nombre alude al volumen de referencia. La marca del cuello cumple una función distinta de las dimensiones exteriores."
- ],
- [
-  "^labu erlenmeyer",
-  "Profil kerucut dan leher yang lebih sempit membedakan bentuk Erlenmeyer dari gelas beker berdinding lurus.",
-  "The conical body and narrower neck distinguish the Erlenmeyer shape from a straight-sided beaker.",
-  "Badan berbentuk kon dan leher lebih sempit membezakan bentuk Erlenmeyer daripada bikar berdinding lurus.",
-  "Le corps conique et le col plus étroit distinguent l’Erlenmeyer d’un bécher à parois droites.",
-  "El cuerpo cónico y el cuello más estrecho distinguen el matraz Erlenmeyer de un vaso de paredes rectas."
- ],
- [
-  "^(pipet|mikropipet)\\b",
-  "Pada pipet, bagian pengambil atau pengantar cairan berbeda dari badan yang digenggam. Nama lengkap membantu membedakan pipet utuh dari aksesori khusus pipet.",
-  "For a pipette, the liquid-contact part and the body held by the user serve different roles. The full name helps distinguish an entire pipette from its accessories.",
-  "Pada pipet, bahagian yang bersentuhan dengan cecair berlainan peranan daripada badan yang dipegang. Nama penuh membezakan pipet lengkap daripada aksesori.",
-  "Sur une pipette, la partie en contact avec le liquide et le corps tenu en main ont des rôles distincts. Le nom complet différencie la pipette entière de ses accessoires.",
-  "En una pipeta, la parte en contacto con el líquido y el cuerpo que se sujeta cumplen funciones distintas. El nombre completo la distingue de sus accesorios."
- ],
- [
-  "^selang\\b",
-  "Kelenturan jalur dan ukuran ujung merupakan ciri yang berbeda. Foto selang yang digulung menunjukkan cara penataan, bukan panjang total dalam kemasan.",
-  "Flexibility and end size are distinct properties. A coil in the image shows an arrangement, rather than the total length in the package.",
-  "Kelenturan laluan dan saiz hujung ialah ciri berlainan. Gegelung dalam gambar menunjukkan susunan dan bukan panjang keseluruhan dalam bungkusan.",
-  "La souplesse et la dimension d’extrémité sont deux propriétés distinctes. Un tuyau enroulé dans l’image n’indique pas la longueur du conditionnement.",
-  "La flexibilidad y el tamaño del extremo son propiedades distintas. Una manguera enrollada en la imagen no indica la longitud total del envase."
- ],
- [
-  "^botol\\b",
-  "Badan botol menampung isi, sedangkan leher menyediakan bukaan serta bidang pertemuan dengan penutup. Ukuran leher tidak sama dengan kapasitas badan.",
-  "The bottle body contains the contents, while the neck forms the opening and the interface with the closure. Neck size is separate from body capacity.",
-  "Badan botol menampung kandungan, manakala leher membentuk bukaan dan tempat sentuhan penutup. Saiz leher berbeza daripada kapasiti badan.",
-  "Le corps reçoit le contenu tandis que le col forme l’ouverture et la portée de la fermeture. La dimension du col est indépendante de la capacité du corps.",
-  "El cuerpo recibe el contenido, mientras que el cuello forma la abertura y la unión con el cierre. El diámetro del cuello es distinto de la capacidad del cuerpo."
- ],
- [
-  "^troli\\b",
-  "Troli menyediakan struktur bergerak untuk menempatkan barang. Luas permukaan, jarak antartingkat dan susunan roda merupakan tiga ciri pembeda.",
-  "A trolley provides a mobile structure for items. Surface area, shelf spacing and wheel arrangement distinguish configurations.",
-  "Troli menyediakan struktur bergerak untuk menempatkan barang. Luas permukaan, jarak antara tingkat dan susunan roda membezakan konfigurasi.",
-  "Un chariot fournit une structure mobile pour les articles. La surface utile, l’écartement des niveaux et la disposition des roues différencient les configurations.",
-  "Un carro proporciona una estructura móvil para los artículos. La superficie útil, la distancia entre niveles y la disposición de las ruedas distinguen las configuraciones."
- ],
- [
-  "^klem\\b",
-  "Klem memiliki bagian yang memegang serta bagian yang bertumpu pada penyangganya. Bentuk rahang membantu membedakan benda yang dapat dipegang.",
-  "A clamp has a gripping part and a supporting attachment. Jaw shape helps distinguish the forms it can hold.",
-  "Pengapit mempunyai bahagian pencengkam dan sambungan pada penyokong. Bentuk rahang membezakan bentuk yang dapat dipegang.",
-  "Une pince de fixation possède une partie de préhension et une liaison au support. La forme des mors distingue les profils à maintenir.",
-  "Una abrazadera tiene una parte de sujeción y otra de fijación al soporte. La forma de las mordazas distingue los perfiles que puede sujetar."
- ],
- [
-  "^corong\\b",
-  "Bukaan masuk yang lebar dan bagian keluar yang lebih sempit merupakan dua bagian corong. Fungsi tambahan mengikuti jenis corong pada namanya.",
-  "The broad inlet and narrower outlet are distinct parts of a funnel. Additional functions depend on the particular funnel type in the designation.",
-  "Bukaan masuk yang luas dan saluran keluar yang sempit ialah bahagian berlainan pada corong. Fungsi tambahan bergantung pada jenis corong yang dinyatakan.",
-  "L’entrée large et la sortie plus étroite constituent deux parties distinctes d’un entonnoir. Les fonctions supplémentaires dépendent du type indiqué.",
-  "La entrada ancha y la salida más estrecha son dos partes distintas de un embudo. Las funciones adicionales dependen del tipo indicado."
- ],
- [
-  "^cawan petri",
-  "Cawan Petri memberi bidang dasar yang luas dibandingkan tingginya. Diameter luar cawan, luas bidang dasar dan tinggi dinding merupakan ukuran terpisah.",
-  "A Petri dish has a broad base relative to its height. Outer diameter, base area and wall height are separate dimensions.",
-  "Piring Petri mempunyai dasar luas berbanding tingginya. Diameter luar, luas dasar dan tinggi dinding ialah ukuran tersendiri.",
-  "Une boîte de Petri possède une base large par rapport à sa hauteur. Diamètre extérieur, aire du fond et hauteur de paroi sont des dimensions distinctes.",
-  "Una placa de Petri presenta una base ancha respecto a su altura. El diámetro exterior, el área de la base y la altura de pared son dimensiones distintas."
- ],
- [
-  "^(mikroskop|lup)\\b",
-  "Bidang yang dapat diamati bergantung pada sistem optik lengkap. Nama alat, dudukan dan aksesori optiknya perlu dibedakan ketika membandingkan dua konfigurasi.",
-  "The field that can be observed depends on the complete optical system. Instrument, mount and optical accessory names distinguish configurations.",
-  "Medan yang dapat diperhatikan bergantung pada sistem optik lengkap. Nama alat, pelekap dan aksesori optik membezakan konfigurasi.",
-  "Le champ observable dépend du système optique complet. Le nom de l’instrument, de la monture et de l’accessoire optique distingue les configurations.",
-  "El campo observable depende del sistema óptico completo. Los nombres del instrumento, la montura y el accesorio óptico distinguen las configuraciones."
- ],
- [
-  "^sarung tangan\\b",
-  "Pada sarung tangan, bagian jari, telapak dan manset memiliki letak serta bentuk berbeda. Panjang manset merupakan ukuran terpisah dari ukuran telapak.",
-  "In a glove the fingers, palm and cuff occupy different positions. Cuff length is a separate measurement from palm size.",
-  "Pada sarung tangan, jari, tapak dan manset berada di kedudukan berlainan. Panjang manset ialah ukuran tersendiri daripada saiz tapak tangan.",
-  "Les doigts, la paume et la manchette d’un gant occupent des positions distinctes. La longueur de manchette se distingue de la taille de paume.",
-  "En un guante, los dedos, la palma y el puño ocupan posiciones diferentes. La longitud del puño es una medida distinta del tamaño de la palma."
- ],
- [
-  "^p[aou]mpa\\b",
-  "Nama pompa merujuk pada bagian yang menghasilkan perpindahan aliran. Kepala, selang dan aksesori yang berkaitan dapat memiliki referensi tersendiri.",
-  "A pump designation refers to the part responsible for moving a fluid. Its head, tubing and related accessories can have their own references.",
-  "Nama pam merujuk bahagian yang menggerakkan bendalir. Kepala, hos dan aksesori yang berkaitan boleh mempunyai rujukan tersendiri.",
-  "Le nom de la pompe renvoie à la partie qui assure le déplacement du fluide. La tête, les tuyaux et les accessoires peuvent avoir leurs propres références.",
-  "El nombre de la bomba se refiere a la parte que desplaza el fluido. El cabezal, las mangueras y los accesorios pueden tener sus propias referencias."
- ],
- [
-  "^(cincin|gasket|paking|segel)\\b",
-  "Untuk komponen berbentuk cincin atau segel, diameter dalam, diameter luar dan tebal penampang mempunyai arti berbeda dalam identifikasi ukuran.",
-  "For a ring or seal, inside diameter, outside diameter and cross-section thickness describe different aspects of its size.",
-  "Bagi gelang atau pengedap, diameter dalam, diameter luar dan ketebalan keratan rentas menerangkan ukuran yang berbeza.",
-  "Pour un anneau ou un joint, le diamètre intérieur, le diamètre extérieur et l’épaisseur de section décrivent des dimensions différentes.",
-  "En un anillo o junta, el diámetro interior, el exterior y el espesor de sección describen dimensiones distintas."
- ],
- [
-  "^(kertas saring|saringan|ayakan)\\b",
-  "Bentuk bingkai atau tepi media tidak menetapkan ukuran setiap bukaan. Penamaan bahan dan pengelompokan ukuran bukaan membantu membedakan varian.",
-  "The shape of a frame or medium edge does not establish its aperture size. Material designation and aperture class help distinguish variants.",
-  "Bentuk bingkai atau tepi medium tidak menentukan saiz bukaan. Nama bahan dan kelas bukaan membantu membezakan varian.",
-  "La forme du cadre ou du bord du milieu ne détermine pas l’ouverture. Le matériau et la classe d’ouverture distinguent les variantes.",
-  "La forma del marco o del borde no determina el tamaño de abertura. El material y la clase de abertura distinguen las variantes."
- ],
- [
-  "^(kabel|konektor)\\b",
-  "Bentuk kedua ujung dan susunan titik kontak merupakan ciri berbeda. Kesamaan warna pelapis hanya menjadi petunjuk visual.",
-  "End shapes and contact arrangements are separate identifiers. A matching jacket colour provides only a visual clue.",
-  "Bentuk hujung dan susunan sesentuh ialah ciri pengecaman berlainan. Warna pelapik yang sama hanya memberikan petunjuk visual.",
-  "La forme des extrémités et la disposition des contacts sont deux repères distincts. Une même couleur de gaine reste un indice visuel.",
-  "La forma de los extremos y la disposición de los contactos son identificadores distintos. Un color de revestimiento similar solo es una pista visual."
- ]
-];
-const localTerms = [
- [
-  "\\bperawatan tubuh\\b",
-  "perawatan tubuh",
-  "body care",
-  "penjagaan badan",
-  "soin corporel",
-  "cuidado corporal"
- ],
- [
-  "\\bpembersih\\b",
-  "pembersih",
-  "cleanser",
-  "pencuci",
-  "nettoyant",
-  "limpiador"
- ],
- [
-  "\\blosion\\b",
-  "losion",
-  "lotion",
-  "losen",
-  "lotion",
-  "loción"
- ],
- [
-  "\\bkrim\\b",
-  "krim",
-  "cream",
-  "krim",
-  "crème",
-  "crema"
- ],
- [
-  "\\b(?:botol reguler|regular bottle)\\b",
-  "botol reguler",
-  "regular bottle",
-  "botol biasa",
-  "flacon standard",
-  "frasco estándar"
- ],
- [
-  "\\b(?:broken seal|segel rusak)\\b",
-  "segel rusak",
-  "damaged seal",
-  "pengedap rosak",
-  "scellé endommagé",
-  "precinto dañado"
- ],
- [
-  "\\b(?:broken box|kotak rusak)\\b",
-  "kotak rusak",
-  "damaged carton",
-  "kotak rosak",
-  "étui endommagé",
-  "caja dañada"
- ],
- [
-  "\\b(?:for (?:women|ladies)|untuk wanita)\\b",
-  "untuk wanita",
-  "for women",
-  "untuk wanita",
-  "pour femme",
-  "para mujer"
- ],
- [
-  "\\b(?:for men|untuk pria)\\b",
-  "untuk pria",
-  "for men",
-  "untuk lelaki",
-  "pour homme",
-  "para hombre"
- ],
- [
-  "\\b(?:for unisex|untuk unisex)\\b",
-  "uniseks",
-  "unisex",
-  "uniseks",
-  "mixte",
-  "unisex"
- ],
- [
-  "\\b(?:vial / sample|vial sampel)\\b",
-  "vial sampel",
-  "sample vial",
-  "vial sampel",
-  "fiole échantillon",
-  "vial de muestra"
- ],
- [
-  "\\b(?:gift set|set hadiah)\\b",
-  "set hadiah",
-  "gift set",
-  "set hadiah",
-  "coffret cadeau",
-  "estuche de regalo"
- ],
- [
-  "\\b(?:miniatur|miniature)\\b",
-  "miniatur",
-  "miniature",
-  "miniatur",
-  "miniature",
-  "miniatura"
- ],
- [
-  "\\b(?:decant|dekant)\\b",
-  "dekant",
-  "decant",
-  "dekant",
-  "décant",
-  "decant"
- ],
- [
-  "\\btester\\b",
-  "tester",
-  "tester",
-  "penguji wangian",
-  "testeur",
-  "probador"
- ],
- [
-  "\\b(?:varian|variant)\\b",
-  "varian",
-  "variant",
-  "varian",
-  "variante",
-  "variante"
- ],
- [
-  "\\b(?:segel|sealed)\\b",
-  "segel",
-  "sealed",
-  "berpengedap",
-  "scellé",
-  "precintado"
- ],
- [
-  "\\b(?:produk|product)\\b",
-  "produk",
-  "product",
-  "produk",
-  "produit",
-  "producto"
- ],
- [
-  "\\bpria\\b",
-  "pria",
-  "men",
-  "lelaki",
-  "homme",
-  "hombre"
- ],
- [
-  "\\bwanita\\b",
-  "wanita",
-  "women",
-  "wanita",
-  "femme",
-  "mujer"
- ],
- [
-  "\\b(?:unisex|uniseks)\\b",
-  "uniseks",
-  "unisex",
-  "uniseks",
-  "mixte",
-  "unisex"
- ],
- [
-  "\\b(?:parfum pria|men's fragrance)\\b",
-  "parfum pria",
-  "men's fragrance",
-  "wangian lelaki",
-  "parfum masculin",
-  "perfume masculino"
- ],
- [
-  "\\bbody mist\\b",
-  "semprotan tubuh",
-  "body mist",
-  "semburan badan",
-  "brume corporelle",
-  "bruma corporal"
- ],
- [
-  "\\bhair mist\\b",
-  "semprotan rambut",
-  "hair mist",
-  "semburan rambut",
-  "brume capillaire",
-  "bruma capilar"
- ],
- [
-  "\\btravel size\\b",
-  "ukuran perjalanan",
-  "travel size",
-  "saiz perjalanan",
-  "format voyage",
-  "tamaño de viaje"
- ],
- [
-  "\\btravel spray\\b",
-  "semprotan perjalanan",
-  "travel spray",
-  "semburan perjalanan",
-  "vaporisateur de voyage",
-  "pulverizador de viaje"
- ],
- [
-  "\\bdeodorant stick\\b",
-  "deodoran stik",
-  "deodorant stick",
-  "deodoran stik",
-  "déodorant en stick",
-  "desodorante en barra"
- ],
- [
-  "\\bshower gel\\b",
-  "gel mandi",
-  "shower gel",
-  "gel mandian",
-  "gel douche",
-  "gel de ducha"
- ],
- [
-  "\\bbody shower\\b",
-  "produk mandi",
-  "bath product",
-  "produk mandian",
-  "produit pour le bain",
-  "producto de baño"
- ],
- [
-  "\\bcewek\\b",
-  "wanita",
-  "women",
-  "wanita",
-  "femme",
-  "mujer"
- ],
- [
-  "\\b(?:botol decant parfum atomizer / tempat botol parfum|botol dekant parfum atomizer / tempat botol parfum)\\b",
-  "botol atomizer untuk dekant parfum",
-  "fragrance decant atomizer bottle",
-  "botol pengabus untuk dekant wangian",
-  "flacon vaporisateur pour décant",
-  "frasco atomizador para decant de perfume"
- ],
- [
-  "\\b(?:dekant|decant|décant) parfum (?!(?:eau|de))",
-  "dekant parfum ",
-  "fragrance decant ",
-  "dekant wangian ",
-  "décant de parfum ",
-  "decant de perfume "
- ]
-];
+const nouns = {"tutup": ["closure","Lid","Tudung","Couvercle","Tapa"],"rak": ["support","Rack","Rak","Portoir","Gradilla"],"dudukan": ["support","Holder","Pemegang","Support","Soporte"],"wadah": ["contain","Container","Bekas","Récipient","Recipiente"],"kotak": ["contain","Box","Kotak","Boîte","Caja"],"tabung": ["contain","Tube","Tiub","Tube","Tubo"],"adaptor": ["flow","Adapter","Penyesuai","Adaptateur","Adaptador"],"labu": ["contain","Flask","Kelalang","Ballon de laboratoire","Matraz"],"pelat": ["mechanic","Plate","Plat","Plaque","Placa"],"baki": ["contain","Tray","Dulang","Plateau","Bandeja"],"botol": ["contain","Bottle","Botol","Flacon","Frasco"],"pipet": ["flow","Pipette","Pipet","Pipette","Pipeta"],"pompa": ["flow","Pump","Pam","Pompe","Bomba"],"filter": ["filter","Filter","Penuras","Filtre","Filtro"],"selang": ["flow","Hose","Hos","Tuyau souple","Manguera"],"batang": ["mechanic","Rod","Batang","Tige","Varilla"],"pengaduk": ["mix","Stirrer","Pengacau","Agitateur","Agitador"],"kabel": ["electric","Cable","Kabel","Câble","Cable"],"troli": ["support","Trolley","Troli","Chariot","Carro"],"kantong": ["contain","Bag","Beg","Sachet","Bolsa"],"sambungan": ["flow","Fitting","Penyambung","Raccord","Racor"],"dispenser": ["flow","Dispenser","Pendispens","Distributeur","Dispensador"],"kartrid": ["general","Cartridge","Kartrij","Cartouche","Cartucho"],"cawan": ["contain","Dish","Piring makmal","Coupelle","Cápsula"],"unit": ["general","Unit","Unit","Unité","Unidad"],"vial": ["contain","Vial","Vial","Fiole","Vial"],"sumbat": ["closure","Stopper","Penyumbat","Bouchon","Tapón"],"pita": ["surface","Tape","Pita","Ruban","Cinta"],"cincin": ["mechanic","Ring","Gelang","Anneau","Anillo"],"probe": ["meter","Probe","Prob","Sonde","Sonda"],"rotor": ["mechanic","Rotor","Rotor","Rotor","Rotor"],"penutup": ["closure","Cover","Penutup","Capot","Cubierta"],"pengukur": ["meter","Gauge","Alat ukur","Instrument de mesure","Instrumento de medida"],"klem": ["support","Clamp","Pengapit","Pince de fixation","Abrazadera"],"katup": ["flow","Valve","Injap","Vanne","Válvula"],"pipa": ["flow","Pipe","Paip","Conduite","Conducto"],"ujung": ["general","Tip","Hujung","Embout","Punta"],"sensor": ["meter","Sensor","Penderia","Capteur","Sensor"],"alas": ["support","Base","Tapak","Base","Base"],"penyangga": ["support","Support","Penyokong","Support","Soporte"],"meja": ["support","Table","Meja","Table","Mesa"],"bola": ["mechanic","Ball","Bebola","Bille","Bola"],"pelindung": ["general","Guard","Pelindung","Protection","Protector"],"kaca": ["general","Glass component","Komponen kaca","Élément en verre","Componente de vidrio"],"kepala": ["general","Head","Kepala","Tête","Cabezal"],"konektor": ["general","Connector","Penyambung","Connecteur","Conector"],"kabinet": ["contain","Cabinet","Kabinet","Armoire","Armario"],"bak": ["contain","Basin","Takung","Bac","Cubeta"],"kondensor": ["thermal","Condenser","Pemeluwap","Réfrigérant","Condensador"],"sisipan": ["general","Insert","Sisipan","Insert","Inserto"],"blok": ["mechanic","Block","Blok","Bloc","Bloque"],"segel": ["closure","Seal","Pengedap","Joint","Sello"],"tangki": ["contain","Tank","Tangki","Réservoir","Depósito"],"lemari": ["contain","Cabinet","Almari","Armoire","Armario"],"modul": ["general","Module","Modul","Module","Módulo"],"penjepit": ["tool","Clamp","Penyepit","Pince","Pinza"],"ember": ["contain","Bucket","Baldi","Seau","Cubo"],"corong": ["flow","Funnel","Corong","Entonnoir","Embudo"],"manifold": ["flow","Manifold","Manifold","Collecteur","Colector"],"lampu": ["electric","Lamp","Lampu","Lampe","Lámpara"],"lembar": ["surface","Sheet","Kepingan","Feuille","Lámina"],"lembaran": ["surface","Sheet","Kepingan","Feuille","Lámina"],"pinset": ["tool","Tweezers","Penyepit halus","Brucelles","Pinzas de precisión"],"gasket": ["closure","Gasket","Gasket","Joint","Junta"],"paking": ["closure","Gasket","Gasket","Joint","Junta"],"panel": ["general","Panel","Panel","Panneau","Panel"],"papan": ["support","Board","Papan","Panneau","Tablero"],"mikroskop": ["optic","Microscope","Mikroskop","Microscope","Microscopio"],"klip": ["support","Clip","Klip","Clip","Clip"],"gulungan": ["general","Roll","Gulungan","Rouleau","Rollo"],"nosel": ["flow","Nozzle","Muncung","Buse","Boquilla"],"sarung": ["wear","Covering","Sarung","Enveloppe de protection","Funda de protección"],"kunci": ["tool","Key or wrench","Kunci","Clé","Llave"],"pengendali": ["general","Controller","Pengawal","Contrôleur","Controlador"],"pengontrol": ["general","Controller","Pengawal","Contrôleur","Controlador"],"pengatur": ["general","Controller","Pengawal","Contrôleur","Controlador"],"gelas": ["contain","Laboratory glassware","Peralatan kaca makmal","Verrerie de laboratoire","Material de vidrio"],"sikat": ["tool","Brush","Berus","Brosse","Cepillo"],"mesin": ["general","Machine","Mesin","Machine","Máquina"],"silinder": ["general","Cylinder","Silinder","Cylindre","Cilindro"],"kaset": ["contain","Cassette","Kaset","Cassette","Casete"],"selubung": ["general","Sleeve","Sarung","Gaine","Funda"],"selongsong": ["general","Sleeve","Sarung","Gaine","Funda"],"ruang": ["contain","Chamber","Kebuk","Chambre","Cámara"],"alu": ["tool","Pestle","Alu","Pilon","Pistilo"],"pengocok": ["mix","Shaker","Penggoncang","Agitateur","Agitador"],"keranjang": ["contain","Basket","Bakul","Panier","Cesta"],"stoples": ["contain","Jar","Balang","Bocal","Tarro"],"sendok": ["tool","Spoon","Sudu","Cuillère","Cuchara"],"tas": ["contain","Bag","Beg","Sac","Bolsa"],"cakram": ["mechanic","Disc","Cakera","Disque","Disco"],"tudung": ["closure","Hood","Tudung","Capot","Cubierta"],"braket": ["support","Bracket","Pendakap","Équerre de fixation","Soporte de fijación"],"keran": ["flow","Tap","Pili","Robinet","Llave de paso"],"meter": ["meter","Meter","Meter","Appareil de mesure","Medidor"],"lup": ["optic","Magnifier","Kanta pembesar","Loupe","Lupa"],"sekop": ["tool","Scoop","Pencedok","Pelle de prélèvement","Pala de muestreo"],"rumah": ["general","Housing","Perumah","Boîtier","Carcasa"],"penggiling": ["mix","Grinder","Pengisar","Broyeur","Molino"],"pendingin": ["thermal","Cooling device","Alat penyejuk","Dispositif de refroidissement","Dispositivo de refrigeración"],"elektrode": ["meter","Electrode","Elektrod","Électrode","Electrodo"],"elektroda": ["meter","Electrode","Elektrod","Électrode","Electrodo"],"rangka": ["support","Frame","Rangka","Bâti","Bastidor"],"pemanas": ["thermal","Heater","Pemanas","Élément chauffant","Calentador"],"penguji": ["meter","Tester","Penguji","Appareil d’essai","Equipo de ensayo"],"catu": ["electric","Power supply","Bekalan kuasa","Alimentation électrique","Fuente de alimentación"],"pemotong": ["tool","Cutter","Pemotong","Outil de coupe","Herramienta de corte"],"pengambil": ["tool","Sampler","Pensampel","Outil de prélèvement","Muestreador"],"buret": ["flow","Burette","Buret","Burette","Bureta"],"kapiler": ["flow","Capillary","Kapilari","Capillaire","Capilar"],"platform": ["support","Platform","Pelantar","Plateforme","Plataforma"],"film": ["surface","Film","Filem","Film","Película"],"poros": ["mechanic","Shaft","Aci","Arbre","Eje"],"mangkuk": ["contain","Bowl","Mangkuk","Bol","Cuenco"],"bilah": ["mechanic","Blade","Bilah","Lame","Hoja"],"inkubator": ["thermal","Incubator","Inkubator","Incubateur","Incubadora"],"sel": ["general","Cell","Sel","Cellule","Celda"],"saringan": ["filter","Filter","Penapis","Filtre","Filtro"],"penyaring": ["filter","Filter","Penapis","Filtre","Filtro"],"roda": ["mechanic","Wheel","Roda","Roue","Rueda"],"pengering": ["thermal","Dryer","Pengering","Dispositif de séchage","Secador"],"ayakan": ["filter","Sieve","Ayak","Tamis","Tamiz"],"membran": ["general","Membrane","Membran","Membrane","Membrana"],"gayung": ["contain","Dipper","Pencedok","Louche","Cucharón"],"kolom": ["general","Column","Turus","Colonne","Columna"],"badan": ["general","Body","Badan","Corps","Cuerpo"],"jas": ["wear","Coat","Kot","Blouse","Bata"],"rakitan": ["general","Assembly","Pemasangan","Ensemble","Conjunto"],"kain": ["surface","Fabric","Kain","Tissu","Tejido"],"jaring": ["surface","Mesh","Jejaring","Filet","Malla"],"sakelar": ["electric","Switch","Suis","Interrupteur","Interruptor"],"kuvet": ["optic","Cuvette","Kuvet","Cuve optique","Cubeta óptica"],"kaki": ["support","Foot or leg","Kaki","Pied","Pie"],"statif": ["support","Laboratory stand","Kaki retort","Statif","Soporte de laboratorio"],"mikropipet": ["flow","Micropipette","Mikropipet","Micropipette","Micropipeta"],"jeriken": ["contain","Jerrycan","Jerikan","Bidon","Bidón"],"penganalisis": ["meter","Analyzer","Penganalisis","Analyseur","Analizador"],"ambalan": ["support","Shelf","Para","Étagère","Estante"],"sepatu": ["wear","Footwear","Kasut","Chaussures","Calzado"],"monitor": ["meter","Monitor","Pemantau","Moniteur","Monitor"],"bantalan": ["mechanic","Pad or bearing","Pelapik atau galas","Élément d’appui","Elemento de apoyo"],"pengikis": ["tool","Scraper","Pengikis","Grattoir","Rascador"],"kertas": ["surface","Paper","Kertas","Papier","Papel"],"kaleng": ["contain","Can","Tin","Boîte","Lata"],"pegangan": ["mechanic","Handle","Pemegang","Poignée","Mango"],"gagang": ["mechanic","Handle","Pemegang","Poignée","Mango"],"pengisi": ["flow","Filler","Pengisi","Dispositif de remplissage","Dispositivo de llenado"],"celemek": ["wear","Apron","Apron","Tablier","Delantal"],"lengan": ["mechanic","Arm","Lengan","Bras","Brazo"],"perangkap": ["general","Trap","Perangkap","Piège","Trampa"],"rel": ["support","Rail","Rel","Rail","Carril"],"tali": ["general","Cord","Tali","Cordon","Cordón"],"reservoir": ["contain","Reservoir","Takungan","Réservoir","Depósito"],"elemen": ["general","Element","Elemen","Élément","Elemento"],"sekrup": ["mechanic","Screw","Skru","Vis","Tornillo"],"baju": ["wear","Garment","Pakaian","Vêtement","Prenda"],"pembuka": ["tool","Opener","Pembuka","Outil d’ouverture","Herramienta de apertura"],"bejana": ["contain","Vessel","Bejana","Récipient","Recipiente"],"oven": ["thermal","Oven","Ketuhar","Étuve","Estufa de laboratorio"],"pencuci": ["general","Washer","Pencuci","Dispositif de lavage","Dispositivo de lavado"],"dongkrak": ["support","Jack","Bicu","Cric","Gato elevador"],"rol": ["mechanic","Roller","Penggelek","Rouleau","Rodillo"],"bingkai": ["support","Frame","Bingkai","Cadre","Marco"],"paket": ["general","Set","Set","Ensemble","Juego"],"koper": ["contain","Case","Beg peralatan","Mallette","Maletín"],"magnet": ["mechanic","Magnet","Magnet","Aimant","Imán"],"penahan": ["support","Retainer","Penahan","Dispositif de retenue","Retenedor"],"strip": ["surface","Strip","Jalur","Bande","Tira"],"soket": ["general","Socket","Soket","Douille","Receptáculo"],"spatula": ["tool","Spatula","Spatula","Spatule","Espátula"],"spuit": ["flow","Syringe","Picagari","Seringue","Jeringa"],"pena": ["general","Pen","Pen","Stylo","Bolígrafo"],"penangas": ["thermal","Bath","Mandian","Bain","Baño"],"impeler": ["mix","Impeller","Pendesak","Turbine","Impulsor"],"penggerak": ["mechanic","Drive","Pemacu","Entraînement","Accionamiento"],"motor": ["mechanic","Drive","Pemacu","Entraînement","Accionamiento"],"mixer": ["mix","Mixer","Pengadun","Mélangeur","Mezclador"],"kontainer": ["contain","Container","Bekas","Conteneur","Contenedor"],"penerima": ["general","Receiver","Penerima","Récepteur","Receptor"],"sabuk": ["mechanic","Belt","Tali sawat","Courroie","Correa"],"penetes": ["flow","Dropper","Penitis","Compte-gouttes","Cuentagotas"],"fotometer": ["meter","Photometer","Fotometer","Photomètre","Fotómetro"],"sterilisator": ["general","Sterilizer","Pensteril","Stérilisateur","Esterilizador"],"lensa": ["optic","Lens","Kanta","Lentille","Lente"],"regulator": ["general","Regulator","Pengawal selia","Régulateur","Regulador"],"pemberat": ["mechanic","Weight","Pemberat","Poids","Pesa"],"aspirator": ["flow","Aspirator","Aspirator","Aspirateur","Aspirador"],"tisu": ["surface","Wipe","Tisu","Lingette","Toallita"],"kerucut": ["general","Cone","Kon","Cône","Cono"],"tempat": ["contain","Holder or receptacle","Bekas atau tempat letak","Support ou récipient","Soporte o recipiente"],"kopling": ["mechanic","Coupling","Gandingan","Accouplement","Acoplamiento"],"perangkat": ["general","Device","Peranti","Dispositif","Dispositivo"],"stasiun": ["general","Station","Stesen","Station","Estación"],"baterai": ["electric","Battery","Bateri","Batterie","Batería"],"krus": ["contain","Crucible","Krusibel","Creuset","Crisol"],"tiang": ["support","Post","Tiang","Montant","Columna de soporte"],"ekstraktor": ["general","Extractor","Pengekstrak","Extracteur","Extractor"],"ampul": ["contain","Ampoule","Ampul","Ampoule","Ampolla"]};
+const specifics = {"kotak penyimpanan": ["contain","Storage box","Kotak penyimpanan","Boîte de rangement","Caja de almacenamiento"],"kantong sampel": ["contain","Sample bag","Beg sampel","Sachet de prélèvement","Bolsa para muestras"],"ujung pipet": ["flow","Pipette tip","Tip pipet","Embout de pipette","Punta de pipeta"],"pengaduk magnetik": ["mix","Magnetic stirrer","Pengacau magnet","Agitateur magnétique","Agitador magnético"],"labu kaca": ["contain","Glass flask","Kelalang kaca","Ballon en verre","Matraz de vidrio"],"kartrid filter": ["filter","Filter cartridge","Kartrij penuras","Cartouche filtrante","Cartucho filtrante"],"tutup wadah": ["closure","Container lid","Penutup bekas","Couvercle de récipient","Tapa de recipiente"],"tutup botol": ["closure","Bottle cap","Penutup botol","Bouchon de flacon","Tapón de frasco"],"pipet tetes": ["flow","Dropping pipette","Pipet penitis","Pipette compte-gouttes","Pipeta cuentagotas"],"blok pemanas": ["thermal","Heating block","Blok pemanas","Bloc chauffant","Bloque calefactor"],"tabung kaca": ["contain","Glass tube","Tiub kaca","Tube en verre","Tubo de vidrio"],"kondensor kaca": ["thermal","Glass condenser","Pemeluwap kaca","Réfrigérant en verre","Condensador de vidrio"],"dudukan tabung": ["support","Tube holder","Pemegang tiub","Support de tube","Soporte para tubos"],"wadah sampel": ["contain","Sample container","Bekas sampel","Récipient à échantillon","Recipiente para muestras"],"rak ujung pipet": ["support","Pipette tip rack","Rak tip pipet","Portoir pour embouts de pipette","Gradilla para puntas de pipeta"],"sensor suhu": ["meter","Temperature sensor","Penderia suhu","Capteur de température","Sensor de temperatura"],"vial kaca": ["contain","Glass vial","Vial kaca","Flacon en verre","Vial de vidrio"],"botol kaca": ["contain","Glass bottle","Botol kaca","Bouteille en verre","Botella de vidrio"],"cincin segel": ["closure","Sealing ring","Gelang pengedap","Joint annulaire","Anillo de sellado"],"kotak pendingin": ["thermal","Cool box","Kotak penyejuk","Glacière","Nevera portátil"],"bak cuci": ["contain","Sink","Sinki","Évier","Fregadero"],"sendok sampel": ["tool","Sampling spoon","Sudu pengambilan sampel","Cuillère de prélèvement","Cuchara de muestreo"],"sekop sampel": ["tool","Sampling scoop","Pencedok sampel","Pelle de prélèvement","Pala de muestreo"],"konektor selang": ["flow","Hose connector","Penyambung hos","Raccord pour tuyau souple","Conector de manguera"],"sambungan selang": ["flow","Hose fitting","Penyambung hos","Raccord pour tuyau souple","Racor para manguera"],"adaptor daya": ["electric","Power adapter","Penyesuai kuasa","Adaptateur d’alimentation","Adaptador de alimentación"],"tutup kotak": ["closure","Box lid","Penutup kotak","Couvercle de boîte","Tapa de caja"],"rotor sentrifus": ["mechanic","Centrifuge rotor","Rotor empar","Rotor de centrifugeuse","Rotor de centrífuga"],"poros pengaduk": ["mix","Stirrer shaft","Aci pengacau","Arbre d’agitateur","Eje de agitación"],"rak kawat": ["support","Wire rack","Rak dawai","Support en fil métallique","Rejilla de alambre"],"rak mikrotabung": ["support","Microtube rack","Rak mikrotiub","Portoir pour microtubes","Gradilla para microtubos"],"kabel daya": ["electric","Power cable","Kabel kuasa","Câble d’alimentation","Cable de alimentación"],"baki pewarnaan": ["contain","Staining tray","Dulang pewarnaan","Bac de coloration","Cubeta de tinción"],"unit filtrasi": ["filter","Filtration unit","Unit penurasan","Unité de filtration","Unidad de filtración"],"kotak ujung pipet": ["contain","Pipette tip box","Kotak tip pipet","Boîte à embouts de pipette","Caja para puntas de pipeta"],"kotak angkut": ["contain","Transport box","Kotak pengangkutan","Boîte de transport","Caja de transporte"],"lampu uv": ["optic","UV lamp","Lampu UV","Lampe UV","Lámpara UV"],"rumah filter": ["filter","Filter housing","Perumah penuras","Corps de filtre","Carcasa de filtro"],"troli rak": ["support","Shelving trolley","Troli berpara","Chariot à étagères","Carro con estantes"],"rak pipet": ["support","Pipette rack","Rak pipet","Portoir pour pipettes","Soporte para pipetas"],"selang pompa": ["flow","Pump tubing","Tiub pam","Tuyau de pompe","Tubo de bomba"],"sambungan kaca": ["flow","Glass joint","Sambungan kaca","Raccord en verre","Unión de vidrio"],"cakram filter": ["filter","Filter disc","Cakera penuras","Disque filtrant","Disco filtrante"],"troli platform": ["support","Platform trolley","Troli platform","Chariot à plateau","Carro de plataforma"],"labu schlenk": ["contain","Schlenk flask","Kelalang Schlenk","Ballon de Schlenk","Matraz de Schlenk"],"pengisi pipet": ["flow","Pipette filler","Pengisi pipet","Propipette","Auxiliar de pipeteo"],"pinset presisi": ["tool","Precision tweezers","Penyepit jitu","Pince de précision","Pinzas de precisión"],"wadah vakum": ["contain","Vacuum vessel","Bekas vakum","Enceinte à vide","Recipiente de vacío"],"sikat pembersih": ["tool","Cleaning brush","Berus pembersih","Brosse de nettoyage","Cepillo de limpieza"],"dudukan filter": ["filter","Filter holder","Pemegang penuras","Porte-filtre","Portafiltros"],"modul sensor": ["meter","Sensor module","Modul penderia","Module de capteur","Módulo sensor"],"gayung sampel": ["tool","Sampling dipper","Pencedok sampel","Louche de prélèvement","Cazo de muestreo"],"elemen pemanas": ["thermal","Heating element","Elemen pemanas","Élément chauffant","Elemento calefactor"],"dudukan pipet": ["support","Pipette holder","Pemegang pipet","Support de pipette","Soporte para pipetas"],"tas angkut": ["contain","Carrying bag","Beg pembawa","Sac de transport","Bolsa de transporte"],"kantong limbah": ["contain","Waste bag","Beg sisa","Sac à déchets","Bolsa para residuos"],"jas laboratorium": ["wear","Laboratory coat","Kot makmal","Blouse de laboratoire","Bata de laboratorio"],"wadah penyimpanan": ["contain","Storage container","Bekas penyimpanan","Récipient de stockage","Recipiente de almacenamiento"],"ember laboratorium": ["contain","Laboratory bucket","Baldi makmal","Seau de laboratoire","Cubo de laboratorio"],"tabung mikro": ["contain","Microtube","Mikrotiub","Microtube","Microtubo"],"probe ph": ["meter","pH probe","Prob pH","Sonde de pH","Sonda de pH"],"adaptor kaca": ["flow","Glass adapter","Penyesuai kaca","Adaptateur en verre","Adaptador de vidrio"],"ampul kaca": ["contain","Glass ampoule","Ampul kaca","Ampoule en verre","Ampolla de vidrio"],"pengocok vorteks": ["mix","Vortex mixer","Pengadun vorteks","Agitateur vortex","Agitador vórtex"],"kapiler kaca": ["flow","Glass capillary","Kapilari kaca","Capillaire en verre","Capilar de vidrio"],"wadah dewar": ["thermal","Dewar vessel","Bekas Dewar","Vase de Dewar","Vaso Dewar"],"rak pengering": ["support","Drying rack","Rak pengering","Égouttoir de séchage","Gradilla de secado"],"dudukan mikroskop": ["support","Microscope stand","Penyangga mikroskop","Support de microscope","Soporte para microscopio"],"tutup krus": ["closure","Crucible lid","Penutup mangkuk pijar","Couvercle de creuset","Tapa de crisol"],"membran filter": ["filter","Filter membrane","Membran penuras","Membrane filtrante","Membrana filtrante"],"dudukan corong": ["support","Funnel holder","Pemegang corong","Support pour entonnoir","Soporte para embudo"],"sel konduktivitas": ["meter","Conductivity cell","Sel kekonduksian","Cellule de conductivité","Celda de conductividad"],"labu kultur": ["contain","Culture flask","Kelalang kultur","Flacon de culture","Matraz de cultivo"],"tutup silikon": ["closure","Silicone cap","Penutup silikon","Bouchon en silicone","Tapón de silicona"],"sambungan pipa": ["flow","Pipe joint","Sambungan paip","Raccord de tuyauterie","Unión de tubería"],"botol semprot": ["contain","Spray bottle","Botol semburan","Flacon pulvérisateur","Frasco pulverizador"],"segel vakum": ["closure","Vacuum seal","Pengedap vakum","Joint d’étanchéité pour vide","Junta de vacío"],"pipet volumetrik": ["flow","Volumetric pipette","Pipet volumetrik","Pipette jaugée","Pipeta aforada"],"stoples kaca": ["contain","Glass jar","Balang kaca","Bocal en verre","Tarro de vidrio"],"selang spiral": ["flow","Spiral hose","Hos berlingkar","Tuyau spiralé","Manguera en espiral"],"corong kaca": ["flow","Glass funnel","Corong kaca","Entonnoir en verre","Embudo de vidrio"],"kolom distilasi": ["flow","Distillation column","Turus penyulingan","Colonne de distillation","Columna de destilación"],"penggerak pompa": ["mechanic","Pump drive","Pemacu pam","Entraînement de pompe","Accionamiento de bomba"],"pengocok orbital": ["mix","Orbital shaker","Penggoncang orbit","Agitateur orbital","Agitador orbital"],"filter optik": ["optic","Optical filter","Penuras optik","Filtre optique","Filtro óptico"],"pencuci pipet": ["tool","Pipette washer","Pencuci pipet","Lave-pipettes","Lavapipetas"],"pemancar tekanan": ["meter","Pressure transmitter","Pemancar tekanan","Transmetteur de pression","Transmisor de presión"],"silinder ukur": ["meter","Graduated cylinder","Silinder penyukat","Éprouvette graduée","Probeta graduada"],"wadah timbang": ["contain","Weighing container","Bekas penimbangan","Récipient de pesée","Recipiente para pesaje"],"kolom kromatografi": ["flow","Chromatography column","Turus kromatografi","Colonne de chromatographie","Columna cromatográfica"],"pengering vakum": ["thermal","Vacuum dryer","Pengering vakum","Sécheur sous vide","Secador al vacío"],"pengukur aliran": ["meter","Flow meter","Meter aliran","Débitmètre","Caudalímetro"],"kepala pompa": ["flow","Pump head","Kepala pam","Tête de pompe","Cabezal de bomba"],"pengikis sel": ["tool","Cell scraper","Pengikis sel","Grattoir à cellules","Raspador celular"],"buret kaca": ["flow","Glass burette","Buret kaca","Burette en verre","Bureta de vidrio"],"tutup desikator": ["closure","Desiccator lid","Penutup desikator","Couvercle de dessiccateur","Tapa de desecador"],"elektroda ph": ["meter","pH electrode","Elektrod pH","Électrode de pH","Electrodo de pH"],"pengatur waktu": ["meter","Timer","Pemasa","Minuterie","Temporizador"],"kuvet kuarsa": ["optic","Quartz cuvette","Kuvet kuarza","Cuve en quartz","Cubeta de cuarzo"],"kotak limbah": ["contain","Waste box","Kotak sisa","Boîte à déchets","Caja para residuos"],"wadah reaksi": ["contain","Reaction vessel","Bekas tindak balas","Récipient de réaction","Recipiente de reacción"],"rak tabung sentrifus": ["support","Centrifuge tube rack","Rak tiub empar","Portoir pour tubes à centrifuger","Gradilla para tubos de centrífuga"],"catu daya elektroforesis": ["electric","Electrophoresis power supply","Bekalan kuasa elektroforesis","Générateur pour électrophorèse","Fuente de alimentación para electroforesis"],"unit filtrasi vakum": ["filter","Vacuum filtration unit","Unit penurasan vakum","Unité de filtration sous vide","Unidad de filtración al vacío"],"pompa vakum manual": ["flow","Hand-operated vacuum pump","Pam vakum tangan","Pompe à vide manuelle","Bomba de vacío manual"],"selang pompa peristaltik": ["flow","Peristaltic pump tubing","Tiub pam peristaltik","Tuyau de pompe péristaltique","Tubo para bomba peristáltica"],"kertas saring kualitatif": ["filter","Qualitative filter paper","Kertas turas kualitatif","Papier filtre qualitatif","Papel de filtro cualitativo"],"sarung tangan kriogenik": ["wear","Cryogenic gloves","Sarung tangan kriogenik","Gants cryogéniques","Guantes criogénicos"],"sarung tangan tahan sayat": ["wear","Cut-resistant gloves","Sarung tangan tahan potong","Gants résistants aux coupures","Guantes resistentes a los cortes"],"sarung tangan tahan dingin": ["wear","Cold-resistant gloves","Sarung tangan tahan sejuk","Gants de protection contre le froid","Guantes de protección contra el frío"],"lensa objektif": ["optic","Objective lens","Kanta objektif","Objectif optique","Lente objetivo"],"meja aliran laminar": ["general","Laminar flow bench","Meja aliran lamina","Poste à flux laminaire","Cabina de flujo laminar"],"ruang uji iklim": ["general","Climatic test chamber","Kebuk ujian iklim","Enceinte d’essais climatiques","Cámara de ensayos climáticos"],"penguji titik leleh": ["meter","Melting point tester","Alat uji takat lebur","Appareil de mesure du point de fusion","Aparato de punto de fusión"],"kolom distilasi vigreux": ["flow","Vigreux distillation column","Turus penyulingan Vigreux","Colonne à distiller de Vigreux","Columna de destilación Vigreux"],"filter serat kaca": ["filter","Glass fibre filter","Penuras gentian kaca","Filtre en fibres de verre","Filtro de fibra de vidrio"],"batang pengaduk magnetik": ["mix","Magnetic stir bar","Bar pengacau magnet","Barreau agitateur magnétique","Barra de agitación magnética"],"bola pengisap pipet": ["flow","Pipette bulb","Bebuli penyedut pipet","Poire à pipeter","Pera para pipeta"],"tabung sampel nmr": ["contain","NMR sample tube","Tiub sampel NMR","Tube à échantillon pour RMN","Tubo de muestras para RMN"],"klem buret ganda": ["support","Double burette clamp","Pengapit buret berganda","Pince double pour burettes","Pinza doble para buretas"],"kartrid pemurni air": ["filter","Water purification cartridge","Kartrij penulen air","Cartouche de purification d’eau","Cartucho de purificación de agua"],"kertas saring silinder": ["filter","Cylindrical filter paper","Kertas turas silinder","Papier filtre cylindrique","Papel de filtro cilíndrico"],"sarung tangan": ["wear","Gloves","Sarung tangan","Gants","Guantes"],"gelas ukur": ["meter","Graduated cylinder","Silinder penyukat","Éprouvette graduée","Probeta graduada"],"labu ukur": ["meter","Volumetric flask","Kelalang volumetrik","Fiole jaugée","Matraz aforado"],"labu erlenmeyer": ["contain","Erlenmeyer flask","Kelalang Erlenmeyer","Fiole Erlenmeyer","Matraz Erlenmeyer"],"cawan petri": ["contain","Petri dish","Piring Petri","Boîte de Petri","Placa de Petri"],"batang pengaduk": ["mix","Stirring rod","Batang pengacau","Baguette d’agitation","Varilla agitadora"],"rak mikropipet": ["support","Micropipette rack","Rak mikropipet","Portoir pour micropipettes","Gradilla para micropipetas"],"tabung sentrifus": ["contain","Centrifuge tube","Tiub empar","Tube à centrifuger","Tubo de centrífuga"],"kondensor kaca spiral": ["thermal","Spiral glass condenser","Pemeluwap kaca berpilin","Réfrigérant en verre à serpentin","Condensador de vidrio con serpentín"],"gelas beker": ["contain","Beaker","Bikar","Bécher","Vaso de precipitados"],"kaca objek": ["optic","Microscope slide","Slaid mikroskop","Lame porte-objet","Portaobjetos"],"kaca penutup preparat": ["optic","Microscope coverslip","Kaca penutup slaid","Lamelle couvre-objet","Cubreobjetos"],"kaca pembesar": ["optic","Magnifying glass","Kanta pembesar","Loupe","Lupa"],"alat ukur": ["meter","Measuring instrument","Alat ukur","Instrument de mesure","Instrumento de medida"],"alat uji": ["meter","Testing instrument","Alat uji","Appareil d’essai","Equipo de ensayo"],"rak tabung": ["support","Tube rack","Rak tiub","Portoir pour tubes","Gradilla para tubos"],"kotak sarung tangan": ["contain","Glove box","Kotak sarung tangan","Boîte à gants","Caja de guantes"],"tabung sampel": ["contain","Sample tube","Tiub sampel","Tube à échantillon","Tubo de muestras"],"pengambil sampel": ["tool","Sampler","Pensampel","Préleveur","Muestreador"],"kaki tiga": ["support","Tripod","Kaki tiga","Trépied","Trípode"],"cawan timbang": ["contain","Weighing dish","Piring timbang","Coupelle de pesée","Cápsula de pesada"],"sumbat karet": ["closure","Rubber stopper","Penyumbat getah","Bouchon en caoutchouc","Tapón de goma"],"pompa vakum": ["flow","Vacuum pump","Pam vakum","Pompe à vide","Bomba de vacío"],"pelat sumur": ["contain","Well plate","Plat telaga","Plaque à puits","Placa de pocillos"],"pipet ukur": ["flow","Graduated pipette","Pipet bersenggat","Pipette graduée","Pipeta graduada"],"kertas saring": ["filter","Filter paper","Kertas turas","Papier filtre","Papel de filtro"],"tutup ulir": ["closure","Screw cap","Penutup skru","Bouchon à vis","Tapón de rosca"],"catu daya": ["electric","Power supply","Bekalan kuasa","Alimentation électrique","Fuente de alimentación"],"rak penyimpanan": ["support","Storage rack","Rak penyimpanan","Rayonnage","Estantería"],"tabung reaksi": ["contain","Test tube","Tabung uji","Tube à essai","Tubo de ensayo"],"corong pisah": ["flow","Separating funnel","Corong pemisah","Ampoule à décanter","Embudo de decantación"],"jas lab": ["wear","Laboratory coat","Kot makmal","Blouse de laboratoire","Bata de laboratorio"],"kacamata": ["wear","Eyewear","Cermin mata","Lunettes","Gafas"],"termometer": ["meter","Thermometer","Termometer","Thermomètre","Termómetro"],"termokopel": ["meter","Thermocouple","Termogandingan","Thermocouple","Termopar"],"homogenizer": ["mix","Homogenizer","Penghomogen","Homogénéisateur","Homogeneizador"],"spatula": ["tool","Spatula","Spatula","Spatule","Espátula"],"mikroplat": ["contain","Microplate","Mikroplat","Microplaque","Microplaca"],"fotometer": ["meter","Photometer","Fotometer","Photomètre","Fotómetro"]};
+const families = {"contain": ["Wadah","Container","Bekas","Récipient","Recipiente"],"support": ["Penyangga","Support","Penyokong","Support","Soporte"],"closure": ["Penutup","Closure","Penutup","Fermeture","Cierre"],"flow": ["Komponen aliran","Fluid-path component","Komponen aliran","Composant de circuit fluidique","Componente de circuito de fluidos"],"filter": ["Komponen penyaringan","Filtration component","Komponen penurasan","Composant de filtration","Componente de filtración"],"meter": ["Peralatan pengukuran","Measurement equipment","Peralatan pengukuran","Matériel de mesure","Equipo de medición"],"thermal": ["Peralatan terkait suhu","Temperature-related equipment","Peralatan berkaitan suhu","Matériel thermique","Equipo térmico"],"mix": ["Peralatan pencampuran","Mixing equipment","Peralatan pencampuran","Matériel de mélange","Equipo de mezcla"],"optic": ["Peralatan optik","Optical equipment","Peralatan optik","Matériel optique","Equipo óptico"],"wear": ["Perlengkapan pakai","Wearable item","Kelengkapan untuk dipakai","Article à porter","Artículo para uso personal"],"electric": ["Komponen listrik","Electrical component","Komponen elektrik","Composant électrique","Componente eléctrico"],"tool": ["Perkakas","Hand tool","Perkakas tangan","Outil à main","Herramienta manual"],"surface": ["Bahan atau komponen lembaran","Sheet or surface component","Bahan atau komponen kepingan","Matériau en feuille ou élément de surface","Material en lámina o componente de superficie"],"mechanic": ["Komponen mekanis","Mechanical component","Komponen mekanikal","Composant mécanique","Componente mecánico"],"general": ["Perlengkapan laboratorium","Laboratory item","Kelengkapan makmal","Article de laboratoire","Artículo de laboratorio"]};
+const profiles = {"contain": ["Bentuk bagian dalam menentukan cara benda ini menampung isi. Bibir, leher dan alas membantu membedakan wadah yang tampak serupa dari luar. Ukuran bukaan juga dapat berbeda pada dua wadah dengan kapasitas nominal yang sama. Kapasitas total, kapasitas kerja dan volume yang ditunjukkan garis ukur menjelaskan tiga hal berbeda; masing-masing memerlukan nilai tersendiri.","The vessel's interior determines the space available for its contents. Its rim, neck and base help distinguish containers that look alike in a front view. Two vessels with the same nominal capacity can have different openings. Total capacity, working volume and the value at a graduation mark describe different quantities, so each calls for its own specification.","Bentuk bahagian dalam menentukan ruang untuk kandungan. Bibir, leher dan tapak membezakan bekas yang kelihatan serupa dari hadapan. Dua bekas dengan kapasiti nominal yang sama boleh mempunyai bukaan berlainan. Kapasiti penuh, isi padu kerja dan nilai pada tanda senggatan membawa maksud berbeza serta memerlukan angka tersendiri.","La forme intérieure détermine la place disponible pour le contenu. Le bord, le col et le fond permettent de distinguer des récipients semblables vus de face. À capacité nominale égale, deux ouvertures peuvent avoir des dimensions différentes. La capacité totale, le volume utile et la valeur d’une graduation désignent trois grandeurs distinctes qui demandent chacune une indication propre.","La forma interior determina el espacio disponible para el contenido. El borde, el cuello y la base permiten distinguir recipientes parecidos de frente. Dos modelos con la misma capacidad nominal pueden tener aberturas diferentes. La capacidad total, el volumen útil y el valor de una marca de graduación describen tres magnitudes distintas, cada una con su propia especificación."],"support": ["Bagian penopang menghubungkan benda yang ditopang dengan alas atau titik pemasangan. Lebar permukaan kontak, jarak antardudukan dan ruang bebas di sekeliling memengaruhi kecocokan fisik. Lebar luar yang sama dapat menyembunyikan pola dudukan yang berbeda. Foto memperlihatkan susunan tersebut dari satu arah, sedangkan gambar berdimensi menetapkan jarak antartitik dan tinggi efektif.","The support forms the physical interface between an item and its base or mounting point. Contact width, spacing between positions and clearance around them affect fit. Two supports of equal external width can have different mounting patterns. A photograph shows the layout from one angle; a dimensioned drawing gives the spacing and effective height.","Bahagian penyokong menjadi perantara antara objek dengan tapak atau titik pemasangannya. Lebar sentuhan, jarak antara kedudukan dan ruang di sekeliling menentukan kesesuaian fizikal. Dua penyokong yang sama lebar boleh mempunyai corak pemasangan berbeza. Foto menunjukkan susunannya dari satu sudut, manakala lukisan berdimensi memberikan jarak dan ketinggian sebenar.","Le support relie l’objet à sa base ou à son point de fixation. La largeur de contact, l’espacement et le dégagement disponible influent sur l’ajustement. Deux supports de même largeur extérieure peuvent présenter des implantations différentes. La photographie montre la disposition sous un angle, tandis que le dessin coté indique l’entraxe et la hauteur utile.","El soporte une el objeto con su base o punto de fijación. El ancho de contacto, la distancia entre posiciones y el espacio libre alrededor afectan al ajuste. Dos soportes igual de anchos pueden tener patrones de montaje distintos. La fotografía muestra la disposición desde un ángulo, mientras que el plano acotado indica la separación y la altura útil."],"closure": ["Bidang kontak pada penutup mengikuti bentuk pasangannya. Diameter luar saja belum menentukan apakah dua penutup dapat saling menggantikan karena letak bibir, kedalaman dudukan dan jenis sambungan juga berperan. Penampilan rapat dalam ilustrasi menunjukkan posisi relatif bagian-bagian tersebut. Nilai kekedapan atau ketahanan tekanan memerlukan spesifikasi terpisah untuk pasangan yang tepat.","A closure meets a corresponding seat or opening. External diameter alone does not establish interchangeability because the lip, seating depth and connection type also matter. A close fit in an illustration shows the relative position of the parts. A claim about leakage or pressure resistance requires a separate specification for the particular closure and its counterpart.","Penutup bersentuhan dengan dudukan atau bukaan pasangannya. Diameter luar sahaja belum menentukan keserasian kerana bibir, kedalaman dudukan dan jenis sambungan turut mempengaruhinya. Kedudukan yang rapat dalam ilustrasi menunjukkan hubungan fizikal antara bahagian. Nilai kekedapan atau ketahanan tekanan memerlukan spesifikasi bagi pasangan yang tepat.","Une fermeture prend appui sur une portée ou une ouverture correspondante. Le diamètre extérieur seul ne démontre pas l’interchangeabilité, car la lèvre, la profondeur d’appui et le type de raccord comptent aussi. L’illustration montre la position relative des pièces. Une valeur d’étanchéité ou de tenue en pression exige une spécification propre à la fermeture et à sa contrepartie.","El cierre se apoya en un asiento o una abertura correspondiente. El diámetro exterior por sí solo no demuestra que dos piezas sean intercambiables, pues también cuentan el reborde, la profundidad del asiento y el tipo de conexión. La ilustración muestra la posición relativa de las piezas. La estanqueidad y la resistencia a la presión requieren especificaciones para la combinación concreta."],"flow": ["Pada komponen aliran, jalur di bagian dalam dan ujung sambungan menjelaskan hal yang berbeda. Diameter luar membantu mengidentifikasi bentuk, tetapi diameter dalam menentukan luas lintasan yang tersedia. Sambungan yang tampak serupa juga dapat memiliki ulir atau dudukan yang berlainan. Laju alir, volume takaran atau batas tekanan hanya berlaku bila pabrikan mencantumkan nilainya untuk konfigurasi itu.","For fluid-path components, the internal passage and the end connection describe different features. Outer diameter helps identify the shape, while inner diameter defines the available passage area. Similar-looking ends can use different threads or seats. A flow rate, a delivered volume or a pressure limit applies only when the manufacturer specifies it for that particular configuration.","Bagi komponen aliran, laluan di dalam dan hujung sambungan menerangkan dua ciri berlainan. Diameter luar membantu mengenal bentuk, manakala diameter dalam menentukan luas laluan. Sambungan yang serupa boleh menggunakan ulir atau dudukan berlainan. Kadar alir, isi padu penghantaran atau had tekanan bergantung pada nilai yang pengilang nyatakan bagi konfigurasi tersebut.","Dans un composant fluidique, le passage intérieur et le raccord terminal décrivent deux caractéristiques distinctes. Le diamètre extérieur aide à reconnaître la forme, tandis que le diamètre intérieur détermine la section de passage. Des raccords visuellement proches peuvent avoir des filetages différents. Le débit, le volume délivré ou la limite de pression dépendent de la configuration spécifiée par le fabricant.","En un componente de circulación de fluidos, el paso interior y la conexión terminal describen características distintas. El diámetro exterior ayuda a reconocer la forma, mientras que el interior determina la sección de paso. Dos extremos de aspecto similar pueden tener roscas diferentes. Un caudal, un volumen dispensado o un límite de presión solo se aplican a la configuración que especifica el fabricante."],"filter": ["Dalam kelompok penyaringan, media, rumah dan penyangga memiliki peran berlainan meskipun semuanya dapat mengikuti bentuk cakram atau tabung. Ukuran fisik komponen menentukan dudukannya. Ukuran pori atau bukaan efektif merupakan karakteristik lain yang perlu nilai dan satuan tersendiri. Warna atau pola yang tampak pada gambar tidak mengidentifikasi kelas penyaringan.","In filtration, the medium, its housing and its support have different roles even when all three share a disc or cylindrical outline. The physical size of a component determines how it sits in its holder. Pore size or effective aperture is a separate property with its own unit and value. Colour and visible surface pattern do not identify a filtration grade.","Dalam penurasan, medium, perumah dan penyokong mempunyai fungsi berlainan walaupun semuanya mungkin berbentuk cakera atau silinder. Saiz luaran menentukan kedudukan komponen dalam pemegang. Saiz liang atau bukaan berkesan memerlukan nilai dan unit tersendiri. Warna dan corak permukaan pada gambar tidak menentukan gred penurasan.","En filtration, le milieu filtrant, son boîtier et son support remplissent des fonctions distinctes même s’ils ont tous une forme cylindrique ou circulaire. La dimension extérieure détermine l’ajustement au support. La taille des pores ou l’ouverture effective demande sa propre valeur et son unité. La couleur et le motif de surface ne permettent pas d’attribuer un grade de filtration.","En filtración, el medio filtrante, su carcasa y su soporte cumplen funciones distintas aunque compartan un contorno circular o cilíndrico. Las dimensiones externas determinan el ajuste al alojamiento. El tamaño de poro o la abertura efectiva constituyen una propiedad aparte, con su valor y unidad. El color y el dibujo de la superficie no identifican un grado de filtración."],"meter": ["Dalam pengukuran, besaran yang diamati, satuannya, rentang dan resolusi mempunyai arti masing-masing. Tampilan digital atau adanya skala hanya membantu mengenali cara membaca hasil. Jumlah digit, jarak tanda dan bentuk sensor belum menetapkan ketelitian, status kalibrasi atau ketidakpastian pengukuran. Data itu mengikuti model beserta konfigurasi yang tercantum dalam lembar teknisnya.","In measurement, the quantity, its unit, the range and the resolution each have a distinct meaning. A digital display or a graduated scale helps identify how a result is read. The number of digits, spacing between marks or shape of a sensor does not establish accuracy, calibration status or measurement uncertainty. Those data belong to a particular model and configuration.","Dalam pengukuran, kuantiti, unit, julat dan resolusi membawa makna masing-masing. Paparan digital atau skala bersenggat mengenal pasti cara membaca hasil. Bilangan digit, jarak antara tanda atau bentuk penderia tidak menentukan kejituan, status penentukuran atau ketidakpastian pengukuran. Data tersebut merujuk model dan konfigurasi tertentu dalam helaian teknikalnya.","En métrologie, la grandeur, son unité, l’étendue et la résolution ont chacune un sens distinct. Un afficheur ou une échelle graduée indique le mode de lecture. Le nombre de chiffres, l’espacement des traits ou la forme du capteur ne caractérisent pas l’exactitude, l’état d’étalonnage ou l’incertitude. Ces données correspondent à un modèle précis dans une configuration donnée.","En medición, la magnitud, la unidad, el intervalo y la resolución tienen significados distintos. Una pantalla o una escala graduada indica el modo de lectura. El número de dígitos, la separación entre marcas o la forma del sensor no determinan la exactitud, el estado de calibración ni la incertidumbre. Estos datos corresponden al modelo y la configuración que identifica su ficha técnica."],"thermal": ["Peralatan terkait suhu dapat memindahkan panas, menampung benda selama perubahan suhu atau menjadi bagian dari rakitan termal. Bentuk permukaan kontak membedakan berbagai konfigurasi. Suhu permukaan, suhu isi dan angka setelan menyatakan besaran yang berlainan. Luas area kerja dan batas suhu juga memerlukan angka dari model yang tepat; keduanya tidak dapat dihitung dari jumlah tombol atau warna bahan.","Temperature-related equipment may transfer heat, hold an object during a temperature change or form part of a thermal assembly. The contact surface helps distinguish configurations. Surface temperature, content temperature and a controller setting represent different quantities. The working area and temperature limits need model-specific values; neither follows from the number of controls or the colour of a surface.","Peralatan berkaitan suhu boleh memindahkan haba, memegang objek sewaktu perubahan suhu atau menjadi sebahagian daripada pemasangan terma. Permukaan sentuhan membezakan konfigurasi. Suhu permukaan, suhu kandungan dan nilai tetapan membawa maksud berlainan. Luas kerja dan had suhu memerlukan nilai bagi model tepat; bilangan tombol atau warna permukaan tidak menentukan kedua-duanya.","Le matériel thermique peut transférer de la chaleur, maintenir un objet pendant une variation de température ou appartenir à un ensemble plus vaste. La surface de contact distingue les configurations. La température de surface, celle du contenu et la consigne désignent des grandeurs différentes. La zone utile et les limites thermiques demandent des valeurs propres au modèle, indépendamment de l’aspect des commandes.","El material térmico puede transferir calor, sostener un objeto durante un cambio de temperatura o formar parte de un conjunto. La superficie de contacto distingue configuraciones. La temperatura de la superficie, la del contenido y la consigna designan magnitudes diferentes. El área útil y los límites térmicos requieren valores propios del modelo y no se pueden deducir del número de mandos ni del color."],"mix": ["Bagian yang bergerak, bagian yang memegang wadah dan penggerak menunjukkan bagian berbeda dari sebuah sistem pencampuran. Bentuk kepala atau dudukan membantu membedakan varian yang menggunakan prinsip gerak serupa. Kecepatan, lintasan atau kapasitas yang sesuai bergantung pada rakitan lengkap. Gambar satu bagian tidak menentukan nilai tersebut ataupun memastikan bahwa penggerak termasuk dalam kemasan.","The moving element, the vessel holder and the drive play different roles in a mixing system. The head or mounting shape helps distinguish variants that share a motion principle. Speed, travel and capacity depend on the complete assembly. An image of one component establishes none of these values, and does not establish whether the drive comes with that component.","Elemen bergerak, pemegang bekas dan pemacu mempunyai peranan berbeza dalam sistem pencampuran. Bentuk kepala atau dudukan membezakan varian yang menggunakan prinsip gerakan serupa. Kelajuan, jarak gerakan dan kapasiti bergantung pada pemasangan lengkap. Gambar satu komponen tidak menetapkan nilai itu atau mengesahkan bahawa pembungkusan turut mengandungi pemacu.","L’élément mobile, le porte-récipient et l’entraînement jouent des rôles différents dans un système de mélange. La forme de la tête ou de la fixation distingue des variantes qui partagent un principe de mouvement. Vitesse, course et capacité dépendent de l’ensemble complet. L’image d’une seule pièce ne donne pas ces valeurs et ne confirme pas la présence de l’entraînement dans le conditionnement.","El elemento móvil, el soporte del recipiente y el accionamiento cumplen funciones distintas en un sistema de mezcla. La forma del cabezal o del montaje distingue variantes con el mismo principio de movimiento. La velocidad, el recorrido y la capacidad dependen del conjunto completo. La imagen de una pieza no establece esos valores ni confirma que el accionamiento forme parte de la presentación."],"optic": ["Dalam sebuah sistem optik, jalur cahaya menghubungkan objek, permukaan optik dan posisi pengamatan. Bentuk bingkai serta cara komponen duduk pada pasangannya membantu mengenali model. Ukuran bidang pandang, jarak kerja dan pembesaran merupakan data yang berbeda. Sebuah tampilan bening atau tepi lensa yang melengkung tidak menetapkan nilai untuk ketiganya.","In an optical system, the light path links the object, the optical surfaces and the viewing position. The frame and the way the component meets its holder help identify the model. Field of view, working distance and magnification are distinct properties. A transparent surface or a curved lens edge does not supply a value for any of them.","Dalam sistem optik, laluan cahaya menghubungkan objek, permukaan optik dan kedudukan pemerhatian. Bingkai serta padanan komponen dengan pemegang membantu mengenal pasti model. Medan pandangan, jarak kerja dan pembesaran ialah sifat yang berbeza. Permukaan lutsinar atau pinggir kanta yang melengkung tidak memberikan nilai bagi sifat tersebut.","Dans un système optique, le trajet lumineux relie l’objet, les surfaces optiques et la position d’observation. La monture et la manière dont la pièce s’y insère aident à identifier le modèle. Le champ de vision, la distance de travail et le grossissement décrivent des propriétés distinctes. Une surface transparente ou un bord de lentille courbe ne suffit pas à les quantifier.","En un sistema óptico, el trayecto de la luz une el objeto, las superficies ópticas y la posición de observación. La montura y el ajuste con el soporte ayudan a identificar el modelo. El campo de visión, la distancia de trabajo y el aumento describen propiedades distintas. Una superficie transparente o el borde curvo de una lente no permiten cuantificarlas."],"wear": ["Untuk barang yang dipakai atau menjadi lapisan luar, bentuk bukaan, tepi dan bagian yang menutupi permukaan membedakan satu varian dari varian lain. Ukuran nominal dan ukuran bagian yang benar-benar tertutup merupakan dua hal yang berbeda. Tekstur atau warna pada ilustrasi hanya membantu identifikasi visual. Kelas perlindungan, bila ada, memerlukan keterangan khusus untuk model tersebut.","For a wearable item or an outer covering, the opening, edge and area covered help distinguish one variant from another. Nominal size and actual coverage are different dimensions. Texture and colour in the illustration are visual identifiers only. A protection class, if applicable, requires an explicit model-specific statement.","Bagi barang yang dipakai atau lapisan luar, bentuk bukaan, tepi dan kawasan litupan membezakan varian. Saiz nominal dan ukuran kawasan yang dilitupi ialah dua perkara berlainan. Tekstur serta warna dalam ilustrasi hanya membantu pengecaman visual. Kelas perlindungan, jika berkenaan, memerlukan kenyataan khusus bagi model tersebut.","Pour un article à porter ou une enveloppe externe, l’ouverture, le bord et la zone couverte distinguent les variantes. La taille nominale et la surface réellement couverte sont deux informations différentes. La texture et la couleur de l’illustration servent au repérage visuel. Une classe de protection éventuelle exige une indication explicite propre au modèle.","En un artículo que se lleva puesto o en una funda externa, la abertura, el borde y la zona cubierta distinguen variantes. La talla nominal y la cobertura real describen dimensiones diferentes. La textura y el color de la ilustración solo sirven como referencias visuales. Una clase de protección, si corresponde, exige una indicación explícita del modelo."],"electric": ["Komponen listrik memiliki identitas mekanis dan identitas kelistrikan. Bentuk konektor, posisi kontak dan penempatan komponen membantu mengenali bentuk fisik. Tegangan, arus dan jenis sinyal membutuhkan keterangan terpisah. Dua komponen yang memiliki bentuk muka serupa dapat memakai spesifikasi berbeda, sehingga foto tidak memberikan dasar untuk menyatakan keduanya dapat dipertukarkan.","An electrical component has both a mechanical identity and an electrical specification. Connector shape, contact position and arrangement help identify the physical form. Voltage, current and signal type need separate information. Two components with similar faces can have different ratings, so a photograph cannot establish interchangeability.","Komponen elektrik mempunyai identiti mekanikal serta spesifikasi elektrik. Bentuk penyambung, kedudukan sesentuh dan susunan bahagian membantu pengecaman fizikal. Voltan, arus dan jenis isyarat memerlukan maklumat berasingan. Dua komponen yang serupa rupa boleh mempunyai kadaran berlainan, maka foto tidak dapat mengesahkan kesalingbolehtukaran.","Un composant électrique possède une identité mécanique et une spécification électrique. La forme du connecteur, la position des contacts et la disposition des pièces aident à reconnaître son aspect matériel. Tension, courant et type de signal demandent des indications distinctes. Des éléments de même apparence peuvent avoir des caractéristiques différentes.","Un componente eléctrico tiene una identidad mecánica y una especificación eléctrica. La forma del conector, la posición de los contactos y la disposición ayudan a reconocer su configuración física. La tensión, la corriente y el tipo de señal requieren datos separados. Dos componentes de aspecto similar pueden tener valores distintos, por lo que una imagen no prueba la intercambiabilidad."],"tool": ["Bentuk ujung kerja menentukan bagian objek yang dapat disentuh atau dijangkau sebuah perkakas. Panjang total, lebar ujung dan panjang efektif menjelaskan dimensi yang berbeda. Pegangan pada ilustrasi membantu mengenali orientasi perkakas, tetapi sudut pandang dapat membuat panjangnya tampak lebih pendek. Perbandingan antarmodel perlu menggunakan dimensi yang mengacu pada titik ukur yang sama.","The shape of a tool's working end determines which part of an object it can reach or contact. Overall length, tip width and effective reach are different dimensions. A handle in an illustration helps show orientation, but perspective can shorten its apparent length. Comparisons between models require dimensions measured between the same reference points.","Bentuk hujung kerja menentukan bahagian objek yang dapat dicapai atau disentuh oleh perkakas. Panjang keseluruhan, lebar hujung dan jangkauan berkesan ialah ukuran berlainan. Pemegang dalam ilustrasi menunjukkan orientasi tetapi perspektif boleh menyingkatkan panjang yang kelihatan. Perbandingan antara model memerlukan ukuran daripada titik rujukan yang sama.","La forme de l’extrémité active d’un outil détermine les parties de l’objet qu’il peut atteindre ou toucher. La longueur totale, la largeur de pointe et la portée utile sont des dimensions différentes. La poignée aide à situer l’orientation, mais la perspective raccourcit parfois la longueur apparente. Une comparaison réclame des dimensions mesurées entre les mêmes repères.","La forma del extremo de trabajo determina qué parte de un objeto puede alcanzar o tocar una herramienta. La longitud total, el ancho de la punta y el alcance útil son dimensiones distintas. El mango orienta al lector en la imagen, aunque la perspectiva puede acortar su longitud aparente. La comparación entre modelos requiere dimensiones con los mismos puntos de referencia."],"surface": ["Pada komponen berbentuk lembaran, dimensi bidang dan ketebalan menjelaskan ukuran yang berlainan. Tekstur muka, bentuk tepi dan pola pada permukaan membantu membedakan varian, terutama bila bentuk luarnya sama. Potongan yang tampak di foto juga belum menunjukkan panjang satu gulung atau jumlah lembar dalam satu kemasan. Nilai tersebut mengikuti satuan kemasan untuk referensi yang tepat.","For sheet and surface components, in-plane dimensions and thickness describe different measurements. Face texture, edge form and surface pattern help distinguish variants with similar outlines. A piece in an illustration does not establish the length of a roll or the number of sheets per pack. These values belong to the package specification for the individual reference.","Bagi komponen kepingan, ukuran permukaan dan ketebalan menerangkan dimensi berlainan. Tekstur muka, bentuk tepi dan corak permukaan membezakan varian yang serupa garis luarnya. Sekeping bahan dalam ilustrasi tidak menetapkan panjang segulung atau bilangan kepingan sebungkus. Nilai tersebut bergantung pada spesifikasi pembungkusan bagi rujukan berkenaan.","Pour les articles en feuille, les dimensions dans le plan et l’épaisseur décrivent des mesures différentes. Texture de face, forme du bord et motif de surface distinguent des variantes au contour similaire. Un fragment figuré ne donne pas la longueur du rouleau ni le nombre de feuilles par emballage. Ces valeurs relèvent du conditionnement de la référence précise.","En componentes en lámina, las dimensiones en el plano y el espesor son medidas distintas. La textura, la forma del borde y el patrón superficial distinguen variantes con contornos parecidos. Un fragmento en la ilustración no establece la longitud de un rollo ni las hojas por envase. Esos valores corresponden a la presentación de la referencia concreta."],"mechanic": ["Pada komponen mekanis, bentuk badan dan bagian yang bersentuhan dengan pasangannya perlu dibaca secara terpisah. Komponen yang tampak sama besar dapat berbeda pada diameter lubang, panjang efektif atau posisi bidang kontak. Ciri ini membantu membedakan suatu bagian dari rakitan tempatnya digunakan. Dimensi nominal dan toleransi memerlukan keterangan model, bukan perkiraan dari perspektif gambar.","For a mechanical component, body shape and the mating surfaces describe different features. Parts of similar overall size can differ in bore diameter, effective length or contact position. Those features help distinguish one component from the assembly in which it belongs. Nominal dimensions and tolerances require model data rather than an estimate from image perspective.","Bagi komponen mekanikal, bentuk badan dan permukaan yang bertemu pasangannya menerangkan ciri berlainan. Bahagian yang sama besar boleh berbeza pada diameter lubang, panjang berkesan atau kedudukan sentuhan. Ciri ini membantu membezakan sesuatu komponen daripada pemasangan lengkap. Dimensi nominal dan toleransi memerlukan data model, bukan anggaran daripada perspektif gambar.","Pour un composant mécanique, la forme du corps et les surfaces en contact avec la pièce associée se décrivent séparément. Des éléments de taille voisine peuvent différer par l’alésage, la longueur utile ou la position de l’appui. Ces critères distinguent une pièce de l’ensemble auquel elle appartient. Cotes nominales et tolérances nécessitent des données propres au modèle.","En un componente mecánico, la forma del cuerpo y las superficies de unión describen características diferentes. Piezas de tamaño parecido pueden variar en el diámetro interior, la longitud útil o el punto de apoyo. Estos rasgos distinguen una pieza del conjunto al que pertenece. Las dimensiones nominales y las tolerancias requieren datos del modelo y no una estimación visual."],"general": ["Perlengkapan ini memiliki identitas tersendiri dalam daftar laboratorium. Nama lengkapnya membedakan jenis barang, bagian pengganti dan varian yang secara visual berdekatan. Saat satu gambar memperlihatkan beberapa bagian, susunan itu menjelaskan hubungannya dalam tampilan, tetapi belum menetapkan daftar isi kemasan. Nomor model dan rincian komponennya menentukan apa yang termasuk dalam satu unit.","This item has its own identity in the laboratory inventory. The full designation helps distinguish an instrument, a replacement component and a visually related variant. When several parts appear together, their arrangement explains the view without defining package contents. The model reference and its component list determine what belongs to one supplied unit.","Kelengkapan ini mempunyai identiti tersendiri dalam senarai makmal. Nama penuhnya membantu membezakan alat, komponen ganti dan varian yang hampir serupa. Apabila sebuah gambar memaparkan beberapa bahagian, susunan itu menerangkan rupa bentuk tetapi tidak menentukan isi pembungkusan. Nombor model dan senarai komponennya menentukan perkara yang termasuk dalam satu unit.","Cet article possède sa propre identité dans l’inventaire du laboratoire. La désignation complète distingue un instrument, une pièce de rechange et une variante voisine. Lorsque plusieurs éléments apparaissent ensemble, leur disposition explique la vue mais ne définit pas le contenu du conditionnement. La référence du modèle et sa nomenclature précisent la composition d’une unité.","Este artículo tiene su propia identidad en el inventario de laboratorio. La denominación completa distingue un instrumento, un repuesto y una variante de aspecto próximo. Si aparecen varias piezas juntas, su disposición describe la vista sin definir el contenido del envase. La referencia del modelo y la lista de componentes determinan qué incluye una unidad."]};
+const categories = {"Perlengkapan Laboratorium Penelitian": ["Perlengkapan Laboratorium Penelitian","Research laboratory supplies","Kelengkapan makmal penyelidikan","Fournitures de laboratoire de recherche","Material de laboratorio de investigación"],"Alat Gelas, Resin, Wadah Logam": ["Alat Gelas, Resin, Wadah Logam","Glassware, resinware and metal containers","Peralatan kaca, resin dan bekas logam","Verrerie, matériel en résine et récipients métalliques","Material de vidrio, resina y recipientes metálicos"],"Penyimpanan, Peralatan, Fasilitas Laboratorium": ["Penyimpanan, Peralatan, Fasilitas Laboratorium","Storage, equipment and laboratory facilities","Penyimpanan, peralatan dan kemudahan makmal","Rangement, équipement et installations de laboratoire","Almacenamiento, equipos e instalaciones de laboratorio"],"Pengaduk, Penghancur, Pencampur": ["Pengaduk, Penghancur, Pencampur","Stirring, grinding and mixing","Pengacauan, pengisaran dan pencampuran","Agitation, broyage et mélange","Agitación, trituración y mezcla"],"Alat Ukur, Dispenser Pipet, Suntikan": ["Alat Ukur, Dispenser Pipet, Suntikan","Measuring equipment, pipette dispensers and syringes","Alat ukur, pendispens pipet dan picagari","Instruments de mesure, distributeurs de pipettes et seringues","Instrumentos de medida, dispensadores de pipetas y jeringas"],"Fraksinasi, Separasi, Ekstraksi, Filtrasi": ["Fraksinasi, Separasi, Ekstraksi, Filtrasi","Fractionation, separation, extraction and filtration","Pemeringkatan, pemisahan, pengekstrakan dan penurasan","Fractionnement, séparation, extraction et filtration","Fraccionamiento, separación, extracción y filtración"],"Pemanas, Pendingin, Kotak Pendingin": ["Pemanas, Pendingin, Kotak Pendingin","Heating, cooling and insulated boxes","Pemanasan, penyejukan dan kotak berpenebat","Chauffage, refroidissement et glacières","Calefacción, refrigeración y cajas isotérmicas"],"Bioteknologi": ["Bioteknologi","Biotechnology","Bioteknologi","Biotechnologie","Biotecnología"],"Meja, Lemari Area Bersih": ["Meja, Lemari Area Bersih","Tables and cabinets for clean areas","Meja dan kabinet untuk kawasan bersih","Tables et armoires pour zones propres","Mesas y armarios para zonas limpias"],"Peralatan Analisa Lingkungan": ["Peralatan Analisa Lingkungan","Environmental analysis equipment","Peralatan analisis alam sekitar","Matériel d’analyse environnementale","Equipos de análisis ambiental"],"Uji Air, Tanah": ["Uji Air, Tanah","Water and soil testing","Pengujian air dan tanah","Analyse de l’eau et des sols","Análisis de aguas y suelos"],"Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan": ["Pembersihan, Sterilisasi, Pembersih, Sanitasi, Pembuangan","Cleaning, sterilization, sanitation and waste disposal","Pembersihan, pensterilan, sanitasi dan pelupusan sisa","Nettoyage, stérilisation, assainissement et élimination des déchets","Limpieza, esterilización, saneamiento y eliminación de residuos"],"Pemurnian Air, Produk Terkait": ["Pemurnian Air, Produk Terkait","Water purification and related products","Penulenan air dan produk berkaitan","Purification de l’eau et produits associés","Purificación de agua y productos relacionados"],"Alat dan Perlengkapan Laboratorium": ["Alat dan Perlengkapan Laboratorium","Laboratory instruments and supplies","Peralatan dan kelengkapan makmal","Instruments et fournitures de laboratoire","Instrumentos y suministros de laboratorio"]};
+const traits = [["bening transparan","bening","transparent","lutsinar","transparent","transparente"],["translusen","translusen","translucent","lut cahaya","translucide","translúcido"],["hitam","hitam","black","hitam","noir","negro"],["putih","putih","white","putih","blanc","blanco"],["biru","biru","blue","biru","bleu","azul"],["merah","merah","red","merah","rouge","rojo"],["hijau","hijau","green","hijau","vert","verde"],["ungu","ungu","purple","ungu","violet","violeta"],["krem","krem","cream","krim","crème","crema"],["oranye jingga","jingga","orange","jingga","orange","naranja"],["kuning","kuning","yellow","kuning","jaune","amarillo"],["cokelat coklat","cokelat","brown","coklat","brun","marrón"],["abu-abu kelabu abu","abu-abu","grey","kelabu","gris","gris"],["gelap","gelap","dark","gelap","foncé","oscuro"],["mengilap mengkilap berkilau","permukaan mengilap","glossy surface","permukaan berkilat","surface brillante","superficie brillante"],["spiral","spiral","spiral","lingkaran berpilin","spirale","espiral"],["persegi panjang","persegi panjang","rectangle","segi empat tepat","rectangle","rectángulo"],["persegi","persegi","quadrilateral outline","bentuk segi empat","contour quadrangulaire","contorno cuadrangular"],["bundar bulat","bentuk bulat","round profile","bentuk bulat","profil rond","perfil redondo"],["silinder silindris","bentuk silinder","cylinder","bentuk silinder","cylindre","cilindro"],["oval lonjong","bentuk oval","oval profile","bentuk bujur","profil ovale","perfil ovalado"],["kerucut konis","bentuk kerucut","conical profile","bentuk kon","profil conique","perfil cónico"],["beralur alur","alur","grooves","alur","rainures","ranuras"],["berulir ulir","ulir","thread","ulir","filetage","rosca"],["berengsel engsel","engsel","hinge","engsel","charnière","bisagra"],["berlubang lubang","lubang","openings","bukaan","ouvertures","aberturas"],["pegangan gagang","gagang","handle","pemegang","poignée","mango"],["kenop","kenop","knob","tombol putar","molette","mando giratorio"],["layar","layar","display","paparan","écran","pantalla"],["kabel","kabel","cable","kabel","câble","cable"],["tombol","tombol","button","butang","bouton","botón"],["nosel","nosel","nozzle","muncung","buse","boquilla"],["konektor","konektor","connector","penyambung","connecteur","conector"],["port","port","port","port","orifice de raccordement","puerto"],["cincin","cincin","ring","gelang","anneau","anillo"],["keran","keran","tap","pili","robinet","llave de paso"],["klem","klem","clamp","pengapit","pince de fixation","abrazadera"],["tutup","tutup","lid","tudung","couvercle","tapa"],["sumbat","sumbat","stopper","penyumbat","bouchon","tapón"],["sekrup","sekrup","screw","skru","vis","tornillo"],["skala","skala","scale markings","tanda skala","graduations","graduaciones"],["rak","rak","rack","rak","portoir","gradilla"],["baki","baki","tray","dulang","plateau","bandeja"],["kisi","kisi","grid","kekisi","grille","rejilla"],["pelat","pelat","plate","plat","plaque","placa"],["pintu","pintu","door","pintu","porte","puerta"],["ruang","ruang","chamber","ruang","compartiment","compartimento"],["cabang","cabang","branch","cabang","ramification","derivación"],["kaki","kaki","supporting feet","kaki","pieds","patas"],["bibir","bibir","rim","bibir","rebord","borde"],["cerat","cerat","spout","muncung tuang","bec verseur","pico vertedor"],["leher","leher","neck","leher","col","cuello"],["batang","batang","shaft or stem","batang","tige","vástago"],["jari","jari","finger section","bahagian jari","partie pour les doigts","sección de los dedos"],["manset","manset","cuff","manset","manchette","puño"],["alas","alas","base","tapak","base","base"],["bingkai rangka","rangka","frame","rangka","cadre","marco"],["logam","tampilan logam","metallic appearance","rupa logam","aspect métallique","aspecto metálico"],["kaca","tampilan kaca","glass-like appearance","rupa kaca","aspect du verre","aspecto de vidrio"],["plastik","tampilan plastik","plastic-like appearance","rupa plastik","aspect plastique","aspecto plástico"],["kain","tampilan tekstil","textile appearance","rupa tekstil","aspect textile","aspecto textil"],["keramik porselen","tampilan keramik","ceramic appearance","rupa seramik","aspect céramique","aspecto cerámico"]];
+const modifiers = [["kaca","glass","kaca","verre","vidrio"],["laboratorium lab","laboratory","makmal","laboratoire","laboratorio"],["tabung","tube","tiub","tube","tubo"],["pipet","pipette","pipet","pipette","pipeta"],["sampel","sample","sampel","échantillon","muestra"],["mikropipet","micropipette","mikropipet","micropipette","micropipeta"],["botol","bottle","botol","flacon","frasco"],["meja","table","meja","table","mesa"],["logam","metal","logam","métal","metal"],["vakum","vacuum","vakum","vide","vacío"],["ujung","tip","hujung","embout","punta"],["pelindung","guard","pelindung","protection","protección"],["air","water","air","eau","agua"],["tutup bertutup","lid","penutup","couvercle","tapa"],["filter filtrasi","filtration","penurasan","filtration","filtración"],["ruang","chamber","kebuk","chambre","cámara"],["bening","transparent","lutsinar","transparent","transparente"],["persegi","quadrangular","segi empat","quadrangulaire","cuadrangular"],["kantong","bag","beg","sachet","bolsa"],["vial","vial","vial","fiole","vial"],["pendingin","cooling","penyejukan","refroidissement","refrigeración"],["kabel","cable","kabel","câble","cable"],["segel","seal","pengedap","joint","sello"],["pemanas","heating","pemanasan","chauffage","calefacción"],["mikroskop","microscope","mikroskop","microscope","microscopio"],["baja","steel","keluli","acier","acero"],["pipa","pipe","paip","tube","tubo"],["penyimpanan","storage","penyimpanan","stockage","almacenamiento"],["katup","valve","injap","vanne","válvula"],["bola","ball","bebola","bille","bola"],["kepala","head","kepala","tête","cabezal"],["bundar bulat","round","bulat","rond","redondo"],["silinder","cylindrical","silinder","cylindrique","cilíndrico"],["rotor","rotor","rotor","rotor","rotor"],["plastik","plastic","plastik","plastique","plástico"],["klem","clamp","pengapit","pince","abrazadera"],["mikro","micro","mikro","micro","micro"],["ulir","thread","ulir","filetage","rosca"],["karet","rubber","getah","caoutchouc","goma"],["sentrifus","centrifuge","empar","centrifugeuse","centrífuga"],["suhu","temperature","suhu","température","temperatura"],["daya","power","kuasa","alimentation","alimentación"],["pengganti","replacement part","alat ganti","pièce de rechange","repuesto"],["preparat","microscope slide","slaid mikroskop","lame de microscope","portaobjetos"],["genggam","handheld","genggam","à main","de mano"],["digital","digital","digital","numérique","digital"],["silikon","silicone","silikon","silicone","silicona"],["magnetik","magnetic","magnet","magnétique","magnético"],["keramik","ceramic","seramik","céramique","cerámica"],["kerucut konis","conical","kon","conique","cónico"],["spiral","spiral","berpilin","spirale","espiral"],["manual","manual","manual","manuel","manual"],["elektrik listrik","electric","elektrik","électrique","eléctrico"],["elektronik","electronic","elektronik","électronique","electrónico"],["otomatis","automatic","automatik","automatique","automático"],["porselen","porcelain","porselin","porcelaine","porcelana"],["pipih datar","flat","rata","plat","plano"],["benang","thread","benang","fil","hilo"],["aluminium aluminum","aluminium","aluminium","aluminium","aluminio"],["polipropilena","polypropylene","polipropilena","polypropylène","polipropileno"],["kriogenik","cryogenic","kriogenik","cryogénie","criogenia"],["binokular","binocular","binokular","binoculaire","binocular"],["steril","sterile","steril","stérile","estéril"],["kecil mini","small","kecil","petit format","formato pequeño"],["panjang","long","panjang","long","largo"],["pendek","short","pendek","court","corto"],["besar","large","besar","grand format","formato grande"],["perak","silver-coloured","warna perak","argenté","plateado"],["biru","blue","biru","bleu","azul"],["hijau","green","hijau","vert","verde"],["merah","red","merah","rouge","rojo"],["hitam","black","hitam","noir","negro"],["putih","white","putih","blanc","blanco"],["pH","pH","pH","pH","pH"],["PTFE","PTFE","PTFE","PTFE","PTFE"],["PVC","PVC","PVC","PVC","PVC"],["NMR","NMR","NMR","RMN","RMN"],["PFA","PFA","PFA","PFA","PFA"],["PP","PP","PP","PP","PP"]];
+const formats = {"Decant": ["Parfum dekant","Decant","Wangian dekant","Décant de parfum","Decant de perfume"],"Botol Reguler": ["Botol reguler","Regular bottle","Botol biasa","Flacon standard","Frasco estándar"],"Tester": ["Tester","Tester","Penguji wangian","Testeur","Probador"],"Vial / Sample": ["Vial sampel","Sample vial","Vial sampel","Échantillon en fiole","Vial de muestra"],"Miniatur": ["Miniatur","Miniature","Miniatur","Miniature","Miniatura"],"Gift Set": ["Set hadiah","Gift set","Set hadiah","Coffret cadeau","Estuche de regalo"],"Deodoran": ["Deodoran","Deodorant","Deodoran","Déodorant","Desodorante"],"Body Mist": ["Semprotan tubuh","Body mist","Semburan badan","Brume corporelle","Bruma corporal"],"Hair Mist": ["Semprotan rambut","Hair mist","Semburan rambut","Brume capillaire","Bruma capilar"],"Segel Rusak": ["Segel rusak","Damaged seal","Pengedap rosak","Scellé endommagé","Precinto dañado"],"Kotak Rusak": ["Kotak rusak","Damaged carton","Kotak rosak","Boîte endommagée","Caja dañada"],"Designer": ["Parfum desainer","Designer fragrance","Wangian pereka","Parfum de créateur","Perfume de diseñador"],"Niche": ["Parfum niche","Niche fragrance","Wangian khusus","Parfum de niche","Perfume de nicho"],"Lokal": ["Parfum lokal","Local fragrance","Wangian tempatan","Parfum de la catégorie locale","Perfume de categoría local"],"Timur Tengah": ["Parfum Timur Tengah","Middle Eastern fragrance","Wangian Timur Tengah","Parfum du Moyen-Orient","Perfume de Oriente Medio"],"Luxury Fragrance": ["Parfum mewah","Luxury fragrance","Wangian mewah","Parfum de luxe","Perfume de lujo"],"Miniso": ["Parfum Miniso","Miniso fragrance","Wangian Miniso","Parfum Miniso","Perfume Miniso"],"Parfum": ["Parfum","Fragrance","Wangian","Parfum","Perfume"],"Aksesoris": ["Aksesori parfum","Fragrance accessory","Aksesori wangian","Accessoire de parfumerie","Accesorio de perfumería"],"Bundle": ["Paket gabungan","Bundle","Pakej gabungan","Lot","Lote"]};
+const fragranceProfiles = {"decant": ["Dekant merupakan sebagian isi parfum yang dipindahkan dari wadah asal ke wadah lain. Nama parfum mengidentifikasi wewangiannya, sedangkan volume dekant mengidentifikasi porsinya. Bentuk wadah kecil dapat berbeda dari desain flakon reguler. Wadah itu sendiri tidak memberi informasi tentang ukuran botol asal, jenis tutup aslinya atau jumlah unit yang pernah dihasilkan dari botol tersebut.","A decant is a portion of fragrance transferred from its original container into a separate vessel. The fragrance name identifies the scent, while the decant volume identifies the portion. The smaller container can differ from the retail flacon. It does not identify the source bottle's size, the original closure or the number of portions taken from that bottle.","Dekant ialah sebahagian wangian yang dipindahkan daripada bekas asal ke bekas lain. Nama wangian mengenal pasti harumannya, manakala isi padu dekant mengenal pasti bahagiannya. Botol kecil boleh berbeza daripada flakon runcit. Bekas tersebut tidak menerangkan saiz botol asal, jenis penutup asal atau jumlah bahagian yang diambil daripada botol itu.","Un décant correspond à une portion de parfum transvasée du contenant initial dans un autre récipient. Le nom identifie la fragrance et le volume identifie la portion. Le petit contenant peut différer du flacon de vente. Sa forme ne renseigne ni sur la taille du flacon d’origine, ni sur sa fermeture, ni sur le nombre de portions prélevées.","Un decant es una porción de perfume trasladada desde el envase original a otro recipiente. El nombre identifica la fragancia y el volumen identifica la porción. El recipiente pequeño puede diferir del frasco comercial. Su forma no indica el tamaño del frasco de origen, su cierre ni el número de porciones extraídas."],"regular": ["Botol reguler mengacu pada penyajian parfum dalam flakon untuk varian yang tercantum. Satu nama parfum dapat mencakup beberapa ukuran flakon. Bentuk luar atau perbandingan tinggi botol dengan tutupnya membantu mengenali keluarga kemasan, tetapi tidak menetapkan isi bersih. Keterangan botol reguler juga tidak menetapkan bentuk dus, sistem isi ulang atau jumlah semprotan per botol.","A regular bottle identifies the presentation of the listed variant in a retail flacon. A fragrance name can appear on several bottle sizes. The outline and the height of the cap relative to the body may identify a packaging family, but do not establish net contents. The regular-bottle designation alone says nothing about the carton, refill mechanism or sprays per bottle.","Botol biasa merujuk persembahan varian wangian dalam flakon runcit. Satu nama wangian boleh hadir dalam beberapa saiz botol. Garis luar dan tinggi penutup berbanding badan membantu mengecam keluarga pembungkusan tetapi tidak menetapkan kandungan bersih. Keterangan botol biasa juga tidak menetapkan bentuk kotak, mekanisme isi semula atau bilangan semburan.","Le flacon standard désigne la présentation commerciale de la variante indiquée. Un nom de parfum peut figurer sur plusieurs contenances. La silhouette et la hauteur du bouchon par rapport au corps aident à reconnaître une gamme d’emballages, sans établir le contenu net. La mention du flacon standard ne précise ni l’étui, ni le mécanisme de recharge, ni le nombre de pulvérisations.","El frasco estándar identifica la presentación comercial de la variante. Un mismo nombre puede aparecer en varios tamaños de frasco. La silueta y la altura del tapón respecto al cuerpo ayudan a reconocer una familia de envases, pero no establecen el contenido neto. Esta designación tampoco precisa el estuche, el mecanismo de recarga ni el número de pulverizaciones."],"tester": ["Sebutan tester menjelaskan peruntukan unit sebagai contoh pengenalan produk. Penamaan ini terpisah dari nama varian, konsentrasi dan volume. Bentuk botol dapat menyerupai flakon reguler, sementara rincian tutup, dus atau penanda pada kemasan bergantung pada edisinya. Kata tester saja tidak menunjukkan tingkat isi, kondisi segel atau perubahan pada formulanya.","The tester designation identifies a unit intended to demonstrate a product. It is separate from the variant name, concentration and volume. Its bottle may resemble the regular flacon, while the cap, carton or marking depends on the edition. The term tester by itself does not establish the fill level, seal condition or a change of formula.","Istilah penguji menerangkan tujuan unit untuk memperkenalkan produk. Istilah ini berasingan daripada nama varian, kepekatan dan isi padu. Botolnya boleh menyerupai flakon biasa, tetapi penutup, kotak dan penandaan bergantung pada edisi. Istilah penguji sahaja tidak menentukan tahap isian, keadaan pengedap atau perubahan formula.","La mention testeur identifie une unité destinée à la présentation du produit. Elle se distingue du nom de la variante, de la concentration et du volume. Le flacon peut ressembler à la présentation standard, tandis que le bouchon, l’étui et le marquage dépendent de l’édition. Cette mention ne précise à elle seule ni le niveau de remplissage, ni l’état du scellé, ni une modification de formule.","La denominación probador identifica una unidad destinada a presentar el producto. Es independiente del nombre de la variante, la concentración y el volumen. El frasco puede parecerse al estándar, mientras que el tapón, el estuche y las marcas dependen de la edición. El término probador no establece por sí solo el nivel de llenado, el estado del precinto ni cambios de fórmula."],"sample": ["Vial sampel merupakan penyajian contoh dalam wadah kecil. Nama parfum mengacu pada wewangian di dalamnya, sedangkan istilah vial menjelaskan wadah contoh. Bentuk penerapan dapat berbeda antarvial dan tidak selalu mengikuti mekanisme flakon reguler. Keterangan vial juga tidak menetapkan bahwa sampel ini merupakan miniatur dengan desain botol yang sama atau bahwa ada dus tertentu.","A sample vial presents a small fragrance sample. The perfume name identifies the scent, while vial describes the sample container. Application mechanisms can vary and need not follow the regular flacon. The vial designation does not establish that this sample is a miniature replica of the full-size bottle or that it includes a particular carton.","Vial sampel membentangkan contoh wangian dalam bekas kecil. Nama wangian merujuk harumannya, manakala vial merujuk bekas sampel. Kaedah pemakaian boleh berlainan dan tidak semestinya mengikut mekanisme flakon biasa. Istilah vial tidak bermakna botol itu salinan miniatur botol biasa atau dilengkapi kotak tertentu.","L’échantillon en fiole présente une petite quantité de fragrance. Le nom de parfum identifie la fragrance et le mot fiole décrit le récipient. Le mode d’application peut varier et ne suit pas nécessairement celui du flacon standard. La mention de fiole n’implique ni une réplique miniature du grand flacon, ni la présence d’un étui déterminé.","Un vial presenta una pequeña muestra de fragancia. El nombre identifica el perfume, mientras que vial describe el recipiente de muestra. El modo de aplicación puede variar y no tiene por qué reproducir el del frasco estándar. La mención de vial no establece que sea una réplica en miniatura del frasco grande ni que incluya un estuche concreto."],"mini": ["Miniatur menjelaskan ukuran penyajian yang lebih kecil dalam lini parfum. Istilah ini membantu membedakannya dari dekant yang berasal dari pemindahan isi botol. Bentuk miniatur bisa mengikuti tema flakon reguler, tetapi mekanisme penutup, skala hiasan dan cara pengeluaran isi dapat berbeda. Nama miniatur sendiri tidak memberikan volume dalam mililiter.","A miniature is a smaller presentation within a fragrance line. The term distinguishes it from a decant transferred out of another bottle. A miniature can echo the regular flacon's design while differing in closure, scale of decoration or dispensing mechanism. The word miniature alone does not specify a millilitre volume.","Miniatur menerangkan persembahan bersaiz kecil dalam satu barisan wangian. Istilah ini membezakannya daripada dekant yang dipindahkan daripada botol lain. Bentuk miniatur mungkin menyerupai flakon biasa, namun penutup, skala hiasan dan mekanisme pengeluaran isi boleh berbeza. Nama miniatur sahaja tidak memberikan angka mililiter.","Une miniature est une présentation réduite d’une ligne de parfum. Ce terme la distingue d’un décant transvasé depuis un autre flacon. Elle peut reprendre le dessin du grand flacon avec une fermeture, une échelle décorative ou un système de distribution différents. Le mot miniature ne définit pas à lui seul le volume en millilitres.","Una miniatura es una presentación pequeña dentro de una línea de perfumes. Se distingue de un decant trasvasado desde otro frasco. Puede reproducir el diseño del frasco estándar con cambios de cierre, escala decorativa o dosificación. La palabra miniatura por sí sola no identifica un volumen en mililitros."],"set": ["Dalam satu set, nama parfum dapat menamai keseluruhan paket, sementara tiap komponen mempunyai jenis dan volume sendiri. Penulisan dengan tanda tambah mengelompokkan beberapa isi, dan angka perkalian menyatakan jumlah unit dengan ukuran yang sama. Jumlah unit, volume tiap unit dan total isi menjawab pertanyaan berbeda. Satu angka pada judul tidak cukup untuk menetapkan ukuran seluruh komponen.","In a set, the fragrance name may identify the whole presentation while each component has its own type and volume. A plus sign groups components and a multiplication sign indicates multiple units of a stated size. Unit count, volume per unit and total content describe different things. A single number in the title cannot determine the size of every component.","Dalam satu set, nama wangian boleh menamakan seluruh pakej sedangkan setiap komponen mempunyai jenis dan isi padu sendiri. Tanda tambah menghimpunkan komponen dan tanda darab menandakan beberapa unit pada saiz tertentu. Bilangan unit, isi padu setiap unit dan jumlah kandungan membawa maksud berlainan. Satu angka dalam tajuk tidak menentukan saiz semua komponen.","Dans un coffret, le nom du parfum peut désigner l’ensemble alors que chaque composant possède sa nature et sa contenance. Un signe plus sépare les composants et une multiplication indique plusieurs unités d’un volume donné. Le nombre de pièces, le volume unitaire et le contenu total répondent à des questions distinctes. Un chiffre isolé dans le titre ne définit pas toutes les contenances.","En un estuche, el nombre del perfume puede identificar el conjunto mientras que cada componente tiene su tipo y volumen. El signo más agrupa componentes y la multiplicación indica varias unidades del tamaño escrito. El número de unidades, el volumen unitario y el contenido total describen cosas distintas. Una cifra aislada en el título no determina el tamaño de todos los componentes."],"other": ["Sebutan pada entri mengidentifikasi satu varian dalam kelompok wewangian dan produk terkait. Nama lini yang sama dapat muncul pada beberapa bentuk kemasan, ukuran atau produk pendamping. Keterangan kategori menyebutkan cara sumber mengelompokkan barang. Kategori itu sendiri tidak menetapkan model botol, isi suatu set, jenis aplikator atau kondisi fisik kemasan.","The designation identifies one variant among fragrances and related products. A line name can appear on different presentations, sizes or accompanying articles. The category records how the source groups the item. That category alone does not establish the bottle design, contents of a set, applicator type or physical condition of the packaging.","Nama ini mengenal pasti satu varian dalam kumpulan wangian dan produk berkaitan. Nama barisan yang sama boleh muncul pada bentuk pembungkusan, saiz atau produk pelengkap berlainan. Kategori menyatakan cara sumber mengelaskan item. Kategori itu sahaja tidak menetapkan reka bentuk botol, isi set, jenis aplikator atau keadaan pembungkusan.","La désignation identifie une variante parmi les parfums et articles associés. Une même ligne peut apparaître sous plusieurs présentations, tailles ou produits complémentaires. La catégorie reprend le classement de l’article dans la source. Elle ne définit pas à elle seule le dessin du flacon, le contenu d’un coffret, le type d’applicateur ou l’état de l’emballage.","La denominación identifica una variante entre perfumes y productos relacionados. Una línea puede incluir distintas presentaciones, tamaños o artículos complementarios. La categoría recoge la clasificación del artículo en la fuente. Por sí sola no establece el diseño del frasco, el contenido del estuche, el tipo de aplicador ni el estado del envase."],"condition": ["Keterangan kondisi melekat pada kemasan yang disebut dalam nama varian. Kondisi segel dan kondisi kotak menjelaskan bagian berbeda. Keterangan tersebut tidak mengidentifikasi adanya kehilangan isi, perubahan cairan atau kerusakan flakon. Nama parfum, volume dan konsentrasi tetap merupakan bidang identitas yang perlu dibaca secara terpisah.","The condition note applies to the packaging element named for this variant. A seal and a carton are separate elements. The note does not establish loss of contents, a change in the liquid or damage to the flacon. The fragrance name, volume and concentration remain distinct elements of the variant's identity.","Catatan keadaan merujuk bahagian pembungkusan yang dinamakan bagi varian ini. Pengedap dan kotak ialah unsur berlainan. Catatan tersebut tidak menetapkan kehilangan kandungan, perubahan cecair atau kerosakan flakon. Nama wangian, isi padu dan kepekatan merupakan unsur identiti berasingan.","La mention d’état s’applique à l’élément d’emballage nommé pour cette variante. Le scellé et l’étui sont distincts. La mention n’établit ni perte de contenu, ni modification du liquide, ni détérioration du flacon. Le nom de parfum, le volume et la concentration restent des éléments d’identité séparés.","La nota de estado se refiere al elemento de envase citado en la variante. El precinto y la caja son elementos distintos. La nota no establece pérdida de contenido, cambios en el líquido ni daños en el frasco. El nombre, el volumen y la concentración siguen siendo elementos independientes de la identidad."],"mist": ["Istilah semprotan merujuk pada bentuk penyajian produk. Nama varian membedakan produk rambut dari produk tubuh walaupun dua barang dalam satu lini dapat menggunakan tema kemasan serupa. Bentuk kepala semprot menjelaskan wadah dan mekanisme keluarnya isi. Bentuk tersebut sendiri tidak mengidentifikasi formula, ukuran tetesan atau konsentrasi bahan pewangi.","The mist designation identifies the product presentation. The variant name distinguishes a hair product from a body product even when both share a packaging theme within one line. The spray head concerns the container and delivery mechanism. Its form does not identify the formula, droplet size or concentration of fragrance material.","Istilah semburan mengenal pasti bentuk persembahan produk. Nama varian membezakan produk rambut daripada produk badan walaupun kedua-duanya mempunyai tema pembungkusan sama. Kepala semburan menerangkan bekas dan mekanisme penghantaran. Bentuknya tidak menentukan formula, saiz titisan atau kepekatan bahan wangian.","La mention de brume identifie une présentation. Le nom de variante distingue un produit capillaire d’un produit corporel, même s’ils partagent un thème d’emballage. La tête de pulvérisation relève du contenant et du système de distribution. Sa forme n’indique ni la formule, ni la taille des gouttelettes, ni la concentration en substances parfumantes.","La mención de bruma identifica una presentación. El nombre de variante distingue un producto capilar de uno corporal aunque compartan diseño de envase. El cabezal pulverizador corresponde al recipiente y al mecanismo de distribución. Su forma no identifica la fórmula, el tamaño de las gotas ni la concentración de materias aromáticas."],"accessory": ["Aksesori perjalanan berhubungan dengan wadah atau cara membawa barang. Angka ukuran pada nama dapat menjelaskan kapasitas wadah. Kapasitas dan jumlah cairan yang termasuk merupakan dua informasi berbeda. Nama aksesori saja tidak menetapkan adanya isi parfum, bahan pewangi tertentu atau flakon utama dalam penyajian tersebut.","A travel accessory concerns a container or a way of carrying an item. A size in the designation can describe the capacity of a container. Capacity and the quantity of liquid included are different facts. The name of an accessory alone does not establish that fragrance liquid, a particular formula or a full-size flacon is included.","Aksesori perjalanan merujuk bekas atau cara membawa sesuatu barang. Saiz dalam nama boleh menerangkan kapasiti bekas. Kapasiti dan jumlah cecair yang disertakan ialah maklumat berlainan. Nama aksesori sahaja tidak menentukan sama ada persembahan termasuk wangian, formula tertentu atau flakon bersaiz biasa.","Un accessoire de voyage concerne un contenant ou un mode de transport. Une taille dans la désignation peut exprimer la capacité d’un récipient. La capacité et la quantité de liquide incluse sont distinctes. Le nom d’accessoire seul ne confirme ni la présence de parfum liquide, ni une formule particulière, ni un grand flacon.","Un accesorio de viaje se refiere a un recipiente o a una forma de transportar un artículo. El tamaño indicado puede describir la capacidad del envase. La capacidad y la cantidad de líquido incluida son datos distintos. El nombre de un accesorio no establece que incluya perfume, una fórmula determinada ni un frasco de tamaño estándar."],"deodorant": ["Deodoran dalam lini wewangian mempunyai nama produk sendiri, walaupun dapat memakai nama lini yang sama dengan parfum. Penamaan stik, bila tercantum, menjelaskan bentuk penyajian. Massa bersih dalam gram dan volume cairan dalam mililiter merupakan besaran berbeda. Desain wadah, jenis penutup dan mekanisme dasar tidak memberikan ukuran untuk komposisi atau kinerja produk.","A deodorant in a fragrance line is a separate product even when it shares the perfume's line name. Where the designation specifies a stick, that word describes its presentation. Net mass in grams and liquid volume in millilitres are different quantities. The container, closure or base mechanism does not quantify composition or performance.","Deodoran dalam barisan wangian merupakan produk tersendiri walaupun menggunakan nama barisan yang sama. Istilah stik, apabila dinyatakan, menerangkan bentuk persembahan. Jisim bersih dalam gram dan isi padu cecair dalam mililiter ialah kuantiti berlainan. Bekas, penutup dan mekanisme tapak tidak mengukur komposisi atau prestasi produk.","Un déodorant d’une ligne parfumée constitue un produit à part entière même s’il reprend le nom de la ligne. Le mot stick, lorsqu’il figure dans la désignation, précise la présentation. Masse nette en grammes et volume liquide en millilitres sont des grandeurs distinctes. Le contenant, la fermeture et le mécanisme de base ne quantifient ni la composition ni la performance.","Un desodorante de una línea perfumada es un producto propio aunque comparta el nombre de la línea. La mención de barra, cuando aparece, describe su presentación. La masa neta en gramos y el volumen de líquido en mililitros son magnitudes distintas. El envase, el cierre y el mecanismo de la base no cuantifican la composición ni las prestaciones."]};
+const copy = {"labIntro": ["{name} termasuk dalam kelompok {cat}. Daftar produk memberikan nama rujukan “{source}” dan nomor {ref}. Nama rujukan menghubungkan istilah katalog dengan model atau kelompok varian yang tercantum pada sumber.","{name} belongs to the category {cat}. The product list gives the reference designation “{source}” and the reference {ref}. This wording links the catalogue label to the model or variant group in the source.","{name} tergolong dalam kategori {cat}. Senarai produk memberikan nama rujukan “{source}” dan nombor {ref}. Nama rujukan ini memadankan label katalog dengan model atau kumpulan varian dalam sumber.","{name} figure dans la catégorie « {cat} ». La liste de produits donne la désignation de référence « {source} » et le numéro {ref}. Cette désignation relie l’intitulé du catalogue au modèle ou au groupe de variantes de la source.","{name} figura en la categoría «{cat}». La lista de productos indica la denominación de referencia «{source}» y el número {ref}. Ese nombre vincula el título del catálogo con el modelo o el grupo de variantes de la fuente."],"features": ["Ciri yang disebut pada keterangan gambar mencakup {features}.","The illustration description identifies the following visual features: {features}.","Keterangan ilustrasi menyenaraikan ciri visual berikut: {features}.","La description de l’illustration relève les caractéristiques visuelles suivantes : {features}.","La descripción de la ilustración identifica estos rasgos visibles: {features}."],"visualBasis": ["Ilustrasi katalog membantu membedakan bentuk keseluruhan, batas antarkomponen dan orientasinya. Sudut pandang dan pencahayaan dapat mengubah kesan panjang atau warna. Gambar sumber merupakan rekonstruksi visual; ukuran gambar dalam piksel menjelaskan berkas ilustrasinya, sedangkan dimensi fisik produk memerlukan angka dan satuan ukuran pada spesifikasi model.","The catalogue illustration helps identify the outline, boundaries between parts and their orientation. Perspective and lighting can change apparent length or colour. The source image is a visual reconstruction. Its pixel dimensions describe the illustration file; physical dimensions require measurements with units in the model specification.","Ilustrasi katalog membantu mengenal garis luar, sempadan antara bahagian dan orientasi. Perspektif dan pencahayaan boleh mengubah panjang atau warna yang kelihatan. Gambar sumber merupakan binaan visual. Dimensi piksel menerangkan fail ilustrasi, manakala dimensi fizikal produk memerlukan ukuran berserta unit pada spesifikasi model.","L’illustration du catalogue renseigne sur la silhouette, les limites entre les pièces et leur orientation. Perspective et éclairage peuvent modifier la longueur ou la couleur apparente. L’image source est une reconstitution visuelle. Ses dimensions en pixels décrivent le fichier graphique ; les dimensions physiques nécessitent des mesures accompagnées de leurs unités dans la spécification du modèle.","La ilustración del catálogo ayuda a identificar el contorno, los límites entre piezas y su orientación. La perspectiva y la iluminación pueden modificar la longitud o el color aparentes. La fuente presenta una reconstrucción visual. Sus dimensiones en píxeles describen el archivo gráfico; las dimensiones físicas requieren medidas con unidades en la especificación del modelo."],"labVariants": ["Penamaan pemasok mempertahankan penanda seri, singkatan bahan atau kode varian bila sumber mencantumkannya. Saat membandingkan dengan nama yang mirip, periksa bagian setelah nama keluarga produk. Sufiks yang berbeda dapat mengidentifikasi bagian atau ukuran lain. Entri {code} merujuk pada nama dan nomor rujukan di atas sebagai satu kesatuan.","The supplier designation preserves series markers, material abbreviations or variant codes when the source includes them. When comparing similar names, consider the terms that follow the family name. A different suffix can identify a different component or size. Entry {code} refers to the combination of designation and reference number given above.","Penamaan pembekal mengekalkan tanda siri, singkatan bahan atau kod varian apabila sumber menyatakannya. Apabila membandingkan nama yang hampir serupa, perhatikan perkataan selepas nama keluarga produk. Akhiran berlainan boleh menandakan komponen atau saiz berbeza. Entri {code} merujuk gabungan nama dan nombor rujukan di atas.","La désignation du fournisseur conserve les repères de série, abréviations de matériau ou codes de variante présents dans la source. Pour rapprocher deux noms voisins, il faut aussi considérer les termes suivant le nom de famille du produit. Un autre suffixe peut distinguer une pièce ou une taille. L’entrée {code} correspond à l’association de la désignation et de la référence ci-dessus.","La denominación del proveedor conserva las marcas de serie, abreviaturas de materiales y códigos de variante presentes en la fuente. Al comparar nombres parecidos, también importan los términos posteriores al nombre de la familia. Un sufijo distinto puede distinguir otra pieza u otro tamaño. La entrada {code} corresponde a la combinación de denominación y referencia indicada arriba."],"perfIntro": ["{name}. Entri {code} menggunakan kategori “{cat}”. Identitas varian mencakup nama wewangian dan keterangan penyajiannya. Nama yang mirip pada botol, dekant, vial atau set hadiah dapat merujuk pada varian dengan ukuran atau konsentrasi berbeda.","{name}. Entry {code} uses the category “{cat}”. The variant identity combines its fragrance name with the presentation information. Similar names on a bottle, decant, sample vial or gift set can refer to presentations with different volumes or concentrations.","{name}. Entri {code} menggunakan kategori “{cat}”. Identiti varian menggabungkan nama wangian dengan maklumat persembahannya. Nama serupa pada botol, dekant, vial atau set hadiah boleh merujuk kepada varian dengan isi padu atau kepekatan berlainan.","{name}. L’entrée {code} relève de la catégorie « {cat} ». Le nom de la fragrance et les indications de présentation forment l’identité de la variante. Des noms proches sur un flacon, un décant, une fiole ou un coffret peuvent correspondre à des volumes ou des concentrations différents.","{name}. La entrada {code} utiliza la categoría «{cat}». El nombre de la fragancia y su presentación identifican la variante. Nombres parecidos en frascos, decants, viales o estuches pueden corresponder a volúmenes o concentraciones distintos."],"volume": ["Sumber mencantumkan isi {v}. Angka ini menjelaskan volume yang tertulis untuk penyajian tersebut. Ukuran luar wadah mencakup dinding, ruang di atas cairan dan elemen kemasan, sehingga tidak dapat menggantikan angka isi bersih.","The source lists the contents as {v}. This is the volume information for the stated presentation. The outside of a container includes its walls, headspace and packaging elements, so its dimensions cannot be substituted for a net-content figure.","Sumber mencatatkan isi {v}. Angka ini menerangkan isi padu bagi persembahan berkenaan. Ukuran luar bekas turut merangkumi dinding, ruang di atas cecair dan unsur pembungkusan, maka ukuran tersebut tidak boleh menggantikan nilai kandungan bersih.","La source indique un contenu de {v}. Cette indication de volume concerne la présentation décrite. Les dimensions extérieures englobent les parois, l’espace libre au-dessus du liquide et les éléments d’emballage ; elles ne remplacent donc pas l’indication du contenu net.","La fuente indica un contenido de {v}. Este dato de volumen corresponde a la presentación descrita. Las dimensiones externas incluyen las paredes, el espacio libre sobre el líquido y los elementos del envase, por lo que no sustituyen al contenido neto."],"noVolume": ["Sumber tidak memberikan nilai isi bersih yang berdiri sendiri pada kolom volume. Ukuran contoh atau botol yang tampak dalam ilustrasi tidak menetapkan berapa mililiter cairan yang dimuat. Karena itu tidak ada angka tambahan yang dapat dilekatkan pada varian ini berdasarkan kemiripan bentuk dengan kemasan lain.","The source gives no separate net-content value in its volume field. The apparent size of a sample or bottle in an illustration cannot establish the number of millilitres it contains. Resemblance to another presentation therefore provides no basis for assigning an additional volume to this variant.","Sumber tidak memberikan nilai kandungan bersih berasingan pada ruangan isi padu. Saiz sampel atau botol dalam ilustrasi tidak menentukan bilangan mililiter cecair. Oleh itu persamaan dengan bentuk pembungkusan lain tidak memberikan asas untuk menambah nilai isi padu bagi varian ini.","La source ne donne pas de valeur distincte de contenu net dans le champ du volume. La taille apparente d’une fiole ou d’un flacon dans l’illustration ne permet pas d’établir sa contenance. La ressemblance avec un autre conditionnement ne justifie donc aucune valeur de volume supplémentaire pour cette variante.","La fuente no proporciona un contenido neto independiente en el campo de volumen. El tamaño aparente de una muestra o un frasco en la ilustración no determina cuántos mililitros contiene. Por tanto, la semejanza con otro envase no justifica añadir una cifra de volumen a esta variante."],"conc": ["Penamaan konsentrasi pada data adalah {c}. Istilah tersebut membedakan penamaan formulanya dari ukuran isi dan jenis wadah. Nama konsentrasi tidak memberikan persentase bahan pewangi secara pasti, daftar komposisi, piramida aroma atau lama wangi pada kulit. Deskripsi ini hanya menggunakan penamaan yang menyertai varian tersebut.","The source gives the concentration designation {c}. This identifies the naming of the formulation separately from the amount and container type. A concentration name does not specify an exact percentage of aromatic material, a composition, a note pyramid or duration on the skin. The designation here belongs to the individual variant.","Data memberikan penamaan kepekatan {c}. Istilah ini membezakan penamaan formulasi daripada kuantiti dan jenis bekas. Nama kepekatan tidak memberikan peratus bahan aroma yang tepat, senarai ramuan, susunan nota wangian atau tempoh bau pada kulit. Penamaan di sini merujuk kepada varian berkenaan.","La source donne la désignation de concentration {c}. Cette mention distingue l’appellation de la formule de la quantité et du type de contenant. Une désignation de concentration ne donne pas de pourcentage aromatique exact, de composition, de pyramide olfactive ni de durée sur la peau. Elle se rapporte ici à la variante indiquée.","La fuente da la denominación de concentración {c}. Esta mención distingue el nombre de la formulación de la cantidad y del tipo de recipiente. Una denominación de concentración no establece el porcentaje aromático exacto, la composición, la pirámide olfativa ni la duración en la piel. Aquí corresponde a la variante indicada."],"noConc": ["Kolom konsentrasi tidak memberikan penamaan formula khusus untuk entri ini. Nama lini dan bentuk kemasan merupakan informasi yang terpisah dari penamaan formula. Menyamakan dengan konsentrasi dari barang lain yang memakai nama lini serupa dapat menghasilkan identifikasi varian yang keliru.","The concentration field gives no separate formulation designation for this entry. A line name and packaging format are distinct from the formulation name. Assigning a concentration from a similar name elsewhere in the line could therefore identify the wrong variant.","Ruangan kepekatan tidak memberikan nama formulasi khusus bagi entri ini. Nama barisan dan bentuk pembungkusan berbeza daripada penamaan formulasi. Menggunakan kepekatan item lain yang mempunyai nama serupa dalam barisan yang sama boleh menyebabkan varian tersalah dikenal pasti.","Le champ de concentration n’attribue pas de désignation distincte de formule à cette entrée. Le nom de ligne et le type d’emballage sont deux informations indépendantes de l’appellation de la formule. Reprendre la concentration d’un autre article au nom proche pourrait donc conduire à identifier la mauvaise variante.","El campo de concentración no da una denominación independiente de fórmula para esta entrada. El nombre de línea y el envase son datos distintos de la denominación de la fórmula. Asignar la concentración de otro artículo de nombre parecido podría llevar a identificar una variante equivocada."],"seg": ["Sumber mengelompokkan varian pada segmen {s}. Segmen menjelaskan pengelompokan katalog; nama tersebut tidak merinci komposisi atau daftar bahan.","The source classifies the variant in the {s} segment. This describes a catalogue grouping and does not identify an ingredient list or composition.","Sumber mengelaskan varian dalam segmen {s}. Segmen menerangkan pengelasan katalog dan tidak mengenal pasti senarai ramuan atau komposisinya.","La source classe la variante dans le segment « {s} ». Ce repère correspond au classement du catalogue et ne constitue ni une composition ni une liste d’ingrédients.","La fuente clasifica la variante en el segmento «{s}». Esta indicación describe una agrupación del catálogo y no identifica una lista de ingredientes ni una composición."],"noSeg": ["Kolom segmen tidak menetapkan kelompok pengguna tersendiri untuk entri ini. Nama varian tetap menjadi penanda untuk membedakannya dari penyajian lain dalam lini yang sama.","The segment field does not assign a separate audience group to this entry. The variant name remains the reference for distinguishing it from other presentations in the same line.","Ruangan segmen tidak menetapkan kumpulan pengguna tersendiri bagi entri ini. Nama varian kekal sebagai rujukan untuk membezakannya daripada persembahan lain dalam barisan sama.","Le champ de segment ne définit pas de groupe de public distinct pour cette entrée. Le nom de la variante reste le repère pour la distinguer des autres présentations de la même ligne.","El campo de segmento no asigna un grupo de público independiente a esta entrada. El nombre de la variante sigue siendo la referencia para distinguirla de otras presentaciones de la misma línea."]};
+const labels = {"code": ["Kode katalog","Catalogue code","Kod katalog","Code de catalogue","Código de catálogo"],"topic": ["Kategori","Category","Kategori","Catégorie","Categoría"],"ref": ["Referensi","Reference","Rujukan","Référence","Referencia"],"model": ["Penamaan sumber","Source designation","Nama dalam sumber","Désignation source","Denominación de origen"],"visual": ["Ciri ilustrasi","Illustration features","Ciri ilustrasi","Caractéristiques illustrées","Rasgos de la ilustración"],"volume": ["Isi","Contents","Kandungan","Contenu","Contenido"],"concentration": ["Konsentrasi","Concentration","Kepekatan","Concentration","Concentración"],"segment": ["Segmen","Segment","Segmen","Segment","Segmento"],"catalog": ["Katalog","Catalogue","Katalog","Catalogue","Catálogo"],"fragrance": ["Wewangian","Fragrances","Wangian","Parfumerie","Perfumería"],"lab": ["Laboratorium","Laboratory","Makmal","Laboratoire","Laboratorio"],"pria": ["pria","men","lelaki","homme","hombre"],"wanita": ["wanita","women","wanita","femme","mujer"],"unisex": ["uniseks","unisex","uniseks","mixte","unisex"]};
+const pictureObjects = [["kondensor","kondensor","condenser","pemeluwap","réfrigérant","condensador"],["rak","rak","rack","rak","portoir","gradilla"],["lubang","lubang","opening","bukaan","ouverture","abertura"],["nosel","nosel","nozzle","muncung","buse","boquilla"],["konektor","konektor","connector","penyambung","connecteur","conector"],["kaki","kaki","foot","kaki","pied","pata"],["baris","baris","row","baris","rangée","fila"],["pintu","pintu","door","pintu","porte","puerta"],["port","port","port","port","orifice","puerto"],["tombol","tombol","button","butang","bouton","botón"],["cabang","cabang","branch","cabang","embranchement","derivación"],["kenop","kenop","knob","tombol putar","molette","mando"],["roda","roda","wheel","roda","roue","rueda"],["slot","slot","slot","slot","fente","ranura"],["sumur","sumur","well","telaga","puits","pocillo"],["spiral","spiral","spiral","gegelung","spirale","espiral"],["pegangan gagang","pegangan","handle","pemegang","poignée","mango"],["tutup","tutup","lid","penutup","couvercle","tapa"],["tabung","tabung","tube","tiub","tube","tubo"],["layar","layar","screen","skrin","écran","pantalla"],["panel","panel","panel","panel","panneau","panel"],["pelat","pelat","plate","plat","plaque","placa"],["alas","alas","base","tapak","base","base"],["badan bodi","badan","body","badan","corps","cuerpo"],["tuas","tuas","lever","tuil","levier","palanca"],["sudut","sudut","corner","penjuru","angle","esquina"],["batang","batang","rod","batang","tige","varilla"],["ujung","ujung","tip","hujung","extrémité","extremo"],["takik lekukan","lekukan","recess","lekukan","encoche","muesca"],["pipa","pipa","pipe","paip","conduite","conducto"],["leher","leher","neck","leher","col","cuello"],["kabel","kabel","cable","kabel","câble","cable"],["bingkai","bingkai","frame","bingkai","cadre","marco"],["sekrup","sekrup","screw","skru","vis","tornillo"],["tangkai","tangkai","stem","tangkai","tige","vástago"],["jari","jari","finger","jari","doigt","dedo"],["bibir","bibir","rim","bibir","bord","borde"],["kisi","kisi","grid","kekisi","grille","rejilla"],["sarung tangan","sarung tangan","glove","sarung tangan","gant","guante"],["klem","klem","clamp","pengapit","pince","abrazadera"],["manset","manset","cuff","manset","manchette","puño"],["cincin","cincin","ring","gelang","anneau","anillo"],["piringan cakram","cakram","disc","cakera","disque","disco"],["vial","vial","vial","vial","fiole","vial"],["sumbat","sumbat","stopper","penyumbat","bouchon","tapón"],["baki","baki","tray","dulang","plateau","bandeja"],["ceruk","ceruk","recess","lekuk","renfoncement","hueco"],["baut","baut","bolt","bolt","boulon","perno"],["rol","rol","roller","penggelek","rouleau","rodillo"],["engsel","engsel","hinge","engsel","charnière","bisagra"],["bukaan","bukaan","opening","bukaan","ouverture","abertura"],["sirip","sirip","fin","sirip","ailette","aleta"],["ruas","ruas","section","ruas","section","sección"],["ruang","ruang","chamber","ruang","chambre","cámara"],["nampan","nampan","tray","dulang","plateau","bandeja"],["jarum","jarum","needle","jarum","aiguille","aguja"],["lengan","lengan","arm","lengan","bras","brazo"],["pijakan","pijakan","footrest","tempat pijak","repose-pieds","reposapiés"],["tingkat","tingkat","tier","tingkat","niveau","nivel"],["saluran","saluran","channel","saluran","canal","canal"],["garis","garis","line","garis","ligne","línea"],["bilah","bilah","blade","bilah","lame","hoja"],["sambungan","sambungan","fitting","penyambung","raccord","racor"],["tab","tab","tab","tab","languette","pestaña"]];
+const appearanceWords = [["ulir berulir","berulir","threaded","berulir","filetage","rosca"],["bergaris","bergaris","striped","berjalur","rayures","rayas"],["beralur","beralur","grooved","beralur","rainures","ranuras"],["berputar","berputar","rotating","berputar","rotation","giro"],["vertikal tegak","tegak","upright","tegak","orientation verticale","orientación vertical"],["miring","miring","inclined","condong","inclinaison","inclinación"],["horizontal mendatar","mendatar","horizontal","mendatar","orientation horizontale","orientación horizontal"],["tirus meruncing","tirus","tapered","menirus","forme effilée","forma ahusada"],["panjang","panjang","long","panjang","grande longueur","gran longitud"],["pendek","pendek","short","pendek","faible longueur","poca longitud"],["kecil","kecil","small","kecil","petite taille","tamaño pequeño"],["lebar","lebar","wide","lebar","grande largeur","gran anchura"],["ramping","ramping","slender","langsing","profil élancé","perfil esbelto"],["tebal","tebal","thick","tebal","forte épaisseur","gran espesor"],["tipis","tipis","thin","nipis","faible épaisseur","poco espesor"],["berengsel","berengsel","hinged","berengsel","charnière","bisagra"],["persegi panjang","persegi panjang","rectangular","segi empat tepat","rectangle","rectángulo"],["berbentuk U","bentuk U","U-shaped","bentuk U","forme en U","forma de U"],["berbentuk T","bentuk T","T-shaped","bentuk T","forme en T","forma de T"],["berbentuk L","bentuk L","L-shaped","bentuk L","forme en L","forma de L"],["berbentuk Y","bentuk Y","Y-shaped","bentuk Y","forme en Y","forma de Y"],["berbentuk V","bentuk V","V-shaped","bentuk V","forme en V","forma de V"],["sejajar","sejajar","parallel","selari","parallèle","paralelo"],["berjajar","berjajar","aligned","berjajar","alignement","alineación"],["berujung kerucut","ujung kerucut","conical tip","hujung kon","extrémité conique","extremo cónico"],["berpori","berpori","porous","berliang","porosité visible","porosidad visible"],["fleksibel lentur","lentur","flexible","lentur","souple","flexible"]];
+const principles = [["^kondensor","Pada kondensor, permukaan pertukaran panas memisahkan lintasan yang mengalami pendinginan dari lingkungan atau lintasan pendinginnya.","A condenser provides a heat-transfer surface between the path being cooled and its surroundings or a separate cooling path.","Pemeluwap mempunyai permukaan pemindahan haba antara laluan yang disejukkan dengan persekitaran atau laluan penyejuk.","Un réfrigérant dispose d’une surface d’échange thermique entre le trajet refroidi et le milieu ou circuit de refroidissement.","Un condensador dispone de una superficie de intercambio térmico entre el trayecto enfriado y el entorno o circuito de refrigeración."],["^rak (tabung|mikro|pipet|vial)","Pada rak ini, jarak antarposisi dan bentuk penopang menentukan bagaimana beberapa unit tersusun tanpa saling menumpuk.","In this rack, spacing between positions and support shape determine how several items sit side by side.","Pada rak ini, jarak antara kedudukan dan bentuk penyokong menentukan susunan beberapa unit bersebelahan.","Sur ce portoir, l’espacement et la forme des appuis déterminent la disposition des articles côte à côte.","En esta gradilla, la separación y la forma de los apoyos determinan cómo se disponen varias piezas una junto a otra."],["^tabung sentrifus","Tabung sentrifus mempunyai bagian badan untuk menampung sampel serta profil dasar yang membedakan varian dan dudukannya.","A centrifuge tube has a sample-holding body and a base profile that helps distinguish variants and their holders.","Tiub empar mempunyai badan untuk memuatkan sampel dan bentuk dasar yang membezakan varian serta pemegangnya.","Un tube à centrifuger comprend un corps de réception de l’échantillon et un fond dont le profil distingue les variantes et leurs supports.","Un tubo de centrífuga tiene un cuerpo para la muestra y un perfil de fondo que distingue las variantes y sus soportes."],["^labu (ukur|volumetrik)","Pada labu volumetrik, nama alat merujuk pada volume rujukan. Penanda pada leher berbeda fungsinya dari satuan ukuran luar labu.","For a volumetric flask, the designation refers to a reference volume. A mark on the neck serves a different purpose from an external dimension.","Pada kelalang volumetrik, nama alat merujuk isi padu rujukan. Tanda pada leher berlainan fungsinya daripada ukuran luar kelalang.","Dans une fiole jaugée, le nom renvoie à un volume de référence. Le trait du col remplit un rôle distinct des dimensions extérieures.","En un matraz aforado, el nombre alude al volumen de referencia. La marca del cuello cumple una función distinta de las dimensiones exteriores."],["^labu erlenmeyer","Profil kerucut dan leher yang lebih sempit membedakan bentuk Erlenmeyer dari gelas beker berdinding lurus.","The conical body and narrower neck distinguish the Erlenmeyer shape from a straight-sided beaker.","Badan berbentuk kon dan leher lebih sempit membezakan bentuk Erlenmeyer daripada bikar berdinding lurus.","Le corps conique et le col plus étroit distinguent l’Erlenmeyer d’un bécher à parois droites.","El cuerpo cónico y el cuello más estrecho distinguen el matraz Erlenmeyer de un vaso de paredes rectas."],["^(pipet|mikropipet)\\b","Pada pipet, bagian pengambil atau pengantar cairan berbeda dari badan yang digenggam. Nama lengkap membantu membedakan pipet utuh dari aksesori khusus pipet.","For a pipette, the liquid-contact part and the body held by the user serve different roles. The full name helps distinguish an entire pipette from its accessories.","Pada pipet, bahagian yang bersentuhan dengan cecair berlainan peranan daripada badan yang dipegang. Nama penuh membezakan pipet lengkap daripada aksesori.","Sur une pipette, la partie en contact avec le liquide et le corps tenu en main ont des rôles distincts. Le nom complet différencie la pipette entière de ses accessoires.","En una pipeta, la parte en contacto con el líquido y el cuerpo que se sujeta cumplen funciones distintas. El nombre completo la distingue de sus accesorios."],["^selang\\b","Kelenturan jalur dan ukuran ujung merupakan ciri yang berbeda. Foto selang yang digulung menunjukkan cara penataan, bukan panjang total dalam kemasan.","Flexibility and end size are distinct properties. A coil in the image shows an arrangement, rather than the total length in the package.","Kelenturan laluan dan saiz hujung ialah ciri berlainan. Gegelung dalam gambar menunjukkan susunan dan bukan panjang keseluruhan dalam bungkusan.","La souplesse et la dimension d’extrémité sont deux propriétés distinctes. Un tuyau enroulé dans l’image n’indique pas la longueur du conditionnement.","La flexibilidad y el tamaño del extremo son propiedades distintas. Una manguera enrollada en la imagen no indica la longitud total del envase."],["^botol\\b","Badan botol menampung isi, sedangkan leher menyediakan bukaan serta bidang pertemuan dengan penutup. Ukuran leher tidak sama dengan kapasitas badan.","The bottle body contains the contents, while the neck forms the opening and the interface with the closure. Neck size is separate from body capacity.","Badan botol menampung kandungan, manakala leher membentuk bukaan dan tempat sentuhan penutup. Saiz leher berbeza daripada kapasiti badan.","Le corps reçoit le contenu tandis que le col forme l’ouverture et la portée de la fermeture. La dimension du col est indépendante de la capacité du corps.","El cuerpo recibe el contenido, mientras que el cuello forma la abertura y la unión con el cierre. El diámetro del cuello es distinto de la capacidad del cuerpo."],["^troli\\b","Troli menyediakan struktur bergerak untuk menempatkan barang. Luas permukaan, jarak antartingkat dan susunan roda merupakan tiga ciri pembeda.","A trolley provides a mobile structure for items. Surface area, shelf spacing and wheel arrangement distinguish configurations.","Troli menyediakan struktur bergerak untuk menempatkan barang. Luas permukaan, jarak antara tingkat dan susunan roda membezakan konfigurasi.","Un chariot fournit une structure mobile pour les articles. La surface utile, l’écartement des niveaux et la disposition des roues différencient les configurations.","Un carro proporciona una estructura móvil para los artículos. La superficie útil, la distancia entre niveles y la disposición de las ruedas distinguen las configuraciones."],["^klem\\b","Klem memiliki bagian yang memegang serta bagian yang bertumpu pada penyangganya. Bentuk rahang membantu membedakan benda yang dapat dipegang.","A clamp has a gripping part and a supporting attachment. Jaw shape helps distinguish the forms it can hold.","Pengapit mempunyai bahagian pencengkam dan sambungan pada penyokong. Bentuk rahang membezakan bentuk yang dapat dipegang.","Une pince de fixation possède une partie de préhension et une liaison au support. La forme des mors distingue les profils à maintenir.","Una abrazadera tiene una parte de sujeción y otra de fijación al soporte. La forma de las mordazas distingue los perfiles que puede sujetar."],["^corong\\b","Bukaan masuk yang lebar dan bagian keluar yang lebih sempit merupakan dua bagian corong. Fungsi tambahan mengikuti jenis corong pada namanya.","The broad inlet and narrower outlet are distinct parts of a funnel. Additional functions depend on the particular funnel type in the designation.","Bukaan masuk yang luas dan saluran keluar yang sempit ialah bahagian berlainan pada corong. Fungsi tambahan bergantung pada jenis corong yang dinyatakan.","L’entrée large et la sortie plus étroite constituent deux parties distinctes d’un entonnoir. Les fonctions supplémentaires dépendent du type indiqué.","La entrada ancha y la salida más estrecha son dos partes distintas de un embudo. Las funciones adicionales dependen del tipo indicado."],["^cawan petri","Cawan Petri memberi bidang dasar yang luas dibandingkan tingginya. Diameter luar cawan, luas bidang dasar dan tinggi dinding merupakan ukuran terpisah.","A Petri dish has a broad base relative to its height. Outer diameter, base area and wall height are separate dimensions.","Piring Petri mempunyai dasar luas berbanding tingginya. Diameter luar, luas dasar dan tinggi dinding ialah ukuran tersendiri.","Une boîte de Petri possède une base large par rapport à sa hauteur. Diamètre extérieur, aire du fond et hauteur de paroi sont des dimensions distinctes.","Una placa de Petri presenta una base ancha respecto a su altura. El diámetro exterior, el área de la base y la altura de pared son dimensiones distintas."],["^(mikroskop|lup)\\b","Bidang yang dapat diamati bergantung pada sistem optik lengkap. Nama alat, dudukan dan aksesori optiknya perlu dibedakan ketika membandingkan dua konfigurasi.","The field that can be observed depends on the complete optical system. Instrument, mount and optical accessory names distinguish configurations.","Medan yang dapat diperhatikan bergantung pada sistem optik lengkap. Nama alat, pelekap dan aksesori optik membezakan konfigurasi.","Le champ observable dépend du système optique complet. Le nom de l’instrument, de la monture et de l’accessoire optique distingue les configurations.","El campo observable depende del sistema óptico completo. Los nombres del instrumento, la montura y el accesorio óptico distinguen las configuraciones."],["^sarung tangan\\b","Pada sarung tangan, bagian jari, telapak dan manset memiliki letak serta bentuk berbeda. Panjang manset merupakan ukuran terpisah dari ukuran telapak.","In a glove the fingers, palm and cuff occupy different positions. Cuff length is a separate measurement from palm size.","Pada sarung tangan, jari, tapak dan manset berada di kedudukan berlainan. Panjang manset ialah ukuran tersendiri daripada saiz tapak tangan.","Les doigts, la paume et la manchette d’un gant occupent des positions distinctes. La longueur de manchette se distingue de la taille de paume.","En un guante, los dedos, la palma y el puño ocupan posiciones diferentes. La longitud del puño es una medida distinta del tamaño de la palma."],["^p[aou]mpa\\b","Nama pompa merujuk pada bagian yang menghasilkan perpindahan aliran. Kepala, selang dan aksesori yang berkaitan dapat memiliki referensi tersendiri.","A pump designation refers to the part responsible for moving a fluid. Its head, tubing and related accessories can have their own references.","Nama pam merujuk bahagian yang menggerakkan bendalir. Kepala, hos dan aksesori yang berkaitan boleh mempunyai rujukan tersendiri.","Le nom de la pompe renvoie à la partie qui assure le déplacement du fluide. La tête, les tuyaux et les accessoires peuvent avoir leurs propres références.","El nombre de la bomba se refiere a la parte que desplaza el fluido. El cabezal, las mangueras y los accesorios pueden tener sus propias referencias."],["^(cincin|gasket|paking|segel)\\b","Untuk komponen berbentuk cincin atau segel, diameter dalam, diameter luar dan tebal penampang mempunyai arti berbeda dalam identifikasi ukuran.","For a ring or seal, inside diameter, outside diameter and cross-section thickness describe different aspects of its size.","Bagi gelang atau pengedap, diameter dalam, diameter luar dan ketebalan keratan rentas menerangkan ukuran yang berbeza.","Pour un anneau ou un joint, le diamètre intérieur, le diamètre extérieur et l’épaisseur de section décrivent des dimensions différentes.","En un anillo o junta, el diámetro interior, el exterior y el espesor de sección describen dimensiones distintas."],["^(kertas saring|saringan|ayakan)\\b","Bentuk bingkai atau tepi media tidak menetapkan ukuran setiap bukaan. Penamaan bahan dan pengelompokan ukuran bukaan membantu membedakan varian.","The shape of a frame or medium edge does not establish its aperture size. Material designation and aperture class help distinguish variants.","Bentuk bingkai atau tepi medium tidak menentukan saiz bukaan. Nama bahan dan kelas bukaan membantu membezakan varian.","La forme du cadre ou du bord du milieu ne détermine pas l’ouverture. Le matériau et la classe d’ouverture distinguent les variantes.","La forma del marco o del borde no determina el tamaño de abertura. El material y la clase de abertura distinguen las variantes."],["^(kabel|konektor)\\b","Bentuk kedua ujung dan susunan titik kontak merupakan ciri berbeda. Kesamaan warna pelapis hanya menjadi petunjuk visual.","End shapes and contact arrangements are separate identifiers. A matching jacket colour provides only a visual clue.","Bentuk hujung dan susunan sesentuh ialah ciri pengecaman berlainan. Warna pelapik yang sama hanya memberikan petunjuk visual.","La forme des extrémités et la disposition des contacts sont deux repères distincts. Une même couleur de gaine reste un indice visuel.","La forma de los extremos y la disposición de los contactos son identificadores distintos. Un color de revestimiento similar solo es una pista visual."]];
+const localTerms = [["\\bperawatan tubuh\\b","perawatan tubuh","body care","penjagaan badan","soin corporel","cuidado corporal"],["\\bpembersih\\b","pembersih","cleanser","pencuci","nettoyant","limpiador"],["\\blosion\\b","losion","lotion","losen","lotion","loción"],["\\bkrim\\b","krim","cream","krim","crème","crema"],["\\b(?:botol reguler|regular bottle)\\b","botol reguler","regular bottle","botol biasa","flacon standard","frasco estándar"],["\\b(?:broken seal|segel rusak)\\b","segel rusak","damaged seal","pengedap rosak","scellé endommagé","precinto dañado"],["\\b(?:broken box|kotak rusak)\\b","kotak rusak","damaged carton","kotak rosak","étui endommagé","caja dañada"],["\\b(?:for (?:women|ladies)|untuk wanita)\\b","untuk wanita","for women","untuk wanita","pour femme","para mujer"],["\\b(?:for men|untuk pria)\\b","untuk pria","for men","untuk lelaki","pour homme","para hombre"],["\\b(?:for unisex|untuk unisex)\\b","uniseks","unisex","uniseks","mixte","unisex"],["\\b(?:vial / sample|vial sampel)\\b","vial sampel","sample vial","vial sampel","fiole échantillon","vial de muestra"],["\\b(?:gift set|set hadiah)\\b","set hadiah","gift set","set hadiah","coffret cadeau","estuche de regalo"],["\\b(?:miniatur|miniature)\\b","miniatur","miniature","miniatur","miniature","miniatura"],["\\b(?:decant|dekant)\\b","dekant","decant","dekant","décant","decant"],["\\btester\\b","tester","tester","penguji wangian","testeur","probador"],["\\b(?:varian|variant)\\b","varian","variant","varian","variante","variante"],["\\b(?:segel|sealed)\\b","segel","sealed","berpengedap","scellé","precintado"],["\\b(?:produk|product)\\b","produk","product","produk","produit","producto"],["\\bpria\\b","pria","men","lelaki","homme","hombre"],["\\bwanita\\b","wanita","women","wanita","femme","mujer"],["\\b(?:unisex|uniseks)\\b","uniseks","unisex","uniseks","mixte","unisex"],["\\b(?:parfum pria|men's fragrance)\\b","parfum pria","men's fragrance","wangian lelaki","parfum masculin","perfume masculino"],["\\bbody mist\\b","semprotan tubuh","body mist","semburan badan","brume corporelle","bruma corporal"],["\\bhair mist\\b","semprotan rambut","hair mist","semburan rambut","brume capillaire","bruma capilar"],["\\btravel size\\b","ukuran perjalanan","travel size","saiz perjalanan","format voyage","tamaño de viaje"],["\\btravel spray\\b","semprotan perjalanan","travel spray","semburan perjalanan","vaporisateur de voyage","pulverizador de viaje"],["\\bdeodorant stick\\b","deodoran stik","deodorant stick","deodoran stik","déodorant en stick","desodorante en barra"],["\\bshower gel\\b","gel mandi","shower gel","gel mandian","gel douche","gel de ducha"],["\\bbody shower\\b","produk mandi","bath product","produk mandian","produit pour le bain","producto de baño"],["\\bcewek\\b","wanita","women","wanita","femme","mujer"],["\\b(?:botol decant parfum atomizer / tempat botol parfum|botol dekant parfum atomizer / tempat botol parfum)\\b","botol atomizer untuk dekant parfum","fragrance decant atomizer bottle","botol pengabus untuk dekant wangian","flacon vaporisateur pour décant","frasco atomizador para decant de perfume"],["\\b(?:dekant|decant|décant) parfum (?!(?:eau|de))","dekant parfum ","fragrance decant ","dekant wangian ","décant de parfum ","decant de perfume "]];
 const visualLocales = ['id','en','ms','fr','es'];
 const visualFeatures = [
   ["vessel", /(?:vial|tabung) kaca bening/i, ["vial kaca bening","a clear glass vial","vial kaca jernih","un flacon échantillon en verre transparent","un vial de vidrio transparente"]],
@@ -6713,8 +1308,9 @@ const collectionHeadings = [
   'Collection privée de parfums du Moyen-Orient sans boîte',
   'Colección privada de perfumes de Oriente Medio sin caja'
 ];
-const displayPhrases=[["Rak Troli Plastik dengan Tepian","Plastic trolley with raised edges","Troli plastik bertepi tinggi","Chariot en plastique à rebords","Carro de plástico con rebordes"],["Wadah Penyimpanan Presisi untuk Pengangkutan","Precision transport case","Bekas pengangkutan presisi","Mallette de transport de précision","Maletín de transporte de precisión"],["Penanda Order Kerja","Work order tag","Tag arahan kerja","Étiquette de bon de travail","Etiqueta de orden de trabajo"],["Baki Jinjing PP dengan Handle","PP carrying tray with handle","Dulang PP bertangkai","Plateau en PP avec poignée","Bandeja de PP con asa"],["Baki Jinjing","Carrying tray","Dulang mudah alih","Plateau de transport","Bandeja de transporte"],["Baki Sekali Pakai","Disposable tray","Dulang pakai buang","Plateau jetable","Bandeja desechable"],["Rak Troli Ringan Warna Abu-Abu dengan Tepian","Lightweight grey trolley with raised edges","Troli kelabu ringan bertepi","Chariot gris léger à rebords","Carro gris ligero con rebordes"],["Rak Troli Ringan Warna Abu-Abu","Lightweight grey trolley","Troli kelabu ringan","Chariot gris léger","Carro gris ligero"],["Rak Troli Ringan","Lightweight shelving trolley","Troli berpara ringan","Chariot léger à étagères","Carro ligero con estantes"],["Rak Troli Plastik","Plastic shelving trolley","Troli plastik berpara","Chariot en plastique à étagères","Carro de plástico con estantes"],["Rak Troli untuk Ruang Bersih","Cleanroom trolley","Troli bilik bersih","Chariot pour salle blanche","Carro para sala limpia"],["Rak Troli 3 Tingkat","Three-tier trolley","Troli tiga tingkat","Chariot à trois niveaux","Carro de tres niveles"],["Rak Troli","Shelving trolley","Troli berpara","Chariot à étagères","Carro con estantes"],["Wadah Penyimpanan Lab","Laboratory storage container","Bekas simpanan makmal","Boîte de rangement de laboratoire","Recipiente de almacenamiento de laboratorio"],["Tabung Mikro","Microtube","Tiub mikro","Microtube","Microtubo"],["Wadah Plastik","Plastic container","Bekas plastik","Récipient en plastique","Recipiente de plástico"]],localPhrases=new Map(displayPhrases.map(row=>[row[0].toLowerCase(),row])),labelParts=new RegExp('\\b(?:'+displayPhrases.map(row=>escRe(row[0])).join('|')+')\\b','gi');
-function localPart(s,i){return i>0&&i<5?s.replace(labelParts,m=>localPhrases.get(m.toLowerCase())?.[i]||m):s}
+const fullTerms=[["Magnetic Stirrer Standar Digital","Standard digital magnetic stirrer","Pengacau magnet digital standard","Agitateur magnétique numérique standard","Agitador magnético digital estándar"],["Adapter Standar","Standard adapter","Penyesuai standard","Adaptateur standard","Adaptador estándar"],["Finntip Filter Tip Standar","Standard Finntip filter tip","Hujung pipet berpenapis Finntip standard","Pointe filtrante Finntip standard","Punta con filtro Finntip estándar"],["Duckboard untuk Stirring Water Bath","Platform for a stirred water bath","Pelantar untuk tab mandi air makmal berpengacau","Plateforme pour bain-marie à agitation","Plataforma para baño de agua con agitación"],["Pinset Lapis Karet (Non-slip, scratch-resistant forceps)","Rubber-coated forceps (non-slip, scratch-resistant)","Penyepit bersalut getah (antigelincir, tahan calar)","Pince caoutchoutée antidérapante et résistante aux rayures","Pinzas recubiertas de goma antideslizantes y resistentes a los arañazos"],["Rod Glass Stirring (stirring rod Kaca)","Glass stirring rod","Batang pengacau kaca","Baguette d’agitation en verre","Varilla de agitación de vidrio"],["Stirring Rod Cone Besar","Large conical stirring rod","Batang pengacau kon besar","Grande tige d’agitation conique","Varilla de agitación cónica grande"],["Stirring Rod Cone Besar Stainless Steel","Large stainless steel conical stirring rod","Batang pengacau kon besar daripada keluli tahan karat","Grande tige d’agitation conique en acier inoxydable","Varilla de agitación cónica grande de acero inoxidable"],["Bola PP untuk Water Bath","PP balls for water baths","Bebola PP untuk tab mandi air makmal","Billes en PP pour bain-marie","Bolas de PP para baño de agua"],["Duckboard untuk Water Bath Besar","Platform for a large water bath","Pelantar untuk tab mandi air makmal yang besar","Plateforme pour grand bain-marie","Plataforma para baño de agua grande"],["Drainboard untuk Water Bath","Drainboard for water baths","Papan peniris untuk tab mandi air makmal","Égouttoir pour bain-marie","Escurridor para baño de agua"],["Hot Plate Standar Digital","Standard digital hot plate","Plat pemanas digital standard","Plaque chauffante numérique standard","Placa calefactora digital estándar"],["Set Motor untuk Magnetic Stirrer Mikro","Motor set for a micro magnetic stirrer","Set motor untuk pengacau magnet mikro","Kit moteur pour micro-agitateur magnétique","Conjunto de motor para microagitador magnético"],["Pengontrol Magnetic Stirrer","Magnetic stirrer controller","Pengawal pengacau magnet","Contrôleur d’agitateur magnétique","Controlador de agitador magnético"],["Support Rod untuk Water Bath, Accepting Metal Fittings","Water bath support rod for metal fittings","Batang sokongan tab mandi air makmal untuk kelengkapan logam","Tige de support pour bain-marie compatible avec les raccords métalliques","Varilla de soporte para baño de agua compatible con accesorios metálicos"],["Bath Tool Water Bath Suhu Konstan","Tool for a constant-temperature water bath","Alat untuk tab mandi air makmal bersuhu malar","Outil pour bain-marie à température constante","Herramienta para baño de agua a temperatura constante"],["Aksesori untuk Magnetic Stirrer Rexim","Accessories for the Rexim magnetic stirrer","Aksesori untuk pengacau magnet Rexim","Accessoires pour agitateur magnétique Rexim","Accesorios para agitador magnético Rexim"],["Aksesori untuk Water Bath Suhu Konstan Economy","Accessories for the Economy constant-temperature water bath","Aksesori untuk tab mandi air makmal bersuhu malar Economy","Accessoires pour bain-marie Economy à température constante","Accesorios para baño de agua Economy a temperatura constante"],["Magnetic Stirrer Digital Besar","Large digital magnetic stirrer","Pengacau magnet digital besar","Grand agitateur magnétique numérique","Agitador magnético digital grande"],["Magnetic Stirrer Slim dengan Satu Pengontrol","Slim magnetic stirrer with one controller","Pengacau magnet nipis dengan satu pengawal","Agitateur magnétique plat avec un contrôleur","Agitador magnético delgado con un controlador"],["Digital Melting Point Apparatus Standar","Standard digital melting point apparatus","Alat takat lebur digital standard","Appareil numérique standard de mesure du point de fusion","Aparato digital estándar para medir el punto de fusión"],["Magnetic Stirring Bar Besar","Large magnetic stir bar","Bar pengacau magnet besar","Grand barreau aimanté","Barra de agitación magnética grande"],["Magnetic Stirring Bar Octagon Berwarna","Coloured octagonal magnetic stir bar","Bar pengacau magnet segi lapan berwarna","Barreau aimanté octogonal coloré","Barra de agitación magnética octogonal de color"],["Sleeve untuk test tubes","Test tube sleeve","Sarung tabung uji","Manchon pour tube à essai","Funda para tubo de ensayo"],["Duckboard untuk Water Bath","Water bath platform","Pelantar tab mandi air makmal","Plateforme pour bain-marie","Plataforma para baño de agua"]],termKeys=new Map(fullTerms.map(a=>[a[0],a]));for(const [key,i]of [["Aksesori untuk pengaduk magnetik Rexim",16],["Aksesori untuk pengacau magnet Rexim",16],["Aksesori untuk agitateur magnétique Rexim",16],["Aksesori untuk agitador magnético Rexim",16],["Bola PP untuk penangas air",8],["Bola PP untuk tab mandi air makmal",8],["Bola PP untuk bain-marie",8],["Bola PP untuk baño de agua",8],["Duckboard untuk Stirring penangas air",3],["Duckboard untuk Stirring tab mandi air makmal",3],["Duckboard untuk Stirring bain-marie",3],["Duckboard untuk Stirring baño de agua",3],["Duckboard untuk penangas air",24],["Duckboard untuk tab mandi air makmal",24],["Duckboard untuk bain-marie",24],["Duckboard untuk baño de agua",24],["Duckboard untuk penangas air Besar",9],["Duckboard untuk tab mandi air makmal Besar",9],["Duckboard untuk bain-marie Besar",9],["Duckboard untuk baño de agua Besar",9],["Pengaduk magnetik Slim dengan Satu Pengontrol",19],["Pengacau magnet Slim dengan Satu Pengontrol",19],["Agitateur magnétique Slim dengan Satu Pengontrol",19],["Agitador magnético Slim dengan Satu Pengontrol",19],["Pengontrol pengaduk magnetik",13],["Pengontrol pengacau magnet",13],["Pengontrol agitateur magnétique",13],["Pengontrol agitador magnético",13],["Rod Glass Stirring (Batang Pengaduk Kaca)",5],["Rod Glass Stirring (batang pengacau Kaca)",5],["Rod Glass Stirring (baguette d’agitation Kaca)",5],["Rod Glass Stirring (varilla de agitación Kaca)",5],["Set Motor untuk pengaduk magnetik Mikro",12],["Set Motor untuk pengacau magnet Mikro",12],["Set Motor untuk agitateur magnétique Mikro",12],["Set Motor untuk agitador magnético Mikro",12],["Support Rod untuk penangas air, Accepting Metal Fittings",14],["Support Rod untuk tab mandi air makmal, Accepting Metal Fittings",14],["Support Rod untuk bain-marie, Accepting Metal Fittings",14],["Support Rod untuk baño de agua, Accepting Metal Fittings",14]])termKeys.set(key,fullTerms[i]);const labelNames=new RegExp([...termKeys.keys()].sort((a,b)=>b.length-a.length).map(escRe).join("|"),"gu");
+const displayPhrases=[...fullTerms,["Rak Troli Plastik dengan Tepian","Plastic trolley with raised edges","Troli plastik bertepi tinggi","Chariot en plastique à rebords","Carro de plástico con rebordes"],["Wadah Penyimpanan Presisi untuk Pengangkutan","Precision transport case","Bekas pengangkutan presisi","Mallette de transport de précision","Maletín de transporte de precisión"],["Penanda Order Kerja","Work order tag","Tag arahan kerja","Étiquette de bon de travail","Etiqueta de orden de trabajo"],["Baki Jinjing PP dengan Handle","PP carrying tray with handle","Dulang PP bertangkai","Plateau en PP avec poignée","Bandeja de PP con asa"],["Baki Jinjing","Carrying tray","Dulang mudah alih","Plateau de transport","Bandeja de transporte"],["Baki Sekali Pakai","Disposable tray","Dulang pakai buang","Plateau jetable","Bandeja desechable"],["Rak Troli Ringan Warna Abu-Abu dengan Tepian","Lightweight grey trolley with raised edges","Troli kelabu ringan bertepi","Chariot gris léger à rebords","Carro gris ligero con rebordes"],["Rak Troli Ringan Warna Abu-Abu","Lightweight grey trolley","Troli kelabu ringan","Chariot gris léger","Carro gris ligero"],["Rak Troli Ringan","Lightweight shelving trolley","Troli berpara ringan","Chariot léger à étagères","Carro ligero con estantes"],["Rak Troli Plastik","Plastic shelving trolley","Troli plastik berpara","Chariot en plastique à étagères","Carro de plástico con estantes"],["Rak Troli untuk Ruang Bersih","Cleanroom trolley","Troli bilik bersih","Chariot pour salle blanche","Carro para sala limpia"],["Rak Troli 3 Tingkat","Three-tier trolley","Troli tiga tingkat","Chariot à trois niveaux","Carro de tres niveles"],["Rak Troli","Shelving trolley","Troli berpara","Chariot à étagères","Carro con estantes"],["Wadah Penyimpanan Lab","Laboratory storage container","Bekas simpanan makmal","Boîte de rangement de laboratoire","Recipiente de almacenamiento de laboratorio"],["Tabung Mikro","Microtube","Tiub mikro","Microtube","Microtubo"],["Wadah Plastik","Plastic container","Bekas plastik","Récipient en plastique","Recipiente de plástico"]],localPhrases=new Map(displayPhrases.map(row=>[row[0].toLowerCase(),row])),labelParts=new RegExp('\\b(?:'+displayPhrases.map(row=>escRe(row[0])).join('|')+')\\b','gi');
+function localPart(s,i){return i>0&&i<5?s.replace(labelNames,m=>termKeys.get(m)[i]).replace(labelParts,m=>localPhrases.get(m.toLowerCase())?.[i]||m):s}
 const labGlosses={
  'botol lab':['laboratory bottle','botol makmal','flacon de laboratoire','frasco de laboratorio'],
  'botol lab dengan keran':['laboratory bottle with tap','botol makmal dengan pili','flacon de laboratoire avec robinet','frasco de laboratorio con grifo'],
@@ -7909,7 +2505,7 @@ function markSharedLabels(t,e,n){const a=t.querySelector("h3"),o=t.querySelector
 // Match only against catalogue text and IDs from the signed release.
 // The abbreviated caption hashes are routing hints, never proof of identity.
 const fastData={"perfume":[["katalog-laboratorium-generated-07.json","BERUBAH_01",1755611,"UHrGRDuDRwbKVzoroUfwa9fwdOBxbTd8F37o2Tnneq3O3CJYqozSDRFhyHR1e3LY9Lep0ne7NTsImBJ3sjfw5A==",5658632,"ZbshqLxuN46LDCj4dLpMVBgIVACKQEoTVmPePz4XPuRt8FJ8QXkjXGP+nKmOghWJ99OZDIcGjDSCa1+yuWtt8w=="]],"lab":[["katalog-laboratorium-tambahan-02b.json","BERUBAH_01",1800474,"5nDg9o+vbQXmDN2auiw2cfQLBChwbYBk51M9daMOMFwAJLAu4ufycioFQXSqp+aD5XQmD1Q5cleQ67OMF7kGAQ==",4771318,"aEcWnFC63NFsXas2+zKMyjDTHtt724gY7TItQCZnFG1UhEdklftHnmQDpErN4aqlCeNl93wCrKOhRSuF1bunNA=="],["katalog-laboratorium-tambahan-03.json","BERUBAH_01",1759178,"a+u7SvC65tfmig5SboyYc8hPlri2eHdkFED1FS94MTjwMLJSG2usBT8hxH+TTFI08Imi+cT+I58GkiGsajd2dQ==",4370715,"+N5flgaZlmpZj7k9Nrobzep4zvu1JZhrO+cKp76Z9lN731YWjSatHES8paF6RjKDpeqUZLT/gYZhTCG83YT4xA=="],["katalog-laboratorium-generated-19.json","BERUBAH_01",1782611,"67ASXwdM/xMV9MF8wHlbqhgEK3LzENskFhrqlLgpjMd90XweIBhOrq98MJyteeiTrzk/XPRTlV3oX7bFvURGog==",6301273,"dVr5KW5NgJSrwM2cwy1NzkPIZJixLYK2DXjDDM05UnIt9I3CdnebdVNhco1OCAef6vNHOr6FRduFWw/NbJDcLA=="]],"new":["katalog-laboratorium-generated-20.json","BERUBAH_01",1867615,"uXLmDKU0mi59UNLpPufdmMRJrMMcB4CuQrXZ3bv4CuVe8QmnMwLkXlVKQ4IIkdykZVkHeTvDfIRyKNeqE0QRig==",6327834,"M95/sNjLgC5O8wrGdXOqWjuDiMEHozBLHtFXul3Hg6MNry2FmGRj6yhG3TlL7fKlT7hDC65v8rNyxCgFhBHspg=="],"summaries":["katalog-laboratorium-hutanlab-02.json","BERUBAH_01",1645099,"i5ZXljHR4E0iQCtwN+4FESgL9imywjXsMoLE4O8iYznJuobVM7mWF2nf3gsyGbCfFkqwZNf9TJ/uDxMLB8Ke5w==",1263954,"guxyd52qcZGi3nLTHqtS0iur0ZcODdWKbV/Wvs02P43/i3Z39SLs245IBFgzPW0BQ3SOy9i6QA7bPESOIRbgFw=="]};
-function keyText(e,t){if(typeof e==="string"&&!/[^\x00-\x7f]|\d[.,~]\d|mil|lit/i.test(e))return/[^a-z0-9]/.test(e)?e.toLowerCase().replace(/[^a-z0-9]+/g,""):e;const a=String(e||"").replace(/\s+[\/#|·_~]+\s+/g," ").normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[αβγδεκλ]/g,e=>({"α":"alpha","β":"beta","γ":"gamma","δ":"delta","ε":"epsilon","κ":"kappa","λ":"lambda"}[e])).replace(/[µμ]/g,"u").replace(/×/g,"x").replace(/ß/g,"ss").replace(/œ/g,"oe");const n=t===true?a:a.replace(/(\d)\s*(?:millilit(?:er|re)s?|mililit(?:er|ro)s?|mililitre[s]?|mililiter)\b/g,"$1ml").replace(/(\d)\s*(?:lit(?:er|re|ro)s?)\b/g,"$1l").replace(/(\d)\s*(?:milligram(?:me)?s?|miligram(?:os?)?)\b/g,"$1mg");return n.replace(/(\d)[.,](?=\d)/g,"$1~").replace(/\./g,"").replace(/(\d)~(?=\d)/g,"$1.").replace(/[^a-z0-9.]+/g,"").replace(/(?<!\d)\.|\.(?!\d)/g,"")}function labelHash(e){let t=2166136261;for(let a=0;a<e.length;a++)t=Math.imul(t^e.charCodeAt(a),16777619);return t>>>0}function captionTag(e){let t=e.length;for(let a=e.length-1;a>=0;a--)t=Math.imul(t^e.charCodeAt(a),1540483477);return t>>>24}const fastPending=new Map,verifiedDirectories=new Map;const times32=Math.imul;const masksByDirectory=new WeakMap;function occupied(e){if(masksByDirectory.has(e))return masksByDirectory.get(e);const t=new Uint32Array(1<<20);for(const a of[e.exact,e.codes])for(const e of a.keys()){let a=0;for(let t=0;t<e.length;t++)a=times32(a,167)+e.charCodeAt(t)|0;t[a>>>5&1048575]|=1<<(a&31)}masksByDirectory.set(e,t);return t}function insertedLetters(e,t,a,n=false){const i=a.length;if(i<3||i>320||!/[a-z]/.test(a))return[];const r=occupied(e),s=t&&occupied(t),l=new Int32Array(3*i+3),o=i+1,c=o+o,u=times32,f=[],d=[];l[0]=1;for(let e=0;e<i;e++){l[e+1]=u(l[e],167);l[o+e+1]=u(l[o+e],167)+a.charCodeAt(e);l[c+i-e-1]=l[c+i-e]+u(a.charCodeAt(i-e-1),l[e])}function g(n,i,l,o,c){const u=n>>>5&1048575;if(!((r[u]|(s?s[u]:0))&1<<(n&31)))return;const f=a.slice(0,i)+o+a.slice(l);for(const a of[e,t])if(a){const e=a.exact.get(f);if(e)c.push(...many(e));if(!o)for(const e of many(a.codes.get(f)))if(e.labels.includes(f)||e.keys[0]===f)c.push(e)}}for(let e=1,t=i<4?0:Math.min(10,Math.max(i*.42,i-4));e<=t;e++){for(let t=e;t<=i;t++)if(t===e||a[t-e-1]!==a[t-1])g(u(l[o+t-e],l[i-t])+l[c+t],t-e,t,"",e===1?f:d);if(d.length>80)break}if(n)return f.concat(d);for(let e=0;e<=i;e++){const t=a.charCodeAt(e),n=u(l[o+e],167);for(let a=e;a<=i&&a<=e+1;a++){if(a>e&&(i<4||t<97))continue;let o=u(n+97,l[i-a])+l[c+a];for(let n=97;n<=122;n++,o+=l[i-a])if(!(n===t&&a>e)){const t=o>>>5&1048575;if((r[t]|(s?s[t]:0))&1<<(o&31))g(o,e,a,String.fromCharCode(n),f)}}if(e+1<i&&t!==a.charCodeAt(e+1)&&t>=97&&a.charCodeAt(e+1)>=97)g(u(u(n+a.charCodeAt(e+1),167)+t,l[i-e-2])+l[c+e+2],e,e+2,a[e+1]+a[e],f)}return f.concat(d)}const widthsByGroup=new WeakMap;function substituted(e,t,a){if(a.length<6||a.length>320||!/[a-z]/.test(a))return[];const n=[];let i=Math.min(10,Math.floor(a.length*.31));for(const r of[e,t])if(r){let e=widthsByGroup.get(r);if(!e){e=[];for(const t of r.entries)for(const a of t.labels)if(a.length>=6&&a.length<=320)(e[a.length]??=[]).push(a,t);widthsByGroup.set(r,e)}const t=e[a.length]||[];for(let e=0;e<t.length;e+=2){const s=t[e],l=t[e+1];let o=0;for(let e=0;e<a.length&&o<=i;e++)if(a.charCodeAt(e)!==s.charCodeAt(e))o++;if(o>i||r.kind==="lab"&&DiracLabWithdrawn(l.id))continue;if(o<i){n.length=0;i=o}if(n.length<100)n.push(l)}}return n}let extraReady;const newBatchId=e=>/^\d{5,6}$/.test(e)&&+e>=83403&&DiracBatchLab.has(+e);const lookupKey=e=>keyText(e.replace(/(\d)\s*[×✕*]\s*(?=\d)/g,"$1x").replace(/(\d)\s*(?:micro(?:lit(?:er|re|ro)s?|litres?)|mikroliter|mikrolitre)\b/gi,"$1ul").replace(/(\d)\s*(?:microgram(?:me|o)?s?|mikrogram)\b/gi,"$1ug"));const antiH=/^(?:antibodi(?:poliklonal|poliklon|monoklonal|monoklon|rekombinan)?|anticorps(?:polyclonal|monoclonal|recombinant)?|anticuerpo(?:policlonal|monoclonal|recombinante)?|(?:polyclonal|monoclonal|recombinant)?antibody)(?=[a-z0-9]{3,14}$)/;function extraDirectory(){return loadOnce("lab-extension",async()=>{const e=await DiracJSON.read(DiracBatchLab.extra).catch(()=>{throw missingBatch});const t={kind:"lab",entries:[],ids:new Map,exact:new Map,codes:new Map,categories:new Map,brands:new Map,units:new Map,near:new Map};const a=e[e.length-1].labExtension.dictionary;const n=a.categories.map(e=>e.map(e=>keyText(e)));const i=a.units.map(e=>[...new Set(e.map(e=>keyText(e)))]);const r=a.names.map(e=>keyText(e));let s=performance.now()+14;for(let a=15;a<65;a+=5){const l=await Promise.all([0,1,2,3,4].map(t=>DiracBatchLab.extension(e,a+t)));for(const e of l)for(const a of e){if(a.excluded)continue;const e=String(a.id),l=keyText(a.code),o=keyText(a.base),c=keyText(a.raw);const u={id:e,sourceRow:a,packet:7,labels:[c],keys:[l,DiracBatchLab.asset(a.id).file.slice(0,-5)],pack:i[a.u][0],brand:r[a.b],unitIndex:a.u,category:a.c};const f=n[a.c];a.d.terms.lastIndex=0;const d=a.d.terms.test(a.base);for(const e of[0,2,3,4]){const t=d?keyText(DiracBatchLab.caption(a,e)):f[e]+o;if(!u.labels.includes(t))u.labels.push(t)}t.entries.push(u);t.ids.set(e,u);for(const e of u.labels){indexText(t.exact,e,u);const a=antiH.exec(e)?.[0].length;if(a&&e.length-a<=12&&e.charCodeAt(a)>96)indexText(t.near,e.slice(0,a)+e.slice(a+1),u)}for(const e of u.keys)indexText(t.codes,e,u);if(o!==c&&o.length>=2)indexText(t.codes,o,u);indexText(t.brands,u.brand,u);if(!t.categories.has(a.c))t.categories.set(a.c,[]);t.categories.get(a.c).push(u);if((t.entries.length&511)===0&&performance.now()>s){await yieldSearchWork();s=performance.now()+14}}}if(t.ids.size!==49911||t.entries.length!==t.ids.size)throw Error("Invalid lab extension directory");t.categoriesByName=new Map;n.forEach((e,a)=>e.forEach(e=>{if(t.categories.has(a))t.categoriesByName.set(e,t.categories.get(a))}));t.parts=new Map;for(const[e,n]of Object.entries(a.copy)){if(e==="notice"||e==="signal")continue;const a=n.flatMap(e=>e.split(/\$(?:title|target|brand|cat|code|pack)\b/g)).map(e=>keyText(e)).filter(e=>e.length>=12);if(a.length)t.parts.set(e,a)}t.units=i;extraReady=t;return t})}function extraPrefix(e,t){const a=t.replace(/^lab(?=\d{5,6}$)/,"");if(e.ids.has(a))return[e.ids.get(a)];const n=e.exact.get(t),i=e.codes.get(t);if(n||i)return[...many(n),...many(i)];const r=t.replace(/^(?:sku|ref|productcode|codeproduit|kodeproduk|kodproduk|codigo|reference|kode|code)/,"");if(r!==t&&e.codes.has(r))return many(e.codes.get(r));const s=e.categoriesByName.get(t);if(s)return s;const l=/\d+(?:\.\d+)?(?:kg|mg|ug|g|ml|ul|l|tests?|tes|ujian|pruebas?|pelat|plates?|plat|plaques?|placas?|kits?|vials?|flacons?|viales?|pcs?|buah|pieces?|units?|biji|unidades?)$/.exec(t);if(l){const a=t.slice(0,l.index),n=[...many(e.exact.get(a)),...many(e.codes.get(a))];if(n.length)return n.sort((t,a)=>+e.units[a.unitIndex].includes(l[0])-+e.units[t.unitIndex].includes(l[0]))}if(t.length<=250){const a=fastAffix(e,t);if(a.length)return a;const n=/^(invitrogen|himedia|elabscience|btlab)|(invitrogen|himedia|elabscience|btlab)$/.exec(t);if(n){const a=t.replace(n[0],"");if(!a)return many(e.brands.get(t));const i=[...many(e.exact.get(a)),...many(e.codes.get(a))].filter(e=>e.brand===n[0]);if(i.length)return i}}return[]}function extendedContext(e,t,a){if(a.length<6)return[];const n=t.slice(0,1400),i=n.match(/[\p{L}\d]+(?:[.\/_-][\p{L}\d]+)*/gu)||[];const r=[];for(let t=0;t<i.length&&t<90;t++){const n=i[t];if(n.length<3||n.length>48)continue;const s=keyText(n);if(!s||!e.codes.has(s))continue;for(const t of many(e.codes.get(s))){if(t.keys[0]===s&&(a.includes(t.brand)||t.labels.some(e=>a.includes(e))||/\d/.test(s)&&/[-_.]/.test(n)))r.push(t)}}if(r.length)return r;const s=n.split(/[\n;|]/).map(e=>keyText(e.trim())).filter(e=>e.length>=3&&e.length<150);for(const t of s){const a=e.exact.get(t);if(a)return many(a)}if(a.length>11){for(let t=Math.min(170,a.length-1);t>5;t--){const n=a.slice(0,t),i=e.exact.get(n);if(i&&t>=Math.min(11,a.length*.7)&&a.length-t>=4&&a.length>80)return many(i)}}return[]}const closeCache=new WeakMap;function nearIndex(e){if(closeCache.has(e))return closeCache.get(e);const t=e.entries,a=[],n=[];let i=0;for(let e=0;e<t.length;e++){const r=t[e],s=r.labels;for(let t=0;t<s.length+(r.packet===7?1:0);t++){const l=t===s.length?r.keys[0]:s[t];if(!l||l.length<4||l.length>192)continue;a.push(l);n.push(e);i+=Math.min(7,1+Math.floor((l.length-3)/3))}}const r=new Uint32Array(1<<18),s=new Uint32Array(i+1),l=new Uint32Array(i+1);const o=(e,t)=>e.charCodeAt(t)*3481+e.charCodeAt(t+1)*59+e.charCodeAt(t+2)&262143;let c=0;for(let e=0;e<a.length;e++){const t=a[e],n=Math.min(7,1+Math.floor((t.length-3)/3));for(let a=0;a<n;a++){const i=o(t,Math.floor(a*(t.length-3)/Math.max(1,n-1)));s[++c]=e;l[c]=r[i];r[i]=c}}const u={idx:r,ids:s,links:l,strings:a,owners:Uint32Array.from(n),scores:new Uint8Array(a.length),gram:o};closeCache.set(e,u);return u}function closeLabels(e,t,a=false){if(t.length<4||t.length>192||!/[a-z]/.test(t))return[];const{idx:n,ids:i,links:r,strings:s,owners:l,scores:o,gram:c}=nearIndex(e);const u=Math.min(10,Math.max(1,Math.floor(t.length*.42))),f=[],d=new Set,g=new Map;for(let e=0;e+2<t.length;e++){const l=c(t,e);if(d.has(l))continue;d.add(l);for(let e=n[l];e;e=r[e]){const n=i[e],r=s[n].length;if(Math.abs(r-t.length)>u&&!(a&&r>=t.length))continue;if(!o[n]++)f.push(n)}}let h=0;for(const e of f)if(o[e]>h)h=o[e];const p=DiracCatalogMatcher.titleDistance(t,u);let m=u+1;for(const n of f){const i=o[n];o[n]=0;if(i+2<h)continue;const r=s[n],c=e.entries[l[n]];if(e.kind==="lab"&&DiracLabWithdrawn(c.id))continue;const f=a&&r.includes(t)?0:Math.abs(r.length-t.length)>u?u+1:p(r);if(f<=u&&(!g.has(c)||f<g.get(c))){g.set(c,f);m=Math.min(m,f)}}return[...g].filter(e=>e[1]<=m+1).sort((e,t)=>e[1]-t[1]).slice(0,52).map(e=>e[0])}function extraLookup(e,t,a){const n=lookupKey(t.replace(/\.webp$/i,""));const i=extraPrefix(e,n);if(i.length)return i;const r=extendedContext(e,t,a);if(r.length||a.length<12||a.length>640||!/\s/.test(t))return r;const s=[];for(const[t,n]of e.parts)if(n.some(e=>e.includes(a)))s.push(t);if(!s.length)return[];if(s.includes("open")||s.includes("tail"))return e.entries;return e.entries.filter(({sourceRow:e})=>DiracBatchLab.copyKeys(e.c,e.raw,e.d.units[e.u][0]).some(e=>s.includes(e)))}const sharedNames=[["plastic","plastik","plastique","plastico"],["graduated","bertahap","berskala","gradue","graduado","bersenggat"],["sample","sampel","echantillon","muestra"],["tube","tabung","tubo"],["cap","tutup","bouchon","tapa"],["purple","ungu","violet","morado","pourpre"],["dot","titik","point","punto"],["ivory","gading","ivoire","marfil","krem","cream"],["porcelain","porselen","porselin","porcelaine","porcelana"],["cup","cawan","tasse","taza","crucible","mug","mangkuk","bowl","gelas","beaker"],["pour","poured","tuang","vers","verted","pico","cerat","spout"],["lip","bibir","spout","cerat","bec","borde"],["glass","kaca","verre","vidrio"],["bottle","botol","flacon","botella"],["pipette","pipet","pipeta"],["water","air","eau","agua"]];function wordMatches(e,t){const a=t.toLowerCase().match(/[\p{L}\d]+/gu);if(!a||a.length<2||a.length>25)return[];const n=[],i=/^(?:with|and|of|dengan|dan|yang|bertanda|berwarna|avec|pour|de|et|les|le|la|the|an|each|masing|con|para|del|por|colored|colour|color)$/;for(const e of new Set(a)){const t=keyText(e);if(t.length<2||i.test(t))continue;const a=sharedNames.find(e=>e.includes(t)||t.length>3&&e.includes(t.replace(/s$/,"")))||[t];if(!n.includes(a))n.push(a)}if(n.length<2)return[];n.sort((e,t)=>t[0].length-e[0].length);const r=[];let s=Math.max(2,n.length-(n.includes(sharedNames[7])?0:Math.floor(n.length/5)));const l=n.filter(e=>e[0].length>=3&&e.length===1);if(!l.length&&!n.some(e=>e.length>1))return[];const o=n.find(e=>e.length>1&&["purple","ivory","porcelain","graduated","sample","plastic"].includes(e[0]))||l[0]||n[0],c=(e,t)=>t.some(t=>e.labels.some(e=>e.includes(t)));for(const t of e.entries){if(!c(t,o))continue;let a=0;for(const e of n)if(c(t,e))a++;if(a<s||e.kind==="lab"&&DiracLabWithdrawn(t.id))continue;if(a>s){r.length=0;s=a}if(r.length<300)r.push(t)}return r.sort((e,t)=>e.labels[0].length-t.labels[0].length)}const sharedLabKeys=new Set(["31890","canxpolyclonalantibody","antibodipoliklonalcanx","antibodipolikloncanx","anticorpspolyclonalcanx","anticuerpopoliclonalcanx","insulinantibody","aquaporin4antibody","130500","mbpantibody","133100"]);const sharedKey=e=>sharedLabKeys.has(e)||/^(?:arunika|lentera|nusa|elang)lab\d+$/.test(e);function quotedBatch(e,t,a){const n=e.slice(0,780).match(/[\p{L}\d]+(?:[.\/_-][\p{L}\d]+)*/gu)||[];const i=[];for(let e=0;e<Math.min(n.length,80);e++){const r=n[e];if(r.length<3||r.length>52||!/[0-9_\/-]/.test(r)&&!/^[A-Z]{3,}$/.test(r))continue;const s=keyText(r);for(const e of many(a.codes.get(s))){if(e.packet===7&&e.keys[0]===s&&(t.includes(e.brand)||e.labels.some(e=>t.includes(e))))i.push(e)}}return i}function fastBinary(e){if(Uint8Array.fromBase64)return Uint8Array.fromBase64(e);const t=atob(e),a=new Uint8Array(t.length);for(let e=0;e<a.length;e++)a[e]=t.charCodeAt(e);return a}async function fastBytes(e){const t=new AbortController,a=setTimeout(()=>t.abort(),2e4);try{const a=await readSearchEnvelope(e,t.signal);if(typeof a.fast!=="string"||a.fast.length>e[2])throw Error("Missing catalogue directory");const n=await searchIndexBytes(new Blob([fastBinary(a.fast)]).stream().pipeThrough(new DecompressionStream("deflate")),e[4],t.signal);if(await searchIndexDigest(n)!==e[5])throw Error("Unverified catalogue directory");return n}finally{clearTimeout(a);t.abort()}}function loadOnce(e,t){if(!fastPending.has(e)){const a=t();fastPending.set(e,a);a.catch(()=>{if(fastPending.get(e)===a)fastPending.delete(e)})}return fastPending.get(e)}function indexText(e,t,a){if(!t)return;const n=e.get(t);if(!n)e.set(t,a);else if(n!==a){if(Array.isArray(n)){if(n[n.length-1]!==a)n.push(a)}else e.set(t,[n,a])}}const many=e=>e?Array.isArray(e)?e:[e]:[];function lengthSlot(e){return(e.charCodeAt(0)*1451+e.charCodeAt(1)*37+e.charCodeAt(2)&8191)*10}const phrases=DiracProductLocales.localizedPhrases().map(a=>a.map(a=>keyText(a)));const aliases=new Map(phrases.map(a=>[a[0],a])),mapped=new RegExp(phrases.map(a=>a[0]).join("|"),"g");function addTerms(a,e){const s=a.labels.slice();for(const i of s){const s=e?phrases.find(a=>i.includes(a[0])):i.includes("variasi");if(!s)continue;for(let s=1;s<5;s++){const n=e?i.replace(mapped,a=>aliases.get(a)[s]):i.replace("variasi",["","variant","variasi","variante","variante"][s]);if(!a.labels.includes(n))a.labels.push(n)}}}function fastDirectory(e,t){if(e!=="lab"&&e!=="perfume")throw Error("Unknown catalogue");const a=async()=>{const a=async e=>e===fastData.new?newPage():new TextDecoder("utf-8",{fatal:true}).decode(await fastBytes(e));const n=e==="lab"?await Promise.all([...fastData.lab,fastData.new].map(a)):[await loadOnce("P",()=>a(fastData.perfume[0]))];const i=[],r=new Map,s=new Map,l=new Map,o=new Uint32Array(81920);let c,u,f=[];if(e==="lab")n.slice(0,3).forEach((e,t)=>{const a=e.lastIndexOf("\n@");if(a<0)throw Error("Missing caption keys");f.push(fastBinary(e.slice(a+2)));n[t]=e.slice(0,a)});if(e==="perfume"){const e=n[0].lastIndexOf("\n@");if(e<0)throw Error("Missing captions");const t=n[0].lastIndexOf("\n!");if(t<e)throw Error("Missing verified caption tags");u=fastBinary(n[0].slice(t+2));c=fastBinary(n[0].slice(e+2,t));n[0]=n[0].slice(0,e)}let d=performance.now()+15;for(const a of n){const n=a.split("\n");for(let a=0;a<n.length;a++){const[c,u,f,g,h]=n[a].split("|"),p=c.slice(1),m=Number(c[0]);if(!p||r.has(p)||!Number.isInteger(m)||m>7||e==="lab"&&DiracLabWithdrawn.archived(p))throw Error("Invalid catalogue entry");if(t&&!n[a].includes(t))r.set(p,0);else{const t={id:p,packet:m,labels:u.split(" "),keys:f?f.split(" "):[],brand:g,pack:h};r.set(p,t);i.push(t);if(e==="lab"?/raktroli|wadahpenyimpanan|penandaorder|bakijinjing|bakisekalipakai|tabungmikro|wadahplastik/.test(u):u.includes("variasi"))addTerms(t,e==="lab");t.labels.forEach(a=>{indexText(s,a,t);if(e==="lab"&&/silicone|barrels|opener32/.test(a)){const e=a.replace(/(silicone[0-9]+)a(?=[0-9]+mm)/,"$1x").replace(/(barrels|opener32)i(?=475|blue)/,"$1");if(!t.labels.includes(e)){t.labels.push(e);indexText(s,e,t)}}if(e==="lab"&&a.includes("tm")){const e=a.replace(/^(brand|tubecube)tm/,"$1");if(e!==a&&!t.labels.includes(e)){t.labels.push(e);indexText(s,e,t)}}if(e==="perfume"&&a.startsWith("koleksiperibadiminyakwangitimurtengah")&&a.includes("variasi"))indexText(s,a.replace("variasi","varian"),t);if(a.length>=3&&a.length<=320)o[lengthSlot(a)+(a.length-1>>>5)]|=1<<(a.length-1&31)});t.keys.forEach((a,n)=>{if(e==="perfume"&&a[0]==="~"){a=a.slice(1);t.keys[n]=a;t.labels.push(a)}indexText(l,a,t)})}if((a&1023)===1023&&performance.now()>d){await yieldSearchWork();d=performance.now()+15}}}if((t?r.size:i.length)!==(e==="lab"?85713:16906))throw Error("Incomplete catalogue directory");if(e==="lab"){c=new Uint8Array(f.reduce((e,t)=>e+t.length,0));let e=0;f.forEach(t=>{c.set(t,e);e+=t.length})}if(e==="perfume"&&!t)for(const[e,t]of Object.entries({8:["p9432"],50:["p9480","p9529","p10638","p10879","p10917"],57:["057"],85:["085"],93:["p7430"],30:["p9604","p9606","p10882","p10900","p10915"],25:["p9644"],90:["p9645","090","p10252"],75:["p9753","p9754","p10205","p10230","p10294","p10295","p10296","p10297","p10298","p10299","p10300","p10998"],91:["091"],88:["088"],80:["p10982"],76:["076"],79:["079"]}))for(const a of t){const t=r.get(a);if(t)indexText(l,e,t)}if(e==="lab"){batchReady=true;fastPending.delete("lab-first");fastPending.delete("lab-page")}if(!t&&e==="perfume")fastPending.delete("P");const g={entries:i,ids:r,exact:s,codes:l,notes:c,tags:u,kind:e,widths:o};if(!t)verifiedDirectories.set(e,g);return g};return t?a():loadOnce(e,a)}function fastCaptionTable(e){return loadOnce(e.kind+"-captions",async()=>{const t=e.kind==="lab",a=t?await fastBytes(fastData.summaries):e.notes;const n=t?3:4,i=t?70713:16906,r=new DataView(a.buffer,a.byteOffset,a.byteLength);const s=1<<19,l=new Int32Array(s),o=new Uint32Array(a.length/n),c=new Int32Array(o.length),u=new Uint32Array(o.length);const f=e=>t?r.getUint16(e,true)+65536*a[e+2]:r.getUint32(e,true);let d=0,g=0;for(let r=0;r<i;r++){const i=f(d);d+=n;if(i>5||d+n*i>a.length)throw Error("Invalid caption list");for(let a=0;a<i;a++){const a=t?f(d)+e.notes[2*g]*16777216:f(d),i=a&s-1;d+=n;g++;u[g]=a;o[g]=r;c[g]=l[i];l[i]=g}}if(d!==a.length||(t?g*2!==e.notes.length:g!==e.tags.length))throw Error("Incomplete caption list");const h=fastBinary({lab:"WE+iexwA/36A/eccAKOD83d7HACpQcklgysACa7HJYIsAO/seiN5LQDjf3wjei4AqMimJlwvAJlVI6TAUwBgdwtpK1MAmn+TiyVTAGty6nutZAC/jOm5QmUAY5j6xr1vAOa8R4tqcgDfnXfUW3IA5uERh/hyAOVu9dvczQCIrxc6WM0AA0algKXkAGjsyooL5ACBzIuLwB0BRbTIoUghAWlkipUcIgHn/X2syCIB6cEX4lYjAePvz6kZLQGXQX3VXi0BmpyTbywuAT0Qn6XgLgHQnvqRKUoBpxEq/hrFAVQi1DUCNAJfXoZBAjUCemHzWYg1Ai2aBijgNgIz1IeHFjcCOyrKWMY6AtKRkD+mOgK0H5ROHj0CSjXRc9A9AsejealmPgInewM1ST4CCfUtSQpAAobfdxvHQQIvcS3zAE0CIg5U3MJSAi1CI262UgJcvxPyTKUCwB0RsdelArqsuXzzpQJMguj5CKYCigSXE1v/Aujf0Hkb/wIqrfPUWQMDGdP9ZLkOA4NPcq+rHQPaI45aAB4DG7yKf/spA1nSnDqrxgMSYfJZYsYDsvOUOqbHA6z081ljxwP6kwJ1E8oDmXIKdRjLA/ah0Gqf/QN6UYHCG/8D4CqN3/cABHNkiMbpAQQis8UMmwEEwuoSzsYCBDPx1yd4AgT+Kh8jYAMES5TYzO8JBHd0eXH+CQSxPaAK/A8Ebc/LrKIPBA0HBQdIDwRO2kHMGBwEh+Tq9OscBMjirFDeHARNAiEmphwEiYgoD0FJBPWdvXG7SQRyhVW2EGcERFX5y1RrBJydBKKB1gRP5P+hftcEON/or0ffBAzBfgMA3wQ55RPwj+IECWKp+ZrqBOIBVPFQ6gSxWmg//vYEhgg5q5n3BNx9UvBd/wQbxjI46f8EdDQesYMIBUN1lxFjIAWDPjVOVSAFU2gM+eYiBaUYiEfpIgUto6So/kcFeUOEvGlHBTH4/ydWaQVt4ChHM2oFg4AGtwFtBYJGobHIbgXRTxa12G4FNnvLinVzBXVrOlwedAXAP6LMaXYF/bcEezifBR1eKbf+nwWbrp2pGKAFdFBNoAOlBSUe+15ApQUFU3PSb64FQAmdxLmuBcDIbaOkrgUKhRRzdLIFgW+x9OSyBRHg6d2WsgX/wxo8rNwFd2PD7M3dBfSeqBw34gV9aOEHCwQGfDGEBMUFBl3glCfsLQYKZZns5S0Gtnzqs1c0Bg5QuJBpNAZDbQpCOTQGMg8hhjA5BsjHfPQOOga4dBn6LDoGP/t7ans7Bgk9/FozOwZAJ2DH0rUHq7cDmB0oCGgmpFSYFwkcSPqWSRoJ4SED0dW7CTrCnMmNcgrGGi+6nY0LYBV5NsMwDeFLsZ0JMQ323LFuqkENXscllSdCDQUttTpMQw0xCL9zvkMNwTBnCDNDDbIEF5BPJQ/8acSMgScPznlpZP0oD5djeAH3KQ/ciuu+Ni4PeS1QC/suD55yO0MlLg/fXrD5Zi4PPuZQ3uUxDyChNw1+5hJdcFPUe+cS3fl0aDXpEryXTwkr7BIM2/R0B+0SFGFTpet0E73ZWSdyIRs8+vyWMKUbYaIgYaHpHe+khnzH6R0UNwnNlgse+h+k8pgMHs2amV9JWR+plglGMlwfXG/TiUb8K8T6gqntUTbbuWpUWWA5jQ2W2kp7OXaBzcbYeznLZqo393056/SJJkTyOgdJPGUX8zpnSvG6aPU6vvSU8bZLPDvOiGNFYDxCQ14S9pQ91GEld+rHPYHyjbuKcz94CTI0d2hD2SAN1VlqQ4o3Pt11a0PVZg5DWXJDkCuWb6B3QytYsgk5eEOMGjqCHXpDu44WkKx7QzCbv+kFfUMMites9IRDMZTakoaFQwZ3HtIMikNC0oz1yYtDgVyKEXSdQ0YVjxF3nkMBTTs+AqJD7uHxJ+4ETFAtMqinBEzmR45LRQVMK9xDLzgGTN9m8f/7CkwM6rURuwpM17lkUoMLTD3tY5uZC0xe2BqemiJNGz5nT5yIVM8EAO0P5FRh+L908ORUHxWv3VvkVDJ519qB5VSU06BK4OVUIeLoxP7lVGyWjbSg6VTzWn0kY+lUcJ9LHTfpVIHCjmXI8FQfVtRTXfBUhbOkddfwVPg7LlagU1YIdEiwnVRWfAOyLVtpVnT0qFivbFYli2gFlHdWzkvSs0l4VmAwpw/lhlZkTqK7Rr1WKLgLMVC/VhrBrNJLwlYY1Sa/c8RWVKSLy2rIVkCsxaVpyVb95TLfPdZW8msnuofWVi+tD4Ln1lbGXslJoNhWsyopNDPgVltnZuEu5laE2aDt0OZWYrG7X1rmVggH4FUC5lZz1YDrMedWlLC0EP/pVpzWzFJG6Vbzlg4E4elWpU2tGxDpVqLFtvnq+VZZXbde7QJXmE/jEy4DV8DSF07gA1dquUQE3wNXpprtcQUDVzC+gvwVA1c2Wy5jZhdXYmfKH0EqVyLwuNlySFjOgmngPkhYdVVHjXRJWKBuxF0FSVgIfvB87UtY5Nx1NppLWHb6kSXlS1hPEXNcnUxYYpvUgaNMWGdBRw+aTFjo+NDkW1JYE6WGmZdVWBt3QvYNVVijDQfg9VVYjZSmNeaSZzl86Ljmk2d+h/PWhJNn+OIFTwqTZ+sxXiJTuWuPLaPW2GNtdrlhxPtjbakw2Hm2Gm8vjC3nYCtypX3PatMrcqaCHwXdpnIOr3bshKZybxf9LdKmcv/xjtVkpnJenHccHKtyuluLDa+ycgEwtFubsnKeiDyV2rJy9GZwxbeyckWJTMzQu3ITH7AcoLtyThu1WRXKcl8S07aUy3IorgcBNMxyx3dfPXnNckwYQvEgz3K6q86rrNByeSnQ/O7QckUJeic00XK4y08jQdFytKEApanTcvAug9/T03JJjPhDCNNyq5SNzhzTckINFLVM1HL1okk7O9RyTlBtu9zUckx4yS3V1HIBoK4vltVyzauNqDjVcq89Az+i1XLWdSkpPNVySNk8sGXXcuuHN2UC2HL33weDRtlyBtEwuMnZcpSibkHJ2nLoGy369edy/Pq2CM7ncotyKBSf53K8pN+F5+dygNsjuRjpcrrTrMk563JYSNSZ9hNz9CY0ngYTc7Jbm0KxFHM37EI4HBRzES4Swk8UcxseZVl8FHNDpArz8aZzakHGdJ6mc6ejURzUpnOAdfcn9fR0uimf1jCTddHMlFw783kgqlUp//Z5MRfjOJLOe10S/mXu5Xt80xQwxuV7D8/rwUzre9cFYSci63tqErRYDut77TaAMh0tgMN1F0AtLYCZDFPb+y6AZGvsoNAugIjMM55JL4DZKxrFFi+AGQqLtS8KhEqYJxLhCoRCtuD6RRGEmrgX55kRhBKGvpcPEoSq7NVjiBKEFXR33P0ahF2aSlh2GoSYRLouBySEGelBGvskhOyJlp/rM4SatYqc3jOEWvD1E6NahvpyLiB8ZZBUyH9TkXGQU1fQzBS4kg8YhTCQtKJZgSzXecSi2Mb+UzcQpiyVj1oDcqYSqgqol9amnve8vH3fphhkiO/04Kagq/UTvuGmuyEigNrvphDhnDIyOqeNL0SoWjun3wCKTuY8p1K0jVdoPKeoSY76QD2n+yTbvnA9p9Nxr2k9PqfvmtZT/z+npoO9dCI/p8ZmeE/iQKdK4ZOKbEGnvqRLX2dBp1P6mhWeQ6eehzWIk0OndrKlXERKpxNtOFeESqd4NlgRFkun0ffcDfBMp5jcjwqRTKdptK9n/E2nB17LP9RNpx4dTWDYUKck76BoqlCnKx9qwD9Rp7jxEIF0Uafnw0pyNlKnSvVIuIxSp1EP1fgn06cR7aADhm65EuNtuEFuudrMnja2brkC3po3Z9y6yKEmK+rcuqrpcGzx3LosgchtMd26luow79XduhD3RXDf3bpwLV3Ivt264U3NBQDdug696RNf3rqp9p32cN660+M+H4zeunGpQ3Ly3rrJcaroB966aNrOcL3fuie9+BRW37pwHcS05t+6mBrXdz7uwJH/vD6a78CWauXsbfDAL0/lxn/xwEf9+LIg88AW8KmX6vTAGCLErY4xwbt2NEtyM8Fi/+sYmjTBvx35cJs3wY1WrZb7RsHjwvdN8mXBEmQ5PTBnwf6wC1JQaMG9zeUUm/rBZSFMesH9wYi7o/hWAcKUxzo2+gXCSsAw2f4Iwl642SdPDMJddsxXZBDCbI6wsZsUwi/Pg3wYMcLTduZ1DjbC8Rt/P+N9xt2Rk9h0fsYAtP57XJnGcR50N9Tsxh+vRRVz8cYmbcrupiXHhmMtkIhA0lK8azVzQtLy4IdsHkbScG0NWv1W0gzw9aUzXtJLWZRnfZnXxgqXxRPM14i+u/Wu0tc0",perfume:"Ht2Xs2IZc9XhSHNiGaL+2UPjRhr/VIZt7EYaFBpvPiJGGvnTVMj0Rhp4NsKgoEYawgApVMtHGkJGY/XyRxqgDFWMUUca5LuLaepHGrYIG/0ERxq1tYWhUEgatPc4QdNIGuthOtxoSBrMYhC8wkgax70fD7RIGjg+tHMBSRrRsPpuGEkaiNo73JRJGhKxXg+RSRpjBubmKUkau1TeNUrAIWTsq294wCG2/ny578Ah5Eq5Q2PCIRGKde4CwiGghNN6xcIhWe+EwqxrKcdk0Semayl+u9d4cehBFv460fToQcP35iwz6UG7sd8WoOlBkvpt90nzQWYhHWc880EN"}[e.kind]);const p=new Map,m=new DataView(h.buffer,h.byteOffset,h.length);if(h.length!==(t?465:36)*7)throw Error("Invalid caption supplement");for(let t=0;t<h.length;t+=7){const a=m.getUint32(t,true)*256+m.getUint8(t+6),n=m.getUint16(t+4,true);if(n>=e.entries.length)throw Error("Invalid caption reference");indexText(p,a,e.entries[n])}const b=new Map;return a=>{if(b.has(a))return b.get(a).slice();const n=labelHash(a),i=captionTag(a),r=many(p.get(n*256+i)).slice();for(let a=l[n&s-1];a>0;a=c[a])if(u[a]===n>>>0&&(t?e.notes[(a-1)*2+1]:e.tags[a-1])===i)r.push(e.entries[o[a]]);r.reverse();if(r.length>128&&b.size<24)b.set(a,r.slice());return r}})}const noiseQty=/^(?:[0-9]+(?:[.]\d+)?(?:pcs?|pieces?|units?|buah|unitas|piezas?|biji|unites?|unidades?|ml|ul|l|g|mg|kg|mm|cm|tes|tests?)?){1,2}$/;function fastAffix(e,t){if(t.length<5||t.length>480)return[];const a=[];for(let n=1;n<=Math.min(20,t.length-3);n++){if(t.charCodeAt(t.length-n)<=57&&noiseQty.test(t.slice(-n))&&!(/\d/.test(t[t.length-n-1])&&/^\d+$/.test(t.slice(-n))))a.push(...many(e.exact.get(t.slice(0,-n))),...many(e.codes.get(t.slice(0,-n))));if(t.charCodeAt(0)<=57&&noiseQty.test(t.slice(0,n)))a.push(...many(e.exact.get(t.slice(n))))}return a}function supplierMatch(e,t,a){if(e.kind!=="lab")return[];const n=t.slice(0,820);const i=n.match(/[\p{L}\p{N}]+(?:[./_-][\p{L}\p{N}]+)*/gu)||[];const r=[];for(const t of i){if(t.length<4||!/[0-9]/.test(t))continue;const n=keyText(t);for(const t of many(e.codes.get(n))){if(t.packet===7&&t.keys[0]===n&&(a.includes(t.brand)||t.labels.some(e=>a.includes(e))||a===n))r.push(t)}}return r}function fastEdge(e){if(e.edge)return e.edge;const t=1<<18,a=new Int32Array(t),n=e.entries.reduce((e,t)=>e+t.labels.length,0);const i=new Int32Array(n*4+1),r=new Uint32Array(n),s=new Uint16Array(n),l=new Uint32Array(n);const o=(e,a,n)=>{const i=e.length<12?2:e.length<20?4:6;const r=a===0?e.slice(0,i):a===1?e.slice(-i):a===2?e.slice(e.length-i>>1,e.length+i>>1):e.slice(0,3)+e.slice(-3)+e.length;return labelHash(r)+a*113+Math.imul(n,63689)&t-1};let c=0;for(let t=0;t<e.entries.length;t++){const n=e.entries[t].labels;for(let e=0;e<n.length;e++){const u=n[e],f=labelHash(u.replace(/\D/g,""));r[c]=t;s[c]=e;l[c]=f;for(let e=0;e<4;e++){const t=o(u,e,f),n=c*4+e+1;i[n]=a[t];a[t]=n}c++}}return e.edge={bucket:o,head:a,next:i,owners:r,ids:s,numbers:l,recent:new Map}}function scattered(e,t,a,n,i){const r=e.edge,{owners:s,ids:l,numbers:o}=r;const c=s.length;const u=(e,t)=>e.charCodeAt(t)&31|(e.charCodeAt(t+1)&31)<<5|(e.charCodeAt(t+2)&31)<<10|(e.charCodeAt(t+3)&31)<<15|(e.charCodeAt(t+4)&31)<<20|(e.charCodeAt(t+5)&31)<<25;const f=(e,t)=>e+Math.imul(t,7919)&65535;if(!r.groups){const t=new Uint32Array(65537),a=new Uint32Array(c*6);for(let a=0;a<c;a++)t[f(e.entries[s[a]].labels[l[a]].length,o[a])+1]++;for(let e=1;e<t.length;e++)t[e]+=t[e-1];const n=t.slice();for(let t=0;t<c;t++){const i=e.entries[s[t]].labels[l[t]],r=6*n[f(i.length,o[t])]++;a[r]=t;for(let e=0;e<5;e++)a[r+e+1]=u(i,e*6)}r.groups=t;r.data=a}const{groups:d,data:g}=r,h=new Int32Array(15);for(let e=0;e<5;e++)for(let a=0;a<3;a++)h[3*e+a]=u(t,e*6+a-1);const p=e=>(e|e>>>1|e>>>2|e>>>3|e>>>4)&34636833;for(const e of[0,1,-1]){const r=t.length+e,s=f(r,a),l=Math.min(5,Math.ceil(r/6));for(let e=6*d[s],t=6*d[s+1];e<t;e+=6){let t=0;for(let a=0;a<l;a++){const i=g[e+a+1],r=3*a;let s=p(i^h[r+1])&p(i^h[r])&p(i^h[r+2]);s-=s>>>1&1431655765;s=(s&858993459)+(s>>>2&858993459);t+=Math.imul(s+(s>>>4)&252645135,16843009)>>>24;if(t>n)break}if(t<=n)i(g[e])}}}function fastTypo(e,t){if(t.length<4||t.length>320||!/[a-z]/.test(t))return[];const{bucket:a,head:n,next:i,owners:r,ids:s,numbers:l,recent:o}=fastEdge(e);if(o.has(t))return o.get(t).slice();const c=Math.min(10,Math.max(1,Math.floor((t.length+1)/3))),u=t.replace(/\D/g,""),f=labelHash(u),d=DiracCatalogMatcher.titleDistance(t,c);const g=new Map,h=new Set;let p=c;function m(a){if(l[a]!==f||h.has(a))return;const n=e.entries[r[a]],i=n.labels[s[a]];if(Math.abs(i.length-t.length)>Math.min(c,p+2)||i.length<4||i.replace(/\D/g,"")!==u)return;h.add(a);let o=0;if(i.length===t.length){for(let e=0;e<i.length&&o<=p;e++)if(i[e]!==t[e])o++}else o=p+1;if(o>1)o=d(i);if(o>c||o>Math.max(1,Math.floor(Math.min(t.length+1,i.length)/3)))return;p=Math.min(o,p);if(!g.has(n)||o<g.get(n))g.set(n,o)}for(const e of[3,2,0,1]){const r=a(t,e,f);for(let e=n[r];e>0;e=i[e])m(e-1>>>2);if(e===3&&g.size&&(p<=1||[...g.keys()].some(e=>e.labels.some(e=>e.length===t.length&&e.slice(0,3)===t.slice(0,3)&&e.slice(-3)===t.slice(-3)))))break}if(!g.size||p===1&&t.length>=7&&t.length<=10||p>=2&&!g.keys().next().value.labels.some(e=>e.length===t.length&&e.slice(0,3)===t.slice(0,3)&&e.slice(-3)===t.slice(-3)))scattered(e,t,f,c,m);const b=p<2?t.length>=7&&t.length<=10&&p===1?1:0:p<5?1:2;const y=[...g.keys()].reverse().filter(e=>g.get(e)<=p+b).sort((e,t)=>g.get(e)-g.get(t));if(o.size>=8)o.delete(o.keys().next().value);o.set(t,y.slice());return y}const specialKeys=[["l5730","red","bin"],["l8128","yellow","bin"],["l1359","red","cabinet"]];function namedFamily(e,t){const a=e.kind==="lab";if(!a){if(t.length>=7&&t.length<96){let a=[];const n=t.replace(/^parfum|^perfume|^fragrance/,"").replace(/eaudeparfum/g,"edp").replace(/eaudetoilette/g,"edt");if(n.length>=6&&/^[a-z]/.test(n)){const t=n.replace(/(?:edp|edt|edc)?\d+(?:[.]\d+)?ml$/,"");const i=n.slice(t.length);if(t.length<4)return[];const r=e=>e.replace(/^(?:parfum|perfume|fragrance)(?!decant)/,"");if(!e.brandRoots){const t=new Map;for(const a of e.entries){a.brandNames=a.labels.map(r);for(const e of a.brandNames){indexText(t,e.slice(0,3),a);if(e.length>=8)indexText(t,e.slice(0,8),a);if(e.length>=16)indexText(t,e.slice(0,16),a)}}e.brandRoots=t}const s=many(e.brandRoots.get(t.slice(0,t.length>=16?16:t.length>=8?8:3)));for(const e of s)if(e.brandNames.some(e=>e.startsWith(t)&&(!i||e.endsWith(i)&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|eaudetoilette|[0-9])/.test(e.slice(t.length)))))a.push(e);if(!a.length&&t.length>7&&i){const n=e=>{if(e.length<t.length)return false;let a=0;while(a<t.length&&t[a]===e[a])a++;if(a===t.length)return true;if(a+1<t.length&&e[a]===t[a+1]&&e[a+1]===t[a])a++;for(a++;a<t.length;a++)if(t[a]!==e[a])return false;return true};for(const r of many(e.brandRoots.get(t.slice(0,3))))if(r.brandNames.some(e=>e.endsWith(i)&&n(e)&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|[0-9])/.test(e.slice(t.length))))a.push(r)}if(a.length)return a.sort((e,t)=>e.labels[0].length-t.labels[0].length)}}return[]}let n=[];if(/(?:firepr|firepo|fireresist|tahanapi|ignifug|coupefeu|antifuego)/.test(t)){const a=t.replace(/(?:firep[a-z]{1,4}f|fireresistant|tahanapi|ignifug[aeo]|coupefeu|antifuego)/,"");const i=/(?:merah|red|rouge|roj[oa])/.test(a)?"red":/(?:kuning|yellow|jaune|amarill[oa])/.test(a)?"yellow":null;if(i){const t=/(?:(?<!ca)bin|kotak|limbah|sisa|trash|poubelle|residu|box|sampah)/.test(a)?"bin":/(?:lemari|cabinet|almari|armoire|armario)/.test(a)?"cabinet":"";n=specialKeys.slice().reverse().filter(([e,a,n])=>a===i&&(!t||t===n)).map(t=>e.ids.get(t[0])).filter(Boolean)}}if(!n.length&&/rs232/.test(t)&&/turbid|kekeruh|turbiet|turbidez/.test(t))n=(e.serialMeters??=e.entries.filter(e=>e.labels.some(e=>e.includes("rs232")&&/turbid|kekeruh/.test(e)))).filter(e=>e.labels.some(e=>/cable|kabel/.test(e))===/cable|kabel/.test(t));return n}function collectBatch(e,t){if(e.kind!=="lab"||t.length<4||t.length>130)return[];const a=t.replace(/(?:96|48)(?:tes|tests?|pruebas?|ujian)$/,"");const n=[];for(let i=70713;i<e.entries.length;i++){const r=e.entries[i];if(r.brand===a||r.labels.some(e=>e.includes(a)||e+r.pack===t||r.brand+e===t||e+r.brand===t))n.push(r)}return n}function fastListResult(e,t={}){if(!e.length)return null;const a=e.length>1?[...new Set(e)]:e;return{entries:a,ids:a.map(e=>e.id),...t}}async function batchMatches(e){const[t,a]=await Promise.all([fastDirectory("lab"),extraDirectory()]),n=keyText(e);return collectBatch(t,n).concat(extraLookup(a,e,n)).filter(e=>!DiracLabWithdrawn(e.id)).map(e=>e.id)}const missingBatch=Error("Verified catalogue unavailable");let batchReady=false;const newPage=()=>loadOnce("lab-page",async()=>new TextDecoder("utf-8",{fatal:true}).decode(await fastBytes(fastData.new)));async function recoverBatch(e,t,a=true){const n=globalThis.DiracLabQuery;if(!n)return null;const i=await loadOnce(a?"lab-rescue":"lab-first",async()=>n.directory(a?await DiracBatchLab.all(await DiracJSON.read(DiracBatchLab.source)):await newPage(),keyText));return t()?fastListResult(n.select(i,keyText(e.replace(/\.webp$/i,"")))):null}const numbered=(e,t)=>e==="perfume"&&/nom|num|n[uú]m/i.test(t)?t.replace(/\b(?:nomor|nombor|number|num[eé]ro|n[uú]mero)\s*(?=\d)/gi,"no "):t;function directLabels(e){return Array.isArray(e)?{entries:e.slice(),ids:e.map(e=>e.id)}:{entries:[e],ids:[e.id]}}function captionPair(e,t,a,n){const i=e(t);if(i.length)return fastListResult(i,{caption:t});if(a.includes(" · ")){const t=a.split(" · ",32);for(let a=1;a<t.length;a++){const i=keyText(t.slice(0,a).join(" · ")),r=n.exact.get(i)||n.codes.get(i);if(!r)continue;const s=keyText(t.slice(a).join(" · ")),l=e(s);if(!l.length)continue;const o=many(r).filter(e=>l.includes(e));if(o.length)return fastListResult(o,{caption:s})}}}const qtyRe=/\s+\d+(?:[.,]\d+)?\s*(?:[umkµμ]?[gl]|mm|cm|pcs?|pieces?|units?|buah|tests?|tes|biji|piezas?)\s*[!#?*,]*$/i,orderTail=/(?:[+×@|•]|\s[·!x]+)\s*(\d{1,7}(?:[.,]\d{1,5})?\s*(?:[umkµμ]?[gl]|[cm]m|pcs?|pi[eè]ces?|units?|buah|unit[ée]s?|unidades?|biji|piezas?|tests?|tes)?)\s*[!#?*,]*$/i;function perfumeVariant(e){return e.replace(/^(fragrance|perfume|minyakwangi)(?=.*varia)/,"parfum").replace(/(?:pourfemme|paramujer|untukwanita)(?=varia)/,"forwomen").replace(/variant(?:e)?(?=sealed|scelle|precintado)/,"variasi").replace(/(tanpakotakpl\d+)varian(?=fw|gp)/,"$1variasi")}function textLead(e,t,a){const n=a.slice(0,1680).split(/\r?\n\s*\r?\n/,5),i=n[0].split(/\r?\n/,1)[0];const r=a=>{const n=keyText(a),i=e.exact.get(n)||!t&&e.exact.get(perfumeVariant(n)),r=t?.exact.get(n);if(i||r)return fastListResult([...many(i),...many(r)].filter(e=>!t||!DiracLabWithdrawn(e.id)))};if(i.length<380&&i.length<a.length&&(!i.endsWith(".")||a[i.length]==="\n")){const e=r(i);if(e)return e}if(!t){let t=i.split(/ (?:is a |es una |est une |adalah pilihan |est un |es un |ialah pilihan )/i,1)[0];if(t.length<245){t=t.replace(/^perfume /i,"Parfum ").replace(/BNIB (packaging|emballage|envase|pembungkusan|kemasan)/i,"$1 BNIB");t=t.replace(/(?:untuk wanita|pour femme|para mujer)/i,"for women").replace(/para unisex/i,"for unisex").replace(/l.emballage/i,"emballage");let a=r(t);if(a)return a;const n=/PL\s*\d+\)\s*[-–]\s*(.{8,90})/i.exec(t);if(n){const t=keyText(n[1]),a=e.entries.filter(e=>e.labels.some(e=>e.endsWith(t)));if(a.length)return fastListResult(a)}}return}if(/\b(?:entri|entry|entrée|entrada)\s+(?:l\d+|[a-z0-9]+[-./][a-z0-9])/i.test(a.slice(-390)))return;const s=/^Referensi foto laboratorium (\d+)\b/.exec(i);if(s){const t=e.ids.get(s[1]);if(t&&!DiracLabWithdrawn(t.id)&&t.labels[0].startsWith("referensifotolaboratorium"))return directLabels(t)}if(n.length>=4&&/\. (?:Ciri visual|Recorded visible|Les caract|Las caract|Caract)/i.test(n[1])){const e=n.slice(1,4).filter(e=>/\. (?:Ciri visual|Recorded visible|Les caract|Las caract|Caract)/i.test(e)).map(e=>e.split(/\. /,1)[0]).join(" ");for(const t of["Set","Set of","Ensemble","Conjunto"]){const a=r(t+e);if(a)return a}}const l=i.replace(/^(?:ilustrasi katalog ini me(?:nampilkan|maparkan)|this catalogue illustration depicts|cette illustration du catalogue représente|esta ilustración del catálogo representa)\s*«?\s*/i,"");const o=l.split(/ (?:aparece en |is listed |tercantum |disenaraikan |figure dans )/i,1)[0];if(l!==i||o!==l){const t=o===l?l.split(/\.\s|\s*»/,1)[0]:o;const a=r(t.replace(/^(?:cooler \(fin aluminium\)|penyejuk \(sirip aluminium\))$/i,"aluminium fin heat sink"));if(l!==i&&t.includes("(")){const n=keyText(t),i=e.pictures??=e.entries.filter(e=>e.keys[0]&&e.labels.some(t=>t.endsWith(e.keys[0]))&&!DiracLabWithdrawn(e.id));const r=i.filter(e=>e.labels.some(t=>t===n+e.keys[0]));if(r.length)return fastListResult([...a?.entries||[],...r])}return a}if(/\b(?:Biologix|Himedia)\b/i.test(i)){const e=r(i.split(/\.\s/,1)[0]);if(e?.entries.some(e=>/^(?:kasur|lampu)lab/.test(e.keys[0])))return e}if(/ (?:reference|referensi|rujukan|référence|referencia|untuk|para|pour|for|bagi) /i.test(a.slice(-340))){const t=keyText(a.slice(-360)).replace(/(\d)x(?=\d)/g,"$1"),n=keyText(l.split(/\. /,1)[0]);if(n.length<95){const a=e.samples??=e.entries.filter(e=>/^(?:kasur|lampu)lab/.test(e.keys[0])&&!DiracLabWithdrawn(e.id));const i=a.filter(e=>e.keys[1]&&t.includes(e.keys[1])&&e.labels.some(e=>e.startsWith(n)));if(i.length)return fastListResult(i)}}}function gram(e,t){return Math.imul(((e.charCodeAt(t)*43+e.charCodeAt(t+1))*43+e.charCodeAt(t+2))*43+e.charCodeAt(t+3),2654435761)>>>14}function wordIndex(e,t){return loadOnce("words-"+e.kind,async()=>{const a=t?e.entries.concat(t.entries).filter(e=>!DiracLabWithdrawn(e.id)):e.entries;const n=new Uint32Array(262145),i=new Uint32Array(262144);let r,s=performance.now()+14;for(let e=0;e<2;e++){i.fill(0);for(let t=0;t<a.length;t++){for(const s of a[t].labels)for(let a=0;a+3<s.length;a++){const l=gram(s,a);if(i[l]===t+1)continue;i[l]=t+1;if(e)r[--n[l]]=t;else n[l]++}if((t&2047)===2047&&performance.now()>s){await yieldSearchWork();s=performance.now()+14}}if(!e){for(let e=1;e<n.length;e++)n[e]+=n[e-1];r=new Uint32Array(n.at(-1))}}return{a:a,offset:n,list:r}})}const introWords=/^(?:(?:saya|aku|lagi|mau|ingin|butuh|cari|beli|tolong|carikan|nak|mohon|perlukan|i need|i want|i am looking for|looking for|show me|please|je cherche|je veux|busco|quiero|necesito|comprar)\s+)+/i;function rare(e,a){let t=0,i=1/0;for(let n=0;n+3<e.length;n++){let r=gram(e,n);a[r+1]-a[r]<i-t&&(t=a[r],i=a[r+1])}return[t,i]}async function everyday(e,a,t,i){const n=!!a;let r=t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/^[\s★!+]+/,"").replace(introWords,"").trim(),o=keyText(r.replace(/^(?:une? |una |an? )(?=(?:boite de petri|petri dish|pipette|becher|vaso de|probeta)\b)/,""));if(!o||o.length>170)return;const l=[...many(e.exact.get(o)),...many(a?.exact.get(o))].filter(e=>!n||!DiracLabWithdrawn(e.id)),s=/(?:^|[^\d.])((?:\d+(?:\.\d+)?x)?\d+(?:\.\d+)?(?:[umk]?l|[umk]?g|[cm]m))$/.exec(o)?.[1],u=n&&({__proto__:null,molecularbiology:"biologimolekuler",cellbiology:"biologisel",planttissueculturereagent:"reagenkulturjaringantanaman"}[o]||(/^[a-z]{3,14} [a-z]{2,3}$/.test(r)?r.replace(" ","for"):""));if((u||introWords.test(t))&&o.length>=4&&(n||!/^(?:parfum|perfume|minyak wangi) (?:lattafa asad|oud|kayu|vanill?a|vanille|boise|segar|manis|bunga)$/.test(r))){const t=e.phrases??=new Map,n=u?o+" "+u:o;if(t.has(n))return t.get(n);const{a:r,offset:l,list:s}=await wordIndex(e,a);if(!i())return;const c=[];for(const e of u?[o,u]:[o]){const[a,t]=rare(e,l);for(let i=a;i<t;i++){const a=r[s[i]];a.labels.some(a=>a.includes(e))&&c.push(a)}}if(c.length){const e=e=>e.labels[0].length-(u&&e.labels[0]===u?150:0)-(e.labels[0].startsWith(o)?120:e.labels.some(e=>e.startsWith(o))?105:0),a=fastListResult(c.length>6?c.map(a=>[a,e(a)]).sort((e,a)=>e[1]-a[1]).map(e=>e[0]):c.sort((a,t)=>e(a)-e(t)));return c.length>8&&(t.size>=128&&t.clear(),t.set(n,a)),a}}const c=!n&&["vanil|vainil","manis|sweet|sucre|dulce","segar|fresh|frais|fresc","bunga|floral|flower|fleuri|flores","kayu|berkayu|wood|boise|amaderad","mawar|rose|rosa","jeruk|sitrus|citr|agrum","kopi|coffee|cafe","melati|jasmin|jazmin"].find(e=>new RegExp("\\b("+e+")").test(r)),p=c&&new RegExp("\\b("+c+")\\w*","g"),m=!n&&/\b(cowo[k]?|cewe[k]?|laki.laki|pria|lelaki|men|homme|hombre|wanita|perempuan|women|femme|mujer)\b/.exec(r),b=m&&/^(?:cowo[k]?|laki.laki|pria|lelaki|men|homme|hombre)$/.test(m[1]),g=!n&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(o);if(l.length&&!g&&!p&&!m&&!s)return fastListResult(l);n||(r=r.replace(/\b(?:cowok|cowo|laki laki|laki-laki)\b/g,"pria").replace(/\b(?:cewek|cewe)\b/g,"wanita"));let d,k=r.replace(/(\d)\s+(?=(?:[umk]?[lg]|[cm]m|pm)\b)/g,"$1").replace(/(\d)[.,](?=\d)/g,"$1.").replace(/\b(?:erlenmayer|erlenmeyr)\b/g,"erlenmeyer").replace(/\b(?:mikroscop|microskop)\b/g,"microscope").replace(/\bgelass?\s+ukurr?\b/g,"gelas ukur").replace(/\bneurritin\b/g,"neuritin");if(n||(k=k.replace(/number five/,"no5").replace(/di0r/g,"dior").replace(/sovaj|sauva@ge|sauvag+e|\bsavage(?=.*dior)/g,"sauvage").replace(/cristian dior/,"christian dior").replace(/\bno\s+(?=\d)/g,"no").replace(/\b(?:parfum|perfume|fragrance|minyak wangi|aroma|wangi|aromanya|scented|scent|bau|wangian|for|pria|lelaki|men|homme|hombre|wanita|perempuan|women|femme|mujer)\b/g," ")),p&&(k=k.replace(p," ")),n){const e=[[/\b(?:timbangan analitik|neraca analitik|analytical balance|balance analytique|balanza analitica)\b/,"neracaanalitik|analyticalbalance|balanceanalytique|balanzaanalitica|timbangananalitik"],[/\b(?:gelas (?:kimia|be[ka]er|beaker|beker)|bikar|becher|vaso de precipitados|beaker)\b/,"beaker|gelasbeker|bikar|becher|vasodeprecipitados|gelaskimia"],[/\b(?:gelas (?:ukur|takar)|silinder (?:ukur|penyukatt?)|graduatt?ed cylinder|measuring cylinder|eprouvette graduee|probeta(?: graduada)?)\b/,"gelasukur|gelastakar|graduatedcylinder|measuringcylinder|silinderukur|silinderpenyukat|eprouvettegraduee|probetagraduada"],[/\b(?:tabung tes|tabung reaksi|test tubes?|tubos? de ensayo|tubes? a essai|tabung uji)\b/,"tabungreaksi|testtube|tubodeensayo|tubeaessai|tabunguji"],[/\b(?:(?:(?:matraz|fiole|labu) )?erlenmeyer(?: flask)?|conical flask|kelalang kon)\b/,"erlenmeyer"],[/\b(?:pipet tetes|pipette compte.gouttes|dropp(?:er|ing) pipette|pipeta cuentagotas|pipet penitis)\b/,"pipettetes|droppingpipette|pipetpenitis|pipettecomptegouttes|pipetacuentagotas"],[/\b(?:cawan petri|petri dish|piring petri|(?:boite|placa) de petri)\b/,"cawanpetri|petridish|piringpetri"],[/\b(?:kertas (?:saring|turas)|filter paper|papier filtre|papel de filtro)\b/,"kertassaring|filterpaper"],[/\b(?:selang silikon|silicone tubing|tiub silikon|tube en silicone|tubo de silicona)\b/,"selangsilikon|tubingsilicone|siliconetubing|tiubsilikon"],[/\b(?:sarung tangan nitril|nitrile gloves?|gants en nitrile|guantes de nitrilo)\b/,"sarungtangannitril|nitrileglove|glovenitril"],[/\b(?:botol (?:semprot|pencuci|bilas)|wash bottle|pissette|frasco lavador)\b/,"botolbilas|washbottle|botolsemprot|botolpencuci"],[/\b(?:digital scale|(?:timbangan|penimbang|balanza) digital|balance numerique)\b/,"timbangandigital|neracadigital|digitalscale|digitalbalance|balanzadigital|penimbangdigital"]];for(const[a,t]of e)if(a.test(k)){d=t.split("|"),k=k.replace(a,"");break}}const f=k.replace(/\b(?:untuk|warna|dari|the|and|dan|a|an|of|de|du|la|le|el|en|au|aux|para|pour|un|une|una|dengan|with|yang)\b/g," ").trim().split(/\s+/).map(e=>keyText(e)).filter(Boolean),h=!n&&/^(?:arab|arabian|arabe|timurtengah|middleeast(?:ern)?)$/.test(f.join(""));h&&(f.length=0);const w=f.join(""),y=["glass|kaca|verre|vidrio","amber|cokelat|coklat","antibody|antibodi|anticorps|anticuerpo","human|manusia|humain|humano","protein|proteine|proteina","pipet|pipette|pipeta","neraca|timbangan|balance|balanza","microscope|mikroskop|microscopio","rack|rak|portoir|gradilla"].map(e=>e.split("|")),v=f.map(e=>n&&y.find(a=>a.includes(e))||[e]);if(d&&v.unshift(d),!d&&!h&&!c&&!m&&(!w||w.length<4&&"oud"!==w))return;const{a:x,offset:j,list:z}=await wordIndex(e,a);if(!i())return;let $,W=x.length;for(const e of v){if(e.some(e=>e.length<4))continue;const a=e.map(e=>rare(e,j)),t=a.reduce((e,[a,t])=>e+t-a,0);t<W&&($=a,W=t)}const R=$?1===$.length?z.subarray(...$[0]):[...new Set($.flatMap(([e,a])=>Array.from(z.subarray(e,a))))]:null;let L;if(!n&&(p||m||h)&&(L=await loadOnce("olfactory",async()=>{const e=/\/(parfum-(?:designer|lokal|niche|timur-tengah))\.html$/.exec(location.pathname),a=(await SiteCoreContentV2.decode(await DiracJSON.read("katalog-"+(e?.[1]||"parfum-designer")+".json"))).products;return new Map(a.map(e=>[String(e.code),[keyText(e.notes),String(e.title+" "+e.target+" "+e.notes).toLowerCase(),e.category]]))}).catch(()=>null),!i()))return;const S=[],T=c&&new RegExp(c),q=s&&new RegExp("(?:^|[^0-9.])"+s.replace(".","\\.")),C=b?/\b(?:pria|lelaki|men|man|homme|hombre|maskulin|masculine|male)\b/:/\b(?:wanita|perempuan|women|woman|femme|mujer|feminin\w*|female)\b/;for(let e=0;e<(R?R.length:x.length);e++){const a=x[R?R[e]:e],t=a.labels,i=t[0],r=L?.get(a.id);if(h&&"Timur Tengah"!==r?.[2])continue;if(q&&a.pack!==s&&!t.some(e=>q.test(e)||e.endsWith(s)&&/\d{5,}/.test(e.slice(0,-s.length))))continue;if(T&&!T.test(r?.[0]||"")&&!T.test(i.replace(/azzaro|eros|lacoste/g,"")))continue;if(m&&!(b?/for(men|him)|untukpria|pourhomme|parahombre|lelaki/:/for(women|her)|untukwanita|pourfemme|paramujer|perempuan/).test(i)&&!C.test(r?.[1]||""))continue;if("oud"===w&&/poudr|cloud|proud|loud|boud|would/.test(i)&&!i.replace(/poudr|cloud|proud|loud|boud|would/g,"").includes("oud"))continue;if(!n&&m&&b&&/\b(?:women|femme|wanita|woman|female|feminine|unisex)\b/i.test(r?.[1]||"")&&!/formen|untukpria|pourhomme/.test(i))continue;if(!v.every(e=>e.some(e=>t.some(a=>a.includes(e)))))continue;let l=i.length;w&&!d&&!/^\d/.test(w)&&i.includes(w)&&(l-=i.startsWith(w)?180:110),t.some(e=>e===o)&&(l-=220),"oud"===w&&/oud$/.test(i)&&(l-=130),"sauvage"===w&&i.includes("diorsauvage")&&(l-=180),d&&!/rack|rak|gradilla|portoir/.test(w)&&/sikat|brush|holder|rack|^rak|clamp|adapter|stand$|penyangga|^set|botolpipet|mixer|accessor/.test(i)&&(l+=180),T&&T.test(i)&&!/azzaro|eros/.test(i)&&(l-=50),T&&/rose$/.test(i)&&!/tuberose/.test(i)&&(l-=25),s&&i.includes(s)&&(l-=20),"afnan9pm"===w&&i===w+"man"&&(l-=350),"lattafaasad"===w&&i.includes("asadfor")&&(l-=65),S.push([a,l])}return S.length?fastListResult(S.sort((e,a)=>e[1]-a[1]).map(e=>e[0])):void 0}async function briefIndex(e,t){return loadOnce("brief-"+e.kind,async()=>{if(!globalThis.SiteCoreI18n)await globalThis.SiteCoreI18nReady;await SiteCoreI18n.searchReady();let a=t?await DiracJSON.read("katalog-laboratorium.json"):(await SiteCoreContentV2.decode(await DiracJSON.read("katalog-"+(/\/(parfum-(?:designer|lokal|niche|timur-tengah))\.html$/.exec(location.pathname)?.[1]||"parfum-designer")+".json"))).products;if(!t)a=a.concat(await SiteCoreContentV2.decode((await DiracJSON.read("tambahan-parfum.json")).products));const n=new Map;let i=performance.now()+12;for(const r of a){const a=e.ids.get(String(t?r.id:r.code));if(!a||!r.desc||t&&DiracLabWithdrawn(a.id))continue;for(const e of["id","en","ms","fr","es"]){const t=keyText(SiteCoreI18n.searchText(r.desc,e).split("\n\n",1)[0]);if(!t)continue;const i=n.get(t);if(i)i.push(a);else n.set(t,[a])}if(performance.now()>=i){await yieldSearchWork();i=performance.now()+12}}return n})}function buyerTerms(e,a){const r=e.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/’/g,"'");let t=r.replace(/^[¡¿!\s]+|[?!\s]+$/g,"").replace(/^(?:(?:ada(?:kah)?|berapa(?:kah)?|harga(?:nya)?|apa ada|tersedia|boleh minta|apakah ada|apa punya|punya|jual|ready|do you (?:sell|have|carry)|where (?:do|can) i (?:buy|get|find)|how much (?:is|are)|price (?:of|for)|can i (?:get|buy)|i'd like|avez[ -]vous|vous avez|ou (?:acheter|trouver)|combien coute|prix (?:de|du)|je voudrais|tienen?|hay|donde (?:comprar|encontrar)|cuanto cuesta|precio de|busco comprar|ingin mencari)\s+|prix d')+/,"").replace(/^(?:un|une|unos|unas|una|an?|the) /,"").replace(/\s+(?:dong|ya|kah|please|svp|por favor|s'il vous plait)$/,"");if(a){t=t.replace(/\b(?:(?:d'un )?(?:setengah|half(?: a)?|demi|medio)[ -]lit(?:er|re|ro))\b/g,"500ml").replace(/\b(0[.,]\d{1,3})\s*(?:l|lit(?:er|re|ro)s?)\b/g,(e,a)=>Math.round(Number(a.replace(",","."))*1e3)+"ml").replace(/\b(\d+)\s*(?:millilit(?:er|re)s?|mililit(?:er|ro)s?|ml)\b/g,"$1ml").replace(/^(\d+ml) (.+)$/,"$2 $1").replace(/\b(?:cek|periksa(?:an)?|mengecek|ngukur|mengukur)\b/,"ukur").replace(/^alat (?:buat|untuk|nak) ukur /,"alat ukur ").replace(/^(?:alat (?:ukur )?|pengukur )?(?:ph|keasaman)(?: air)?$|^water ph (?:meter|tester)$|^(?:testeur|appareil de mesure) de ph (?:pour |de )?l'eau$|^medidor de ph (?:del |para )agua$/,"alat ukur ph").replace(/^(?:alat ukur suhu|pengukur suhu|termometer|thermometer|thermometre|termometro)(?: (?:untuk |for |pour |para )?(?:air|water|l'eau|agua))?$/,"thermometer").replace(/\bpipet (?:buat|untuk) (?:meneteskan|tetes)\b/,"pipet tetes").replace(/\b(?:kertas (?:buat |untuk )?(?:nyaring|menyaring|penapis)|^paper filters?$|papier de filtration|papel para filtrar)\b/,"filter paper").replace(/\b(?:box of |sekotak |sepasang |pair of |boite de |caja de )(?=(?:nitrile|sarung tangan|gants|guantes))/,"").replace(/sarung tangan (?:bahan|jenis|berbahan) /,"sarung tangan ").replace(/\b(?:probtea|proebta|probeat|porbeta)\b/,"probeta").replace(/\b(?:ukru|uukur)\b/,"ukur").replace(/\bpenykuat\b/,"penyukat").replace(/\bcylidner\b/,"cylinder").replace(/ (?:de |of )?(\d+)\s+ml\b/g," $1ml")}else{t=t.replace(/\b(?:for her|for ladies)\b/,"for women").replace(/\bfor him\b/,"for men").replace(/\b(?:bunga )?melur\b/,"melati").replace(/\b(?:with|con) (?:aroma a |(?=.*notes?\b))/,"").replace(/\b(?:notes? of |notes? de )/,"").replace(/ notes?$/,"").replace(/^wangi /,"parfum ").replace(/^diore? (?:suavage|savauge|sauvage)\b/,"dior sauvage")}return t!==r&&t.length>2?t:""}async function buyerMatch(e,a,r,t,u,n){const p=r?extraReady||await extraDirectory():null;if(!u())return;if(p?.exact.has(a)||p?.codes.has(a))return;if(introWords.test(n)){const e=await everyday(t,p,n,u);if(e||!u())return e}const l=keyText(e);const o=[...many(t.exact.get(l)),...many(p?.exact.get(l))].filter(e=>!r||!DiracLabWithdrawn(e.id));if(o.length)return fastListResult(o);return everyday(t,p,e,u)}function adjacentVariants(t,e,a,n){const s=t.match(/(?<=[A-Z])[a-z](?=[A-Z])|(?<=[A-Z]{2})[a-z](?=\s)|(?<=\s)[a-z](?=[A-Z][a-z]{2})|(?<=\s)[a-z](?=unis(?:eks|ex)\b)|(?<=[a-z])[a-z](?=\s+(?:uniseks|unisex|mixte)\b)/);if(!s)return;const i=a?extraReady:null;const c=n.exact.get(e)||i?.exact.get(e);if(!c)return;const r=keyText(t.slice(0,s.index)+t.slice(s.index+1));if(r.length!==e.length-1)return;const x=n.exact.get(r)||i?.exact.get(r);if(x)return fastListResult([...many(c),...many(x)].filter(t=>!a||!DiracLabWithdrawn(t.id)))}async function fastList(e,t,a=()=>true){const n=typeof t==="string"?t.trim():String(t||"").trim();if(!n||n.length>8192)return null;const i=e==="lab",r=/^n[°º]\s*\d+$/i.test(n)?"#"+n.slice(2).trim():i?n:numbered(e,n),s=i&&r.length>440;let l=verifiedDirectories.get(e);const o=s||r.length>=900?r.slice(0,440):r,c=l?.exact.get(o),u=i&&!c&&extraReady?.exact.get(o),f=(c||u)&&!/\d(?:mil|lit)/.test(o)?o:keyText(o.includes(".")?o.replace(/\.webp$/i,""):o);if(!f)return null;if(!l)try{l=await fastDirectory(e)}catch(e){if(!i||!a())throw e;return recoverBatch(r,a).catch(()=>{throw missingBatch})}if(!a())return null;if(r.length>16&&r.length<200&&(l.exact.has(f)||i&&extraReady?.exact.has(f))){const j=adjacentVariants(r,f,i,l);if(j)return j}if(r.length>=4&&r.length<=155&&!/[★@|\n]/.test(r)&&/\s/.test(r)&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const w=buyerTerms(r,i),z=!i&&/^p[ae]rfume? [\p{L} ]{2,24}$/iu.test(r)?await everyday(l,null,w||r,a):w&&keyText(w)!==f&&await buyerMatch(w,f,i,l,a,r);if(!a())return null;if(z)return z}if(r.length>=900){const t=textLead(l,i?extraReady||await extraDirectory():null,r);if(!a())return null;if(t){if(!i&&t.ids.length>1){const e=/(?:\b(?:entri|entry|entrée|entrada)\s+(p\d{1,5})\b|\b(?:katalog|catalogue|catálogo|code)\s*:\s*([a-z]*\d+)\b)/i.exec(r.slice(0,650));if(e){const a=t.entries.find(t=>t.id.toLowerCase()===(e[1]||e[2]).toLowerCase());if(a)return fastListResult([a,...t.entries])}}if(i&&t.ids.length>1){const n=await broaderList(e,r,a,l,f,i,s);if(!a())return null;if(n?.entries.length)return fastListResult([...n.entries.filter(e=>t.entries.includes(e)),...t.entries])}return t}}if(i&&r.length>=445&&r.length<900){const e=/ (?:tercatat pada katalog |tercantum pada daftar |appears in the laboratory |is listed in the laboratory |disenaraikan dalam |figure (?:au catalogue|dans la liste) |figura en (?:el cat[aá]logo|la lista) )/i.exec(r);if(e){const t=many(l.exact.get(keyText(r.slice(0,e.index)))).filter(e=>!DiracLabWithdrawn(e.id));if(t.length)return fastListResult(t)}}if(r.length<445&&(!l.exact.has(f)&&!extraReady?.exact.has(f)||!i&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(f))){const t=(i?r.replace(/(?<=\d)\s*[×x](?=\s*\d+\s*[cm]m\b)/gi,"x"):r).replace(orderTail,"").trim(),n=t===r?f:keyText(t),s=i?n:perfumeVariant(n);const o=e=>!i||!DiracLabWithdrawn(e.id);if(t.length>=35&&!t.includes(" · ")&&(i?t.includes("\n\n"):/\.\s|\.$/.test(t))){const e=await briefIndex(l,i).catch(()=>null);if(!a())return null;const r=e?.get(i?keyText(t.split("\n\n",1)[0]):n);if(r)return fastListResult(r)}if(i&&t.length>=30&&!extraReady?.exact.has(n)){const e=/ · (P\d{8,10}) · /i.exec(t);if(e){const t=many(l.codes.get(e[1].toLowerCase())).filter(e=>e.id.startsWith("l")&&o(e));if(t.length)return fastListResult(t)}if(t.endsWith(".")&&!t.includes(" · ")){if(t.includes(", dan ")&&t.length<240){const e=await setDescriptions(t,false,true).catch(()=>null);if(!a())return null;if(e?.captionExact){const t=e.rows.map(e=>l.ids.get(String(e.id))).filter(e=>e&&o(e));if(t.length)return fastListResult(t)}}const e=t.indexOf(". ");if(e>2&&e<185){const a=keyText(t.slice(0,e)),n=many(l.exact.get(a)).filter(o);if(n.length&&n.some(e=>e.packet===1))return fastListResult(n);if(!n.length&&t.length<=240){const e=l.variants??=new Map;if(!e.size)for(const t of l.entries)if(t.packet===4&&t.keys[1]&&o(t))for(const a of t.labels)if(a.endsWith(t.keys[1]))indexText(e,a.slice(0,-t.keys[1].length),t);const t=e.get(a);if(t)return fastListResult(many(t))}}}}if(!i&&t.includes(" · ")&&t.length>25){const e=t.split(" · ");while(e.length>1){e.pop();const t=l.exact.get(keyText(e.join(" ")));if(t)return fastListResult(many(t))}}if(t.length>=38&&!t.includes(" · ")&&!extraReady?.exact.has(n)){if(i){const e=t.replace(/^Items documented in the image include /i,"Set of ").replace(/^Barang yang dicatat pada imej termasuk /i,"Set ").replace(/^Les objets documentés dans l.image comprennent /i,"Ensemble ").replace(/^Los objetos documentados en la imagen incluyen /i,"Conjunto ");if(e!==t){const t=many(l.exact.get(keyText(e))).filter(e=>o(e)&&e.packet===6);if(t.length)return fastListResult(t)}}const e=/ (?:termasuk kelompok |is listed (?:under |in the )|disenaraikan (?:di bawah |dalam )|figure dans la cat[eé]gorie |figura en la categor[ií]a |tercantum dalam kategori |tercatat pada katalog |is offered as |es una opci[oó]n |merupakan pilihan |adalah pilihan |is an option |est une option |ialah pilihan )|\. (?:Keterangan ilustrasi |Illustration caption |L[eé]gende de l.illustration |Descripci[oó]n de la ilustraci[oó]n )/i.exec(t);if(e&&e.index>=3){const a=keyText(t.slice(0,e.index)),n=many(l.exact.get(a)).filter(o);if(n.length){if(n.length>1&&i){const a=keyText(t.slice(e.index)),i=e=>e.keys.some(e=>e.length>=5&&a.includes(e));n.sort((e,t)=>+i(t)-+i(e))}return fastListResult(n)}}}if(i&&t.length<82){const t=n.replace(/^(?:(?:alat(?:buat|untuk)?(?:meng|ng|peng)?ukur|pengukur|meter)(?:ph|keasaman)(?:air)?|(?:water)?phmeter(?:air)?|phmetrepoureau|medidordephparaagua)$/,"alatukurph").replace(/^(?:(?:alat(?:buat|untuk)?(?:meng|ng|peng)?ukur|pengukur)suhu(?:badan|air)?|watertemperaturethermometer|thermometrepoureau|termometroparaagua)$/,"thermometer").replace(/^(?:alat(?:buat|untuk)?(?:ng|meng|peng)?ukur(?:kekeruhanair|turbiditas)|waterturbiditymeter|turbidimetre|medidordeturbidez)$/,"turbiditymeter").replace(/^(?:kacamatakeselamatan|safetyglasses|cerminmatakeselamatan|lunettesdeprotection|gafasdeseguridad)$/,"kacamatapelindung").replace(/^(?:mikroskop(?:untuk)?(?:sekolah|pelajar)|schoolmicroscope|microscopescolaire|microscopioescolar)$/,"mikroskop");if(t!==n){const n=l.exact.get(t);if(n)return fastListResult(many(n).filter(o));const r=await broaderList(e,t,a,l,t,i,false);if(!a())return null;if(r)return r}}if(t!==r&&/(?:x\d+$|·\s*\d)/i.test(r)&&n!==f&&f.length<320&&(!i||extraReady)){const e=insertedLetters(l,i?extraReady:null,f,true).filter(e=>o(e)&&e.labels.some(e=>e.replace(/\D/g,"")===f.replace(/\D/g,"")));if(e.length)return fastListResult(e,{typo:true})}if(n!==f&&i&&!extraReady){await extraDirectory();if(!a())return null}if(s!==n||t!==r){const e=i?extraReady||await extraDirectory():null;if(!a())return null;const t=[...many(l.exact.get(s)),...many(e?.exact.get(s))].filter(o);if(t.length&&!l.exact.has(f)&&!e?.exact.has(f))return fastListResult(t)}if(!introWords.test(t)&&n.length>=7&&n.length<=320&&!l.exact.has(n)&&!l.codes.has(n)&&(!i||extraReady&&!extraReady.exact.has(n)&&!extraReady.codes.has(n))&&!/^\d+$/.test(n)){const e=n.replace(/\D/g,"");const a=i?extraReady:null;const c=insertedLetters(l,a,n,true);if(/\d(?:[a-z]{1,10}[.,]|[.,][a-z]{1,10})\d/i.test(r)){const e=keyText(r.replace(/(\d)(?:[a-z]{1,10}[.,]|[.,][a-z]{1,10})(?=\d)/gi,"$1."));const t=[...many(l.exact.get(e)),...many(a?.exact.get(e))].filter(o);if(t.length)return fastListResult(t,{typo:true})}if(s!==n)c.push(...insertedLetters(l,a,s,true));const u=c.filter(t=>o(t)&&t.labels.some(t=>t.replace(/\D/g,"")===e&&t.length>=4));if(u.length&&u[0].labels.some(t=>{if(t.length!==n.length-1)return false;let i=0;while(i<t.length&&t[i]===n[i])i++;return n.slice(i+1)===t.slice(i)}))return fastListResult(u,{typo:true});if(u.length&&!(!i&&/\b(?:cewek?|cowok?|aux?|sovaj|number|oud|arab|rose|scent|bau|melati|kopi|jeruk|mawar)\b/i.test(t))&&!(i&&/\b(?:tabung uji|glass?|tub[eo]s?|penitis|scale|penimbang|balance|balanza|p[eé]tri|conical|kelalang|tiub|nitril[eoa]?|botol|lavador|bottle|pissette|kertas|filter|filtre|filtro)\b/i.test(t))&&(!i&&u.some(e=>e.labels.some(e=>e.length===n.length-1))&&!/\b(?:aroma|wangi|pria|wanita|men|women|lelaki|homme|hombre|mujer|femme)\b/i.test(t)||!(/(?:di[o0]r|lattafa|chanel|^bikar|^gelas (?:kimia|ukur|takar)\b|^tabung tes|^selang|tubing|^pipet tetes|^timbangan (?:digital|analitik)|^pipeta de vidrio)/i.test(t)||!i&&t.length<=44&&/\b(?:parfum|perfume|aroma|minyak wangi|afnan|fragrance)\b/i.test(t))))return fastListResult(u,{typo:true})}const c=introWords.test(t);if(c||!i&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(n)||t.length<=154&&!t.includes(" · ")&&(!l.exact.has(n)&&!l.codes.has(n)&&!extraReady?.exact.has(n)&&!extraReady?.codes.has(n))&&(i?/(?:\b(?:selang|tubing|timbangan|tabung|protein\w*|beaker|bikar|gelas|erlenm\w*|b[eé]cher|antibodi|pipet\w*|silinder|graduatt?ed|probeta|microscope|mikroscop|eprouvette|éprouvette|biology|tissue culture|precipitados|measuring|tubes?|tubos?|scale|penimbang|balance|balanza|p[eé]tri|conical|kelalang|tiub|silikon|nitril[eoa]?|botol|lavador|bottle|pissette|kertas|filter|filtre|filtro)\b)/i:/\b(?:parfum|perfume|fragrance|minyak|bois[eé]|woody|scent|dior|di0r|oud|vanilla|sauva\w*|manis|chan[eé]l|afnan|lattafa|cristian|ysl)\b/i).test(t)){const e=i?extraReady||await extraDirectory():null;if(!a())return null;if(c||!e?.exact.has(n)&&!e?.codes.has(n)){const n=await everyday(l,e,t,a);if(!a())return null;if(n)return n}}}if(r.length>=900){if(i)return broaderList(e,r,a,l,f,i,s);const t=r.slice(0,475),n=/(?:\b(?:entry|entri|entrée|entrada|registro|ficha)\s+(p\d{1,5})\b|(?:katalog|catalogue|catálogo|code)\s*:\s*([a-z]*\d+)\b|\b(PARFUM\d{1,6})\b)/i.exec(t);if(n){const e=n[1]?.toLowerCase()||n[2]||n[3],t=l.ids.get(e)||l.ids.get(e.toUpperCase());if(t)return directLabels(t)}const o=keyText(t.slice(0,225));for(let e=o.length;e>=12;e--){const t=l.exact.get(o.slice(0,e))||l.codes.get(o.slice(0,e));if(t)return directLabels(t)}for(let e=11;e>=4;e--){let t=l.exact.get(o.slice(0,e));if(t&&!Array.isArray(t)&&t.labels[0]===o.slice(0,e))return directLabels(t)}if(o.length>=40){const e=o.slice(0,32),t=l.entries.filter(t=>t.labels.some(t=>t.startsWith(e)));if(t.length)return fastListResult(t)}return null}if(i&&/^la?bl?\d{1,6}$/.test(f)){const e=f.replace(/^la?b/,"");const t=l.ids.get(e)||newBatchId(e)&&(extraReady||await extraDirectory()).ids.get(e);if(t&&a()&&!DiracLabWithdrawn(e))return fastListResult([t,...many(l.codes.get(f))]);if(!a()||DiracLabWithdrawn(e))return null}if(!s&&!r.includes("#")&&!r.includes(" + ")&&!/^[a-z]*\d+$/.test(f)){const e=o===f&&c?c:l.exact.get(f);if(e&&i&&/^laboratory /i.test(r)&&!l.codes.has(f)){const t=l.exact.get(f.slice(10));if(t)return fastListResult([...many(e),...many(t)].filter(e=>!DiracLabWithdrawn(e.id)))}if(!i){if(e&&!l.codes.has(f))return directLabels(e)}else if(!sharedKey(f)&&!(f.length<44&&/^anti|^(?:poly|mono)clonalanti|^recombinantanti/.test(f))){if(e&&!Array.isArray(e)&&!l.codes.has(f)&&!DiracLabWithdrawn(e.id)&&!/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(f))return directLabels(e);if(extraReady&&!e&&!l.codes.has(f)){const e=o===f&&u?u:extraReady.exact.get(f),t=extraReady.codes.get(f);if(e&&!t)return directLabels(e);if(t&&!e&&many(t).some(e=>e.keys[0]===f))return directLabels(t)}}}if((r.includes(" ")||/[+×@|·!]/.test(r))&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const t=i?/^(?:alat (?:lab|makmal)|lab(?:oratory|oratorium|oratoire|oratorio)?|makmal|peralatan (?:laboratorium|makmal)|[eé]quipement de laboratoire|equipo de laboratorio)\s+/i:/^(?:minyak wangi|parfum|perfume|pewangi|fragrance)\s+/i;const n=r.replace(orderTail,"").trim();let o=r.replace(t,"").trim();if(!i&&o===r&&n===r&&r.length<210&&!r.includes(" · "))o=r.replace(/(?<!\bde)\s+(?:minyak wangi|parfum|perfume|pewangi|fragrance)$/i,"").trim();const c=o!==r?o:n,u=c===r?f:keyText(c);if(c&&c!==r){if(n!==r&&!s&&/[+·]/.test(r)){const e=await fastCaptionTable(l);if(!a())return null;const t=captionPair(e,f,r,l)||captionPair(e,keyText(n),n,l);if(t)return t}const t=i?extraReady||await extraDirectory():null;if(!a())return null;if(!t?.exact.has(f)&&!t?.codes.has(f)){const s=[...many(l.exact.get(u)),...many(t?.exact.get(u)),...many(l.codes.get(u)),...many(t?.codes.get(u))];if(o!==r&&r.length<320&&qtyRe.test(r)){const e=keyText(r.replace(qtyRe,""));s.push(...many(l.exact.get(e)),...many(t?.exact.get(e)))}if(s.length){if(n===r&&u.length<5)s.push(...insertedLetters(l,t,f));const e=keyText(r.slice(n.length));return fastListResult(s.sort((t,a)=>+(a.pack===e)-+(t.pack===e)))}const c=insertedLetters(l,t,f);if(c.length)return fastListResult(c,{typo:true});if(i&&n===r&&u.length>=13&&o.length<160&&!r.includes(" · ")){const e=[l,t].flatMap(e=>e.entries.filter(e=>e.labels.some(e=>e.startsWith(u))&&!DiracLabWithdrawn(e.id)));if(e.length)return fastListResult(e)}if(n!==r&&o!==r){const e=keyText(n);const a=[...many(l.exact.get(e)),...many(t?.exact.get(e))];if(a.length)return fastListResult(a)}if(n!==r||o!==r&&u.length>=3&&r.length<(i?42:210)&&!r.includes(" · ")&&!/^fragrance world\b/i.test(r)){const t=n!==r?n:o;if(n===r&&f.length>25){const e=captionPair(await fastCaptionTable(l),f,r,l);if(!a())return null;if(e)return e}if(!i&&u.length===4){const e=l.entries.filter(e=>e.labels.some(e=>e.includes(u)));const t=e=>e.labels[0].length-(e.labels.some(e=>e.includes(u)&&/^(?:$|for|ed[pct]|eau|pour|\d)/.test(e.split(u)[1]))?90:0);if(e.length)return fastListResult(e.sort((e,a)=>t(e)-t(a)))}const s=await broaderList(e,t,a,l,keyText(t),i,i&&t.length>440);if(s||!a())return s}}}}return broaderList(e,r,a,l,f,i,s)}async function broaderList(e,t,a,n,i,r,s){const l=fastListResult,o=keyText;if(r&&i.length<40&&!n.exact.has(i)&&!n.codes.has(i)&&!t.includes("#")){const e=n.families??=new Map(DiracProductLocales.labSearchFamilies().flatMap(e=>e.concat(e[1]==="Erlenmeyer flask"?["erlenmeyer"]:[]).map(t=>[o(t),e])));const t=e.get(i);if(t&&(i.length<5||/^(?:thermometer|microscope|graduated pipette|dropping pipette|test tube|erlenmeyer flask|glass beaker|volumetric flask|graduated cylinder|glass funnel|sampler)$/i.test(t[1]))){const e=t.map(e=>o(e)),a=t=>!t.labels.some(t=>e.some(e=>e.length>3&&t.includes(e)))||/clip|clamp|rack|holder|stand|adapter|coupler/.test(t.labels[0]);const i=(n.groupHit??=Object.create(null))[e[1]]??=n.entries.filter(t=>t.labels.some(t=>e.some(e=>e.length<5?t.startsWith(e)||t.endsWith(e):t.includes(e)))&&!DiracLabWithdrawn(t.id)).sort((e,t)=>e.labels[0].length-t.labels[0].length+100*(+a(e)-a(t)));if(i.length)return l(i)}}if(r&&/^(?:(?:timbangan|neraca|penimbang)analiti[ks]|analyticalbalance|balanceanalytique|balanzaanalitica)$/.test(i)){const e=n.analytical??=n.entries.filter(e=>e.labels.some(e=>/analyticalbalance|balanceanalytique|balanzaanalitica|neracaanalitik|timbangananalitik/.test(e))&&!DiracLabWithdrawn(e.id)).sort((e,t)=>e.labels[0].length-t.labels[0].length);if(e.length)return l(e)}if(r&&i.length<44&&!t.includes("#")){const e=antiH.exec(i);if(e){const t=extraReady||await extraDirectory();if(!a())return null;const r=[...many(t.exact.get(i)),...many(n.exact.get(i)),...many(t.codes.get(i)),...many(n.codes.get(i))];if(r.length){const a=t.exact.has(i)?[...many(t.near.get(i))]:[];for(let r=e[0].length;r<i.length;r++){if(i.charCodeAt(r)<=57)continue;const e=i.slice(0,r)+i.slice(r+1);a.push(...many(t.exact.get(e)),...many(n.exact.get(e)))}if(a.length)return l([...r,...a],{typo:"mixed"})}}}if(s){const e=t.slice(0,440),r=extraReady||await extraDirectory();if(!a())return null;const s=quotedBatch(e,i,r).concat(quotedBatch(e,i,n));if(s.length)return l(s);if(t.length>=900){const e=await(globalThis.DiracLabQuery?.detailLead(t,n,o,fastCaptionTable,setDescriptions));if(!a()||e)return e||null;if(t.length>=980&&/\n\s*\n/.test(t))return null}i=o(t)}if(t.length>6&&t.includes(" + ")){const e=t.lastIndexOf(" + "),s=o(t.slice(0,e)),c=o(t.slice(e+3));if(s&&/^\d/.test(c)){const e=r?extraReady||await extraDirectory():null;if(!a())return null;const t=[...many(n.exact.get(i)),...many(e?.exact.get(i)),...many(n.exact.get(s)),...many(e?.exact.get(s)),...many(n.codes.get(s)),...many(e?.codes.get(s))];if(t.length)return l(t.sort((e,t)=>+(t.pack===c)-+(e.pack===c)))}}if(r&&sharedKey(i)&&!t.startsWith("#")){const e=extraReady||await extraDirectory();if(!a())return null;return l([...many(e.exact.get(i)),...many(e.codes.get(i)),...many(e.ids.get(i)),...many(n.exact.get(i)),...many(n.codes.get(i)),...many(n.ids.get(i))])}if(r&&newBatchId(i.replace(/^lab/,""))){const e=i.replace(/^lab/,""),t=(extraReady||await extraDirectory()).ids.get(e);if(t&&a())return l([t]);if(!a()||DiracLabWithdrawn(e))return null}if(!t.includes("#")&&!/^[a-z]*\d+$/.test(i)){const e=n.exact.get(i);if(e&&!Array.isArray(e)&&!n.codes.has(i)&&(!r||!DiracLabWithdrawn(e.id)&&!/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(i)))return l([e])}if(i.length>=4&&i.length<=1100&&(!n.exact.has(i)&&!n.codes.has(i))&&(t.length>38||t.endsWith(".")||t.includes(" · ")||e==="perfume")){const e=await fastCaptionTable(n);if(!a())return null;const r=captionPair(e,i,t,n);if(r)return r;if(t.length>40&&!t.includes(" · ")){const t=lengthSlot(i);for(let a=Math.min(i.length-3,320);a>=3;a--){if(!(n.widths[t+(a-1>>>5)]&1<<(a-1&31)))continue;const r=n.exact.get(i.slice(0,a));if(!r)continue;const s=i.slice(a),o=e(s).filter(e=>many(r).includes(e));if(o.length)return l(o,{caption:s})}}}if(r&&t.includes(" · ")&&!n.exact.has(i)&&!n.codes.has(i)&&/(?:elabscience|b[t ]+lab|himedia|invitrogen|biologix)/i.test(t)){const e=extraReady||await extraDirectory();if(!a())return null;const r=quotedBatch(t,i,e).concat(quotedBatch(t,i,n));if(r.length)return l(r)}const c=e=>n.ids.get(e)||n.ids.get(e.toUpperCase())||n.ids.get(e.toLowerCase());const u=/^(#|lab[- ]?)?([a-z]*\d+)$/i.exec(t),f=u?c(u[2]):/^[a-z]+\d+$/.test(i)?c(i):null;if(f&&u?.[1])return l([f]);if(t.includes("#")){let e;for(const a of t.matchAll(/·\s*#([a-z]*\d+)(?=$|[\s·.,;:!?\/])/gi)){const t=c(a[1]);if(!t||e&&t!==e){e=null;break}e=t}if(e)return l([e])}const d=many(n.exact.get(i)),g=many(n.codes.get(i));if(f)return l([f,...d,...g]);const h=t.replace(/^(?:judul|nama produk|product name|product title|title|titre|nom du produit|t[ií]tulo|nombre del producto|tajuk|deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu,"").replace(/\s+(?:deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu," ");let p;if(r&&i.length>=2&&![...d,...g].some(e=>!DiracLabWithdrawn(e.id))){p=extraReady||await extraDirectory();if(!a())return null;if(t.length>120||t.includes(" · ")){const e=quotedBatch(t,i,p).concat(quotedBatch(t,i,n));if(e.length)return l(e)}}if(!d.length&&!g.length&&!p?.exact.has(i)&&!p?.codes.has(i)&&i.length<=320){const e=o(h.replace(qtyRe,""));if(e&&e!==i){const t=[...many(n.exact.get(e)),...many(p?.exact.get(e))];if(t.length)return l(t)}const a=insertedLetters(n,p,i);if(t!==i&&/^[a-z0-9.]+$/i.test(t))a.push(...insertedLetters(n,p,t.toLowerCase()));if(a.length&&(!/\d+(?:kg|mg|ug|g|ml|ul|l|mm|cm|tests?|tes|pcs?|units?)$/.test(i)||!fastAffix(n,i).length&&!p?.exact.has(e)))return l(a,{typo:true})}if(p){const e=extraLookup(p,t,i);if(e.length){if(p.categoriesByName.has(i)){const t=e=>e.labels.some(e=>e.startsWith(i)||e.endsWith(i));return l([...e,...n.entries.filter(t),...p.entries.filter(t)])}if(p.brands.has(i))return l([...n.entries.filter(e=>e.brand===i),...e]);return l(e)}}if(r&&!d.length&&!g.length&&/^[a-z]{2,10}[- ]\d{3,10}[a-z]?$/i.test(t)){const e=globalThis.DiracLabQuery?.reference?.(n,i);if(e)return l(e)}if(!r&&!d.length&&!g.length&&i.length>=6&&i.length<=48&&/\s/.test(t)){const e=t.toLowerCase().match(/[a-z]{3,}/g);if(e?.length===2&&e.join("")===i){const[t,a]=e,r=DiracCatalogMatcher.titleDistance(i,2),s=[];for(const e of n.entries){const n=e.labels[0];if(!n.includes(t)&&!n.includes(a))continue;let l=n.startsWith(i)?0:n.includes(i)?1:n.includes(t)&&n.includes(a)?2:3;if(l===3&&r(n.slice(0,i.length))>2&&r(n.slice(0,i.length+1))>2&&r(n.slice(0,i.length-1))>2)continue;s.push([e,l,n.length])}if(s.length){s.sort((e,t)=>e[1]-t[1]||e[2]-t[2]);const e=s[0][1];return l(s.filter(t=>e===3||t[1]<3).map(e=>e[0]),{typo:e===3})}}}if(r&&!d.length&&!g.length&&t.length<175&&/\s/.test(t)&&/plastik|gading|porsel|ivory|porcelain|muestra|echantillon|sampel|graduated|pour|cerat/i.test(t)){const e=wordMatches(n,t);if(e.length)return l(e)}if(!d.length&&!g.length&&i.length>6){const e=lookupKey(t),a=many(n.exact.get(e));if(a.length)return l(a);const i=t.split(/[·;|\n]/,1)[0];if(i.length>=4&&i.length<t.length){const e=many(n.exact.get(o(i)));if(e.length)return l(e)}}if(e==="lab"&&i.length<85&&/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(i)&&!t.includes("·")){const e=i.replace(/\d+(?:pcs?|pieces?|buah|units?|biji|piezas?|unites?|unidades?)$/,"");const t=/portab(?:le|el)|portati[fl]|mudahalih|handheld|pocket|genggam/;const a=e.replace(/(?:air|water|deleau|delagua)$/,"").replace(/(?:alat)?(?:pengukur|penguji|ukur|uji|meter)?(?:kekeruhan|airkeruh|turbiditas)|turbidi?met(?:er|re|ro)|turbidity(?:met(?:er|re)|tester|monitor)?|(?:medidorde)?turbidez|turbidite|nephelometer|nefelomet(?:er|ro)/g,"").replace(t,"").replace(/(?:standar[d]?|piawaian|norm[ae])?iso/,"");if(!a){const a=n.meters??=n.entries.filter(e=>e.labels.some(e=>/turbidimet|turbidity|kekeruhan|turbidez|turbidite|nephelomet|nefelomet/.test(e)));const i=t.test(e),r=e.includes("iso");const s=a.filter(e=>(!i||e.labels.some(e=>t.test(e)))&&(!r||e.labels.some(e=>e.includes("iso"))));if(s.length)return l([...d,...g,...s])}}if(e==="lab"&&globalThis.DiracLabQuery&&i.length<=320&&(!d.length||d.length>1||/elisa|himedia|biologix|btlab|elabscience|\d(?:g|ml|mg|ul|ug|tests?|tes)$/.test(i))){const e=DiracLabQuery.find(n,i,d,g);if(e.length)return l([...e,...d,...g])}if(d.length||g.length){const a=e==="lab"&&/\s\+\s*\d+(?:[.,]\d+)?\s*(?:[umkµμ]?[gl])$/i.test(t)?fastAffix(n,i):[];return l([...d,...g,...a])}let m=h===t?i:o(h);if(m!==i&&n.exact.has(m))return l(many(n.exact.get(m)));if(e==="lab"&&/^(?:fireproof|fireporrf|tahanapi|fireresistant|ignifuge|ignifugo)$/.test(m)){const e=n.fire??=n.entries.filter(e=>e.labels.some(e=>/fireproof|fireresistant|tahanapi|ignifug/.test(e)));if(e.length)return l(e)}const b=/^(?:(?:sku|ref(?:erence)?|kode(?: produk)?|product code|code(?: produit)?|código|kod(?: produk)?|référence)\s*[:#-]?\s+|#)?([a-z]*[- ]?\d+|[a-z0-9]+[-./_][a-z0-9.-]+)(?:[\s,;|/!]+(?:x\s*)?\d+(?:[.,]\d+)?\s*(?:pcs?|ml|ul|µl|mg|kg|g|mm|cm|l|buah|units?|biji|pieces?|tests?|tes)?)?$/iu.exec(h);if(b){const e=o(b[1]),t=c(e),a=[...many(n.exact.get(e)),...many(n.codes.get(e))];if(t||a.length)return l(t?[t,...a]:a)}const y=h.replace(/\s+(?:[x×]\s*\d+|\d+\s*(?:pcs?|pieces?|units?|buah|unit[ée]s?|unidades?|biji|piezas?))\.?\s*$/iu,"");const k=y===h?m:o(y);if(k&&k!==m){const e=c(k),t=[...many(n.exact.get(k)),...many(n.codes.get(k))];if(e||t.length)return l(e?[e,...t]:t)}if(e==="lab"&&m.length<95&&!t.includes("·")&&/(?:firepr|firepo|fireresist|tahanapi|ignifug|coupefeu|antifuego|rs232)/.test(m)){const e=namedFamily(n,m);if(e.length)return l(e)}const x=fastAffix(n,m);if(x.length){if(x.length>1){const e=x.filter(e=>e.labels.some(t=>{if(!m.startsWith(t))return false;const a=m.slice(t.length);return a&&/^\d+(?:\.\d+)?(?:kg|mg|ml|ul|g|l|tests?|tes)$/.test(a)&&(e.pack===a||e.keys.some(e=>e===a||e===a+"m"||e.endsWith(a)&&!/\d/.test(e.slice(-a.length-1,-a.length))))}));if(e.length)return l(e)}return l(x)}const w=supplierMatch(n,t,m);if(w.length)return l(w,{detail:true});if(m.length>=4&&m.length<=1100){const i=[];const r=lengthSlot(m);if(m.length>9)for(let e=Math.min(m.length-3,320);e>=3;e--){if(!(n.widths[r+(e-1>>>5)]&1<<(e-1&31)))continue;const t=m.slice(0,e),s=n.exact.get(t);if(!s)continue;const c=m.slice(e);if(c.endsWith("ilustrasikemasan")){const e=many(s).filter(e=>e.packet===7&&e.pack&&c.endsWith("kemasan"+e.pack+"ilustrasikemasan"));if(e.length){const t=await DiracJSON.read(DiracBatchLab.source),n=[];for(const i of e){if(!a())return null;const e=Number(i.id),r=(await DiracBatchLab.load(t,e))[(e-68403)%1e3];if(r?.id!==e)continue;const s=o(r.subcategory),l=o(r.sourceName);const u=c.startsWith(l)?c.slice(l.length):c;if(u===s+"kemasan"+i.pack+"ilustrasikemasan"||u===s+"pilihankemasan"+i.pack+"ilustrasikemasan")n.push(i)}if(n.length)return l(n)}}const u=many(s).filter(e=>e.labels.includes(c)||e.keys.includes(c)||c===e.pack);if(u.length)return l(u);i.push([many(s),c])}if(n.kind==="perfume"||i.length||m.length>=8){let r;try{r=await fastCaptionTable(n)}catch(n){if(e!=="lab"||!a())throw n;return recoverBatch(t,a).catch(()=>{throw missingBatch})}if(!a())return null;for(const[e,t]of i){const a=new Set(r(t)),n=e.filter(e=>a.has(e));if(n.length)return l(n,{caption:t})}const s=r(m);if(s.length)return l(s,{caption:m});if(k!==m&&k.length>=4){const e=r(k);if(e.length)return l(e,{caption:k});for(const[e,t]of i){const a=k.slice(m.length-t.length);if(!a)continue;const n=new Set(r(a)),i=e.filter(e=>n.has(e));if(i.length)return l(i,{caption:a})}}}}if(k.length>=4&&k.length<=320){if(k.length>=5&&k.length<56&&/^[a-z]+$/.test(k)){const e=e=>e.labels.some(e=>e.includes(k));const t=n.entries.filter(e);if(p)t.push(...p.entries.filter(e));if(t.length)return l(t)}const e=substituted(n,p,k);if(e.length)return l(e,{typo:true});const t=p?closeLabels(p,k):[],a=closeLabels(n,k);if(t.length||a.length){const e=DiracCatalogMatcher.titleDistance(k,10);const n=t=>Math.min(...t.labels.map(t=>e(t)),...t.packet===7?[e(t.keys[0])]:[]);const i=[...a,...t].map(e=>[e,n(e)]).sort((e,t)=>e[1]-t[1]);if(i[0][1]<=Math.min(10,Math.max(1,Math.floor(k.length*.37))))return l(i.filter(e=>e[1]<=i[0][1]+1).map(e=>e[0]),{typo:true})}}if(/\s/.test(t)&&t.length<175){const e=wordMatches(n,t).concat(p?wordMatches(p,t):[]);if(e.length)return l(e,{typo:!e.some(e=>e.labels.some(e=>e.includes(k)))})}const L=a=>{if(e==="lab"&&globalThis.DiracLabQuery){a=DiracLabQuery.restrict(t,a);if(!a.length)a=DiracLabQuery.approximate(n,t,k)}return l(a,{typo:true})};if(e==="lab"){const e=/^(.{4,}?)(\d+(?:[.]\d+)?(?:mg|kg|g|ml|ul|l|tests?|tes))$/.exec(m);if(e){const[,t,a]=e,i=[];for(let e=70713;e<n.entries.length;e++){const r=n.entries[e];if(r.pack===a&&r.labels.some(e=>e.startsWith(t)))i.push(r)}if(i.length)return l(i.sort((e,t)=>e.labels[0].length-t.labels[0].length));const r=fastTypo(n,m),s=fastTypo(n,t).filter(e=>e.pack===a);if(s.length||r.length)return L([...r,...s])}}if(/[a-z][@$!](?=[a-z])/i.test(h)){const e=o(h.replace(/([a-z])([@$!])(?=[a-z])/gi,(e,t,a)=>t+(a==="@"?"a":a==="$"?"s":"i")));const t=many(n.exact.get(e));if(t.length)return L(t)}const D=namedFamily(n,k);if(D.length)return l(D);const A=o(y,true);const M=A!==k?[...fastTypo(n,A),...fastTypo(n,k)]:fastTypo(n,k);if(y!==h&&(!M.length||!/[!#|／~]$/.test(y.trim()))){const e=fastTypo(n,m);if(e.length)return L([...e,...M])}if(M.length||e==="lab")return L(M);return null}
+function keyText(e,t){if(typeof e==="string"&&!/[^\x00-\x7f]|\d[.,~]\d|mil|lit/i.test(e))return/[^a-z0-9]/.test(e)?e.toLowerCase().replace(/[^a-z0-9]+/g,""):e;const a=String(e||"").replace(/\s+[\/#|·_~]+\s+/g," ").normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[αβγδεκλ]/g,e=>({"α":"alpha","β":"beta","γ":"gamma","δ":"delta","ε":"epsilon","κ":"kappa","λ":"lambda"}[e])).replace(/[µμ]/g,"u").replace(/×/g,"x").replace(/ß/g,"ss").replace(/œ/g,"oe");const n=t===true?a:a.replace(/(\d)\s*(?:millilit(?:er|re)s?|mililit(?:er|ro)s?|mililitre[s]?|mililiter)\b/g,"$1ml").replace(/(\d)\s*(?:lit(?:er|re|ro)s?)\b/g,"$1l").replace(/(\d)\s*(?:milligram(?:me)?s?|miligram(?:os?)?)\b/g,"$1mg");return n.replace(/(\d)[.,](?=\d)/g,"$1~").replace(/\./g,"").replace(/(\d)~(?=\d)/g,"$1.").replace(/[^a-z0-9.]+/g,"").replace(/(?<!\d)\.|\.(?!\d)/g,"")}function labelHash(e){let t=2166136261;for(let a=0;a<e.length;a++)t=Math.imul(t^e.charCodeAt(a),16777619);return t>>>0}function captionTag(e){let t=e.length;for(let a=e.length-1;a>=0;a--)t=Math.imul(t^e.charCodeAt(a),1540483477);return t>>>24}const fastPending=new Map,verifiedDirectories=new Map;const times32=Math.imul;const masksByDirectory=new WeakMap;function occupied(e){if(masksByDirectory.has(e))return masksByDirectory.get(e);const t=new Uint32Array(1<<20);for(const a of[e.exact,e.codes])for(const e of a.keys()){let a=0;for(let t=0;t<e.length;t++)a=times32(a,167)+e.charCodeAt(t)|0;t[a>>>5&1048575]|=1<<(a&31)}masksByDirectory.set(e,t);return t}function insertedLetters(e,t,a,n=false){const i=a.length;if(i<3||i>320||!/[a-z]/.test(a))return[];const r=occupied(e),s=t&&occupied(t),l=new Int32Array(3*i+3),o=i+1,c=o+o,u=times32,f=[],d=[];l[0]=1;for(let e=0;e<i;e++){l[e+1]=u(l[e],167);l[o+e+1]=u(l[o+e],167)+a.charCodeAt(e);l[c+i-e-1]=l[c+i-e]+u(a.charCodeAt(i-e-1),l[e])}function g(n,i,l,o,c){const u=n>>>5&1048575;if(!((r[u]|(s?s[u]:0))&1<<(n&31)))return;const f=a.slice(0,i)+o+a.slice(l);for(const a of[e,t])if(a){const e=a.exact.get(f);if(e)c.push(...many(e));if(!o)for(const e of many(a.codes.get(f)))if(e.labels.includes(f)||e.keys[0]===f)c.push(e)}}for(let e=1,t=i<4?0:Math.min(10,Math.max(i*.42,i-4));e<=t;e++){for(let t=e;t<=i;t++)if(t===e||a[t-e-1]!==a[t-1])g(u(l[o+t-e],l[i-t])+l[c+t],t-e,t,"",e===1?f:d);if(d.length>80)break}if(n===2){for(let e=0;e+1<i;e++){const t=a.charCodeAt(e),r=a.charCodeAt(e+1);if(t!==r&&t>=97&&r>=97)g(u(u(u(l[o+e],167)+r,167)+t,l[i-e-2])+l[c+e+2],e,e+2,a[e+1]+a[e],f)}}if(n)return f.concat(d);for(let e=0;e<=i;e++){const t=a.charCodeAt(e),n=u(l[o+e],167);for(let a=e;a<=i&&a<=e+1;a++){if(a>e&&(i<4||t<97))continue;let o=u(n+97,l[i-a])+l[c+a];for(let n=97;n<=122;n++,o+=l[i-a])if(!(n===t&&a>e)){const t=o>>>5&1048575;if((r[t]|(s?s[t]:0))&1<<(o&31))g(o,e,a,String.fromCharCode(n),f)}}if(e+1<i&&t!==a.charCodeAt(e+1)&&t>=97&&a.charCodeAt(e+1)>=97)g(u(u(n+a.charCodeAt(e+1),167)+t,l[i-e-2])+l[c+e+2],e,e+2,a[e+1]+a[e],f)}return f.concat(d)}const widthsByGroup=new WeakMap;function substituted(e,t,a){if(a.length<6||a.length>320||!/[a-z]/.test(a))return[];const n=[];let i=Math.min(10,Math.floor(a.length*.31));for(const r of[e,t])if(r){let e=widthsByGroup.get(r);if(!e){e=[];for(const t of r.entries)for(const a of t.labels)if(a.length>=6&&a.length<=320)(e[a.length]??=[]).push(a,t);widthsByGroup.set(r,e)}const t=e[a.length]||[];for(let e=0;e<t.length;e+=2){const s=t[e],l=t[e+1];let o=0;for(let e=0;e<a.length&&o<=i;e++)if(a.charCodeAt(e)!==s.charCodeAt(e))o++;if(o>i||r.kind==="lab"&&DiracLabWithdrawn(l.id))continue;if(o<i){n.length=0;i=o}if(n.length<100)n.push(l)}}return n}let extraReady;const newBatchId=e=>/^\d{5,6}$/.test(e)&&+e>=83403&&DiracBatchLab.has(+e);const lookupKey=e=>keyText(e.replace(/(\d)\s*[×✕*]\s*(?=\d)/g,"$1x").replace(/(\d)\s*(?:micro(?:lit(?:er|re|ro)s?|litres?)|mikroliter|mikrolitre)\b/gi,"$1ul").replace(/(\d)\s*(?:microgram(?:me|o)?s?|mikrogram)\b/gi,"$1ug"));const antiH=/^(?:antibodi(?:poliklonal|poliklon|monoklonal|monoklon|rekombinan)?|anticorps(?:polyclonal|monoclonal|recombinant)?|anticuerpo(?:policlonal|monoclonal|recombinante)?|(?:polyclonal|monoclonal|recombinant)?antibody)(?=[a-z0-9]{3,14}$)/;function extraDirectory(){return loadOnce("lab-extension",async()=>{const e=await DiracJSON.read(DiracBatchLab.extra).catch(()=>{throw missingBatch});const t={kind:"lab",entries:[],ids:new Map,exact:new Map,codes:new Map,categories:new Map,brands:new Map,units:new Map,near:new Map};const a=e[e.length-1].labExtension.dictionary;const n=a.categories.map(e=>e.map(e=>keyText(e)));const i=a.units.map(e=>[...new Set(e.map(e=>keyText(e)))]);const r=a.names.map(e=>keyText(e));let s=performance.now()+14;for(let a=15;a<65;a+=5){const l=await Promise.all([0,1,2,3,4].map(t=>DiracBatchLab.extension(e,a+t)));for(const e of l)for(const a of e){if(a.excluded)continue;const e=String(a.id),l=keyText(a.code),o=keyText(a.base),c=keyText(a.raw);const u={id:e,sourceRow:a,packet:7,labels:[c],keys:[l,DiracBatchLab.asset(a.id).file.slice(0,-5)],pack:i[a.u][0],brand:r[a.b],unitIndex:a.u,category:a.c};const f=n[a.c];a.d.terms.lastIndex=0;const d=a.d.terms.test(a.base);for(const e of[0,2,3,4]){const t=d?keyText(DiracBatchLab.caption(a,e)):f[e]+o;if(!u.labels.includes(t))u.labels.push(t)}t.entries.push(u);t.ids.set(e,u);for(const e of u.labels){indexText(t.exact,e,u);const a=antiH.exec(e)?.[0].length;if(a&&e.length-a<=12&&e.charCodeAt(a)>96)indexText(t.near,e.slice(0,a)+e.slice(a+1),u)}for(const e of u.keys)indexText(t.codes,e,u);if(o!==c&&o.length>=2)indexText(t.codes,o,u);indexText(t.brands,u.brand,u);if(!t.categories.has(a.c))t.categories.set(a.c,[]);t.categories.get(a.c).push(u);if((t.entries.length&511)===0&&performance.now()>s){await yieldSearchWork();s=performance.now()+14}}}if(t.ids.size!==49911||t.entries.length!==t.ids.size)throw Error("Invalid lab extension directory");t.categoriesByName=new Map;n.forEach((e,a)=>e.forEach(e=>{if(t.categories.has(a))t.categoriesByName.set(e,t.categories.get(a))}));t.parts=new Map;for(const[e,n]of Object.entries(a.copy)){if(e==="notice"||e==="signal")continue;const a=n.flatMap(e=>e.split(/\$(?:title|target|brand|cat|code|pack)\b/g)).map(e=>keyText(e)).filter(e=>e.length>=12);if(a.length)t.parts.set(e,a)}t.units=i;extraReady=t;return t})}function extraPrefix(e,t){const a=t.replace(/^lab(?=\d{5,6}$)/,"");if(e.ids.has(a))return[e.ids.get(a)];const n=e.exact.get(t),i=e.codes.get(t);if(n||i)return[...many(n),...many(i)];const r=t.replace(/^(?:sku|ref|productcode|codeproduit|kodeproduk|kodproduk|codigo|reference|kode|code)/,"");if(r!==t&&e.codes.has(r))return many(e.codes.get(r));const s=e.categoriesByName.get(t);if(s)return s;const l=/\d+(?:\.\d+)?(?:kg|mg|ug|g|ml|ul|l|tests?|tes|ujian|pruebas?|pelat|plates?|plat|plaques?|placas?|kits?|vials?|flacons?|viales?|pcs?|buah|pieces?|units?|biji|unidades?)$/.exec(t);if(l){const a=t.slice(0,l.index),n=[...many(e.exact.get(a)),...many(e.codes.get(a))];if(n.length)return n.sort((t,a)=>+e.units[a.unitIndex].includes(l[0])-+e.units[t.unitIndex].includes(l[0]))}if(t.length<=250){const a=fastAffix(e,t);if(a.length)return a;const n=/^(invitrogen|himedia|elabscience|btlab)|(invitrogen|himedia|elabscience|btlab)$/.exec(t);if(n){const a=t.replace(n[0],"");if(!a)return many(e.brands.get(t));const i=[...many(e.exact.get(a)),...many(e.codes.get(a))].filter(e=>e.brand===n[0]);if(i.length)return i}}return[]}function extendedContext(e,t,a){if(a.length<6)return[];const n=t.slice(0,1400),i=n.match(/[\p{L}\d]+(?:[.\/_-][\p{L}\d]+)*/gu)||[];const r=[];for(let t=0;t<i.length&&t<90;t++){const n=i[t];if(n.length<3||n.length>48)continue;const s=keyText(n);if(!s||!e.codes.has(s))continue;for(const t of many(e.codes.get(s))){if(t.keys[0]===s&&(a.includes(t.brand)||t.labels.some(e=>a.includes(e))||/\d/.test(s)&&/[-_.]/.test(n)))r.push(t)}}if(r.length)return r;const s=n.split(/[\n;|]/).map(e=>keyText(e.trim())).filter(e=>e.length>=3&&e.length<150);for(const t of s){const a=e.exact.get(t);if(a)return many(a)}if(a.length>11){for(let t=Math.min(170,a.length-1);t>5;t--){const n=a.slice(0,t),i=e.exact.get(n);if(i&&t>=Math.min(11,a.length*.7)&&a.length-t>=4&&a.length>80)return many(i)}}return[]}const closeCache=new WeakMap;function nearIndex(e){if(closeCache.has(e))return closeCache.get(e);const t=e.entries,a=[],n=[];let i=0;for(let e=0;e<t.length;e++){const r=t[e],s=r.labels;for(let t=0;t<s.length+(r.packet===7?1:0);t++){const l=t===s.length?r.keys[0]:s[t];if(!l||l.length<4||l.length>192)continue;a.push(l);n.push(e);i+=Math.min(7,1+Math.floor((l.length-3)/3))}}const r=new Uint32Array(1<<18),s=new Uint32Array(i+1),l=new Uint32Array(i+1);const o=(e,t)=>e.charCodeAt(t)*3481+e.charCodeAt(t+1)*59+e.charCodeAt(t+2)&262143;let c=0;for(let e=0;e<a.length;e++){const t=a[e],n=Math.min(7,1+Math.floor((t.length-3)/3));for(let a=0;a<n;a++){const i=o(t,Math.floor(a*(t.length-3)/Math.max(1,n-1)));s[++c]=e;l[c]=r[i];r[i]=c}}const u={idx:r,ids:s,links:l,strings:a,owners:Uint32Array.from(n),scores:new Uint8Array(a.length),gram:o};closeCache.set(e,u);return u}function closeLabels(e,t,a=false){if(t.length<4||t.length>192||!/[a-z]/.test(t))return[];const{idx:n,ids:i,links:r,strings:s,owners:l,scores:o,gram:c}=nearIndex(e);const u=Math.min(10,Math.max(1,Math.floor(t.length*.42))),f=[],d=new Set,g=new Map;for(let e=0;e+2<t.length;e++){const l=c(t,e);if(d.has(l))continue;d.add(l);for(let e=n[l];e;e=r[e]){const n=i[e],r=s[n].length;if(Math.abs(r-t.length)>u&&!(a&&r>=t.length))continue;if(!o[n]++)f.push(n)}}let h=0;for(const e of f)if(o[e]>h)h=o[e];const p=DiracCatalogMatcher.titleDistance(t,u);let m=u+1;for(const n of f){const i=o[n];o[n]=0;if(i+2<h)continue;const r=s[n],c=e.entries[l[n]];if(e.kind==="lab"&&DiracLabWithdrawn(c.id))continue;const f=a&&r.includes(t)?0:Math.abs(r.length-t.length)>u?u+1:p(r);if(f<=u&&(!g.has(c)||f<g.get(c))){g.set(c,f);m=Math.min(m,f)}}return[...g].filter(e=>e[1]<=m+1).sort((e,t)=>e[1]-t[1]).slice(0,52).map(e=>e[0])}function extraLookup(e,t,a){const n=lookupKey(t.replace(/\.webp$/i,""));const i=extraPrefix(e,n);if(i.length)return i;const r=extendedContext(e,t,a);if(r.length||a.length<12||a.length>640||!/\s/.test(t))return r;const s=[];for(const[t,n]of e.parts)if(n.some(e=>e.includes(a)))s.push(t);if(!s.length)return[];if(s.includes("open")||s.includes("tail"))return e.entries;return e.entries.filter(({sourceRow:e})=>DiracBatchLab.copyKeys(e.c,e.raw,e.d.units[e.u][0]).some(e=>s.includes(e)))}const sharedNames=[["plastic","plastik","plastique","plastico"],["graduated","bertahap","berskala","gradue","graduado","bersenggat"],["sample","sampel","echantillon","muestra"],["tube","tabung","tubo"],["cap","tutup","bouchon","tapa"],["purple","ungu","violet","morado","pourpre"],["dot","titik","point","punto"],["ivory","gading","ivoire","marfil","krem","cream"],["porcelain","porselen","porselin","porcelaine","porcelana"],["cup","cawan","tasse","taza","crucible","mug","mangkuk","bowl","gelas","beaker"],["pour","poured","tuang","vers","verted","pico","cerat","spout"],["lip","bibir","spout","cerat","bec","borde"],["glass","kaca","verre","vidrio"],["bottle","botol","flacon","botella"],["pipette","pipet","pipeta"],["water","air","eau","agua"]];function wordMatches(e,t){const a=t.toLowerCase().match(/[\p{L}\d]+/gu);if(!a||a.length<2||a.length>25)return[];const n=[],i=/^(?:with|and|of|dengan|dan|yang|bertanda|berwarna|avec|pour|de|et|les|le|la|the|an|each|masing|con|para|del|por|colored|colour|color)$/;for(const e of new Set(a)){const t=keyText(e);if(t.length<2||i.test(t))continue;const a=sharedNames.find(e=>e.includes(t)||t.length>3&&e.includes(t.replace(/s$/,"")))||[t];if(!n.includes(a))n.push(a)}if(n.length<2)return[];n.sort((e,t)=>t[0].length-e[0].length);const r=[];let s=Math.max(2,n.length-(n.includes(sharedNames[7])?0:Math.floor(n.length/5)));const l=n.filter(e=>e[0].length>=3&&e.length===1);if(!l.length&&!n.some(e=>e.length>1))return[];const o=n.find(e=>e.length>1&&["purple","ivory","porcelain","graduated","sample","plastic"].includes(e[0]))||l[0]||n[0],c=(e,t)=>t.some(t=>e.labels.some(e=>e.includes(t)));for(const t of e.entries){if(!c(t,o))continue;let a=0;for(const e of n)if(c(t,e))a++;if(a<s||e.kind==="lab"&&DiracLabWithdrawn(t.id))continue;if(a>s){r.length=0;s=a}if(r.length<300)r.push(t)}return r.sort((e,t)=>e.labels[0].length-t.labels[0].length)}const sharedLabKeys=new Set(["31890","canxpolyclonalantibody","antibodipoliklonalcanx","antibodipolikloncanx","anticorpspolyclonalcanx","anticuerpopoliclonalcanx","insulinantibody","aquaporin4antibody","130500","mbpantibody","133100"]);const sharedKey=e=>sharedLabKeys.has(e)||/^(?:arunika|lentera|nusa|elang)lab\d+$/.test(e);function quotedBatch(e,t,a){const n=e.slice(0,780).match(/[\p{L}\d]+(?:[.\/_-][\p{L}\d]+)*/gu)||[];const i=[];for(let e=0;e<Math.min(n.length,80);e++){const r=n[e];if(r.length<3||r.length>52||!/[0-9_\/-]/.test(r)&&!/^[A-Z]{3,}$/.test(r))continue;const s=keyText(r);for(const e of many(a.codes.get(s))){if(e.packet===7&&e.keys[0]===s&&(t.includes(e.brand)||e.labels.some(e=>t.includes(e))))i.push(e)}}return i}function fastBinary(e){if(Uint8Array.fromBase64)return Uint8Array.fromBase64(e);const t=atob(e),a=new Uint8Array(t.length);for(let e=0;e<a.length;e++)a[e]=t.charCodeAt(e);return a}async function fastBytes(e){const t=new AbortController,a=setTimeout(()=>t.abort(),2e4);try{const a=await readSearchEnvelope(e,t.signal);if(typeof a.fast!=="string"||a.fast.length>e[2])throw Error("Missing catalogue directory");const n=await searchIndexBytes(new Blob([fastBinary(a.fast)]).stream().pipeThrough(new DecompressionStream("deflate")),e[4],t.signal);if(await searchIndexDigest(n)!==e[5])throw Error("Unverified catalogue directory");return n}finally{clearTimeout(a);t.abort()}}function loadOnce(e,t){if(!fastPending.has(e)){const a=t();fastPending.set(e,a);a.catch(()=>{if(fastPending.get(e)===a)fastPending.delete(e)})}return fastPending.get(e)}function indexText(e,t,a){if(!t)return;const n=e.get(t);if(!n)e.set(t,a);else if(n!==a){if(Array.isArray(n)){if(n[n.length-1]!==a)n.push(a)}else e.set(t,[n,a])}}const many=e=>e?Array.isArray(e)?e:[e]:[];function lengthSlot(e){return(e.charCodeAt(0)*1451+e.charCodeAt(1)*37+e.charCodeAt(2)&8191)*10}const phrases=DiracProductLocales.localizedPhrases().map(a=>a.map(a=>keyText(a)));phrases.sort((a,b)=>b[0].length-a[0].length);const aliases=new Map(phrases.map(a=>[a[0],a])),mapped=new RegExp(phrases.map(a=>a[0]).join("|"),"g");function addTerms(a,e){const s=a.labels.slice();for(const i of s){const s=e?phrases.find(a=>i.includes(a[0])):i.includes("variasi");if(!s)continue;for(let s=1;s<5;s++){const n=e?i.replace(mapped,a=>aliases.get(a)[s]):i.replace("variasi",["","variant","variasi","variante","variante"][s]);if(!a.labels.includes(n))a.labels.push(n)}}}function fastDirectory(e,t){if(e!=="lab"&&e!=="perfume")throw Error("Unknown catalogue");const a=async()=>{const a=async e=>e===fastData.new?newPage():new TextDecoder("utf-8",{fatal:true}).decode(await fastBytes(e));const n=e==="lab"?await Promise.all([...fastData.lab,fastData.new].map(a)):[await loadOnce("P",()=>a(fastData.perfume[0]))];const i=[],r=new Map,s=new Map,l=new Map,o=new Uint32Array(81920);let c,u,f=[];if(e==="lab")n.slice(0,3).forEach((e,t)=>{const a=e.lastIndexOf("\n@");if(a<0)throw Error("Missing caption keys");f.push(fastBinary(e.slice(a+2)));n[t]=e.slice(0,a)});if(e==="perfume"){const e=n[0].lastIndexOf("\n@");if(e<0)throw Error("Missing captions");const t=n[0].lastIndexOf("\n!");if(t<e)throw Error("Missing verified caption tags");u=fastBinary(n[0].slice(t+2));c=fastBinary(n[0].slice(e+2,t));n[0]=n[0].slice(0,e)}let d=performance.now()+15;for(const a of n){const n=a.split("\n");for(let a=0;a<n.length;a++){const[c,u,f,g,h]=n[a].split("|"),p=c.slice(1),m=Number(c[0]);if(!p||r.has(p)||!Number.isInteger(m)||m>7||e==="lab"&&DiracLabWithdrawn.archived(p))throw Error("Invalid catalogue entry");if(t&&!n[a].includes(t))r.set(p,0);else{const t={id:p,packet:m,labels:u.split(" "),keys:f?f.split(" "):[],brand:g,pack:h};r.set(p,t);i.push(t);if(e==="lab"?/standar|untuk|berwarna|besar|rubber|pinsetlapiskaret|rodglassstirring|pengontrol|suhukonstan|raktroli|wadahpenyimpanan|penandaorder|bakijinjing|bakisekalipakai|tabungmikro|wadahplastik/.test(u):u.includes("variasi"))addTerms(t,e==="lab");t.labels.forEach(a=>{indexText(s,a,t);if(e==="lab"&&/silicone|barrels|opener32/.test(a)){const e=a.replace(/(silicone[0-9]+)a(?=[0-9]+mm)/,"$1x").replace(/(barrels|opener32)i(?=475|blue)/,"$1");if(!t.labels.includes(e)){t.labels.push(e);indexText(s,e,t)}}if(e==="lab"&&a.includes("tm")){const e=a.replace(/^(brand|tubecube)tm/,"$1");if(e!==a&&!t.labels.includes(e)){t.labels.push(e);indexText(s,e,t)}}if(e==="perfume"&&a.startsWith("koleksiperibadiminyakwangitimurtengah")&&a.includes("variasi"))indexText(s,a.replace("variasi","varian"),t);if(a.length>=3&&a.length<=320)o[lengthSlot(a)+(a.length-1>>>5)]|=1<<(a.length-1&31)});t.keys.forEach((a,n)=>{if(e==="perfume"&&a[0]==="~"){a=a.slice(1);t.keys[n]=a;t.labels.push(a)}indexText(l,a,t)})}if((a&1023)===1023&&performance.now()>d){await yieldSearchWork();d=performance.now()+15}}}if((t?r.size:i.length)!==(e==="lab"?85713:16906))throw Error("Incomplete catalogue directory");if(e==="lab"){c=new Uint8Array(f.reduce((e,t)=>e+t.length,0));let e=0;f.forEach(t=>{c.set(t,e);e+=t.length})}if(e==="perfume"&&!t)for(const[e,t]of Object.entries({8:["p9432"],50:["p9480","p9529","p10638","p10879","p10917"],57:["057"],85:["085"],93:["p7430"],30:["p9604","p9606","p10882","p10900","p10915"],25:["p9644"],90:["p9645","090","p10252"],75:["p9753","p9754","p10205","p10230","p10294","p10295","p10296","p10297","p10298","p10299","p10300","p10998"],91:["091"],88:["088"],80:["p10982"],76:["076"],79:["079"]}))for(const a of t){const t=r.get(a);if(t)indexText(l,e,t)}if(e==="lab"){batchReady=true;fastPending.delete("lab-first");fastPending.delete("lab-page")}if(!t&&e==="perfume")fastPending.delete("P");const g={entries:i,ids:r,exact:s,codes:l,notes:c,tags:u,kind:e,widths:o};if(!t)verifiedDirectories.set(e,g);return g};return t?a():loadOnce(e,a)}function fastCaptionTable(e){return loadOnce(e.kind+"-captions",async()=>{const t=e.kind==="lab",a=t?await fastBytes(fastData.summaries):e.notes;const n=t?3:4,i=t?70713:16906,r=new DataView(a.buffer,a.byteOffset,a.byteLength);const s=1<<19,l=new Int32Array(s),o=new Uint32Array(a.length/n),c=new Int32Array(o.length),u=new Uint32Array(o.length);const f=e=>t?r.getUint16(e,true)+65536*a[e+2]:r.getUint32(e,true);let d=0,g=0;for(let r=0;r<i;r++){const i=f(d);d+=n;if(i>5||d+n*i>a.length)throw Error("Invalid caption list");for(let a=0;a<i;a++){const a=t?f(d)+e.notes[2*g]*16777216:f(d),i=a&s-1;d+=n;g++;u[g]=a;o[g]=r;c[g]=l[i];l[i]=g}}if(d!==a.length||(t?g*2!==e.notes.length:g!==e.tags.length))throw Error("Incomplete caption list");const h=fastBinary({lab:"WE+iexwA/36A/eccAKOD83d7HACpQcklgysACa7HJYIsAO/seiN5LQDjf3wjei4AqMimJlwvAJlVI6TAUwBgdwtpK1MAmn+TiyVTAGty6nutZAC/jOm5QmUAY5j6xr1vAOa8R4tqcgDfnXfUW3IA5uERh/hyAOVu9dvczQCIrxc6WM0AA0algKXkAGjsyooL5ACBzIuLwB0BRbTIoUghAWlkipUcIgHn/X2syCIB6cEX4lYjAePvz6kZLQGXQX3VXi0BmpyTbywuAT0Qn6XgLgHQnvqRKUoBpxEq/hrFAVQi1DUCNAJfXoZBAjUCemHzWYg1Ai2aBijgNgIz1IeHFjcCOyrKWMY6AtKRkD+mOgK0H5ROHj0CSjXRc9A9AsejealmPgInewM1ST4CCfUtSQpAAobfdxvHQQIvcS3zAE0CIg5U3MJSAi1CI262UgJcvxPyTKUCwB0RsdelArqsuXzzpQJMguj5CKYCigSXE1v/Aujf0Hkb/wIqrfPUWQMDGdP9ZLkOA4NPcq+rHQPaI45aAB4DG7yKf/spA1nSnDqrxgMSYfJZYsYDsvOUOqbHA6z081ljxwP6kwJ1E8oDmXIKdRjLA/ah0Gqf/QN6UYHCG/8D4CqN3/cABHNkiMbpAQQis8UMmwEEwuoSzsYCBDPx1yd4AgT+Kh8jYAMES5TYzO8JBHd0eXH+CQSxPaAK/A8Ebc/LrKIPBA0HBQdIDwRO2kHMGBwEh+Tq9OscBMjirFDeHARNAiEmphwEiYgoD0FJBPWdvXG7SQRyhVW2EGcERFX5y1RrBJydBKKB1gRP5P+hftcEON/or0ffBAzBfgMA3wQ55RPwj+IECWKp+ZrqBOIBVPFQ6gSxWmg//vYEhgg5q5n3BNx9UvBd/wQbxjI46f8EdDQesYMIBUN1lxFjIAWDPjVOVSAFU2gM+eYiBaUYiEfpIgUto6So/kcFeUOEvGlHBTH4/ydWaQVt4ChHM2oFg4AGtwFtBYJGobHIbgXRTxa12G4FNnvLinVzBXVrOlwedAXAP6LMaXYF/bcEezifBR1eKbf+nwWbrp2pGKAFdFBNoAOlBSUe+15ApQUFU3PSb64FQAmdxLmuBcDIbaOkrgUKhRRzdLIFgW+x9OSyBRHg6d2WsgX/wxo8rNwFd2PD7M3dBfSeqBw34gV9aOEHCwQGfDGEBMUFBl3glCfsLQYKZZns5S0Gtnzqs1c0Bg5QuJBpNAZDbQpCOTQGMg8hhjA5BsjHfPQOOga4dBn6LDoGP/t7ans7Bgk9/FozOwZAJ2DH0rUHq7cDmB0oCGgmpFSYFwkcSPqWSRoJ4SED0dW7CTrCnMmNcgrGGi+6nY0LYBV5NsMwDeFLsZ0JMQ323LFuqkENXscllSdCDQUttTpMQw0xCL9zvkMNwTBnCDNDDbIEF5BPJQ/8acSMgScPznlpZP0oD5djeAH3KQ/ciuu+Ni4PeS1QC/suD55yO0MlLg/fXrD5Zi4PPuZQ3uUxDyChNw1+5hJdcFPUe+cS3fl0aDXpEryXTwkr7BIM2/R0B+0SFGFTpet0E73ZWSdyIRs8+vyWMKUbYaIgYaHpHe+khnzH6R0UNwnNlgse+h+k8pgMHs2amV9JWR+plglGMlwfXG/TiUb8K8T6gqntUTbbuWpUWWA5jQ2W2kp7OXaBzcbYeznLZqo393056/SJJkTyOgdJPGUX8zpnSvG6aPU6vvSU8bZLPDvOiGNFYDxCQ14S9pQ91GEld+rHPYHyjbuKcz94CTI0d2hD2SAN1VlqQ4o3Pt11a0PVZg5DWXJDkCuWb6B3QytYsgk5eEOMGjqCHXpDu44WkKx7QzCbv+kFfUMMites9IRDMZTakoaFQwZ3HtIMikNC0oz1yYtDgVyKEXSdQ0YVjxF3nkMBTTs+AqJD7uHxJ+4ETFAtMqinBEzmR45LRQVMK9xDLzgGTN9m8f/7CkwM6rURuwpM17lkUoMLTD3tY5uZC0xe2BqemiJNGz5nT5yIVM8EAO0P5FRh+L908ORUHxWv3VvkVDJ519qB5VSU06BK4OVUIeLoxP7lVGyWjbSg6VTzWn0kY+lUcJ9LHTfpVIHCjmXI8FQfVtRTXfBUhbOkddfwVPg7LlagU1YIdEiwnVRWfAOyLVtpVnT0qFivbFYli2gFlHdWzkvSs0l4VmAwpw/lhlZkTqK7Rr1WKLgLMVC/VhrBrNJLwlYY1Sa/c8RWVKSLy2rIVkCsxaVpyVb95TLfPdZW8msnuofWVi+tD4Ln1lbGXslJoNhWsyopNDPgVltnZuEu5laE2aDt0OZWYrG7X1rmVggH4FUC5lZz1YDrMedWlLC0EP/pVpzWzFJG6Vbzlg4E4elWpU2tGxDpVqLFtvnq+VZZXbde7QJXmE/jEy4DV8DSF07gA1dquUQE3wNXpprtcQUDVzC+gvwVA1c2Wy5jZhdXYmfKH0EqVyLwuNlySFjOgmngPkhYdVVHjXRJWKBuxF0FSVgIfvB87UtY5Nx1NppLWHb6kSXlS1hPEXNcnUxYYpvUgaNMWGdBRw+aTFjo+NDkW1JYE6WGmZdVWBt3QvYNVVijDQfg9VVYjZSmNeaSZzl86Ljmk2d+h/PWhJNn+OIFTwqTZ+sxXiJTuWuPLaPW2GNtdrlhxPtjbakw2Hm2Gm8vjC3nYCtypX3PatMrcqaCHwXdpnIOr3bshKZybxf9LdKmcv/xjtVkpnJenHccHKtyuluLDa+ycgEwtFubsnKeiDyV2rJy9GZwxbeyckWJTMzQu3ITH7AcoLtyThu1WRXKcl8S07aUy3IorgcBNMxyx3dfPXnNckwYQvEgz3K6q86rrNByeSnQ/O7QckUJeic00XK4y08jQdFytKEApanTcvAug9/T03JJjPhDCNNyq5SNzhzTckINFLVM1HL1okk7O9RyTlBtu9zUckx4yS3V1HIBoK4vltVyzauNqDjVcq89Az+i1XLWdSkpPNVySNk8sGXXcuuHN2UC2HL33weDRtlyBtEwuMnZcpSibkHJ2nLoGy369edy/Pq2CM7ncotyKBSf53K8pN+F5+dygNsjuRjpcrrTrMk563JYSNSZ9hNz9CY0ngYTc7Jbm0KxFHM37EI4HBRzES4Swk8UcxseZVl8FHNDpArz8aZzakHGdJ6mc6ejURzUpnOAdfcn9fR0uimf1jCTddHMlFw783kgqlUp//Z5MRfjOJLOe10S/mXu5Xt80xQwxuV7D8/rwUzre9cFYSci63tqErRYDut77TaAMh0tgMN1F0AtLYCZDFPb+y6AZGvsoNAugIjMM55JL4DZKxrFFi+AGQqLtS8KhEqYJxLhCoRCtuD6RRGEmrgX55kRhBKGvpcPEoSq7NVjiBKEFXR33P0ahF2aSlh2GoSYRLouBySEGelBGvskhOyJlp/rM4SatYqc3jOEWvD1E6NahvpyLiB8ZZBUyH9TkXGQU1fQzBS4kg8YhTCQtKJZgSzXecSi2Mb+UzcQpiyVj1oDcqYSqgqol9amnve8vH3fphhkiO/04Kagq/UTvuGmuyEigNrvphDhnDIyOqeNL0SoWjun3wCKTuY8p1K0jVdoPKeoSY76QD2n+yTbvnA9p9Nxr2k9PqfvmtZT/z+npoO9dCI/p8ZmeE/iQKdK4ZOKbEGnvqRLX2dBp1P6mhWeQ6eehzWIk0OndrKlXERKpxNtOFeESqd4NlgRFkun0ffcDfBMp5jcjwqRTKdptK9n/E2nB17LP9RNpx4dTWDYUKck76BoqlCnKx9qwD9Rp7jxEIF0Uafnw0pyNlKnSvVIuIxSp1EP1fgn06cR7aADhm65EuNtuEFuudrMnja2brkC3po3Z9y6yKEmK+rcuqrpcGzx3LosgchtMd26luow79XduhD3RXDf3bpwLV3Ivt264U3NBQDdug696RNf3rqp9p32cN660+M+H4zeunGpQ3Ly3rrJcaroB966aNrOcL3fuie9+BRW37pwHcS05t+6mBrXdz7uwJH/vD6a78CWauXsbfDAL0/lxn/xwEf9+LIg88AW8KmX6vTAGCLErY4xwbt2NEtyM8Fi/+sYmjTBvx35cJs3wY1WrZb7RsHjwvdN8mXBEmQ5PTBnwf6wC1JQaMG9zeUUm/rBZSFMesH9wYi7o/hWAcKUxzo2+gXCSsAw2f4Iwl642SdPDMJddsxXZBDCbI6wsZsUwi/Pg3wYMcLTduZ1DjbC8Rt/P+N9xt2Rk9h0fsYAtP57XJnGcR50N9Tsxh+vRRVz8cYmbcrupiXHhmMtkIhA0lK8azVzQtLy4IdsHkbScG0NWv1W0gzw9aUzXtJLWZRnfZnXxgqXxRPM14i+u/Wu0tc0sO5BzIYI3IGKpRKGCOv/aTu2hgiDvY+/x4YIwZUCwmqHCF2GA4sZhwgduPOzx4cIWSHXzIGHCLoDWJB0kAgoy3iZm5AIzB8vCOKQCPPcfN6KkAgW50CDhLALTZ3gQcqwC4vheVtSsAuQXhFNkrAL2ylQrSuxC6Uv3roRsQstD7mBS7ELrPq/7pSxC+WDzQqnNwzLVAyXSDcMOOwYRrw3DMqQTQdTNwx3vkdOJzgMcid9mTo4DPMgwHleOAwXDKPW5DgMQslsk8o5DCBnmFw3OQwssOFAeTkMzj8DwEM5DPWCn76gOgzOr3rryToMd1l94sI6DFjkvWwqOgwafErUGzsMEEWhZxI7DLXyOlUrOwxBqqpuPDsMipLaGCw8DEbj2huqPAxweI/YEzwMss659508DEqmB/uekg0VwizaHZINIxVk9HuSDa2hNXOXkg1A6Bed85INLQ2STA2TDf6TCwWpkw0xaq7NdZMNx7Sriy2TDXoBWAGnkw3JCRoyAZQNYJcG06yUDY9i1qeQlA0g5MfXz5QNw5Gp+LyUDWpkn2brlQ32LJiP/pUNRAMxBJ2VDWGbR1MJlQ14WoepYJUN/kdgJdGWDWFJuKDxlg31uP3H6pYNrWZ+XJeWDZcTHXbwlg34wubjyJcN8lYHQQ2XDU11WY/Llw054Xsz4ZcNQSiQu2OXDe9jCyVLmA3RBbBEupgNpGjJwjuYDbnk+O5QmA2wkcLVHpgN1nxdS1aZDQGUxUfomQ2276K+RpkNM2Ns40GZDXWiQfRqmQ0dZr097nAQlkLLrPdwEA/cpK1vcBDn4Blu63AQ2BKctCDwENnVa8yk8BBpg7VvRPAQreLP4PPwEAKB9SjH8hAm6gImjPIQXgrZPZ7yEIgfLfDzoCTRZguGmKAkgp/vV4SgJH7PvJ9hoCSMthR1f78nuy4L8YS/J94an0o1vycI8RiMPb8nAypFaoO+PUD3lSiDvj0RZDxVhb49uVPIEee+PRl6+jRh0T+ntJ9Cx9E/U/JSOf/RPxVxxEXD0T+vhUTeb9I/Gxub5AXSP8Wto8WN0j+8RKcGa9I/o8IvBPHTP34OlVAD0z/n4+wcwNM/jaUlfuPTP2VI2zWjAkqmtLt1zwJKlLXqeqECShRCDvCpAkrttGFfsD5V+2r7ulw+VZ+TaRxZPlU0XCfjRT5V0XOFdZ91XsKzhyO+dV65ffDKWGZnUMRzcoxmZyFUbI5dZmcdMkZU8GZnxVcSSTxmZ0/G6aFdZ2cBi+tdimdnxItocJFnZ+v134CsZ2dA+gqw/Gdn6g9nyPRsaMySh2s8bGjyIGCdtmxoiNGQLmFsaI0kNBaayGl0+1lDfchpibISX/phbbWOh0EWYW1W7RRTimFtE5pvtlhhbSKgbyFAmHLZYbxy/Jhy9WS6BQSYckSSJfWOmHJv+eNdDZhyWk/fZ4EzdFJv62X7M3QHfeBwnDN0fCT7oo8zdCCGovICN3QpXNg+zDd0zLueC043dJsFiGTTN3THeE0sljt0NWsk3kY7dHy8ItcJO3ROBTaeCjt0UrelIvJBdEOoQ+LsQXRPAlF5gEF0rh4UbMhBdA1WYeVt8InwSVcKnfCJj1WMOUrwiYmV2sZm8IlJHuDkwumLQvPw8uTpi/+gFmCmho2DrziLzYaN8Ex+p7WGjZaguXlfho3Ftl/oybiOnsHiSMi4jqJkw/h0uI5iFrlx77iOMEbL1MdpkVYJfdj/aZF6uK1fUWmROUcU7NFpkQKB4vBXY57cB2yNZ2OeXaL9cCRjnlmujEjPY55SjUSv5GWe5jV8VNxlnmgu3c8fZZ4HtBzc/WWeAqZX2lpmnsOzbWbtZp4sfgcqgGae9ReWAQJmnin9hUhaZ55eLnFK0meevBevj5BnngwqxgooZ55qp+DI3WiewTd8qKBongWiv/GaaJ5MkHju5mieSnPjPq1pnolSBJxaaZ4tU/J6TWmeKpx8+KNpnvZtzGrPap5IDb3DDWqe0D21No1qnkU+xvUPap7deFqUelehDgZAushXoTeCcl61V6Faw9WYMFehB9R9Q+B4odz8K0iIeKGeWZFVqnihiExpx7t4ofEuSpp7faEa7zbgXX2huY24hod9obKYGu1QfaH/BRiPpHOw3tFI1PFzsAz0DKwjc7Ahj5+gCdm2XzQvH+rZtrrZNU+62bbKThu+qdm2XWsFUzTathwAsj6A2rZWw1aZ0dq2sdDcVzfatp33hr0fLrk0LkjZTi65xiQ980guuWK9skGhLrlJdON/XFC8IPb4v35QvI1zxjAwULyFdRIEf1C8pMzixqWUvfPyd2+1lL1Nb8NtrJS96Q+usN+UvQaK5HDrjscQ6yLtWI7Hk/KN2DiOxxa1oSZVjscuN43F4Y/HxDy1YD+Px3njPYcDj8eXP0MBB4/HTKIZgxeQx934CxZ3kMchply6m5DHBIc9kNKQxzXnPBMnp8cm7EIe+6fHzbw2W72nx/deVnQyp8cRT1jGR63HlwY+5vitx0I2A4xwrcd2zARL5K3H76zVXZ6uxzNlboCdrseoGKx3Oq7HfpuKTCSuxz4oMSydvsdaWMUMrb7H1Rh1BWe/x2fpzprvv8dTNLAKEcDHdqB13p/Ax6/HHkGkwMeihXQwQsDHlO2U2t3Bx2I4x7PtwceVzTKj/8HHXeBb0yLBx3p6yr4EwscoR4JJg8LH4grc1krCx9BaEU1Pwseww1tPh8THx8DDBvzExzBnOJ5zxMdMZTmjuMTHAGp695/Ix9h4MHwjyMeK/VjrWsjHIYTs44HIxxL1xJEFycfalxjyocnH407UQWrJx/7JasThycfJNdTk4srHpUG6GV7Kxw3bn3P5yseUQo0vdMrH+g4EYvZ+0wVWSiNeftNO",perfume:"Ht2Xs2IZc9XhSHNiGaL+2UPjRhr/VIZt7EYaFBpvPiJGGvnTVMj0Rhp4NsKgoEYawgApVMtHGkJGY/XyRxqgDFWMUUca5LuLaepHGrYIG/0ERxq1tYWhUEgatPc4QdNIGuthOtxoSBrMYhC8wkgax70fD7RIGjg+tHMBSRrRsPpuGEkaiNo73JRJGhKxXg+RSRpjBubmKUkau1TeNUrAIWTsq294wCG2/ny578Ah5Eq5Q2PCIRGKde4CwiGghNN6xcIhWe+EwqxrKcdk0Semayl+u9d4cehBFv460fToQcP35iwz6UG7sd8WoOlBkvpt90nzQWYhHWc880ENKSvvPHMc1nfcUm5zHGQVxN1Jcxz4QuGtR20dyJqrkYltHSwcS+VLbR18oZXMF8sdZr/IVeHLHSu6S0Mlyx2AxuNFAMwdPXJFld7MHa9EA/LzzB0/TDWd+icerOIj6AgnHqdUlV/bJx7vRUx16qkeojzFFJCpHgMAWDV0qR4Jou1HKKoeMbOzw5uqHi266EZHqh5/SS4hiV0hqYx6Z2FdITW0tpokXSFb2kVA0V4hUaIrPPBeIVX2skkUXiHW"}[e.kind]);const p=new Map,m=new DataView(h.buffer,h.byteOffset,h.length);if(h.length!==(t?774:63)*7)throw Error("Invalid caption supplement");for(let t=0;t<h.length;t+=7){const a=m.getUint32(t,true)*256+m.getUint8(t+6),n=m.getUint16(t+4,true);if(n>=e.entries.length)throw Error("Invalid caption reference");indexText(p,a,e.entries[n])}const b=new Map;return a=>{if(b.has(a))return b.get(a).slice();const n=labelHash(a),i=captionTag(a),r=many(p.get(n*256+i)).slice();for(let a=l[n&s-1];a>0;a=c[a])if(u[a]===n>>>0&&(t?e.notes[(a-1)*2+1]:e.tags[a-1])===i)r.push(e.entries[o[a]]);r.reverse();if(r.length>128&&b.size<24)b.set(a,r.slice());return r}})}const noiseQty=/^(?:[0-9]+(?:[.]\d+)?(?:pcs?|pieces?|units?|buah|unitas|piezas?|biji|unites?|unidades?|ml|ul|l|g|mg|kg|mm|cm|tes|tests?)?){1,2}$/;function fastAffix(e,t){if(t.length<5||t.length>480)return[];const a=[];for(let n=1;n<=Math.min(20,t.length-3);n++){if(t.charCodeAt(t.length-n)<=57&&noiseQty.test(t.slice(-n))&&!(/\d/.test(t[t.length-n-1])&&/^\d+$/.test(t.slice(-n))))a.push(...many(e.exact.get(t.slice(0,-n))),...many(e.codes.get(t.slice(0,-n))));if(t.charCodeAt(0)<=57&&noiseQty.test(t.slice(0,n)))a.push(...many(e.exact.get(t.slice(n))))}return a}function supplierMatch(e,t,a){if(e.kind!=="lab")return[];const n=t.slice(0,820);const i=n.match(/[\p{L}\p{N}]+(?:[./_-][\p{L}\p{N}]+)*/gu)||[];const r=[];for(const t of i){if(t.length<4||!/[0-9]/.test(t))continue;const n=keyText(t);for(const t of many(e.codes.get(n))){if(t.packet===7&&t.keys[0]===n&&(a.includes(t.brand)||t.labels.some(e=>a.includes(e))||a===n))r.push(t)}}return r}function fastEdge(e){if(e.edge)return e.edge;const t=1<<18,a=new Int32Array(t),n=e.entries.reduce((e,t)=>e+t.labels.length,0);const i=new Int32Array(n*4+1),r=new Uint32Array(n),s=new Uint16Array(n),l=new Uint32Array(n);const o=(e,a,n)=>{const i=e.length<12?2:e.length<20?4:6;const r=a===0?e.slice(0,i):a===1?e.slice(-i):a===2?e.slice(e.length-i>>1,e.length+i>>1):e.slice(0,3)+e.slice(-3)+e.length;return labelHash(r)+a*113+Math.imul(n,63689)&t-1};let c=0;for(let t=0;t<e.entries.length;t++){const n=e.entries[t].labels;for(let e=0;e<n.length;e++){const u=n[e],f=labelHash(u.replace(/\D/g,""));r[c]=t;s[c]=e;l[c]=f;for(let e=0;e<4;e++){const t=o(u,e,f),n=c*4+e+1;i[n]=a[t];a[t]=n}c++}}return e.edge={bucket:o,head:a,next:i,owners:r,ids:s,numbers:l,recent:new Map}}function scattered(e,t,a,n,i){const r=e.edge,{owners:s,ids:l,numbers:o}=r;const c=s.length;const u=(e,t)=>e.charCodeAt(t)&31|(e.charCodeAt(t+1)&31)<<5|(e.charCodeAt(t+2)&31)<<10|(e.charCodeAt(t+3)&31)<<15|(e.charCodeAt(t+4)&31)<<20|(e.charCodeAt(t+5)&31)<<25;const f=(e,t)=>e+Math.imul(t,7919)&65535;if(!r.groups){const t=new Uint32Array(65537),a=new Uint32Array(c*6);for(let a=0;a<c;a++)t[f(e.entries[s[a]].labels[l[a]].length,o[a])+1]++;for(let e=1;e<t.length;e++)t[e]+=t[e-1];const n=t.slice();for(let t=0;t<c;t++){const i=e.entries[s[t]].labels[l[t]],r=6*n[f(i.length,o[t])]++;a[r]=t;for(let e=0;e<5;e++)a[r+e+1]=u(i,e*6)}r.groups=t;r.data=a}const{groups:d,data:g}=r,h=new Int32Array(15);for(let e=0;e<5;e++)for(let a=0;a<3;a++)h[3*e+a]=u(t,e*6+a-1);const p=e=>(e|e>>>1|e>>>2|e>>>3|e>>>4)&34636833;for(const e of[0,1,-1]){const r=t.length+e,s=f(r,a),l=Math.min(5,Math.ceil(r/6));for(let e=6*d[s],t=6*d[s+1];e<t;e+=6){let t=0;for(let a=0;a<l;a++){const i=g[e+a+1],r=3*a;let s=p(i^h[r+1])&p(i^h[r])&p(i^h[r+2]);s-=s>>>1&1431655765;s=(s&858993459)+(s>>>2&858993459);t+=Math.imul(s+(s>>>4)&252645135,16843009)>>>24;if(t>n)break}if(t<=n)i(g[e])}}}function fastTypo(e,t){if(t.length<4||t.length>320||!/[a-z]/.test(t))return[];const{bucket:a,head:n,next:i,owners:r,ids:s,numbers:l,recent:o}=fastEdge(e);if(o.has(t))return o.get(t).slice();const c=Math.min(10,Math.max(1,Math.floor((t.length+1)/3))),u=t.replace(/\D/g,""),f=labelHash(u),d=DiracCatalogMatcher.titleDistance(t,c);const g=new Map,h=new Set;let p=c;function m(a){if(l[a]!==f||h.has(a))return;const n=e.entries[r[a]],i=n.labels[s[a]];if(Math.abs(i.length-t.length)>Math.min(c,p+2)||i.length<4||i.replace(/\D/g,"")!==u)return;h.add(a);let o=0;if(i.length===t.length){for(let e=0;e<i.length&&o<=p;e++)if(i[e]!==t[e])o++}else o=p+1;if(o>1)o=d(i);if(o>c||o>Math.max(1,Math.floor(Math.min(t.length+1,i.length)/3)))return;p=Math.min(o,p);if(!g.has(n)||o<g.get(n))g.set(n,o)}for(const e of[3,2,0,1]){const r=a(t,e,f);for(let e=n[r];e>0;e=i[e])m(e-1>>>2);if(e===3&&g.size&&(p<=1||[...g.keys()].some(e=>e.labels.some(e=>e.length===t.length&&e.slice(0,3)===t.slice(0,3)&&e.slice(-3)===t.slice(-3)))))break}if(!g.size||p===1&&t.length>=7&&t.length<=10||p>=2&&!g.keys().next().value.labels.some(e=>e.length===t.length&&e.slice(0,3)===t.slice(0,3)&&e.slice(-3)===t.slice(-3)))scattered(e,t,f,c,m);const b=p<2?t.length>=7&&t.length<=10&&p===1?1:0:p<5?1:2;const y=[...g.keys()].reverse().filter(e=>g.get(e)<=p+b).sort((e,t)=>g.get(e)-g.get(t));if(o.size>=8)o.delete(o.keys().next().value);o.set(t,y.slice());return y}const specialKeys=[["l5730","red","bin"],["l8128","yellow","bin"],["l1359","red","cabinet"]];function namedFamily(e,t){const a=e.kind==="lab";if(!a){if(t.length>=7&&t.length<96){let a=[];const n=t.replace(/^parfum|^perfume|^fragrance/,"").replace(/eaudeparfum/g,"edp").replace(/eaudetoilette/g,"edt");if(n.length>=6&&/^[a-z]/.test(n)){const t=n.replace(/(?:edp|edt|edc)?\d+(?:[.]\d+)?ml$/,"");const i=n.slice(t.length);if(t.length<4)return[];const r=e=>e.replace(/^(?:parfum|perfume|fragrance)(?!decant)/,"");if(!e.brandRoots){const t=new Map;for(const a of e.entries){a.brandNames=a.labels.map(r);for(const e of a.brandNames){indexText(t,e.slice(0,3),a);if(e.length>=8)indexText(t,e.slice(0,8),a);if(e.length>=16)indexText(t,e.slice(0,16),a)}}e.brandRoots=t}const s=many(e.brandRoots.get(t.slice(0,t.length>=16?16:t.length>=8?8:3)));for(const e of s)if(e.brandNames.some(e=>e.startsWith(t)&&(!i||e.endsWith(i)&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|eaudetoilette|[0-9])/.test(e.slice(t.length)))))a.push(e);if(!a.length&&t.length>7&&i){const n=e=>{if(e.length<t.length)return false;let a=0;while(a<t.length&&t[a]===e[a])a++;if(a===t.length)return true;if(a+1<t.length&&e[a]===t[a+1]&&e[a+1]===t[a])a++;for(a++;a<t.length;a++)if(t[a]!==e[a])return false;return true};for(const r of many(e.brandRoots.get(t.slice(0,3))))if(r.brandNames.some(e=>e.endsWith(i)&&n(e)&&/^(?:for(?:men|women)|pour(?:homme|femme)|unisex|men|women|homme|femme|edp|edt|edc|parfum|eaudeparfum|[0-9])/.test(e.slice(t.length))))a.push(r)}if(a.length)return a.sort((e,t)=>e.labels[0].length-t.labels[0].length)}}return[]}let n=[];if(/(?:firepr|firepo|fireresist|tahanapi|ignifug|coupefeu|antifuego)/.test(t)){const a=t.replace(/(?:firep[a-z]{1,4}f|fireresistant|tahanapi|ignifug[aeo]|coupefeu|antifuego)/,"");const i=/(?:merah|red|rouge|roj[oa])/.test(a)?"red":/(?:kuning|yellow|jaune|amarill[oa])/.test(a)?"yellow":null;if(i){const t=/(?:(?<!ca)bin|kotak|limbah|sisa|trash|poubelle|residu|box|sampah)/.test(a)?"bin":/(?:lemari|cabinet|almari|armoire|armario)/.test(a)?"cabinet":"";n=specialKeys.slice().reverse().filter(([e,a,n])=>a===i&&(!t||t===n)).map(t=>e.ids.get(t[0])).filter(Boolean)}}if(!n.length&&/rs232/.test(t)&&/turbid|kekeruh|turbiet|turbidez/.test(t))n=(e.serialMeters??=e.entries.filter(e=>e.labels.some(e=>e.includes("rs232")&&/turbid|kekeruh/.test(e)))).filter(e=>e.labels.some(e=>/cable|kabel/.test(e))===/cable|kabel/.test(t));return n}function collectBatch(e,t){if(e.kind!=="lab"||t.length<4||t.length>130)return[];const a=t.replace(/(?:96|48)(?:tes|tests?|pruebas?|ujian)$/,"");const n=[];for(let i=70713;i<e.entries.length;i++){const r=e.entries[i];if(r.brand===a||r.labels.some(e=>e.includes(a)||e+r.pack===t||r.brand+e===t||e+r.brand===t))n.push(r)}return n}function fastListResult(e,t={}){if(!e.length)return null;const a=e.length>1?[...new Set(e)]:e;return{entries:a,ids:a.map(e=>e.id),...t}}async function batchMatches(e){const[t,a]=await Promise.all([fastDirectory("lab"),extraDirectory()]),n=keyText(e);return collectBatch(t,n).concat(extraLookup(a,e,n)).filter(e=>!DiracLabWithdrawn(e.id)).map(e=>e.id)}const missingBatch=Error("Verified catalogue unavailable");let batchReady=false;const newPage=()=>loadOnce("lab-page",async()=>new TextDecoder("utf-8",{fatal:true}).decode(await fastBytes(fastData.new)));async function recoverBatch(e,t,a=true){const n=globalThis.DiracLabQuery;if(!n)return null;const i=await loadOnce(a?"lab-rescue":"lab-first",async()=>n.directory(a?await DiracBatchLab.all(await DiracJSON.read(DiracBatchLab.source)):await newPage(),keyText));return t()?fastListResult(n.select(i,keyText(e.replace(/\.webp$/i,"")))):null}const numbered=(e,t)=>e==="perfume"&&/nom|num|n[uú]m/i.test(t)?t.replace(/\b(?:nomor|nombor|number|num[eé]ro|n[uú]mero)\s*(?=\d)/gi,"no "):t;function directLabels(e){return Array.isArray(e)?{entries:e.slice(),ids:e.map(e=>e.id)}:{entries:[e],ids:[e.id]}}function captionPair(e,t,a,n){const i=e(t);if(i.length)return fastListResult(i,{caption:t});if(a.includes(" · ")){const t=a.split(" · ",32);for(let a=1;a<t.length;a++){const i=keyText(t.slice(0,a).join(" · ")),r=n.exact.get(i)||n.codes.get(i);if(!r)continue;const s=keyText(t.slice(a).join(" · ")),l=e(s);if(!l.length)continue;const o=many(r).filter(e=>l.includes(e));if(o.length)return fastListResult(o,{caption:s})}}}const qtyRe=/\s+\d+(?:[.,]\d+)?\s*(?:[umkµμ]?[gl]|mm|cm|pcs?|pieces?|units?|buah|tests?|tes|biji|piezas?)\s*[!#?*,]*$/i,orderTail=/(?:[+×@|•]|\s[·!x]+)\s*(\d{1,7}(?:[.,]\d{1,5})?\s*(?:[umkµμ]?[gl]|[cm]m|pcs?|pi[eè]ces?|units?|buah|unit[ée]s?|unidades?|biji|piezas?|tests?|tes)?)\s*[!#?*,]*$/i;function perfumeVariant(e){return e.replace(/^(fragrance|perfume|minyakwangi)(?=.*varia)/,"parfum").replace(/(?:pourfemme|paramujer|untukwanita)(?=varia)/,"forwomen").replace(/variant(?:e)?(?=sealed|scelle|precintado)/,"variasi").replace(/(tanpakotakpl\d+)varian(?=fw|gp)/,"$1variasi")}function textLead(e,t,a){const n=a.slice(0,1680).split(/\r?\n\s*\r?\n/,5),i=n[0].split(/\r?\n/,1)[0];const r=a=>{const n=keyText(a),i=e.exact.get(n)||!t&&e.exact.get(perfumeVariant(n)),r=t?.exact.get(n);if(i||r)return fastListResult([...many(i),...many(r)].filter(e=>!t||!DiracLabWithdrawn(e.id)))};if(i.length<380&&i.length<a.length&&(!i.endsWith(".")||a[i.length]==="\n")){const e=r(i);if(e)return e}if(!t){let t=i.split(/ (?:is a |es una |est une |adalah pilihan |est un |es un |ialah pilihan )/i,1)[0];if(t.length<245){t=t.replace(/^perfume /i,"Parfum ").replace(/BNIB (packaging|emballage|envase|pembungkusan|kemasan)/i,"$1 BNIB");t=t.replace(/(?:untuk wanita|pour femme|para mujer)/i,"for women").replace(/para unisex/i,"for unisex").replace(/l.emballage/i,"emballage");let a=r(t);if(a)return a;const n=/PL\s*\d+\)\s*[-–]\s*(.{8,90})/i.exec(t);if(n){const t=keyText(n[1]),a=e.entries.filter(e=>e.labels.some(e=>e.endsWith(t)));if(a.length)return fastListResult(a)}}return}if(/\b(?:entri|entry|entrée|entrada)\s+(?:l\d+|[a-z0-9]+[-./][a-z0-9])/i.test(a.slice(-390)))return;const s=/^Referensi foto laboratorium (\d+)\b/.exec(i);if(s){const t=e.ids.get(s[1]);if(t&&!DiracLabWithdrawn(t.id)&&t.labels[0].startsWith("referensifotolaboratorium"))return directLabels(t)}if(n.length>=4&&/\. (?:Ciri visual|Recorded visible|Les caract|Las caract|Caract)/i.test(n[1])){const e=n.slice(1,4).filter(e=>/\. (?:Ciri visual|Recorded visible|Les caract|Las caract|Caract)/i.test(e)).map(e=>e.split(/\. /,1)[0]).join(" ");for(const t of["Set","Set of","Ensemble","Conjunto"]){const a=r(t+e);if(a)return a}}const l=i.replace(/^(?:ilustrasi katalog ini me(?:nampilkan|maparkan)|this catalogue illustration depicts|cette illustration du catalogue représente|esta ilustración del catálogo representa)\s*«?\s*/i,"");const o=l.split(/ (?:aparece en |is listed |tercantum |disenaraikan |figure dans )/i,1)[0];if(l!==i||o!==l){const t=o===l?l.split(/\.\s|\s*»/,1)[0]:o;const a=r(t.replace(/^(?:cooler \(fin aluminium\)|penyejuk \(sirip aluminium\))$/i,"aluminium fin heat sink"));if(l!==i&&t.includes("(")){const n=keyText(t),i=e.pictures??=e.entries.filter(e=>e.keys[0]&&e.labels.some(t=>t.endsWith(e.keys[0]))&&!DiracLabWithdrawn(e.id));const r=i.filter(e=>e.labels.some(t=>t===n+e.keys[0]));if(r.length)return fastListResult([...a?.entries||[],...r])}return a}if(/\b(?:Biologix|Himedia)\b/i.test(i)){const e=r(i.split(/\.\s/,1)[0]);if(e?.entries.some(e=>/^(?:kasur|lampu)lab/.test(e.keys[0])))return e}if(/ (?:reference|referensi|rujukan|référence|referencia|untuk|para|pour|for|bagi) /i.test(a.slice(-340))){const t=keyText(a.slice(-360)).replace(/(\d)x(?=\d)/g,"$1"),n=keyText(l.split(/\. /,1)[0]);if(n.length<95){const a=e.samples??=e.entries.filter(e=>/^(?:kasur|lampu)lab/.test(e.keys[0])&&!DiracLabWithdrawn(e.id));const i=a.filter(e=>e.keys[1]&&t.includes(e.keys[1])&&e.labels.some(e=>e.startsWith(n)));if(i.length)return fastListResult(i)}}}function gram(e,t){return times32(((e.charCodeAt(t)*43+e.charCodeAt(t+1))*43+e.charCodeAt(t+2))*43+e.charCodeAt(t+3),2654435761)>>>14}function wordIndex(e,t){return loadOnce("words-"+e.kind,async()=>{const a=t?e.entries.concat(t.entries).filter(e=>!DiracLabWithdrawn(e.id)):e.entries;const n=new Uint32Array(262145),i=new Uint32Array(262144);let r,s=performance.now()+14;for(let e=0;e<2;e++){i.fill(0);for(let t=0;t<a.length;t++){for(const s of a[t].labels){if(s.length<4)continue;let head=(s.charCodeAt(0)*43+s.charCodeAt(1))*43+s.charCodeAt(2);for(let a=3;a<s.length;a++){const block=head*43+s.charCodeAt(a),l=times32(block,2654435761)>>>14;head=block-s.charCodeAt(a-3)*79507;if(i[l]===t+1)continue;i[l]=t+1;if(e)r[--n[l]]=t;else n[l]++}}if((t&2047)===2047&&performance.now()>s){await yieldSearchWork();s=performance.now()+14}}if(!e){for(let e=1;e<n.length;e++)n[e]+=n[e-1];r=new Uint32Array(n.at(-1))}}return{a:a,offset:n,list:r}})}const introWords=/^(?:(?:saya|aku|lagi|mau|ingin|butuh|cari|beli|tolong|carikan|nak|mohon|perlukan|i need|i want|i am looking for|looking for|show me|please|je cherche|je veux|busco|quiero|necesito|comprar)\s+)+/i;function rare(e,a){let t=0,i=1/0;for(let n=0;n+3<e.length;n++){let r=gram(e,n);a[r+1]-a[r]<i-t&&(t=a[r],i=a[r+1])}return[t,i]}async function everyday(e,a,t,i){const n=!!a;let r=t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/^[\s★!+]+/,"").replace(introWords,"").trim(),o=keyText(r.replace(/^(?:une? |una |an? )(?=(?:boite de petri|petri dish|pipette|becher|vaso de|probeta)\b)/,""));if(!o||o.length>170)return;const l=[...many(e.exact.get(o)),...many(a?.exact.get(o))].filter(e=>!n||!DiracLabWithdrawn(e.id)),s=/(?:^|[^\d.])((?:\d+(?:\.\d+)?x)?\d+(?:\.\d+)?(?:[umk]?l|[umk]?g|[cm]m))$/.exec(o)?.[1],u=n&&({__proto__:null,molecularbiology:"biologimolekuler",cellbiology:"biologisel",planttissueculturereagent:"reagenkulturjaringantanaman"}[o]||(/^[a-z]{3,14} [a-z]{2,3}$/.test(r)?r.replace(" ","for"):""));if((u||introWords.test(t))&&o.length>=4&&(n||!/^(?:parfum|perfume|minyak wangi) (?:lattafa asad|oud|kayu|vanill?a|vanille|boise|segar|manis|bunga)$/.test(r))){const t=e.phrases??=new Map,n=u?o+" "+u:o;if(t.has(n))return t.get(n);const{a:r,offset:l,list:s}=await wordIndex(e,a);if(!i())return;const c=[];for(const e of u?[o,u]:[o]){const[a,t]=rare(e,l);for(let i=a;i<t;i++){const a=r[s[i]];a.labels.some(a=>a.includes(e))&&c.push(a)}}if(c.length){const e=e=>e.labels[0].length-(u&&e.labels[0]===u?150:0)-(e.labels[0].startsWith(o)?120:e.labels.some(e=>e.startsWith(o))?105:0),a=fastListResult(c.length>6?c.map(a=>[a,e(a)]).sort((e,a)=>e[1]-a[1]).map(e=>e[0]):c.sort((a,t)=>e(a)-e(t)));return c.length>8&&(t.size>=128&&t.clear(),t.set(n,a)),a}}const aromas=n?[]:["vanil|vainil","manis|sweet|sucre|dulce","segar|fresh|frais|fresc","bunga|floral|flower|fleuri|flores","kayu|berkayu|wood|boise|amaderad","mawar|rose|rosa","jeruk|sitrus|citr|agrum","kopi|coffee|cafe","melati|jasmin|jazmin","buah|fruity|fruite|afrutad"].filter(e=>new RegExp("\\b("+e+")").test(r)),c=aromas[0],p=c&&new RegExp("\\b("+aromas.join("|")+")\\w*","g"),m=!n&&/\b(cowo[k]?|cewe[k]?|laki.laki|pria|lelaki|men|homme|hombre|wanita|perempuan|women|femme|mujer)\b/.exec(r),b=m&&/^(?:cowo[k]?|laki.laki|pria|lelaki|men|homme|hombre)$/.test(m[1]),g=!n&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(o);if(l.length&&!g&&!p&&!m&&!s)return fastListResult(l);n||(r=r.replace(/\b(?:cowok|cowo|laki laki|laki-laki)\b/g,"pria").replace(/\b(?:cewek|cewe)\b/g,"wanita"));let d,k=r.replace(/(\d)\s+(?=(?:[umk]?[lg]|[cm]m|pm)\b)/g,"$1").replace(/(\d)[.,](?=\d)/g,"$1.").replace(/\b(?:erlenmayer|erlenmeyr)\b/g,"erlenmeyer").replace(/\b(?:mikroscop|microskop)\b/g,"microscope").replace(/\bgelass?\s+ukurr?\b/g,"gelas ukur").replace(/\bneurritin\b/g,"neuritin");if(n||(k=k.replace(/number five/,"no5").replace(/di0r/g,"dior").replace(/sovaj|sauva@ge|sauvag+e|\bsavage(?=.*dior)/g,"sauvage").replace(/cristian dior/,"christian dior").replace(/\bno\s+(?=\d)/g,"no").replace(/\b(?:parfum|perfume|fragrance|minyak wangi|aroma|wangi|aromanya|scented|scent|bau|wangian|for|pria|lelaki|men|homme|hombre|wanita|perempuan|women|femme|mujer)\b/g," ")),p&&(k=k.replace(p," ")),n){const e=[[/\b(?:timbangan analitik|neraca analitik|analytical balance|balance analytique|balanza analitica)\b/,"neracaanalitik|analyticalbalance|balanceanalytique|balanzaanalitica|timbangananalitik"],[/\b(?:gelas (?:kimia|be[ka]er|beaker|beker)|bikar|becher|vaso de precipitados|beaker)\b/,"beaker|gelasbeker|bikar|becher|vasodeprecipitados|gelaskimia"],[/\b(?:gelas (?:ukur|takar)|silinder (?:ukur|penyukatt?)|graduatt?ed cylinder|measuring cylinder|eprouvette graduee|probeta(?: graduada)?)\b/,"gelasukur|gelastakar|graduatedcylinder|measuringcylinder|silinderukur|silinderpenyukat|eprouvettegraduee|probetagraduada"],[/\b(?:tabung tes|tabung reaksi|test tubes?|tubos? de ensayo|tubes? a essai|tabung uji)\b/,"tabungreaksi|testtube|tubodeensayo|tubeaessai|tabunguji"],[/\b(?:(?:(?:matraz|fiole|labu) )?erlenmeyer(?: flask)?|conical flask|kelalang kon)\b/,"erlenmeyer"],[/\b(?:pipet tetes|pipette compte.gouttes|dropp(?:er|ing) pipette|pipeta cuentagotas|pipet penitis)\b/,"pipettetes|droppingpipette|pipetpenitis|pipettecomptegouttes|pipetacuentagotas"],[/\b(?:cawan petri|petri dish|piring petri|(?:boite|placa) de petri)\b/,"cawanpetri|petridish|piringpetri"],[/\b(?:kertas (?:saring|turas)|filter paper|papier filtre|papel de filtro)\b/,"kertassaring|filterpaper"],[/\b(?:selang silikon|silicone tubing|tiub silikon|tube en silicone|tubo de silicona)\b/,"selangsilikon|tubingsilicone|siliconetubing|tiubsilikon"],[/\b(?:sarung tangan nitril|nitrile gloves?|gants en nitrile|guantes de nitrilo)\b/,"sarungtangannitril|nitrileglove|glovenitril"],[/\b(?:botol (?:semprot|pencuci|bilas)|wash bottle|pissette|frasco lavador)\b/,"botolbilas|washbottle|botolsemprot|botolpencuci"],[/\b(?:digital scale|(?:timbangan|penimbang|balanza) digital|balance numerique)\b/,"timbangandigital|neracadigital|digitalscale|digitalbalance|balanzadigital|penimbangdigital"]];for(const[a,t]of e)if(a.test(k)){d=t.split("|"),k=k.replace(a,"");break}}const f=k.replace(/\b(?:untuk|warna|dari|the|and|dan|a|an|of|de|du|la|le|el|en|au|aux|para|pour|un|une|una|dengan|with|yang)\b/g," ").trim().split(/\s+/).map(e=>keyText(e)).filter(Boolean),h=!n&&/^(?:arab|arabian|arabe|timurtengah|middleeast(?:ern)?)$/.test(f.join(""));h&&(f.length=0);const w=f.join(""),y=["glass|kaca|verre|vidrio","amber|cokelat|coklat","antibody|antibodi|anticorps|anticuerpo","human|manusia|humain|humano","protein|proteine|proteina","pipet|pipette|pipeta","neraca|timbangan|balance|balanza","microscope|mikroskop|microscopio","rack|rak|portoir|gradilla"].map(e=>e.split("|")),v=f.map(e=>n&&y.find(a=>a.includes(e))||[e]);if(d&&v.unshift(d),!d&&!h&&!c&&!m&&(!w||w.length<4&&"oud"!==w))return;const{a:x,offset:j,list:z}=await wordIndex(e,a);if(!i())return;let $,W=x.length;for(const e of v){if(e.some(e=>e.length<4))continue;const a=e.map(e=>rare(e,j)),t=a.reduce((e,[a,t])=>e+t-a,0);t<W&&($=a,W=t)}const R=$?1===$.length?z.subarray(...$[0]):[...new Set($.flatMap(([e,a])=>Array.from(z.subarray(e,a))))]:null;let L;if(!n&&(p||m||h)&&(L=await loadOnce("olfactory",async()=>{const e=/\/(parfum-(?:designer|lokal|niche|timur-tengah))\.html$/.exec(location.pathname),a=(await SiteCoreContentV2.decode(await DiracJSON.read("katalog-"+(e?.[1]||"parfum-designer")+".json"))).products;return new Map(a.map(e=>[String(e.code),[keyText(e.notes),String(e.title+" "+e.target+" "+e.notes).toLowerCase(),e.category]]))}).catch(()=>null),!i()))return;const S=[],checks=aromas.map(v=>new RegExp(v)),T=checks[0],q=s&&new RegExp("(?:^|[^0-9.])"+s.replace(".","\\.")),C=b?/\b(?:pria|lelaki|men|man|homme|hombre|maskulin|masculine|male)\b/:/\b(?:wanita|perempuan|women|woman|femme|mujer|feminin\w*|female)\b/;for(let e=0;e<(R?R.length:x.length);e++){const a=x[R?R[e]:e],t=a.labels,i=t[0],r=L?.get(a.id);if(h&&"Timur Tengah"!==r?.[2])continue;if(q&&a.pack!==s&&!t.some(e=>q.test(e)||e.endsWith(s)&&/\d{5,}/.test(e.slice(0,-s.length))))continue;if(T&&checks.some(re=>!re.test(r?.[0]||"")&&!re.test(i.replace(/azzaro|eros|lacoste/g,""))))continue;if(m&&!(b?/for(men|him)|untukpria|pourhomme|parahombre|lelaki/:/for(women|her)|untukwanita|pourfemme|paramujer|perempuan/).test(i)&&!C.test(r?.[1]||""))continue;if("oud"===w&&/poudr|cloud|proud|loud|boud|would/.test(i)&&!i.replace(/poudr|cloud|proud|loud|boud|would/g,"").includes("oud"))continue;if(!n&&m&&b&&/\b(?:women|femme|wanita|woman|female|feminine|unisex)\b/i.test(r?.[1]||"")&&!/formen|untukpria|pourhomme/.test(i))continue;if(!v.every(e=>e.some(e=>t.some(a=>a.includes(e)))))continue;let l=i.length;w&&!d&&!/^\d/.test(w)&&i.includes(w)&&(l-=i.startsWith(w)?180:110),t.some(e=>e===o)&&(l-=220),"oud"===w&&/oud$/.test(i)&&(l-=130),"sauvage"===w&&i.includes("diorsauvage")&&(l-=180),d&&!/rack|rak|gradilla|portoir/.test(w)&&/sikat|brush|holder|rack|^rak|clamp|adapter|stand$|penyangga|^set|botolpipet|mixer|accessor/.test(i)&&(l+=180),T&&T.test(i)&&!/azzaro|eros/.test(i)&&(l-=50),T&&/rose$/.test(i)&&!/tuberose/.test(i)&&(l-=25),s&&i.includes(s)&&(l-=20),"afnan9pm"===w&&i===w+"man"&&(l-=350),"lattafaasad"===w&&i.includes("asadfor")&&(l-=65),S.push([a,l])}return S.length?fastListResult(S.sort((e,a)=>e[1]-a[1]).map(e=>e[0])):void 0}async function briefIndex(e,t){return loadOnce("brief-"+e.kind,async()=>{if(!globalThis.SiteCoreI18n)await globalThis.SiteCoreI18nReady;await SiteCoreI18n.searchReady();let a=t?await DiracJSON.read("katalog-laboratorium.json"):(await SiteCoreContentV2.decode(await DiracJSON.read("katalog-"+(/\/(parfum-(?:designer|lokal|niche|timur-tengah))\.html$/.exec(location.pathname)?.[1]||"parfum-designer")+".json"))).products;if(!t)a=a.concat(await SiteCoreContentV2.decode((await DiracJSON.read("tambahan-parfum.json")).products));const n=new Map;let i=performance.now()+12;for(const r of a){const a=e.ids.get(String(t?r.id:r.code));if(!a||!r.desc||t&&DiracLabWithdrawn(a.id))continue;for(const e of["id","en","ms","fr","es"]){const t=keyText(SiteCoreI18n.searchText(r.desc,e).split("\n\n",1)[0]);if(!t)continue;const i=n.get(t);if(i)i.push(a);else n.set(t,[a])}if(performance.now()>=i){await yieldSearchWork();i=performance.now()+12}}return n})}function phraseForCustomer(raw,lab){const clean=raw.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[!?★#@|_*•]+/g," ").replace(/\s+/g," ").trim().replace(introWords,"");if(lab){const q=clean.replace(/^(?:alat (?:untuk |buat |nak )?|mesin )?(?:mengukur|pengukur|ukur|ngukur|cek) /,"ukur ").replace(/^(?:alat|mesin) (?:untuk |buat |nak )?/,"").replace(/^(?:lab(?:oratory)? |laboratorium |makmal )| (?:di |de |untuk )?(?:lab|laboratory|laboratorio|laboratoire|laboratorium|makmal)$/g,"");const labels={"pemutar sampel":"centrifuge","memutar sampel":"centrifuge","pemusing sampel":"centrifuge","pemisah sampel":"centrifuge",sentrifuge:"centrifuge",sentrifus:"centrifuge",sentrifugasi:"centrifuge",pengempar:"centrifuge",centrifuga:"centrifuge",centrifugeuse:"centrifuge","centrifuge machine":"centrifuge","sample spinner":"centrifuge","ukur kelembaban":"hygrometer","ukur kelembapan":"hygrometer","ukur kelembaban udara":"hygrometer","ukur kelembapan udara":"hygrometer","humidity meter":"hygrometer","medidor de humedad":"hygrometer","meter kelembapan":"hygrometer",hygrometre:"hygrometer","ukur kadar garam":"salinity meter","ukur salinitas":"salinity meter","ukur kadar air":"moisture meter","ukur suhu":"thermometer",termometer:"thermometer",termometerr:"thermometer",thermometre:"thermometer",termometro:"thermometer","temperature gauge":"thermometer","temperature meter":"thermometer","sukat suhu":"thermometer","ukur cahaya":"lux meter","ukur intensitas cahaya":"lux meter","ukur kebisingan":"sound level meter",menimbang:"analytical balance","penimbang elektronik":"digital balance","penimbang analitik":"analytical balance","timbangan lab":"digital balance","pengaduk magnet":"magnetic stirrer","pengaduk magnetik":"magnetic stirrer","pengaduk bermagnet":"magnetic stirrer","pengacau magnet":"magnetic stirrer","agitateur magnetique":"magnetic stirrer","agitador magnetico":"magnetic stirrer","magnetic mixer":"magnetic stirrer","melihat benda kecil":"microscope","melihat benda sangat kecil":"microscope",mikroskup:"microscope","pipet mikro":"micropipette","pipette mikro":"micropipette","micro pipette":"micropipette","pipet ukur":"graduated pipette","pipet berskala":"graduated pipette","pipet penetes":"dropping pipette","pipt tetess":"dropping pipette","pippet tetes":"dropping pipette","pipet tetas":"dropping pipette","pipette goutte a goutte":"dropping pipette","pipetta contagocce":"dropping pipette","bouteille de rincage":"wash bottle","botol basuh":"wash bottle","botol semburan":"wash bottle","botol semprot":"wash bottle",piseta:"wash bottle",pizeta:"wash bottle","frasco lavador":"wash bottle","labu ukur":"volumetric flask","kelalang volumetrik":"volumetric flask","fiole jaugee":"volumetric flask","matraz aforado":"volumetric flask","rak tabung reaksi":"test tube rack","rak tabung uji":"test tube rack","portoir pour tubes a essai":"test tube rack","gradilla para tubos de ensayo":"test tube rack","pemanas air":"water bath"};const part=q.match(/^(.*?)(?: (?:de |of )?(\d+(?:[.,]\d+)?) *(ml|ul|µl|μl|mililiter|milliliters?|millilitres?|mililitros?))?$/);if(part&&Object.hasOwn(labels,part[1]))return labels[part[1]]+(part[2]?" "+part[2]+(/^[µμu]/.test(part[3])?"ul":"ml"):"");if(q!==clean&&/^(?:thermometer|centrifuge|magnetic stirrer|microscope|hygrometer|ph meter|water bath|digital balance)$/.test(q))return q}else{const q=clean.replace(/\b(?:sampel|sample|tester decant|echantillon|muestra|sampul) (?:parfum|perfume|de parfum|de perfume|minyak wangi)\b/,"decant").replace(/\b(?:wangi |aroma |bau )?bunga (melati|melur|mawar|ros)\b/,"$1").replace(/\b(?:wangian|wanginya|wangi|aroma|scent|bau|harum)\b/g," ").replace(/\b(?:perempuan|cewek?|ladies|woman|femmes|mujeres)\b/g,"women").replace(/\b(?:cowok?|lelaki|laki-laki|man|hommes|hombres)\b/g,"men").replace(/\b(?:melur|jasmin|jazmin)\b/,"jasmine").replace(/\b(?:vanila|vainilla|vanille)\b/,"vanilla").replace(/\b(?:pour|para|yang|dengan|dari|untuk|with|a la|aux|con|berbau|notes? de|notes? of|notes?|de|del|la|y|dan|et|and)\b/g," ").replace(/\s+/g," ").trim();if(/^(?:decant|dekant) \d+(?:[.,]\d+)? *ml$/.test(q))return q;if(/\b(?:melati|jasmine|kopi|coffee|cafe|vanilla|rose|mawar|rosa|kayu|woody|boise|amaderad[oa]|bunga|floral|sitrus|citrus|agrumes|jeruk|buah|fruity|fruite|afrutad[oa]|manis|sweet|sucre|dulce|segar|fresh|frais|fresc[oa])\b/.test(q)&&!/(?:\bed[ptc]\b|eau de|\b(?:non|no|bukan|tanpa|sans|sin|without)\b)/.test(clean))return q}return""}function buyerTerms(e,a){const r=e.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/’/g,"'");let t=r.replace(/^[¡¿!\s]+|[?!\s]+$/g,"").replace(/^(?:(?:ada(?:kah)?|berapa(?:kah)?|harga(?:nya)?|apa ada|tersedia|boleh minta|apakah ada|apa punya|punya|jual|ready|do you (?:sell|have|carry)|where (?:do|can) i (?:buy|get|find)|how much (?:is|are)|price (?:of|for)|can i (?:get|buy)|i'd like|avez[ -]vous|vous avez|ou (?:acheter|trouver)|combien coute|prix (?:de|du)|je voudrais|tienen?|hay|donde (?:comprar|encontrar)|cuanto cuesta|precio de|busco comprar|ingin mencari)\s+|prix d')+/,"").replace(/^(?:un|une|unos|unas|una|an?|the) /,"").replace(/\s+(?:dong|ya|kah|please|svp|por favor|s'il vous plait)$/,"");if(a){t=t.replace(/\b(?:(?:d'un )?(?:setengah|half(?: a)?|demi|medio)[ -]lit(?:er|re|ro))\b/g,"500ml").replace(/\b(0[.,]\d{1,3})\s*(?:l|lit(?:er|re|ro)s?)\b/g,(e,a)=>Math.round(Number(a.replace(",","."))*1e3)+"ml").replace(/\b(\d+)\s*(?:millilit(?:er|re)s?|mililit(?:er|ro)s?|ml)\b/g,"$1ml").replace(/^(\d+ml) (.+)$/,"$2 $1").replace(/\b(?:cek|periksa(?:an)?|mengecek|ngukur|mengukur)\b/,"ukur").replace(/^alat (?:buat|untuk|nak) ukur /,"alat ukur ").replace(/^(?:alat (?:ukur )?|pengukur )?(?:ph|keasaman)(?: air)?$|^water ph (?:meter|tester)$|^(?:testeur|appareil de mesure) de ph (?:pour |de )?l'eau$|^medidor de ph (?:del |para )agua$/,"alat ukur ph").replace(/^(?:alat ukur suhu|pengukur suhu|termometer|thermometer|thermometre|termometro)(?: (?:untuk |for |pour |para )?(?:air|water|l'eau|agua))?$/,"thermometer").replace(/\bpipet (?:buat|untuk) (?:meneteskan|tetes)\b/,"pipet tetes").replace(/\b(?:kertas (?:buat |untuk )?(?:nyaring|menyaring|penapis)|^paper filters?$|papier de filtration|papel para filtrar)\b/,"filter paper").replace(/\b(?:box of |sekotak |sepasang |pair of |boite de |caja de )(?=(?:nitrile|sarung tangan|gants|guantes))/,"").replace(/sarung tangan (?:bahan|jenis|berbahan) /,"sarung tangan ").replace(/\b(?:probtea|proebta|probeat|porbeta)\b/,"probeta").replace(/\b(?:ukru|uukur)\b/,"ukur").replace(/\bpenykuat\b/,"penyukat").replace(/\bcylidner\b/,"cylinder").replace(/ (?:de |of )?(\d+)\s+ml\b/g," $1ml")}else{t=t.replace(/\b(?:for her|for ladies)\b/,"for women").replace(/\bfor him\b/,"for men").replace(/\b(?:bunga )?melur\b/,"melati").replace(/\b(?:with|con) (?:aroma a |(?=.*notes?\b))/,"").replace(/\b(?:notes? of |notes? de )/,"").replace(/ notes?$/,"").replace(/^wangi /,"parfum ").replace(/^diore? (?:suavage|savauge|sauvage)\b/,"dior sauvage")}return t!==r&&t.length>2?t:""}async function buyerMatch(e,a,r,t,u,n){const p=r?extraReady||await extraDirectory():null;if(!u())return;if(p?.exact.has(a)||p?.codes.has(a))return;if(introWords.test(n)){const e=await everyday(t,p,n,u);if(e||!u())return e}const l=keyText(e);const o=[...many(t.exact.get(l)),...many(p?.exact.get(l))].filter(e=>!r||!DiracLabWithdrawn(e.id));if(o.length)return fastListResult(o);return everyday(t,p,e,u)}function adjacentVariants(t,e,a,n){const s=t.match(/(?<=[A-Z])[a-z](?=[A-Z])|(?<=[A-Z]{2})[a-z](?=\s)|(?<=\s)[a-z](?=[A-Z][a-z]{2})|(?<=\s)[a-z](?=unis(?:eks|ex)\b)|(?<=[a-z])[a-z](?=\s+(?:uniseks|unisex|mixte)\b)/);if(!s)return;const i=a?extraReady:null;const c=n.exact.get(e)||i?.exact.get(e);if(!c)return;const r=keyText(t.slice(0,s.index)+t.slice(s.index+1));if(r.length!==e.length-1)return;const x=n.exact.get(r)||i?.exact.get(r);if(x)return fastListResult([...many(c),...many(x)].filter(t=>!a||!DiracLabWithdrawn(t.id)))}async function fastList(e,t,a=()=>true){const n=typeof t==="string"?t.trim():String(t||"").trim();if(!n||n.length>8192)return null;const i=e==="lab",r=/^n[°º]\s*\d+$/i.test(n)?"#"+n.slice(2).trim():i?n:numbered(e,n),s=i&&r.length>440;let l=verifiedDirectories.get(e);const o=s||r.length>=900?r.slice(0,440):r,c=l?.exact.get(o),u=i&&!c&&extraReady?.exact.get(o),f=(c||u)&&!/\d(?:mil|lit)/.test(o)?o:keyText(o.includes(".")?o.replace(/\.webp$/i,""):o);if(!f)return null;if(!l)try{l=await fastDirectory(e)}catch(e){if(!i||!a())throw e;return recoverBatch(r,a).catch(()=>{throw missingBatch})}if(!a())return null;if(r.length>16&&r.length<200&&(l.exact.has(f)||i&&extraReady?.exact.has(f))){const j=adjacentVariants(r,f,i,l);if(j)return j}if(r.length<=320&&f.length>=6&&!/[#|@★!\n]| \+ | · \d+$/.test(r)&&!l.codes.has(f)){const exact=l.exact.get(f),also=i&&extraReady?.exact.get(f);if(i&&extraReady&&also&&/^[A-Z]{7,20} \d{1,3} [A-Za-z]+$/.test(r)){const primary=[...many(exact),...many(also)].filter(v=>!DiracLabWithdrawn(v.id)),other=[];for(let p=0,end=r.indexOf(" ")-1;p<end;p++){if(f[p]===f[p+1])continue;const key=f.slice(0,p)+f[p+1]+f[p]+f.slice(p+2);for(const v of many(extraReady.exact.get(key)))if(!DiracLabWithdrawn(v.id)&&primary.some(t=>t.brand===v.brand&&t.category===v.category))other.push(v)}if(other.length&&primary.length)return fastListResult([...primary,...other])}if(!i&&exact&&!/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(f)&&!/^\d+$/.test(f))return directLabels(exact);if(i&&extraReady&&!extraReady.codes.has(f)&&!sharedKey(f)&&!/^laboratory |turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/i.test(r)&&!/^\d+$/.test(f)){if(exact&&!also&&!Array.isArray(exact)&&!DiracLabWithdrawn(exact.id))return directLabels(exact);if(also&&!exact&&!Array.isArray(also)&&!DiracLabWithdrawn(also.id))return directLabels(also)}}if(r.length<=440&&f.length>=5&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||extraReady&&!extraReady.exact.has(f)&&!extraReady.codes.has(f))){if((r.endsWith(".")||r.endsWith("…")||r.includes(" · ")||/[.,]/.test(r))&&f.length>=10){if(i&&r.includes(" · ")){const parts=r.split(" · ",24);for(let j=parts.length-2;j>0;j--){const k=keyText(parts[j]),hit=[...many(l.codes.get(k)),...many(extraReady.codes.get(k))].filter(v=>v.packet===7&&v.keys[0]===k&&!DiracLabWithdrawn(v.id));if(!hit.length)continue;const prefix=keyText(parts.slice(0,j-1).join(" ")),brand=keyText(parts[j-1]),candidates=hit.filter(v=>v.brand===brand&&(!prefix||v.labels.includes(prefix)));if(candidates.length)return fastListResult(candidates,{caption:keyText(parts.slice(j-1).join(" "))})}}const table=await fastCaptionTable(l);if(!a())return null;const hit=captionPair(table,f,r,l);if(hit)return hit}if(f.length<=320&&!/^pipe(?:t|tte) (?:tetes|titis|compte-gouttes)$/i.test(r)&&!/[\n@#|]/.test(r)){const equal=insertedLetters(l,i?extraReady:null,f,2);if(equal.length){const within=k=>{const extra=f.length-k.length;if(extra<0||extra>10||k.length<4)return false;let start=0;while(start<k.length&&f[start]===k[start])start++;if(!extra)return start+1<k.length&&k[start]===f[start+1]&&k[start+1]===f[start]&&k.slice(start+2)===f.slice(start+2);if(!start||k.slice(start)!==f.slice(start+extra))return false;const words=r.toLowerCase().split(/[^\p{L}\d.]+/u).map(w=>keyText(w));for(let st=start;st>0&&st>=start-10;st--){if(st!==start&&f[st]!==f[st+extra])break;const edit=f.slice(st-1,st+extra+1);if(!/^[a-z]+$/.test(edit))continue;let at=0;for(const w of words){if(at<st&&st+extra<at+w.length&&w.slice(st-at-1,st-at+extra+1)===edit)return true;at+=w.length}}return false},matches=equal.filter(e=>(!i||!DiracLabWithdrawn(e.id))&&e.labels.some(within));if(matches.length)return fastListResult(matches,{typo:true})}}}if(r.length>=4&&r.length<=155&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const p=phraseForCustomer(r,i);if(p){const h=i?extraReady||await extraDirectory():null;if(!a())return null;if(!h?.exact.has(f)&&!h?.codes.has(f)){const key=keyText(p),same=[...many(l.exact.get(key)),...many(h?.exact.get(key))].filter(x=>!i||!DiracLabWithdrawn(x.id));if(i&&same.length)return fastListResult(same);const z=await everyday(l,h,p,a);if(!a())return null;if(z)return z}}}if(r.length>=4&&r.length<=155&&!/[★@|\n]/.test(r)&&/\s/.test(r)&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const w=buyerTerms(r,i),z=!i&&/^p[ae]rfume? [\p{L} ]{2,24}$/iu.test(r)?await everyday(l,null,w||r,a):w&&keyText(w)!==f&&await buyerMatch(w,f,i,l,a,r);if(!a())return null;if(z)return z}if(r.length>=900){const t=textLead(l,i?extraReady||await extraDirectory():null,r);if(!a())return null;if(t){if(!i&&t.ids.length>1){const e=/(?:\b(?:entri|entry|entrée|entrada)\s+(p\d{1,5})\b|\b(?:katalog|catalogue|catálogo|code)\s*:\s*([a-z]*\d+)\b)/i.exec(r.slice(0,650));if(e){const a=t.entries.find(t=>t.id.toLowerCase()===(e[1]||e[2]).toLowerCase());if(a)return fastListResult([a,...t.entries])}}if(i&&t.ids.length>1){const n=await broaderList(e,r,a,l,f,i,s);if(!a())return null;if(n?.entries.length)return fastListResult([...n.entries.filter(e=>t.entries.includes(e)),...t.entries])}return t}}if(i&&r.length>=445&&r.length<900){const e=/ (?:tercatat pada katalog |tercantum pada daftar |appears in the laboratory |is listed in the laboratory |disenaraikan dalam |figure (?:au catalogue|dans la liste) |figura en (?:el cat[aá]logo|la lista) )/i.exec(r);if(e){const t=many(l.exact.get(keyText(r.slice(0,e.index)))).filter(e=>!DiracLabWithdrawn(e.id));if(t.length)return fastListResult(t)}}if(r.length<445&&(!l.exact.has(f)&&!extraReady?.exact.has(f)||!i&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(f))){const t=(i?r.replace(/(?<=\d)\s*[×x](?=\s*\d+\s*[cm]m\b)/gi,"x"):r).replace(orderTail,"").trim(),n=t===r?f:keyText(t),s=i?n:perfumeVariant(n);const o=e=>!i||!DiracLabWithdrawn(e.id);if(t.length>=35&&!t.includes(" · ")&&(i?t.includes("\n\n"):/\.\s|\.$/.test(t))){const e=await briefIndex(l,i).catch(()=>null);if(!a())return null;const r=e?.get(i?keyText(t.split("\n\n",1)[0]):n);if(r)return fastListResult(r)}if(i&&t.length>=30&&!extraReady?.exact.has(n)){const e=/ · (P\d{8,10}) · /i.exec(t);if(e){const t=many(l.codes.get(e[1].toLowerCase())).filter(e=>e.id.startsWith("l")&&o(e));if(t.length)return fastListResult(t)}if(t.endsWith(".")&&!t.includes(" · ")){if(t.includes(", dan ")&&t.length<240){const e=await setDescriptions(t,false,true).catch(()=>null);if(!a())return null;if(e?.captionExact){const t=e.rows.map(e=>l.ids.get(String(e.id))).filter(e=>e&&o(e));if(t.length)return fastListResult(t)}}const e=t.indexOf(". ");if(e>2&&e<185){const a=keyText(t.slice(0,e)),n=many(l.exact.get(a)).filter(o);if(n.length&&n.some(e=>e.packet===1))return fastListResult(n);if(!n.length&&t.length<=240){const e=l.variants??=new Map;if(!e.size)for(const t of l.entries)if(t.packet===4&&t.keys[1]&&o(t))for(const a of t.labels)if(a.endsWith(t.keys[1]))indexText(e,a.slice(0,-t.keys[1].length),t);const t=e.get(a);if(t)return fastListResult(many(t))}}}}if(!i&&t.includes(" · ")&&t.length>25){const e=t.split(" · ");while(e.length>1){e.pop();const t=l.exact.get(keyText(e.join(" ")));if(t)return fastListResult(many(t))}}if(t.length>=38&&!t.includes(" · ")&&!extraReady?.exact.has(n)){if(i){const e=t.replace(/^Items documented in the image include /i,"Set of ").replace(/^Barang yang dicatat pada imej termasuk /i,"Set ").replace(/^Les objets documentés dans l.image comprennent /i,"Ensemble ").replace(/^Los objetos documentados en la imagen incluyen /i,"Conjunto ");if(e!==t){const t=many(l.exact.get(keyText(e))).filter(e=>o(e)&&e.packet===6);if(t.length)return fastListResult(t)}}const e=/ (?:termasuk kelompok |is listed (?:under |in the )|disenaraikan (?:di bawah |dalam )|figure dans la cat[eé]gorie |figura en la categor[ií]a |tercantum dalam kategori |tercatat pada katalog |is offered as |es una opci[oó]n |merupakan pilihan |adalah pilihan |is an option |est une option |ialah pilihan )|\. (?:Keterangan ilustrasi |Illustration caption |L[eé]gende de l.illustration |Descripci[oó]n de la ilustraci[oó]n )/i.exec(t);if(e&&e.index>=3){const a=keyText(t.slice(0,e.index)),n=many(l.exact.get(a)).filter(o);if(n.length){if(n.length>1&&i){const a=keyText(t.slice(e.index)),i=e=>e.keys.some(e=>e.length>=5&&a.includes(e));n.sort((e,t)=>+i(t)-+i(e))}return fastListResult(n)}}}if(i&&t.length<82){const t=n.replace(/^(?:(?:alat(?:buat|untuk)?(?:meng|ng|peng)?ukur|pengukur|meter)(?:ph|keasaman)(?:air)?|(?:water)?phmeter(?:air)?|phmetrepoureau|medidordephparaagua)$/,"alatukurph").replace(/^(?:(?:alat(?:buat|untuk)?(?:meng|ng|peng)?ukur|pengukur)suhu(?:badan|air)?|watertemperaturethermometer|thermometrepoureau|termometroparaagua)$/,"thermometer").replace(/^(?:alat(?:buat|untuk)?(?:ng|meng|peng)?ukur(?:kekeruhanair|turbiditas)|waterturbiditymeter|turbidimetre|medidordeturbidez)$/,"turbiditymeter").replace(/^(?:kacamatakeselamatan|safetyglasses|cerminmatakeselamatan|lunettesdeprotection|gafasdeseguridad)$/,"kacamatapelindung").replace(/^(?:mikroskop(?:untuk)?(?:sekolah|pelajar)|schoolmicroscope|microscopescolaire|microscopioescolar)$/,"mikroskop");if(t!==n){const n=l.exact.get(t);if(n)return fastListResult(many(n).filter(o));const r=await broaderList(e,t,a,l,t,i,false);if(!a())return null;if(r)return r}}if(t!==r&&/(?:x\d+$|·\s*\d)/i.test(r)&&n!==f&&f.length<320&&(!i||extraReady)){const e=insertedLetters(l,i?extraReady:null,f,true).filter(e=>o(e)&&e.labels.some(e=>e.replace(/\D/g,"")===f.replace(/\D/g,"")));if(e.length)return fastListResult(e,{typo:true})}if(n!==f&&i&&!extraReady){await extraDirectory();if(!a())return null}if(s!==n||t!==r){const e=i?extraReady||await extraDirectory():null;if(!a())return null;const t=[...many(l.exact.get(s)),...many(e?.exact.get(s))].filter(o);if(t.length&&!l.exact.has(f)&&!e?.exact.has(f))return fastListResult(t)}if(!introWords.test(t)&&n.length>=7&&n.length<=320&&!l.exact.has(n)&&!l.codes.has(n)&&(!i||extraReady&&!extraReady.exact.has(n)&&!extraReady.codes.has(n))&&!/^\d+$/.test(n)){const e=n.replace(/\D/g,"");const a=i?extraReady:null;const c=insertedLetters(l,a,n,true);if(/\d(?:[a-z]{1,10}[.,]|[.,][a-z]{1,10})\d/i.test(r)){const e=keyText(r.replace(/(\d)(?:[a-z]{1,10}[.,]|[.,][a-z]{1,10})(?=\d)/gi,"$1."));const t=[...many(l.exact.get(e)),...many(a?.exact.get(e))].filter(o);if(t.length)return fastListResult(t,{typo:true})}if(s!==n)c.push(...insertedLetters(l,a,s,true));const u=c.filter(t=>o(t)&&t.labels.some(t=>t.replace(/\D/g,"")===e&&t.length>=4));if(u.length&&u[0].labels.some(t=>{if(t.length!==n.length-1)return false;let i=0;while(i<t.length&&t[i]===n[i])i++;return n.slice(i+1)===t.slice(i)}))return fastListResult(u,{typo:true});if(u.length&&!(!i&&/\b(?:cewek?|cowok?|aux?|sovaj|number|oud|arab|rose|scent|bau|melati|kopi|jeruk|mawar)\b/i.test(t))&&!(i&&/\b(?:tabung uji|glass?|tub[eo]s?|penitis|scale|penimbang|balance|balanza|p[eé]tri|conical|kelalang|tiub|nitril[eoa]?|botol|lavador|bottle|pissette|kertas|filter|filtre|filtro)\b/i.test(t))&&(!i&&u.some(e=>e.labels.some(e=>e.length===n.length-1))&&!/\b(?:aroma|wangi|pria|wanita|men|women|lelaki|homme|hombre|mujer|femme)\b/i.test(t)||!(/(?:di[o0]r|lattafa|chanel|^bikar|^gelas (?:kimia|ukur|takar)\b|^tabung tes|^selang|tubing|^pipet tetes|^timbangan (?:digital|analitik)|^pipeta de vidrio)/i.test(t)||!i&&t.length<=44&&/\b(?:parfum|perfume|aroma|minyak wangi|afnan|fragrance)\b/i.test(t))))return fastListResult(u,{typo:true})}const c=introWords.test(t);if(c||!i&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(n)||t.length<=154&&!t.includes(" · ")&&(!l.exact.has(n)&&!l.codes.has(n)&&!extraReady?.exact.has(n)&&!extraReady?.codes.has(n))&&(i?/(?:\b(?:selang|tubing|timbangan|tabung|protein\w*|beaker|bikar|gelas|erlenm\w*|b[eé]cher|antibodi|pipet\w*|silinder|graduatt?ed|probeta|microscope|mikroscop|eprouvette|éprouvette|biology|tissue culture|precipitados|measuring|tubes?|tubos?|scale|penimbang|balance|balanza|p[eé]tri|conical|kelalang|tiub|silikon|nitril[eoa]?|botol|lavador|bottle|pissette|kertas|filter|filtre|filtro)\b)/i:/\b(?:parfum|perfume|fragrance|minyak|bois[eé]|woody|scent|dior|di0r|oud|vanilla|sauva\w*|manis|chan[eé]l|afnan|lattafa|cristian|ysl)\b/i).test(t)){const e=i?extraReady||await extraDirectory():null;if(!a())return null;if(c||!e?.exact.has(n)&&!e?.codes.has(n)){const n=await everyday(l,e,t,a);if(!a())return null;if(n)return n}}}if(r.length>=900){if(i)return broaderList(e,r,a,l,f,i,s);const t=r.slice(0,475),n=/(?:\b(?:entry|entri|entrée|entrada|registro|ficha)\s+(p\d{1,5})\b|(?:katalog|catalogue|catálogo|code)\s*:\s*([a-z]*\d+)\b|\b(PARFUM\d{1,6})\b)/i.exec(t);if(n){const e=n[1]?.toLowerCase()||n[2]||n[3],t=l.ids.get(e)||l.ids.get(e.toUpperCase());if(t)return directLabels(t)}const o=keyText(t.slice(0,225));for(let e=o.length;e>=12;e--){const t=l.exact.get(o.slice(0,e))||l.codes.get(o.slice(0,e));if(t)return directLabels(t)}for(let e=11;e>=4;e--){let t=l.exact.get(o.slice(0,e));if(t&&!Array.isArray(t)&&t.labels[0]===o.slice(0,e))return directLabels(t)}if(o.length>=40){const e=o.slice(0,32),t=l.entries.filter(t=>t.labels.some(t=>t.startsWith(e)));if(t.length)return fastListResult(t)}return null}if(i&&/^la?bl?\d{1,6}$/.test(f)){const e=f.replace(/^la?b/,"");const t=l.ids.get(e)||newBatchId(e)&&(extraReady||await extraDirectory()).ids.get(e);if(t&&a()&&!DiracLabWithdrawn(e))return fastListResult([t,...many(l.codes.get(f))]);if(!a()||DiracLabWithdrawn(e))return null}if(!s&&!r.includes("#")&&!r.includes(" + ")&&!/^[a-z]*\d+$/.test(f)){const e=o===f&&c?c:l.exact.get(f);if(e&&i&&/^laboratory /i.test(r)&&!l.codes.has(f)){const t=l.exact.get(f.slice(10));if(t)return fastListResult([...many(e),...many(t)].filter(e=>!DiracLabWithdrawn(e.id)))}if(!i){if(e&&!l.codes.has(f))return directLabels(e)}else if(!sharedKey(f)&&!(f.length<44&&/^anti|^(?:poly|mono)clonalanti|^recombinantanti/.test(f))){if(e&&!Array.isArray(e)&&!l.codes.has(f)&&!DiracLabWithdrawn(e.id)&&!/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(f))return directLabels(e);if(extraReady&&!e&&!l.codes.has(f)){const e=o===f&&u?u:extraReady.exact.get(f),t=extraReady.codes.get(f);if(e&&!t)return directLabels(e);if(t&&!e&&many(t).some(e=>e.keys[0]===f))return directLabels(t)}}}if((r.includes(" ")||/[+×@|·!]/.test(r))&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const t=i?/^(?:alat (?:lab|makmal)|lab(?:oratory|oratorium|oratoire|oratorio)?|makmal|peralatan (?:laboratorium|makmal)|[eé]quipement de laboratoire|equipo de laboratorio)\s+/i:/^(?:minyak wangi|parfum|perfume|pewangi|fragrance)\s+/i;const n=r.replace(orderTail,"").trim();let o=r.replace(t,"").trim();if(!i&&o===r&&n===r&&r.length<210&&!r.includes(" · "))o=r.replace(/(?<!\bde)\s+(?:minyak wangi|parfum|perfume|pewangi|fragrance)$/i,"").trim();const c=o!==r?o:n,u=c===r?f:keyText(c);if(c&&c!==r){if(n!==r&&!s&&/[+·]/.test(r)){const e=await fastCaptionTable(l);if(!a())return null;const t=captionPair(e,f,r,l)||captionPair(e,keyText(n),n,l);if(t)return t}const t=i?extraReady||await extraDirectory():null;if(!a())return null;if(!t?.exact.has(f)&&!t?.codes.has(f)){const s=[...many(l.exact.get(u)),...many(t?.exact.get(u)),...many(l.codes.get(u)),...many(t?.codes.get(u))];if(o!==r&&r.length<320&&qtyRe.test(r)){const e=keyText(r.replace(qtyRe,""));s.push(...many(l.exact.get(e)),...many(t?.exact.get(e)))}if(s.length){if(n===r&&u.length<5)s.push(...insertedLetters(l,t,f));const e=keyText(r.slice(n.length));return fastListResult(s.sort((t,a)=>+(a.pack===e)-+(t.pack===e)))}const c=insertedLetters(l,t,f);if(c.length)return fastListResult(c,{typo:true});if(i&&n===r&&u.length>=13&&o.length<160&&!r.includes(" · ")){const e=[l,t].flatMap(e=>e.entries.filter(e=>e.labels.some(e=>e.startsWith(u))&&!DiracLabWithdrawn(e.id)));if(e.length)return fastListResult(e)}if(n!==r&&o!==r){const e=keyText(n);const a=[...many(l.exact.get(e)),...many(t?.exact.get(e))];if(a.length)return fastListResult(a)}if(n!==r||o!==r&&u.length>=3&&r.length<(i?42:210)&&!r.includes(" · ")&&!/^fragrance world\b/i.test(r)){const t=n!==r?n:o;if(n===r&&f.length>25){const e=captionPair(await fastCaptionTable(l),f,r,l);if(!a())return null;if(e)return e}if(!i&&u.length===4){const e=l.entries.filter(e=>e.labels.some(e=>e.includes(u)));const t=e=>e.labels[0].length-(e.labels.some(e=>e.includes(u)&&/^(?:$|for|ed[pct]|eau|pour|\d)/.test(e.split(u)[1]))?90:0);if(e.length)return fastListResult(e.sort((e,a)=>t(e)-t(a)))}const s=await broaderList(e,t,a,l,keyText(t),i,i&&t.length>440);if(s||!a())return s}}}}return broaderList(e,r,a,l,f,i,s)}async function broaderList(e,t,a,n,i,r,s){const l=fastListResult,o=keyText;if(r&&i.length<40&&!n.exact.has(i)&&!n.codes.has(i)&&!t.includes("#")){const e=n.families??=new Map(DiracProductLocales.labSearchFamilies().flatMap(e=>e.concat(e[1]==="Erlenmeyer flask"?["erlenmeyer"]:[]).map(t=>[o(t),e])));const t=e.get(i);if(t&&(i.length<5||/^(?:thermometer|microscope|graduated pipette|dropping pipette|test tube|erlenmeyer flask|glass beaker|volumetric flask|graduated cylinder|glass funnel|sampler)$/i.test(t[1]))){const e=t.map(e=>o(e)),a=t=>!t.labels.some(t=>e.some(e=>e.length>3&&t.includes(e)))||/clip|clamp|rack|holder|stand|adapter|coupler/.test(t.labels[0]);const i=(n.groupHit??=Object.create(null))[e[1]]??=n.entries.filter(t=>t.labels.some(t=>e.some(e=>e.length<5?t.startsWith(e)||t.endsWith(e):t.includes(e)))&&!DiracLabWithdrawn(t.id)).sort((e,t)=>e.labels[0].length-t.labels[0].length+100*(+a(e)-a(t)));if(i.length)return l(i)}}if(r&&/^(?:(?:timbangan|neraca|penimbang)analiti[ks]|analyticalbalance|balanceanalytique|balanzaanalitica)$/.test(i)){const e=n.analytical??=n.entries.filter(e=>e.labels.some(e=>/analyticalbalance|balanceanalytique|balanzaanalitica|neracaanalitik|timbangananalitik/.test(e))&&!DiracLabWithdrawn(e.id)).sort((e,t)=>e.labels[0].length-t.labels[0].length);if(e.length)return l(e)}if(r&&i.length<44&&!t.includes("#")){const e=antiH.exec(i);if(e){const t=extraReady||await extraDirectory();if(!a())return null;const r=[...many(t.exact.get(i)),...many(n.exact.get(i)),...many(t.codes.get(i)),...many(n.codes.get(i))];if(r.length){const a=t.exact.has(i)?[...many(t.near.get(i))]:[];for(let r=e[0].length;r<i.length;r++){if(i.charCodeAt(r)<=57)continue;const e=i.slice(0,r)+i.slice(r+1);a.push(...many(t.exact.get(e)),...many(n.exact.get(e)))}if(a.length)return l([...r,...a],{typo:"mixed"})}}}if(s){const e=t.slice(0,440),r=extraReady||await extraDirectory();if(!a())return null;const s=quotedBatch(e,i,r).concat(quotedBatch(e,i,n));if(s.length)return l(s);if(t.length>=900){const e=await(globalThis.DiracLabQuery?.detailLead(t,n,o,fastCaptionTable,setDescriptions));if(!a()||e)return e||null;if(t.length>=980&&/\n\s*\n/.test(t))return null}i=o(t)}if(t.length>6&&t.includes(" + ")){const e=t.lastIndexOf(" + "),s=o(t.slice(0,e)),c=o(t.slice(e+3));if(s&&/^\d/.test(c)){const e=r?extraReady||await extraDirectory():null;if(!a())return null;const t=[...many(n.exact.get(i)),...many(e?.exact.get(i)),...many(n.exact.get(s)),...many(e?.exact.get(s)),...many(n.codes.get(s)),...many(e?.codes.get(s))];if(t.length)return l(t.sort((e,t)=>+(t.pack===c)-+(e.pack===c)))}}if(r&&sharedKey(i)&&!t.startsWith("#")){const e=extraReady||await extraDirectory();if(!a())return null;return l([...many(e.exact.get(i)),...many(e.codes.get(i)),...many(e.ids.get(i)),...many(n.exact.get(i)),...many(n.codes.get(i)),...many(n.ids.get(i))])}if(r&&newBatchId(i.replace(/^lab/,""))){const e=i.replace(/^lab/,""),t=(extraReady||await extraDirectory()).ids.get(e);if(t&&a())return l([t]);if(!a()||DiracLabWithdrawn(e))return null}if(!t.includes("#")&&!/^[a-z]*\d+$/.test(i)){const e=n.exact.get(i);if(e&&!Array.isArray(e)&&!n.codes.has(i)&&(!r||!DiracLabWithdrawn(e.id)&&!/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(i)))return l([e])}if(i.length>=4&&i.length<=1100&&(!n.exact.has(i)&&!n.codes.has(i))&&(t.length>38||t.endsWith(".")||t.includes(" · ")||e==="perfume")){const e=await fastCaptionTable(n);if(!a())return null;const r=captionPair(e,i,t,n);if(r)return r;if(t.length>40&&!t.includes(" · ")){const t=lengthSlot(i);for(let a=Math.min(i.length-3,320);a>=3;a--){if(!(n.widths[t+(a-1>>>5)]&1<<(a-1&31)))continue;const r=n.exact.get(i.slice(0,a));if(!r)continue;const s=i.slice(a),o=e(s).filter(e=>many(r).includes(e));if(o.length)return l(o,{caption:s})}}}if(r&&t.includes(" · ")&&!n.exact.has(i)&&!n.codes.has(i)&&/(?:elabscience|b[t ]+lab|himedia|invitrogen|biologix)/i.test(t)){const e=extraReady||await extraDirectory();if(!a())return null;const r=quotedBatch(t,i,e).concat(quotedBatch(t,i,n));if(r.length)return l(r)}const c=e=>n.ids.get(e)||n.ids.get(e.toUpperCase())||n.ids.get(e.toLowerCase());const u=/^(#|lab[- ]?)?([a-z]*\d+)$/i.exec(t),f=u?c(u[2]):/^[a-z]+\d+$/.test(i)?c(i):null;if(f&&u?.[1])return l([f]);if(t.includes("#")){let e;for(const a of t.matchAll(/·\s*#([a-z]*\d+)(?=$|[\s·.,;:!?\/])/gi)){const t=c(a[1]);if(!t||e&&t!==e){e=null;break}e=t}if(e)return l([e])}const d=many(n.exact.get(i)),g=many(n.codes.get(i));if(f)return l([f,...d,...g]);const h=t.replace(/^(?:judul|nama produk|product name|product title|title|titre|nom du produit|t[ií]tulo|nombre del producto|tajuk|deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu,"").replace(/\s+(?:deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu," ");let p;if(r&&i.length>=2&&![...d,...g].some(e=>!DiracLabWithdrawn(e.id))){p=extraReady||await extraDirectory();if(!a())return null;if(t.length>120||t.includes(" · ")){const e=quotedBatch(t,i,p).concat(quotedBatch(t,i,n));if(e.length)return l(e)}}if(!d.length&&!g.length&&!p?.exact.has(i)&&!p?.codes.has(i)&&i.length<=320){const e=o(h.replace(qtyRe,""));if(e&&e!==i){const t=[...many(n.exact.get(e)),...many(p?.exact.get(e))];if(t.length)return l(t)}const a=insertedLetters(n,p,i);if(t!==i&&/^[a-z0-9.]+$/i.test(t))a.push(...insertedLetters(n,p,t.toLowerCase()));if(a.length&&(!/\d+(?:kg|mg|ug|g|ml|ul|l|mm|cm|tests?|tes|pcs?|units?)$/.test(i)||!fastAffix(n,i).length&&!p?.exact.has(e)))return l(a,{typo:true})}if(p){const e=extraLookup(p,t,i);if(e.length){if(p.categoriesByName.has(i)){const t=e=>e.labels.some(e=>e.startsWith(i)||e.endsWith(i));return l([...e,...n.entries.filter(t),...p.entries.filter(t)])}if(p.brands.has(i))return l([...n.entries.filter(e=>e.brand===i),...e]);return l(e)}}if(r&&!d.length&&!g.length&&/^[a-z]{2,10}[- ]\d{3,10}[a-z]?$/i.test(t)){const e=globalThis.DiracLabQuery?.reference?.(n,i);if(e)return l(e)}if(!r&&!d.length&&!g.length&&i.length>=6&&i.length<=48&&/\s/.test(t)){const e=t.toLowerCase().match(/[a-z]{3,}/g);if(e?.length===2&&e.join("")===i){const[t,a]=e,r=DiracCatalogMatcher.titleDistance(i,2),s=[];for(const e of n.entries){const n=e.labels[0];if(!n.includes(t)&&!n.includes(a))continue;let l=n.startsWith(i)?0:n.includes(i)?1:n.includes(t)&&n.includes(a)?2:3;if(l===3&&r(n.slice(0,i.length))>2&&r(n.slice(0,i.length+1))>2&&r(n.slice(0,i.length-1))>2)continue;s.push([e,l,n.length])}if(s.length){s.sort((e,t)=>e[1]-t[1]||e[2]-t[2]);const e=s[0][1];return l(s.filter(t=>e===3||t[1]<3).map(e=>e[0]),{typo:e===3})}}}if(r&&!d.length&&!g.length&&t.length<175&&/\s/.test(t)&&/plastik|gading|porsel|ivory|porcelain|muestra|echantillon|sampel|graduated|pour|cerat/i.test(t)){const e=wordMatches(n,t);if(e.length)return l(e)}if(!d.length&&!g.length&&i.length>6){const e=lookupKey(t),a=many(n.exact.get(e));if(a.length)return l(a);const i=t.split(/[·;|\n]/,1)[0];if(i.length>=4&&i.length<t.length){const e=many(n.exact.get(o(i)));if(e.length)return l(e)}}if(e==="lab"&&i.length<85&&/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(i)&&!t.includes("·")){const e=i.replace(/\d+(?:pcs?|pieces?|buah|units?|biji|piezas?|unites?|unidades?)$/,"");const t=/portab(?:le|el)|portati[fl]|mudahalih|handheld|pocket|genggam/;const a=e.replace(/(?:air|water|deleau|delagua)$/,"").replace(/(?:alat)?(?:pengukur|penguji|ukur|uji|meter)?(?:kekeruhan|airkeruh|turbiditas)|turbidi?met(?:er|re|ro)|turbidity(?:met(?:er|re)|tester|monitor)?|(?:medidorde)?turbidez|turbidite|nephelometer|nefelomet(?:er|ro)/g,"").replace(t,"").replace(/(?:standar[d]?|piawaian|norm[ae])?iso/,"");if(!a){const a=n.meters??=n.entries.filter(e=>e.labels.some(e=>/turbidimet|turbidity|kekeruhan|turbidez|turbidite|nephelomet|nefelomet/.test(e)));const i=t.test(e),r=e.includes("iso");const s=a.filter(e=>(!i||e.labels.some(e=>t.test(e)))&&(!r||e.labels.some(e=>e.includes("iso"))));if(s.length)return l([...d,...g,...s])}}if(e==="lab"&&globalThis.DiracLabQuery&&i.length<=320&&(!d.length||d.length>1||/elisa|himedia|biologix|btlab|elabscience|\d(?:g|ml|mg|ul|ug|tests?|tes)$/.test(i))){const e=DiracLabQuery.find(n,i,d,g);if(e.length)return l([...e,...d,...g])}if(d.length||g.length){const a=e==="lab"&&/\s\+\s*\d+(?:[.,]\d+)?\s*(?:[umkµμ]?[gl])$/i.test(t)?fastAffix(n,i):[];return l([...d,...g,...a])}let m=h===t?i:o(h);if(m!==i&&n.exact.has(m))return l(many(n.exact.get(m)));if(e==="lab"&&/^(?:fireproof|fireporrf|tahanapi|fireresistant|ignifuge|ignifugo)$/.test(m)){const e=n.fire??=n.entries.filter(e=>e.labels.some(e=>/fireproof|fireresistant|tahanapi|ignifug/.test(e)));if(e.length)return l(e)}const b=/^(?:(?:sku|ref(?:erence)?|kode(?: produk)?|product code|code(?: produit)?|código|kod(?: produk)?|référence)\s*[:#-]?\s+|#)?([a-z]*[- ]?\d+|[a-z0-9]+[-./_][a-z0-9.-]+)(?:[\s,;|/!]+(?:x\s*)?\d+(?:[.,]\d+)?\s*(?:pcs?|ml|ul|µl|mg|kg|g|mm|cm|l|buah|units?|biji|pieces?|tests?|tes)?)?$/iu.exec(h);if(b){const e=o(b[1]),t=c(e),a=[...many(n.exact.get(e)),...many(n.codes.get(e))];if(t||a.length)return l(t?[t,...a]:a)}const y=h.replace(/\s+(?:[x×]\s*\d+|\d+\s*(?:pcs?|pieces?|units?|buah|unit[ée]s?|unidades?|biji|piezas?))\.?\s*$/iu,"");const k=y===h?m:o(y);if(k&&k!==m){const e=c(k),t=[...many(n.exact.get(k)),...many(n.codes.get(k))];if(e||t.length)return l(e?[e,...t]:t)}if(e==="lab"&&m.length<95&&!t.includes("·")&&/(?:firepr|firepo|fireresist|tahanapi|ignifug|coupefeu|antifuego|rs232)/.test(m)){const e=namedFamily(n,m);if(e.length)return l(e)}const x=fastAffix(n,m);if(x.length){if(x.length>1){const e=x.filter(e=>e.labels.some(t=>{if(!m.startsWith(t))return false;const a=m.slice(t.length);return a&&/^\d+(?:\.\d+)?(?:kg|mg|ml|ul|g|l|tests?|tes)$/.test(a)&&(e.pack===a||e.keys.some(e=>e===a||e===a+"m"||e.endsWith(a)&&!/\d/.test(e.slice(-a.length-1,-a.length))))}));if(e.length)return l(e)}return l(x)}const w=supplierMatch(n,t,m);if(w.length)return l(w,{detail:true});if(m.length>=4&&m.length<=1100){const i=[];const r=lengthSlot(m);if(m.length>9)for(let e=Math.min(m.length-3,320);e>=3;e--){if(!(n.widths[r+(e-1>>>5)]&1<<(e-1&31)))continue;const t=m.slice(0,e),s=n.exact.get(t);if(!s)continue;const c=m.slice(e);if(c.endsWith("ilustrasikemasan")){const e=many(s).filter(e=>e.packet===7&&e.pack&&c.endsWith("kemasan"+e.pack+"ilustrasikemasan"));if(e.length){const t=await DiracJSON.read(DiracBatchLab.source),n=[];for(const i of e){if(!a())return null;const e=Number(i.id),r=(await DiracBatchLab.load(t,e))[(e-68403)%1e3];if(r?.id!==e)continue;const s=o(r.subcategory),l=o(r.sourceName);const u=c.startsWith(l)?c.slice(l.length):c;if(u===s+"kemasan"+i.pack+"ilustrasikemasan"||u===s+"pilihankemasan"+i.pack+"ilustrasikemasan")n.push(i)}if(n.length)return l(n)}}const u=many(s).filter(e=>e.labels.includes(c)||e.keys.includes(c)||c===e.pack);if(u.length)return l(u);i.push([many(s),c])}if(n.kind==="perfume"||i.length||m.length>=8){let r;try{r=await fastCaptionTable(n)}catch(n){if(e!=="lab"||!a())throw n;return recoverBatch(t,a).catch(()=>{throw missingBatch})}if(!a())return null;for(const[e,t]of i){const a=new Set(r(t)),n=e.filter(e=>a.has(e));if(n.length)return l(n,{caption:t})}const s=r(m);if(s.length)return l(s,{caption:m});if(k!==m&&k.length>=4){const e=r(k);if(e.length)return l(e,{caption:k});for(const[e,t]of i){const a=k.slice(m.length-t.length);if(!a)continue;const n=new Set(r(a)),i=e.filter(e=>n.has(e));if(i.length)return l(i,{caption:a})}}}}if(k.length>=4&&k.length<=320){if(k.length>=5&&k.length<56&&/^[a-z]+$/.test(k)){const e=e=>e.labels.some(e=>e.includes(k));const t=n.entries.filter(e);if(p)t.push(...p.entries.filter(e));if(t.length)return l(t)}const e=substituted(n,p,k);if(e.length)return l(e,{typo:true});const t=p?closeLabels(p,k):[],a=closeLabels(n,k);if(t.length||a.length){const e=DiracCatalogMatcher.titleDistance(k,10);const n=t=>Math.min(...t.labels.map(t=>e(t)),...t.packet===7?[e(t.keys[0])]:[]);const i=[...a,...t].map(e=>[e,n(e)]).sort((e,t)=>e[1]-t[1]);if(i[0][1]<=Math.min(10,Math.max(1,Math.floor(k.length*.37))))return l(i.filter(e=>e[1]<=i[0][1]+1).map(e=>e[0]),{typo:true})}}if(/\s/.test(t)&&t.length<175){const e=wordMatches(n,t).concat(p?wordMatches(p,t):[]);if(e.length)return l(e,{typo:!e.some(e=>e.labels.some(e=>e.includes(k)))})}const L=a=>{if(e==="lab"&&globalThis.DiracLabQuery){a=DiracLabQuery.restrict(t,a);if(!a.length)a=DiracLabQuery.approximate(n,t,k)}return l(a,{typo:true})};if(e==="lab"){const e=/^(.{4,}?)(\d+(?:[.]\d+)?(?:mg|kg|g|ml|ul|l|tests?|tes))$/.exec(m);if(e){const[,t,a]=e,i=[];for(let e=70713;e<n.entries.length;e++){const r=n.entries[e];if(r.pack===a&&r.labels.some(e=>e.startsWith(t)))i.push(r)}if(i.length)return l(i.sort((e,t)=>e.labels[0].length-t.labels[0].length));const r=fastTypo(n,m),s=fastTypo(n,t).filter(e=>e.pack===a);if(s.length||r.length)return L([...r,...s])}}if(/[a-z][@$!](?=[a-z])/i.test(h)){const e=o(h.replace(/([a-z])([@$!])(?=[a-z])/gi,(e,t,a)=>t+(a==="@"?"a":a==="$"?"s":"i")));const t=many(n.exact.get(e));if(t.length)return L(t)}const D=namedFamily(n,k);if(D.length)return l(D);const A=o(y,true);const M=A!==k?[...fastTypo(n,A),...fastTypo(n,k)]:fastTypo(n,k);if(y!==h&&(!M.length||!/[!#|／~]$/.test(y.trim()))){const e=fastTypo(n,m);if(e.length)return L([...e,...M])}if(M.length||e==="lab")return L(M);return null}
 function initialTitles(kind,search,grid,status,previous,next,pageLabel,hydrate,lookupOnly=false) {
 if(!search||!globalThis.DiracJSON)return null;
 if(!lookupOnly)restore(search);
@@ -8918,7 +3514,7 @@ if(lookupOnly)return {async lookup(raw,valid){
  await show(token,query);
  return valid()&&token===version&&hits?.length?hits:null;
 }};
-const warm=()=>{if(kind==='lab'){void extraDirectory().catch(()=>{});DiracJSON.read(DiracBatchLab.source).catch(()=>{});}void fastDirectory(kind).catch(()=>{});};
+const warm=()=>{if(kind==='lab'){DiracJSON.read(DiracBatchLab.source).catch(()=>{});}Promise.all([fastDirectory(kind),kind==='lab'?extraDirectory():null]).then(([d,x])=>{if(!navigator.connection?.saveData&&!(navigator.deviceMemory<4)&&search.isConnected&&document.visibilityState==='visible')return wordIndex(d,x)}).catch(()=>{});};
 search.addEventListener('focus',warm,{once:true});
 if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType))(globalThis.requestIdleCallback||setTimeout)(()=>{if(document.visibilityState==='visible'&&search.isConnected&&search!==document.activeElement)warm()});
 search.addEventListener('input',onInput);onInput();
@@ -10011,906 +4607,906 @@ const seals=searchIndexSourceSeals[page],asset=searchIndexAssets[assetKey];
       return !conflict;
     };
   }
-  function index(rows, productOf, getLanguage, legacyFields, legacyNames, legacyCopy, displayTitles) {
-    const names=legacyNames?titleLookup(rows,productOf,legacyNames,legacyCopy):null;
-    const photos=legacyNames?photoLookup(rows,productOf):null;
-    const captionMatches=async(raw,filter)=>{
-      if(!photos||!await photos.ready())return new Map();
-      const candidates=photos.match(raw);if(!candidates.size)return candidates;
-      const scoped=Array.from(candidates.keys()).filter(filter||(()=>true));if(!scoped.length)return new Map();
-      const local=titleLookup(scoped,productOf,legacyNames,legacyCopy);
-      if(await local.ready()){const exact=local.match(raw);if(exact.size)return exact;}
-      return new Map(scoped.map(row=>[row,candidates.get(row)]));
-    };
-    const brands = new Map();
-    const exactTitles = new Map(),orderedTitles=new Map(),equivalentTitles=new Map(),wordPostings=new Map();
-    const meaningKey=words=>words.length>1?words.slice().sort().join(' '):'';
-    const orderKey=value=>{
-      const text=markedNumberWords(value);
-      const words=normalize(text).split(' ');
-      return words.length>=2?words.sort().join(' '):'';
-    };
-    const termsByDigitsAndLength = new Map(), titleGrams=new Map();
-    // Index stored title spellings and bucket padded numeric IDs separately.
+function index(rows, productOf, getLanguage, legacyFields, legacyNames, legacyCopy, displayTitles) {
+const names=legacyNames?titleLookup(rows,productOf,legacyNames,legacyCopy):null;
+const photos=legacyNames?photoLookup(rows,productOf):null;
+const captionMatches=async(raw,filter)=>{
+if(!photos||!await photos.ready())return new Map();
+const candidates=photos.match(raw);if(!candidates.size)return candidates;
+const scoped=Array.from(candidates.keys()).filter(filter||(()=>true));if(!scoped.length)return new Map();
+const local=titleLookup(scoped,productOf,legacyNames,legacyCopy);
+if(await local.ready()){const exact=local.match(raw);if(exact.size)return exact;}
+return new Map(scoped.map(row=>[row,candidates.get(row)]));
+};
+const brands = new Map();
+const exactTitles = new Map(),orderedTitles=new Map(),equivalentTitles=new Map(),wordPostings=new Map();
+const meaningKey=words=>words.length>1?words.slice().sort().join(' '):'';
+const orderKey=value=>{
+const text=markedNumberWords(value);
+const words=normalize(text).split(' ');
+return words.length>=2?words.sort().join(' '):'';
+};
+const termsByDigitsAndLength = new Map(), titleGrams=new Map();
+// Index stored title spellings and bucket padded numeric IDs separately.
 
-    function indexTitleGrams(label){
-      const seen=new Set();
-      for(let at=0;at<label.length-1;at++){
-        seen.add(label.slice(at,at+2));
-        if(at+2<label.length)seen.add(label.slice(at,at+3));
-      }
-      for(const gram of seen)add(titleGrams,gram,label);
-    }
-    function gramCandidates(query,radius){
-      const count=radius+1,available=query.length-radius;
-      if(available<2*count)return null;
-      const candidates=new Set();
-      // Gap the segments so a transposition cannot spoil two anchors.
+function indexTitleGrams(label){
+const seen=new Set();
+for(let at=0;at<label.length-1;at++){
+seen.add(label.slice(at,at+2));
+if(at+2<label.length)seen.add(label.slice(at,at+3));
+}
+for(const gram of seen)add(titleGrams,gram,label);
+}
+function gramCandidates(query,radius){
+const count=radius+1,available=query.length-radius;
+if(available<2*count)return null;
+const candidates=new Set();
+// Gap the segments so a transposition cannot spoil two anchors.
 
-      for(let part=0;part<count;part++){
-        const start=Math.floor(part*available/count)+part;
-        const end=Math.floor((part+1)*available/count)+part;
-        const segment=query.slice(start,end),width=Math.min(3,segment.length);
-        let shortest;
-        for(let i=0;i<=segment.length-width;i++){
-          const posting=titleGrams.get(segment.slice(i,i+width));
-          if(!posting){shortest=null;break;}
-          if(!shortest||posting.length<shortest.length)shortest=posting;
-        }
-        if(shortest)for(const label of shortest){
-          if(Math.abs(query.length-label.length)<=radius&&label.includes(segment))candidates.add(label);
-        }
-      }
-      return candidates;
-    }
-    let titleTask,gramTask;
-    const buildGrams=()=>gramTask||=(async()=>{
-      let count=0,deadline=Date.now()+12;
-      for(const label of exactTitles.keys()){
-        if(!digitsOf(label))indexTitleGrams(label);
-        if((++count&255)===0 && Date.now()>=deadline){await new Promise(resolve=>setTimeout(resolve,0));deadline=Date.now()+12;}
-      }
-    })();
-    const literalTitleKey=numericKey;
-    const spellingGroups=[
-      ['beaker',/\b(?:gelas (?:kimia|beker|piala)|bikars?|bechers?|vasos? de precipitados|beakers?)\b/g],
-      ['graduated cylinder',/\b(?:gelas ukur|silinder (?:ukur|penyukat|bersenggat)|measuring cylinders?|eprouvettes? graduees?|probetas? graduadas?|graduated cylinders?)\b/g],
-      ['pipette tip',/\b(?:ujung pipet|hujung pipet|mata pipet|embouts? de pipette|puntas? de pipeta|pipett?e? tips?)\b/g],
-      ['erlenmeyer',/\b(?:labu erlenmeyer|kelalang (?:erlenmeyer|kon)|fioles? erlenmeyer|matra(?:z|ces) erlenmeyer|erlenmeyer flasks?|conical flasks?)\b/g],
-      ['edp',/\beau de parfum\b/g],['edt',/\beau de toilette\b/g],['edc',/\beau de cologne\b/g],
-      ['extrait de parfum',/\b(?:perfume extract|extracto de perfume|ekstrak (?:parfum|minyak wangi))\b/g]
-    ];
-    const titleForms = value => {
-      const literal=String(value ?? '').replace(/[™℠®]/gu,'').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu, '').normalize('NFKC');
-      const units=unitText(literal), canonical=literalTitleKey(units);
-      const forms=[canonical];
-      if(units!==literal){const raw=literalTitleKey(literal);if(raw!==canonical)forms.push(raw);}
-      let wording=units.normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
-      const original=wording;
-      for(const [name,pattern] of spellingGroups)wording=wording.replace(pattern,name);
-      if(wording!==original){const alias=literalTitleKey(wording);if(!forms.includes(alias))forms.push(alias);}
-      return forms;
-    };
-    const titleKey = value => titleForms(value)[0];
-    const displayed=p=>displayTitles ? displayTitles(p) : p.localize ? searchLanguages.map(l=>p.localize(l,true).name) : legacyNames ? legacyNames(p,(v,l)=>globalThis.SiteCoreI18n?.searchText?.(v,l)||v) : [];
-    const digitsOf = value => value.replace(/[^0-9.~*/:-]/g,'');
-    const {seriesAllowsVariant,seriesAllowsDescribedVariant}=globalThis.DiracCatalogMatcher;
-    const variantCache=new WeakMap();
-    function variantScope(raw,filter,query=declaredVariants(raw)) {
-      if(!Object.keys(query).length)return filter;
-      const wantedBrands=[];
-      if(query.sterile||query.pack){
-        const words=normalize(raw).split(' ');
-        for(let i=0;i<words.length;i++){
-          for(let width=Math.min(5,words.length-i);width>0;width--){
-            const phrase=words.slice(i,i+width).join(' ');
-            if(phrase.length>=4 && /\p{L}/u.test(phrase)&&!knownFamilies.has(phrase)&&brands.has(brandKey(phrase))){
-              wantedBrands.push(' '+phrase+' ');i+=width-1;break;
-            }
-          }
-        }
-      }
-      return row=>{
-        if(!filter(row))return false;
-        const p=productOf(row);
-        let spec=variantCache.get(p);
-        if(!spec){
-          spec=declaredVariants([p.catalogSearch?.[0],p.sourceName,p.title,...displayed(p),p.size,p.unit,p.concentration,p.target,p.condition,p.format].filter(Boolean).join(' | '));
-          variantCache.set(p,spec);
-        }
-        if((query.pack&&!spec.pack)||(!seriesAllowsVariant(query,spec)&&(!(query.volume||query.mass||query.length||query.diameter)||!seriesAllowsDescribedVariant(query,spec,unitText([p.catalogVisual,p.workbookCaption,p.desc].filter(Boolean).join(' | '))))))return false;
-        if(wantedBrands.length&&(p.confirmedBrand||p.brand)){
-          const names=[p.brand,p.confirmedBrand,...identityNames(p)].filter(Boolean).map(name=>' '+normalize(name)+' ');
-          if(wantedBrands.some(phrase=>!names.some(name=>name.includes(phrase))))return false;
-        }
-        return true;
-      };
-    }
-    const buildTitles = () => titleTask ||= (async () => {
-      await globalThis.SiteCoreI18n?.searchReady?.().catch(()=>{});
-      let stop = Date.now()+16;
-      for (let i=0;i<rows.length;i++) {
-        const row=rows[i], p=productOf(row);
-        const primary=p.catalogSearch?.[0] || p.title;
-        const declared=[p.confirmedBrand,p.brand].filter(Boolean);
-        const keys=new Set(declared.map(brandKey));
-        if (!keys.size) for(const k of ['biologix','himedia']) if(normalize(primary).startsWith(k+' '))keys.add(k);
-        for (const k of keys) add(brands,k,row);
-        const shown = displayed(p);
-        const shownNames=new Set(shown.filter(Boolean)),signatures=new Set(),meanings=new Set(),rowWords=new Set();
-        for(const value of new Set([...shownNames,primary,p.sourceName,p.alternateName,p.title,...identityFields(p)].filter(Boolean))){
-          const words=identityWords(value);
-          for(const word of words)rowWords.add(word);
-          if(shownNames.has(value)){signatures.add(orderKey(value));meanings.add(meaningKey(words));}
-        }
-        for(const signature of signatures)if(signature)add(orderedTitles,signature,row);
-        for(const key of meanings)if(key)add(equivalentTitles,key,row);
-        for(const word of rowWords)add(wordPostings,word,i);
-        const terms=new Set([primary,p.sourceName,p.alternateName,p.catalogNumber,p.internalSku,...shown,...(p.catalogKey?.startsWith('l')?[p.catalogSearch?.[1]]:[])].filter(Boolean));
-        const aliases=new Set([...terms].flatMap(titleForms));
-        for (const label of aliases) {
-          if (!exactTitles.has(label)){
-            const digits=digitsOf(label);
-            add(termsByDigitsAndLength,digits+'|'+label.length,label);
-          }
-          add(exactTitles,label,row);
-        }
-        if ((i&255)===255 && Date.now()>=stop) { await new Promise(resolve=>setTimeout(resolve,0)); stop=Date.now()+16; }
-      }
-    })();
-    const familyCache=new Map();
-    function familyMatches(raw,titles,filter){
-      const query=normalize(raw),family=knownFamilies.get(query);
-      if(!family)return null;
-      let members=familyCache.get(family);
-      if(!members){
-        members=new Map();
-        const possible=new RegExp(family.map(compact).join('|'));
-        const phrase='(?:'+family.join('|')+')';
-        const whole=new RegExp('(?:^| )'+phrase+'(?: |$)');
-        const head=new RegExp('(?:^| )'+phrase+'(?:$| (?=\\d|with |without |for |type |sterile|non sterile))');
-        const accessory=new RegExp('(?:for|of|with) (?:the |a )?'+phrase+'(?: |$)');
-        const checked=new Set();
-        for(const [label,entries] of exactTitles){
-          if(!possible.test(label))continue;
-          for(const row of entries){
-            if(checked.has(row))continue;
-            checked.add(row);
-            const p=productOf(row);
-            const shown=displayed(p);
-            const names=[...shown,p.sourceName,p.catalogSearch?.[0],p.title].filter(Boolean).map(normalize);
-            if(names.some(name=>whole.test(name))||p.concentration&&whole.test(normalize(p.concentration))){
-              const en=normalize(shown[1]||p.title);
-              const score=names.some(name=>family.includes(name))?-6:head.test(en)&&!accessory.test(en)?-2:0;
-              members.set(row,score);
-            }
-          }
-        }
-        if(familyCache.size>=64)familyCache.delete(familyCache.keys().next().value);
-        familyCache.set(family,members);
-      }
-      const hits=new Map([...titles].filter(([,score])=>score<0));
-      for(const [row,score] of members)if(filter(row)&&!hits.has(row))hits.set(row,score);
-      return hits.size?hits:null;
-    }
-    function rankMarkedSiblings(rows,raw){
-      const marker=/(?<![\p{L}\p{N}_/-])(?:[B-Z]|x)(?![\p{L}\p{N}_/-])/gu;
-      const requested=new Set(Array.from(String(raw).matchAll(marker),m=>m[0].toUpperCase()));
-      const complete=new Map(),families=new Map();
-      for(const entry of rows){
-        for(const name of new Set(displayed(productOf(entry[0])))){
-          if(!name)continue;
-          const text=unitText(name);
-          add(complete,literalTitleKey(text),entry);
-          for(const match of text.matchAll(marker)){
-            const before=text.slice(0,match.index),after=text.slice(match.index+match[0].length);
-            if(/\d\s*$/.test(before))continue;
-            const base=literalTitleKey(before+after);
-            let variants=families.get(base);
-            if(!variants)families.set(base,variants=new Map());
-            add(variants,match[0].toUpperCase(),entry);
-          }
-        }
-      }
-      // Adjust only genuine siblings which differ by a standalone model letter.
-      for(const [base,variants] of families){
-        const plain=complete.get(base)||[],wanted=new Set();
-        for(const [letter,entries] of variants)if(requested.has(letter))for(const entry of entries)wanted.add(entry);
-        if(!wanted.size)for(const entry of plain)wanted.add(entry);
-        if(!wanted.size)continue;
-        let bottom=-Infinity;
-        for(const entry of wanted)bottom=Math.max(bottom,entry[1]);
-        for(const entries of [plain,...variants.values()])for(const entry of entries){
-          if(!wanted.has(entry)&&entry[1]<=bottom)entry[1]=bottom+0.125;
-        }
-      }
-    }
-    const titleMatches = async (raw,filter=()=>true,valid=()=>true,fuzzy=false) => {
-      await buildTitles();
-      const hits=new Map(), forms=titleForms(raw);
-      if (!valid()) return hits;
-      for(const label of forms){
-        const direct=exactTitles.get(label);
-        if (direct) for(const row of direct) if(filter(row))hits.set(row,-7);
-      }
-      if(!hits.size && /\p{L}{2,}/u.test(raw)){
-        const repaired=String(raw).replace(/(\d+)\s+(\d{1,3})(?=\s*(?:ml|[μµu]l|mm|cm|mg|kg|g|l)\b)/giu,'$1.$2');
-        if(repaired!==String(raw)){
-          for(const label of titleForms(repaired))for(const row of exactTitles.get(label)||[])if(filter(row))hits.set(row,-7);
-        }
-      }
-      if(hits.size>1){
-        const faithful=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/gu,' ').trim();
-        const original=String(raw).normalize('NFC'),literal=faithful(raw),spelling=normalize(raw);
-        const active=searchLanguages.indexOf(getLanguage());
-        const rank=name=>{
-          if(name==null)return -7;
-          if(String(name).normalize('NFC')===original)return -13;
-          if(faithful(name)===literal)return -11;
-          return normalize(name)===spelling?-9:-7;
-        };
-        for(const row of hits.keys()){
-          const p=productOf(row),names=displayed(p);
-          let best=-7;
-          names.forEach((name,i)=>{
-            const score=rank(name);
-            best=Math.min(best,score-(score< -7 && i===active && (displayTitles||p.localize)?1:0));
-          });
-          hits.set(row,best);
-        }
-      }
-      const terms=orderedTitles.get(orderKey(raw)),equivalent=equivalentTitles.get(meaningKey(identityWords(raw)));
-      if(terms||equivalent){
-        let variant;
-        const conditions=(terms?.length||0)+(equivalent?.length||0)>1?qualifierFilter(raw):null;
-        const scoped=row=>(variant??=variantScope(raw,filter))(row)&&(!conditions||conditions(displayed(productOf(row))));
-        for(const row of terms||[])if(!hits.has(row)&&scoped(row))hits.set(row,-5);
-        for(const row of equivalent||[])if(!hits.has(row)&&scoped(row))hits.set(row,-4);
-      }
-      if(hits.size || !fuzzy)return hits.size>1?new Map([...hits].sort((a,b)=>a[1]-b[1])):hits;
-      const inScope=variantScope(raw,filter);
-      let best=Infinity;
-      const margin=()=>best>=4?3:1;
-      const lengthEdits=new Map();
-      let scanned=0,deadline=performance.now()+12;
-      const scan=async(list,consider)=>{
-        for(const candidate of list){
-          consider(candidate);
-          if((++scanned&255)===0&&performance.now()>=deadline){
-            await yieldSearchWork();
-            if(!valid())return false;
-            deadline=performance.now()+12;
-          }
-        }
-        return true;
-      };
-      for(const label of forms){
-        if(label.length<3 || label.length>256)continue;
-        const radius=Math.min(10,Math.max(1,Math.floor(label.length/2)));
-        const digits=digitsOf(label);
-        if(!digits){await buildGrams();if(!valid())return new Map();}
-        const maximum=Math.max(radius,Math.min(10,label.length-8));
-        for(const stage of new Set(digits?[maximum]:[Math.min(maximum,1),Math.min(maximum,3),Math.min(maximum,6),maximum])){
-          const bound=Math.min(best+margin(),stage),score=titleDistance(label,bound);
-          const consider=candidate=>{
-            const cost=score(candidate);
-            const allowed=cost===label.length-candidate.length&&candidate.length>=8?10:Math.min(radius,globalThis.DiracCatalogMatcher.typoRadius(candidate.length>label.length?candidate:label));
-            if(cost>Math.min(allowed,best+margin(),bound)||!Number.isFinite(cost))return;
-            const scoped=exactTitles.get(candidate).filter(inScope);
-            if(!scoped.length)return;
-            best=Math.min(best,cost);
-            const simple=Math.abs(candidate.length-label.length)===cost;
-            for(const row of scoped){
-              const previous=hits.get(row)??Infinity;
-              if(cost<previous){hits.set(row,cost);lengthEdits.set(row,simple);}
-              else if(cost===previous&&simple)lengthEdits.set(row,true);
-            }
-          };
-          const candidates=digits?null:gramCandidates(label,bound);
-          if(candidates){
-            if(!await scan(candidates,consider))return new Map();
-          }else for(let delta=0;delta<=Math.min(best+margin(),bound);delta++){
-            const sizes=delta?[label.length-delta,label.length+delta]:[label.length];
-            for(const size of sizes){
-              const list=termsByDigitsAndLength.get(digits+'|'+size);
-              if(list&&!await scan(list,consider))return new Map();
-            }
-          }
-          if(best+margin()<=stage)break;
-        }
-      }
-      const queryWords=normalize(raw).split(' ');
-      const consistentWordEdits=name=>{
-        if(queryWords.length<2)return false;
-        const words=normalize(name).split(' ');
-        if(words.length!==queryWords.length)return false;
-        const shorter=words.join('').length<queryWords.join('').length?words:queryWords;
-        const longer=shorter===words?queryWords:words;
-        return shorter.every((word,i)=>{
-          let at=0;
-          for(const letter of longer[i])if(word[at]===letter)at++;
-          return at===word.length;
-        });
-      };
-      const wordMatches=new Set();
-      const nearest=[...hits].filter(([row,cost])=>{
-        if(cost>best+margin())return false;
-        if(cost>=3&&lengthEdits.get(row)&&displayed(productOf(row)).some(consistentWordEdits))wordMatches.add(row);
-        return cost<=best+(best>=4?2:1)||wordMatches.has(row);
-      });
-      if(nearest.length>1){
-        const scorers=forms.map(label=>[digitsOf(label),titleDistance(label,best+margin())]);
-        for(const entry of nearest){
-          const names=new Set(displayed(productOf(entry[0])));
-          const visible=[...names].some(name=>titleForms(name).some(label=>scorers.some(([digits,score])=>digitsOf(label)===digits&&score(label)<=entry[1])));
-          const cost=entry[1];
-          if(!visible)entry[1]+=0.25;
-          if(wordMatches.has(entry[0]))entry[1]=Math.min(entry[1],best-0.25+(cost-best)/16);
-          else if(cost>=3&&lengthEdits.get(entry[0]))entry[1]-=Math.min(1.75,cost/4);
-        }
-        const modelTokens=value=>{
-          const source=String(value).normalize('NFKC');
-          const tokens=Array.from(unitText(source).matchAll(/(?<![\p{L}\p{N}])(?:[\p{L}\d]+(?:[-/][\p{L}\d]+)+|[\p{L}\d]+)(?![\p{L}\p{N}])/gu),m=>m[0])
-            .filter(t=>(/\d/.test(t)&&/\p{L}/u.test(t))||/^[A-Z]{1,6}[-/][A-Z][A-Z/-]{0,9}$/.test(t)).map(t=>t.toLowerCase());
-          const marked=/[·:]\s*([A-Z\d][A-Z\d /-]{1,20})\s*$/i.exec(source);
-          if(marked)tokens.push('label '+normalize(marked[1]));
-          const model=/\b(\d{2,}(?:\s+[A-Z]){1,2})\s*$/.exec(source);
-          if(model)tokens.push('model '+normalize(model[1]));
-          return tokens;
-        };
-        const retained=new Set(modelTokens(raw));
-        if(retained.size){
-          let max=0,minScore=Infinity,maxScore=-Infinity;
-          const counts=new Map();
-          for(const entry of nearest){
-            const p=productOf(entry[0]),present=new Set();
-            for(const name of [...identityNames(p),p.internalSku,p.catalogNumber].filter(Boolean))for(const token of modelTokens(name))if(retained.has(token))present.add(token);
-            counts.set(entry,present.size);max=Math.max(max,present.size);minScore=Math.min(minScore,entry[1]);maxScore=Math.max(maxScore,entry[1]);
-          }
-          for(const entry of nearest)entry[1]+=(max-counts.get(entry))*(maxScore-minScore+1);
-        }
-        rankMarkedSiblings(nearest,raw);
-        nearest.sort((a,b)=>a[1]-b[1]);
-      }
-      return new Map(nearest);
+for(let part=0;part<count;part++){
+const start=Math.floor(part*available/count)+part;
+const end=Math.floor((part+1)*available/count)+part;
+const segment=query.slice(start,end),width=Math.min(3,segment.length);
+let shortest;
+for(let i=0;i<=segment.length-width;i++){
+const posting=titleGrams.get(segment.slice(i,i+width));
+if(!posting){shortest=null;break;}
+if(!shortest||posting.length<shortest.length)shortest=posting;
+}
+if(shortest)for(const label of shortest){
+if(Math.abs(query.length-label.length)<=radius&&label.includes(segment))candidates.add(label);
+}
+}
+return candidates;
+}
+let titleTask,gramTask;
+const buildGrams=()=>gramTask||=(async()=>{
+let count=0,deadline=Date.now()+12;
+for(const label of exactTitles.keys()){
+if(!digitsOf(label))indexTitleGrams(label);
+if((++count&255)===0 && Date.now()>=deadline){await new Promise(resolve=>setTimeout(resolve,0));deadline=Date.now()+12;}
+}
+})();
+const literalTitleKey=numericKey;
+const spellingGroups=[
+['beaker',/\b(?:gelas (?:kimia|beker|piala)|bikars?|bechers?|vasos? de precipitados|beakers?)\b/g],
+['graduated cylinder',/\b(?:gelas ukur|silinder (?:ukur|penyukat|bersenggat)|measuring cylinders?|eprouvettes? graduees?|probetas? graduadas?|graduated cylinders?)\b/g],
+['pipette tip',/\b(?:ujung pipet|hujung pipet|mata pipet|embouts? de pipette|puntas? de pipeta|pipett?e? tips?)\b/g],
+['erlenmeyer',/\b(?:labu erlenmeyer|kelalang (?:erlenmeyer|kon)|fioles? erlenmeyer|matra(?:z|ces) erlenmeyer|erlenmeyer flasks?|conical flasks?)\b/g],
+['edp',/\beau de parfum\b/g],['edt',/\beau de toilette\b/g],['edc',/\beau de cologne\b/g],
+['extrait de parfum',/\b(?:perfume extract|extracto de perfume|ekstrak (?:parfum|minyak wangi))\b/g]
+];
+const titleForms = value => {
+const literal=String(value ?? '').replace(/[™℠®]/gu,'').replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_~^=|]+(?=\p{L})/gu, '').normalize('NFKC');
+const units=unitText(literal), canonical=literalTitleKey(units);
+const forms=[canonical];
+if(units!==literal){const raw=literalTitleKey(literal);if(raw!==canonical)forms.push(raw);}
+let wording=units.normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+const original=wording;
+for(const [name,pattern] of spellingGroups)wording=wording.replace(pattern,name);
+if(wording!==original){const alias=literalTitleKey(wording);if(!forms.includes(alias))forms.push(alias);}
+return forms;
+};
+const titleKey = value => titleForms(value)[0];
+const displayed=p=>displayTitles ? displayTitles(p) : p.localize ? searchLanguages.map(l=>p.localize(l,true).name) : legacyNames ? legacyNames(p,(v,l)=>globalThis.SiteCoreI18n?.searchText?.(v,l)||v) : [];
+const digitsOf = value => value.replace(/[^0-9.~*/:-]/g,'');
+const {seriesAllowsVariant,seriesAllowsDescribedVariant}=globalThis.DiracCatalogMatcher;
+const variantCache=new WeakMap();
+function variantScope(raw,filter,query=declaredVariants(raw)) {
+if(!Object.keys(query).length)return filter;
+const wantedBrands=[];
+if(query.sterile||query.pack){
+const words=normalize(raw).split(' ');
+for(let i=0;i<words.length;i++){
+for(let width=Math.min(5,words.length-i);width>0;width--){
+const phrase=words.slice(i,i+width).join(' ');
+if(phrase.length>=4 && /\p{L}/u.test(phrase)&&!knownFamilies.has(phrase)&&brands.has(brandKey(phrase))){
+wantedBrands.push(' '+phrase+' ');i+=width-1;break;
+}
+}
+}
+}
+return row=>{
+if(!filter(row))return false;
+const p=productOf(row);
+let spec=variantCache.get(p);
+if(!spec){
+spec=declaredVariants([p.catalogSearch?.[0],p.sourceName,p.title,...displayed(p),p.size,p.unit,p.concentration,p.target,p.condition,p.format].filter(Boolean).join(' | '));
+variantCache.set(p,spec);
+}
+if((query.pack&&!spec.pack)||(!seriesAllowsVariant(query,spec)&&(!(query.volume||query.mass||query.length||query.diameter)||!seriesAllowsDescribedVariant(query,spec,unitText([p.catalogVisual,p.workbookCaption,p.desc].filter(Boolean).join(' | '))))))return false;
+if(wantedBrands.length&&(p.confirmedBrand||p.brand)){
+const names=[p.brand,p.confirmedBrand,...identityNames(p)].filter(Boolean).map(name=>' '+normalize(name)+' ');
+if(wantedBrands.some(phrase=>!names.some(name=>name.includes(phrase))))return false;
+}
+return true;
+};
+}
+const buildTitles = () => titleTask ||= (async () => {
+await globalThis.SiteCoreI18n?.searchReady?.().catch(()=>{});
+let stop = Date.now()+16;
+for (let i=0;i<rows.length;i++) {
+const row=rows[i], p=productOf(row);
+const primary=p.catalogSearch?.[0] || p.title;
+const declared=[p.confirmedBrand,p.brand].filter(Boolean);
+const keys=new Set(declared.map(brandKey));
+if (!keys.size) for(const k of ['biologix','himedia']) if(normalize(primary).startsWith(k+' '))keys.add(k);
+for (const k of keys) add(brands,k,row);
+const shown = displayed(p);
+const shownNames=new Set(shown.filter(Boolean)),signatures=new Set(),meanings=new Set(),rowWords=new Set();
+for(const value of new Set([...shownNames,primary,p.sourceName,p.alternateName,p.title,...identityFields(p)].filter(Boolean))){
+const words=identityWords(value);
+for(const word of words)rowWords.add(word);
+if(shownNames.has(value)){signatures.add(orderKey(value));meanings.add(meaningKey(words));}
+}
+for(const signature of signatures)if(signature)add(orderedTitles,signature,row);
+for(const key of meanings)if(key)add(equivalentTitles,key,row);
+for(const word of rowWords)add(wordPostings,word,i);
+const terms=new Set([primary,p.sourceName,p.alternateName,p.catalogNumber,p.internalSku,...shown,...(p.catalogKey?.startsWith('l')?[p.catalogSearch?.[1]]:[])].filter(Boolean));
+const aliases=new Set([...terms].flatMap(titleForms));
+for (const label of aliases) {
+if (!exactTitles.has(label)){
+const digits=digitsOf(label);
+add(termsByDigitsAndLength,digits+'|'+label.length,label);
+}
+add(exactTitles,label,row);
+}
+if ((i&255)===255 && Date.now()>=stop) { await new Promise(resolve=>setTimeout(resolve,0)); stop=Date.now()+16; }
+}
+})();
+const familyCache=new Map();
+function familyMatches(raw,titles,filter){
+const query=normalize(raw),family=knownFamilies.get(query);
+if(!family)return null;
+let members=familyCache.get(family);
+if(!members){
+members=new Map();
+const possible=new RegExp(family.map(compact).join('|'));
+const phrase='(?:'+family.join('|')+')';
+const whole=new RegExp('(?:^| )'+phrase+'(?: |$)');
+const head=new RegExp('(?:^| )'+phrase+'(?:$| (?=\\d|with |without |for |type |sterile|non sterile))');
+const accessory=new RegExp('(?:for|of|with) (?:the |a )?'+phrase+'(?: |$)');
+const checked=new Set();
+for(const [label,entries] of exactTitles){
+if(!possible.test(label))continue;
+for(const row of entries){
+if(checked.has(row))continue;
+checked.add(row);
+const p=productOf(row);
+const shown=displayed(p);
+const names=[...shown,p.sourceName,p.catalogSearch?.[0],p.title].filter(Boolean).map(normalize);
+if(names.some(name=>whole.test(name))||p.concentration&&whole.test(normalize(p.concentration))){
+const en=normalize(shown[1]||p.title);
+const score=names.some(name=>family.includes(name))?-6:head.test(en)&&!accessory.test(en)?-2:0;
+members.set(row,score);
+}
+}
+}
+if(familyCache.size>=64)familyCache.delete(familyCache.keys().next().value);
+familyCache.set(family,members);
+}
+const hits=new Map([...titles].filter(([,score])=>score<0));
+for(const [row,score] of members)if(filter(row)&&!hits.has(row))hits.set(row,score);
+return hits.size?hits:null;
+}
+function rankMarkedSiblings(rows,raw){
+const marker=/(?<![\p{L}\p{N}_/-])(?:[B-Z]|x)(?![\p{L}\p{N}_/-])/gu;
+const requested=new Set(Array.from(String(raw).matchAll(marker),m=>m[0].toUpperCase()));
+const complete=new Map(),families=new Map();
+for(const entry of rows){
+for(const name of new Set(displayed(productOf(entry[0])))){
+if(!name)continue;
+const text=unitText(name);
+add(complete,literalTitleKey(text),entry);
+for(const match of text.matchAll(marker)){
+const before=text.slice(0,match.index),after=text.slice(match.index+match[0].length);
+if(/\d\s*$/.test(before))continue;
+const base=literalTitleKey(before+after);
+let variants=families.get(base);
+if(!variants)families.set(base,variants=new Map());
+add(variants,match[0].toUpperCase(),entry);
+}
+}
+}
+// Adjust only genuine siblings which differ by a standalone model letter.
+for(const [base,variants] of families){
+const plain=complete.get(base)||[],wanted=new Set();
+for(const [letter,entries] of variants)if(requested.has(letter))for(const entry of entries)wanted.add(entry);
+if(!wanted.size)for(const entry of plain)wanted.add(entry);
+if(!wanted.size)continue;
+let bottom=-Infinity;
+for(const entry of wanted)bottom=Math.max(bottom,entry[1]);
+for(const entries of [plain,...variants.values()])for(const entry of entries){
+if(!wanted.has(entry)&&entry[1]<=bottom)entry[1]=bottom+0.125;
+}
+}
+}
+const titleMatches = async (raw,filter=()=>true,valid=()=>true,fuzzy=false) => {
+await buildTitles();
+const hits=new Map(), forms=titleForms(raw);
+if (!valid()) return hits;
+for(const label of forms){
+const direct=exactTitles.get(label);
+if (direct) for(const row of direct) if(filter(row))hits.set(row,-7);
+}
+if(!hits.size && /\p{L}{2,}/u.test(raw)){
+const repaired=String(raw).replace(/(\d+)\s+(\d{1,3})(?=\s*(?:ml|[μµu]l|mm|cm|mg|kg|g|l)\b)/giu,'$1.$2');
+if(repaired!==String(raw)){
+for(const label of titleForms(repaired))for(const row of exactTitles.get(label)||[])if(filter(row))hits.set(row,-7);
+}
+}
+if(hits.size>1){
+const faithful=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/gu,' ').trim();
+const original=String(raw).normalize('NFC'),literal=faithful(raw),spelling=normalize(raw);
+const active=searchLanguages.indexOf(getLanguage());
+const rank=name=>{
+if(name==null)return -7;
+if(String(name).normalize('NFC')===original)return -13;
+if(faithful(name)===literal)return -11;
+return normalize(name)===spelling?-9:-7;
+};
+for(const row of hits.keys()){
+const p=productOf(row),names=displayed(p);
+let best=-7;
+names.forEach((name,i)=>{
+const score=rank(name);
+best=Math.min(best,score-(score< -7 && i===active && (displayTitles||p.localize)?1:0));
+});
+hits.set(row,best);
+}
+}
+const terms=orderedTitles.get(orderKey(raw)),equivalent=equivalentTitles.get(meaningKey(identityWords(raw)));
+if(terms||equivalent){
+let variant;
+const conditions=(terms?.length||0)+(equivalent?.length||0)>1?qualifierFilter(raw):null;
+const scoped=row=>(variant??=variantScope(raw,filter))(row)&&(!conditions||conditions(displayed(productOf(row))));
+for(const row of terms||[])if(!hits.has(row)&&scoped(row))hits.set(row,-5);
+for(const row of equivalent||[])if(!hits.has(row)&&scoped(row))hits.set(row,-4);
+}
+if(hits.size || !fuzzy)return hits.size>1?new Map([...hits].sort((a,b)=>a[1]-b[1])):hits;
+const inScope=variantScope(raw,filter);
+let best=Infinity;
+const margin=()=>best>=4?3:1;
+const lengthEdits=new Map();
+let scanned=0,deadline=performance.now()+12;
+const scan=async(list,consider)=>{
+for(const candidate of list){
+consider(candidate);
+if((++scanned&255)===0&&performance.now()>=deadline){
+await yieldSearchWork();
+if(!valid())return false;
+deadline=performance.now()+12;
+}
+}
+return true;
+};
+for(const label of forms){
+if(label.length<3 || label.length>256)continue;
+const radius=Math.min(10,Math.max(1,Math.floor(label.length/2)));
+const digits=digitsOf(label);
+if(!digits){await buildGrams();if(!valid())return new Map();}
+const maximum=Math.max(radius,Math.min(10,label.length-8));
+for(const stage of new Set(digits?[maximum]:[Math.min(maximum,1),Math.min(maximum,3),Math.min(maximum,6),maximum])){
+const bound=Math.min(best+margin(),stage),score=titleDistance(label,bound);
+const consider=candidate=>{
+const cost=score(candidate);
+const allowed=cost===label.length-candidate.length&&candidate.length>=8?10:Math.min(radius,globalThis.DiracCatalogMatcher.typoRadius(candidate.length>label.length?candidate:label));
+if(cost>Math.min(allowed,best+margin(),bound)||!Number.isFinite(cost))return;
+const scoped=exactTitles.get(candidate).filter(inScope);
+if(!scoped.length)return;
+best=Math.min(best,cost);
+const simple=Math.abs(candidate.length-label.length)===cost;
+for(const row of scoped){
+const previous=hits.get(row)??Infinity;
+if(cost<previous){hits.set(row,cost);lengthEdits.set(row,simple);}
+else if(cost===previous&&simple)lengthEdits.set(row,true);
+}
+};
+const candidates=digits?null:gramCandidates(label,bound);
+if(candidates){
+if(!await scan(candidates,consider))return new Map();
+}else for(let delta=0;delta<=Math.min(best+margin(),bound);delta++){
+const sizes=delta?[label.length-delta,label.length+delta]:[label.length];
+for(const size of sizes){
+const list=termsByDigitsAndLength.get(digits+'|'+size);
+if(list&&!await scan(list,consider))return new Map();
+}
+}
+if(best+margin()<=stage)break;
+}
+}
+const queryWords=normalize(raw).split(' ');
+const consistentWordEdits=name=>{
+if(queryWords.length<2)return false;
+const words=normalize(name).split(' ');
+if(words.length!==queryWords.length)return false;
+const shorter=words.join('').length<queryWords.join('').length?words:queryWords;
+const longer=shorter===words?queryWords:words;
+return shorter.every((word,i)=>{
+let at=0;
+for(const letter of longer[i])if(word[at]===letter)at++;
+return at===word.length;
+});
+};
+const wordMatches=new Set();
+const nearest=[...hits].filter(([row,cost])=>{
+if(cost>best+margin())return false;
+if(cost>=3&&lengthEdits.get(row)&&displayed(productOf(row)).some(consistentWordEdits))wordMatches.add(row);
+return cost<=best+(best>=4?2:1)||wordMatches.has(row);
+});
+if(nearest.length>1){
+const scorers=forms.map(label=>[digitsOf(label),titleDistance(label,best+margin())]);
+for(const entry of nearest){
+const names=new Set(displayed(productOf(entry[0])));
+const visible=[...names].some(name=>titleForms(name).some(label=>scorers.some(([digits,score])=>digitsOf(label)===digits&&score(label)<=entry[1])));
+const cost=entry[1];
+if(!visible)entry[1]+=0.25;
+if(wordMatches.has(entry[0]))entry[1]=Math.min(entry[1],best-0.25+(cost-best)/16);
+else if(cost>=3&&lengthEdits.get(entry[0]))entry[1]-=Math.min(1.75,cost/4);
+}
+const modelTokens=value=>{
+const source=String(value).normalize('NFKC');
+const tokens=Array.from(unitText(source).matchAll(/(?<![\p{L}\p{N}])(?:[\p{L}\d]+(?:[-/][\p{L}\d]+)+|[\p{L}\d]+)(?![\p{L}\p{N}])/gu),m=>m[0])
+.filter(t=>(/\d/.test(t)&&/\p{L}/u.test(t))||/^[A-Z]{1,6}[-/][A-Z][A-Z/-]{0,9}$/.test(t)).map(t=>t.toLowerCase());
+const marked=/[·:]\s*([A-Z\d][A-Z\d /-]{1,20})\s*$/i.exec(source);
+if(marked)tokens.push('label '+normalize(marked[1]));
+const model=/\b(\d{2,}(?:\s+[A-Z]){1,2})\s*$/.exec(source);
+if(model)tokens.push('model '+normalize(model[1]));
+return tokens;
+};
+const retained=new Set(modelTokens(raw));
+if(retained.size){
+let max=0,minScore=Infinity,maxScore=-Infinity;
+const counts=new Map();
+for(const entry of nearest){
+const p=productOf(entry[0]),present=new Set();
+for(const name of [...identityNames(p),p.internalSku,p.catalogNumber].filter(Boolean))for(const token of modelTokens(name))if(retained.has(token))present.add(token);
+counts.set(entry,present.size);max=Math.max(max,present.size);minScore=Math.min(minScore,entry[1]);maxScore=Math.max(maxScore,entry[1]);
+}
+for(const entry of nearest)entry[1]+=(max-counts.get(entry))*(maxScore-minScore+1);
+}
+rankMarkedSiblings(nearest,raw);
+nearest.sort((a,b)=>a[1]-b[1]);
+}
+return new Map(nearest);
 
-    };
-    function identityNames(p){
-      return new Set([...displayed(p),p.catalogSearch?.[0],p.sourceName,p.alternateName,p.title].filter(Boolean));
-    }
-    function identityFields(p){
-      return [p.confirmedBrand,p.brand,p.size,p.unit,p.concentration,p.target,p.catalogNumber,p.internalSku,p.ref].filter(Boolean);
-    }
-    async function wordsInName(raw,filter,valid){
-      if(!/\s|[-/]/.test(String(raw).trim()))return null;
-      let query=String(raw);
-      if(!lab)query=query.replace(/^(?:minyak wangi|parfum|perfume|fragrance)\s+(?=(?:minyak wangi|parfum|perfume|fragrance)\b)/i,'');
-      const terms=identityWords(query);
-      if(terms.length<2 || terms.length>40)return null;
-      if(!valid())return null;
-      const lists=terms.map(word=>wordPostings.get(word));
-      if(lists.some(list=>!list))return null;
-      lists.sort((a,b)=>a.length-b.length);
-      // Broad descriptive requests continue through the full-text index.
-      if(lists[0].length>4000)return null;
-      const explicit=declaredVariants(raw);
-      const hits=new Map(),scope=variantScope(raw,filter,explicit),wanted=new Set(terms);
-      let exact=false,detailed=false,opposite=false;
-      const specific=terms.length>=3 && (quantityTerms(raw).length||terms.some(word=>/\d/.test(word)&&/[a-z]/.test(word)));
-      for(const i of lists[0]){
-        if(!lists.every(list=>list===lists[0]||includesRow(list,i))||!filter(rows[i]))continue;
-        const p=productOf(rows[i]);
-        if(!scope(rows[i])){
-          if(explicit.sterile||explicit.pack){
-            opposite||=[...identityNames(p)].some(name=>{const words=identityWords(name);return terms.every(word=>words.includes(word));});
-          }
-          continue;
-        }
-        const fields=new Set(identityFields(p).flatMap(identityWords));
-        let best=Infinity;
-        for(const name of identityNames(p)){
-          const words=identityWords(name);
-          const missing=terms.filter(term=>!words.includes(term));
-          if(!missing.length){
-            if(words.length===terms.length)exact=true;
-            if(specific)detailed=true;
-          }
-          const absent=missing.filter(term=>!fields.has(term)).length;
-          const extras=words.filter(word=>!wanted.has(word)).length;
-          best=Math.min(best,absent*1000+missing.length*30+extras);
-        }
-        // Exact designations, then title + attributes, then mixed-language wording.
-        hits.set(rows[i],-100+Math.min(best,99999)/10000);
-      }
-      if(!hits.size){
-        const brand=opposite&&terms.find(word=>word.length>=4&&brands.has(brandKey(word)));
-        const owners=brand&&wordPostings.get(brand);
-        if(owners&&owners.length<=2000&&!owners.some(i=>{
-          if(!scope(rows[i]))return false;
-          const spec=variantCache.get(productOf(rows[i]));
-          return spec&&Object.keys(explicit).every(kind=>spec[kind]);
-        }))return {hits,exact:true};
-        return null;
-      }
-      return {hits:new Map([...hits].sort((a,b)=>a[1]-b[1])),exact:exact||detailed};
-    }
-    function titleOccurrences(raw,filter){
-      const term=normalize(raw),phrase=' '+term+' ',matches=new Map();
-      const postings=identityWords(raw).map(word=>wordPostings.get(word));
-      if(!postings.length||postings.some(list=>!list))return matches;
-      postings.sort((a,b)=>a.length-b.length);
-      for(const i of postings[0])if(filter(rows[i])&&postings.every(list=>list===postings[0]||includesRow(list,i))){
-        if([...identityNames(productOf(rows[i]))].some(name=>(' '+normalize(name)+' ').includes(phrase)))matches.set(rows[i],-4);
-      }
-      return matches;
-    }
-    const expandedBrands=new Map();
-    const brandMatches=raw=>{
-      const key=brandKey(raw),found=brands.get(key);
-      if(!found)return null;
-      if(!expandedBrands.has(key)){
-        const result=new Map(found.map(row=>[row,0])),token=normalize(raw)+' ';
-        for(const row of titleOccurrences(raw,()=>true).keys()){
-          if(result.has(row))continue;
-          const p=productOf(row);
-          if(p.brand||p.confirmedBrand)continue;
-          const leads=[...identityNames(p)].some(name=>(normalize(name).replace(/^(?:(?:parfum|perfume|fragrance|decant|dekant|de parfum|de perfume|miniature) )+/,'')+' ').startsWith(token));
-          if(leads)result.set(row,0);
-        }
-        expandedBrands.set(key,result);
-      }
-      return expandedBrands.get(key);
-    };
-    const withNames=engine=>{
-      let exactCatalogue,exactRows;
-      function transposedPrefixPreview(raw,filter){
-        if(!/^[\p{L}\p{M} ]{9,72}$/u.test(raw))return null;
-        const words=searchableText(raw).split(' ');
-        if(words.length<2||words.length>5||words[0].length<4)return null;
-        const scope=variantScope(raw,filter);
-        let only;
-        for(let i=1;i<words.length;i++){
-          const word=words[i];
-          if(word.length<4)continue;
-          for(let j=1;j<word.length;j++){
-            if(word[j]===word[j-1])continue;
-            const swap=word.slice(0,j-1)+word[j]+word[j-1]+word.slice(j+1);
-            const corrected=words.slice();corrected[i]=swap;
-            const prefix=corrected.join(' ');
-            const candidates=engine.quickPrefix(prefix,scope,3);
-            if(candidates.length===3)return null;
-            for(const row of candidates){
-              if(![...identityNames(productOf(row))].some(name=>(' '+searchableText(name)+' ').startsWith(' '+prefix+' ')))continue;
-              if(only&&only!==row)return null;
-              only=row;
-            }
-          }
-        }
-        return only;
-      }
-      const fastMatches=async(raw,filter,valid=()=>true,preview,setOnly=false,illustrations)=>{
-        if(legacyNames&&valid()&&globalThis.DiracJSON){
-          try{
-            exactCatalogue||=initialTitles(lab?'lab':'perfume',{value:'',matches:()=>false},null,null,null,null,null,null,true);
-            const found=await exactCatalogue?.lookup(raw,valid);
-            if(!valid())return null;
-            if(found?.length){
-              exactRows||=new Map(rows.map(row=>{const p=productOf(row);return [String(p.catalogKey||(lab?p.id:p.code||p.id)),row];}));
-              const scoped=new Map();let complete=true;
-              for (const item of found) {
-                const row = exactRows.get(item.id) || illustrations?.get(item.id);
-                if (!row) {
-                  if (!(lab && /^\d+$/.test(item.id) && +item.id >= 53403 && +item.id <= 133402)) complete = false;
-                  continue;
-                }
-                // Keep the verified relevance order when the full catalogue replaces the preview.
-                if (filter(row)) scoped.set(row, scoped.size - found.length - 7);
-              }
-              if(complete&&(scoped.size||setOnly)){if(preview&&valid()&&scoped.size)preview(scoped);return scoped;}
-            }
-          }catch(error){if(!valid())return null;}
-        }
-        let early;
-        if(preview) {
-          const label=titleKey(raw),initial=engine.quickExact(raw)||[];
-          early=new Map();
-          for(const row of initial) {
-            if(!filter(row))continue;
-            const product=productOf(row);
-            const names=[product.catalogSearch?.[0],product.sourceName,product.title,...searchLanguages.map(code=>product.locales?.[code]?.title)];
-            if(names.some(name=>name && titleKey(name)===label))early.set(row,-7);
-          }
-          if(!early.size)for(const row of engine.quickPrefix(raw,filter,52))early.set(row,-3);
-          if(!early.size){
-            const provisional=transposedPrefixPreview(raw,filter);
-            if(provisional)early.set(provisional,-3);
-          }
-          if(early.size && valid())preview(early);
-        }
-        let titles=await titleMatches(raw,filter,valid,false);
-        if(!valid())return null;
-        if(!titles.size&&/^\p{L}{3,64}$/u.test(normalize(raw))){
-          const prefix=normalize(raw),inScope=variantScope(raw,filter);
-          const result=new Map();
-          for(const [word,postings] of wordPostings)if(word.startsWith(prefix))for(const i of postings)if(inScope(rows[i]))result.set(rows[i],-3);
-          if(result.size)return result;
-        }
-        if(!titles.size&&legacyNames&&raw.length>=24){
-          const text=copyNoise(raw);
-          const candidates=new Set([copyHead(text),...titlePrefixes(text)].flatMap(name=>(exactTitles.get(titleKey(name))||[]).slice(0,129)));
-          if(candidates.size&&candidates.size<=128){
-            const copy=titleLookup([...candidates].filter(filter),productOf,legacyNames,legacyCopy);
-            if(await copy.ready()&&valid()){const found=copy.match(text,true);if(found.size)return found;}
-          }
-        }
-        let wording=null,identityQuery=String(raw);
-        if(!titles.size){
-          const suffix=/^(.+\p{L})\s+\d{6,10}$/u.exec(identityQuery.trim());
-          if(suffix){
-            const corrected=await titleMatches(suffix[1],filter,valid,false);
-            if(!valid())return null;
-            if(corrected.size===1&&corrected.values().next().value<=-7)return corrected;
-          }
-        }
-        const lead=lab?/^(?:alat (?:laboratorium|lab|makmal)|(?:lab|laboratory) equipment|materiel de laboratoire|matériel de laboratoire|equipo de laboratorio|lab)\s+/iu:/^(?:parfum|perfume|fragrance|minyak wangi)\s+/iu;
-        const bare=identityQuery.replace(lead,'');
-        if(bare!==identityQuery){
-          const named=await titleMatches(bare,filter,valid,false);
-          if(!valid())return null;
-          if(named.size){
-            if(!titles.size)return named;
-            for(const row of named.keys())if(!titles.has(row))titles.set(row,-1);
-          }
-          if(lab||/^minyak wangi\b/i.test(identityQuery))identityQuery=bare;
-        }
-        if(!titles.size&&!brandMatches(raw)&&otherCatalogBrand(lab?'lab':'perfume',raw))return titleOccurrences(raw,filter);
-        if(!titles.size&&!isFamily(raw)&&!brandMatches(raw)){
-          const inScope=variantScope(raw,filter);
-          const recovered=globalThis.DiracCatalogMatcher.recoverCatalogueTitle(raw,titleKey,key=>
-            exactTitles.get(key)?.filter(row=>inScope(row)&&displayed(productOf(row)).some(name=>titleKey(name)===key)));
-          if(recovered)titles=new Map(recovered.map(row=>[row,0]));
-          else{
-            wording=await wordsInName(identityQuery,filter,valid);
-            if(!valid())return null;
-            titles=wording?.hits||await titleMatches(raw,filter,valid,true);
-          }
-        }
-        if(!valid())return null;
-        if(titles.size && preview && (!early || titles.size!==early.size || [...titles.keys()].some(row=>!early.has(row))))preview(titles);
-        const brand=brandMatches(raw);
-        if(brand){
-          const combined=new Map(titles);
-          for(const row of brand.keys())if(filter(row)&&!combined.has(row))combined.set(row,0);
-          return combined;
-        }
-        const family=familyMatches(raw,titles,filter);
-        if(family)return family;
-        const best=titles.size?titles.values().next().value:Infinity;
-        const labelLength=titleKey(raw).length;
-        if(!wording && best>=0 && Number.isFinite(best)&&/^\p{L}{4,}$/u.test(String(raw).trim())){
-          const literalWords=titleOccurrences(raw,filter);
-          if(literalWords.size){
-            for(const [row,rank] of titles)if(!literalWords.has(row))literalWords.set(row,rank);
-            return literalWords;
-          }
-        }
-        if(wording?wording.exact:(best<0 || (Number.isFinite(best) && labelLength>=4&&normalize(raw).split(' ').length<5)))return titles;
-        const mergeTitles=hits=>{
-          if(!titles.size)return hits;
-          const combined=hits||new Map();
-          for(const [row,rank] of titles) if(rank<(combined.get(row)??Infinity))combined.set(row,rank);
-          const word=normalize(raw);
-          if(labelLength===3 && /^\p{L}{3}$/u.test(String(raw).trim().normalize('NFC'))){
-            const distance=titleDistance(word,1),near=new Set();
-            for(const row of titles.keys()){
-              if(displayed(productOf(row)).some(name=>{
-                const value=normalize(name);
-                return /^\p{L}{2,4}$/u.test(value)&&distance(value)===1;
-              }))near.add(row);
-            }
-            if(near.size){
-              let low=0,high=0;
-              for(const score of combined.values()){low=Math.min(low,score);high=Math.max(high,score);}
-              const token=' '+word+' ';
-              for(const [row,score] of combined){
-                const p=productOf(row);
-                if([...displayed(p),p.brand,p.unit,p.size,p.internalSku,p.catalogNumber].some(value=>value&&(' '+normalize(value)+' ').includes(token))){
-                  combined.set(row,score-high+low-2);
-                }else if(near.has(row))combined.set(row,low-1);
-              }
-            }
-          }
-          return combined;
-        };
-        if(!await engine.ready()||!valid())return null;
-        const inScope=variantScope(raw,filter);
-        const scope=hits=>new Map([...hits].filter(([row])=>inScope(row)));
-        const literal=scope(engine.literal(raw));
-        if(literal.size){
-          if([...literal.values()].some(score=>score<=-5))return mergeTitles(scope(engine.exact(raw)));
-          if(legacyNames&&literal.size<=128&&String(raw).trim().split(/\s+/).length>=4){
-            const local=titleLookup([...literal.keys()],productOf,legacyNames,legacyCopy);
-            if(await local.ready()&&valid()){const found=local.match(raw,true);if(found.size)return mergeTitles(found);}
-          }
-          return mergeTitles(literal);
-        }
-        if(!valid())return null;
-        const exact=scope(engine.exact(raw));if(exact.size)return mergeTitles(exact);
-        const similar=scope(engine.similar(raw));
-        if(similar.size&&legacyNames&&similar.size<=128&&String(raw).trim().split(/\s+/).length>=2){
-          const local=titleLookup([...similar.keys()],productOf,legacyNames,legacyCopy);
-          if(await local.ready()&&valid()){const found=local.match(raw);if(found.size)return mergeTitles(found);}
-        }
-        if(!similar.size){
-          const anchored=globalThis.DiracCatalogMatcher.recoverAnchoredTitle(raw,engine.anchorRows,
-            row=>displayed(productOf(row)),inScope);
-          if(anchored)return mergeTitles(new Map(anchored.map(row=>[row,0])));
-        }
-        return mergeTitles(similar.size||inScope!==filter?similar:null);
-      };
-      const byIdentifier=engine.direct;
-      const mark='(?:sku|(?:kode|kod|code|c[oó]digo)(?:\\s+(?:produk|produit|producto))?|r[eé]f(?:[eé]rence|erencia)?|catalog(?:ue)?\\s+(?:no|number))';
-      const prefixLabel=new RegExp('^(?:(.{1,70}?)\\s+)?'+mark+'\\b\\s*[:#./-]?\\s*([\\p{L}\\p{N}][\\p{L}\\p{N}\\s.,_/-]{0,70})$','iu');
-      const suffixLabel=new RegExp('^(.+?)\\s*\\(\\s*'+mark+'\\s*\\)$','iu');
-      const direct=raw=>{
-        const hit=byIdentifier(raw);if(hit?.length)return hit;
-        const source=String(raw).trim();
-        const trailing=source.length<=500&&trailingReference(source);
-        if(source.length>140&&!trailing)return hit;
-        const keyWithTitle=/^([lp]\d{1,6})\s+(.+)$/i.exec(source);
-        const prefix=prefixLabel.exec(source),suffix=prefix?null:suffixLabel.exec(source);
-        const pair=prefix||suffix?null:/^(.+?)\s+(?:\/|—|–|-)\s+(.+)$/.exec(source);
-        const choices=trailing&&prefix?.[2]!==trailing[1]?[[trailing[1],source.slice(0,-trailing[0].length)]]:prefix?[[prefix[2],prefix[1]]]:suffix?[[suffix[1],'']]:keyWithTitle?[[keyWithTitle[1],keyWithTitle[2]]]:pair?[[pair[1],pair[2]],[pair[2],pair[1]]]:[];
-        for(const [id,brand] of choices){
-          const referenced=byIdentifier(id);
-          if(!referenced?.length)continue;
-          if(!brand)return referenced;
-          const phrase=' '+normalize(brand)+' ',label=titleKey(brand);
-          const marked=Boolean(prefix||keyWithTitle||trailing),radius=globalThis.DiracCatalogMatcher.typoRadius(label);
-          const near=marked&&label.length>=5&&label.length<=256?titleDistance(label,radius):null;
-          const scope=variantScope(brand,()=>true);
-          const scoped=referenced.filter(row=>{
-            const p=productOf(row);
-            if(!scope(row))return false;
-            if([p.brand,p.confirmedBrand,p.title,p.catalogSearch?.[0],p.sourceName].some(name=>name&&(' '+normalize(name)+' ').includes(phrase)))return true;
-            return near&&[...identityNames(p)].some(name=>titleForms(name).some(t=>digitsOf(t)===digitsOf(label)&&Math.abs(t.length-label.length)<=radius&&near(t)<=radius));
-          });
-          if(scoped.length){
-            const identified=trailing&&scoped.find(row=>identifierRank(productOf(row),id)===0&&
-              displayed(productOf(row)).some(name=>titleKey(name)===label));
-            return identified?[identified]:scoped;
-          }
-        }
-        return hit;
-      };
-      return Object.assign(engine,{direct,brandMatches,fastMatches,titleMatches},names?{namesReady:names.ready,nameMatches:names.match,namesBuilt:names.isReady,photoReady:photos.ready,photoMatches:photos.match,captionMatches}:{});
-    };
-    const original=[], illustrations=[], uploads=[];
-    for(const row of rows) {
-      const product=productOf(row);
-      (product.assetVerified ? uploads : product.descriptionMode==='verified_product_v1' ? illustrations : original).push(row);
-    }
-    const lab=/\/laboratorium(?:\.html)?\/?$/.test(location.pathname);
-    const groups=[[original,lab?'lab':'perfume'],[illustrations,'labExtra'],[uploads,lab?'newLab':'newPerfume']]
-      .filter(([members])=>members.length)
-      .map(([members,assetKey])=>indexGroup(members,productOf,getLanguage,legacyFields,assetKey));
-    if(groups.length<=1)return withNames(groups[0]||indexGroup([],productOf,getLanguage,legacyFields));
-    const combined=(method,query)=>{
-      const hits=new Map();
-      const missing=[];
-      for(const group of groups){
-        const result=group[method](query);
-        if(!result?.size)missing.push(group);
-        else for(const [row,score] of result)if(score<(hits.get(row)??Infinity))hits.set(row,score);
-      }
-      if(method==='exact' && hits.size && !Array.from(hits.values()).some(score=>score<=-5)){
-        for(const group of missing)for(const [row,score] of group.fuzzyTitles(query))hits.set(row,score);
-      }
-      return hits;
-    };
-    const lists=(method,query)=>{const hits=groups.flatMap(group=>group[method](query)||[]);return hits.length?hits:null;};
-    return withNames({
-      ready:()=>Promise.all(groups.map(group=>group.ready())).then(outcomes=>outcomes.every(Boolean)),
-      direct:query=>rankedIdentifiers(lists('direct',query),query,productOf),preview:query=>lists('preview',query),quickExact:query=>lists('quickExact',query),
-      quickPrefix:(raw,filter,limit)=>groups.flatMap(group=>group.quickPrefix(raw,filter,limit)).slice(0,limit),
-      anchorRows:term=>groups.flatMap(group=>group.anchorRows(term)).slice(0,257),
-      byAssetNumber:query=>{const result=combined('byAssetNumber',query);if(!result.size)return null;const best=Math.min(...new Set(result.values()));return new Map([...result].filter(([,score])=>score===best));},
-      literal:query=>combined('literal',query),exact:query=>combined('exact',query),similar:query=>combined('similar',query)
-    });
-  }
+};
+function identityNames(p){
+return new Set([...displayed(p),p.catalogSearch?.[0],p.sourceName,p.alternateName,p.title].filter(Boolean));
+}
+function identityFields(p){
+return [p.confirmedBrand,p.brand,p.size,p.unit,p.concentration,p.target,p.catalogNumber,p.internalSku,p.ref].filter(Boolean);
+}
+async function wordsInName(raw,filter,valid){
+if(!/\s|[-/]/.test(String(raw).trim()))return null;
+let query=String(raw);
+if(!lab)query=query.replace(/^(?:minyak wangi|parfum|perfume|fragrance)\s+(?=(?:minyak wangi|parfum|perfume|fragrance)\b)/i,'');
+const terms=identityWords(query);
+if(terms.length<2 || terms.length>40)return null;
+if(!valid())return null;
+const lists=terms.map(word=>wordPostings.get(word));
+if(lists.some(list=>!list))return null;
+lists.sort((a,b)=>a.length-b.length);
+// Broad descriptive requests continue through the full-text index.
+if(lists[0].length>4000)return null;
+const explicit=declaredVariants(raw);
+const hits=new Map(),scope=variantScope(raw,filter,explicit),wanted=new Set(terms);
+let exact=false,detailed=false,opposite=false;
+const specific=terms.length>=3 && (quantityTerms(raw).length||terms.some(word=>/\d/.test(word)&&/[a-z]/.test(word)));
+for(const i of lists[0]){
+if(!lists.every(list=>list===lists[0]||includesRow(list,i))||!filter(rows[i]))continue;
+const p=productOf(rows[i]);
+if(!scope(rows[i])){
+if(explicit.sterile||explicit.pack){
+opposite||=[...identityNames(p)].some(name=>{const words=identityWords(name);return terms.every(word=>words.includes(word));});
+}
+continue;
+}
+const fields=new Set(identityFields(p).flatMap(identityWords));
+let best=Infinity;
+for(const name of identityNames(p)){
+const words=identityWords(name);
+const missing=terms.filter(term=>!words.includes(term));
+if(!missing.length){
+if(words.length===terms.length)exact=true;
+if(specific)detailed=true;
+}
+const absent=missing.filter(term=>!fields.has(term)).length;
+const extras=words.filter(word=>!wanted.has(word)).length;
+best=Math.min(best,absent*1000+missing.length*30+extras);
+}
+// Exact designations, then title + attributes, then mixed-language wording.
+hits.set(rows[i],-100+Math.min(best,99999)/10000);
+}
+if(!hits.size){
+const brand=opposite&&terms.find(word=>word.length>=4&&brands.has(brandKey(word)));
+const owners=brand&&wordPostings.get(brand);
+if(owners&&owners.length<=2000&&!owners.some(i=>{
+if(!scope(rows[i]))return false;
+const spec=variantCache.get(productOf(rows[i]));
+return spec&&Object.keys(explicit).every(kind=>spec[kind]);
+}))return {hits,exact:true};
+return null;
+}
+return {hits:new Map([...hits].sort((a,b)=>a[1]-b[1])),exact:exact||detailed};
+}
+function titleOccurrences(raw,filter){
+const term=normalize(raw),phrase=' '+term+' ',matches=new Map();
+const postings=identityWords(raw).map(word=>wordPostings.get(word));
+if(!postings.length||postings.some(list=>!list))return matches;
+postings.sort((a,b)=>a.length-b.length);
+for(const i of postings[0])if(filter(rows[i])&&postings.every(list=>list===postings[0]||includesRow(list,i))){
+if([...identityNames(productOf(rows[i]))].some(name=>(' '+normalize(name)+' ').includes(phrase)))matches.set(rows[i],-4);
+}
+return matches;
+}
+const expandedBrands=new Map();
+const brandMatches=raw=>{
+const key=brandKey(raw),found=brands.get(key);
+if(!found)return null;
+if(!expandedBrands.has(key)){
+const result=new Map(found.map(row=>[row,0])),token=normalize(raw)+' ';
+for(const row of titleOccurrences(raw,()=>true).keys()){
+if(result.has(row))continue;
+const p=productOf(row);
+if(p.brand||p.confirmedBrand)continue;
+const leads=[...identityNames(p)].some(name=>(normalize(name).replace(/^(?:(?:parfum|perfume|fragrance|decant|dekant|de parfum|de perfume|miniature) )+/,'')+' ').startsWith(token));
+if(leads)result.set(row,0);
+}
+expandedBrands.set(key,result);
+}
+return expandedBrands.get(key);
+};
+const withNames=engine=>{
+let exactCatalogue,exactRows;
+function transposedPrefixPreview(raw,filter){
+if(!/^[\p{L}\p{M} ]{9,72}$/u.test(raw))return null;
+const words=searchableText(raw).split(' ');
+if(words.length<2||words.length>5||words[0].length<4)return null;
+const scope=variantScope(raw,filter);
+let only;
+for(let i=1;i<words.length;i++){
+const word=words[i];
+if(word.length<4)continue;
+for(let j=1;j<word.length;j++){
+if(word[j]===word[j-1])continue;
+const swap=word.slice(0,j-1)+word[j]+word[j-1]+word.slice(j+1);
+const corrected=words.slice();corrected[i]=swap;
+const prefix=corrected.join(' ');
+const candidates=engine.quickPrefix(prefix,scope,3);
+if(candidates.length===3)return null;
+for(const row of candidates){
+if(![...identityNames(productOf(row))].some(name=>(' '+searchableText(name)+' ').startsWith(' '+prefix+' ')))continue;
+if(only&&only!==row)return null;
+only=row;
+}
+}
+}
+return only;
+}
+const fastMatches=async(raw,filter,valid=()=>true,preview,setOnly=false,illustrations)=>{
+if(legacyNames&&valid()&&globalThis.DiracJSON){
+try{
+exactCatalogue||=initialTitles(lab?'lab':'perfume',{value:'',matches:()=>false},null,null,null,null,null,null,true);
+const found=await exactCatalogue?.lookup(raw,valid);
+if(!valid())return null;
+if(found?.length){
+exactRows||=new Map(rows.map(row=>{const p=productOf(row);return [String(p.catalogKey||(lab?p.id:p.code||p.id)),row];}));
+const scoped=new Map();let complete=true;
+for (const item of found) {
+const row = exactRows.get(item.id) || illustrations?.get(item.id);
+if (!row) {
+if (!(lab && /^\d+$/.test(item.id) && +item.id >= 53403 && +item.id <= 133402)) complete = false;
+continue;
+}
+// Keep the verified relevance order when the full catalogue replaces the preview.
+if (filter(row)) scoped.set(row, scoped.size - found.length - 7);
+}
+if(complete&&(scoped.size||setOnly)){if(preview&&valid()&&scoped.size)preview(scoped);return scoped;}
+}
+}catch(error){if(!valid())return null;}
+}
+let early;
+if(preview) {
+const label=titleKey(raw),initial=engine.quickExact(raw)||[];
+early=new Map();
+for(const row of initial) {
+if(!filter(row))continue;
+const product=productOf(row);
+const names=[product.catalogSearch?.[0],product.sourceName,product.title,...searchLanguages.map(code=>product.locales?.[code]?.title)];
+if(names.some(name=>name && titleKey(name)===label))early.set(row,-7);
+}
+if(!early.size)for(const row of engine.quickPrefix(raw,filter,52))early.set(row,-3);
+if(!early.size){
+const provisional=transposedPrefixPreview(raw,filter);
+if(provisional)early.set(provisional,-3);
+}
+if(early.size && valid())preview(early);
+}
+let titles=await titleMatches(raw,filter,valid,false);
+if(!valid())return null;
+if(!titles.size&&/^\p{L}{3,64}$/u.test(normalize(raw))){
+const prefix=normalize(raw),inScope=variantScope(raw,filter);
+const result=new Map();
+for(const [word,postings] of wordPostings)if(word.startsWith(prefix))for(const i of postings)if(inScope(rows[i]))result.set(rows[i],-3);
+if(result.size)return result;
+}
+if(!titles.size&&legacyNames&&raw.length>=24){
+const text=copyNoise(raw);
+const candidates=new Set([copyHead(text),...titlePrefixes(text)].flatMap(name=>(exactTitles.get(titleKey(name))||[]).slice(0,129)));
+if(candidates.size&&candidates.size<=128){
+const copy=titleLookup([...candidates].filter(filter),productOf,legacyNames,legacyCopy);
+if(await copy.ready()&&valid()){const found=copy.match(text,true);if(found.size)return found;}
+}
+}
+let wording=null,identityQuery=String(raw);
+if(!titles.size){
+const suffix=/^(.+\p{L})\s+\d{6,10}$/u.exec(identityQuery.trim());
+if(suffix){
+const corrected=await titleMatches(suffix[1],filter,valid,false);
+if(!valid())return null;
+if(corrected.size===1&&corrected.values().next().value<=-7)return corrected;
+}
+}
+const lead=lab?/^(?:alat (?:laboratorium|lab|makmal)|(?:lab|laboratory) equipment|materiel de laboratoire|matériel de laboratoire|equipo de laboratorio|lab)\s+/iu:/^(?:parfum|perfume|fragrance|minyak wangi)\s+/iu;
+const bare=identityQuery.replace(lead,'');
+if(bare!==identityQuery){
+const named=await titleMatches(bare,filter,valid,false);
+if(!valid())return null;
+if(named.size){
+if(!titles.size)return named;
+for(const row of named.keys())if(!titles.has(row))titles.set(row,-1);
+}
+if(lab||/^minyak wangi\b/i.test(identityQuery))identityQuery=bare;
+}
+if(!titles.size&&!brandMatches(raw)&&otherCatalogBrand(lab?'lab':'perfume',raw))return titleOccurrences(raw,filter);
+if(!titles.size&&!isFamily(raw)&&!brandMatches(raw)){
+const inScope=variantScope(raw,filter);
+const recovered=globalThis.DiracCatalogMatcher.recoverCatalogueTitle(raw,titleKey,key=>
+exactTitles.get(key)?.filter(row=>inScope(row)&&displayed(productOf(row)).some(name=>titleKey(name)===key)));
+if(recovered)titles=new Map(recovered.map(row=>[row,0]));
+else{
+wording=await wordsInName(identityQuery,filter,valid);
+if(!valid())return null;
+titles=wording?.hits||await titleMatches(raw,filter,valid,true);
+}
+}
+if(!valid())return null;
+if(titles.size && preview && (!early || titles.size!==early.size || [...titles.keys()].some(row=>!early.has(row))))preview(titles);
+const brand=brandMatches(raw);
+if(brand){
+const combined=new Map(titles);
+for(const row of brand.keys())if(filter(row)&&!combined.has(row))combined.set(row,0);
+return combined;
+}
+const family=familyMatches(raw,titles,filter);
+if(family)return family;
+const best=titles.size?titles.values().next().value:Infinity;
+const labelLength=titleKey(raw).length;
+if(!wording && best>=0 && Number.isFinite(best)&&/^\p{L}{4,}$/u.test(String(raw).trim())){
+const literalWords=titleOccurrences(raw,filter);
+if(literalWords.size){
+for(const [row,rank] of titles)if(!literalWords.has(row))literalWords.set(row,rank);
+return literalWords;
+}
+}
+if(wording?wording.exact:(best<0 || (Number.isFinite(best) && labelLength>=4&&normalize(raw).split(' ').length<5)))return titles;
+const mergeTitles=hits=>{
+if(!titles.size)return hits;
+const combined=hits||new Map();
+for(const [row,rank] of titles) if(rank<(combined.get(row)??Infinity))combined.set(row,rank);
+const word=normalize(raw);
+if(labelLength===3 && /^\p{L}{3}$/u.test(String(raw).trim().normalize('NFC'))){
+const distance=titleDistance(word,1),near=new Set();
+for(const row of titles.keys()){
+if(displayed(productOf(row)).some(name=>{
+const value=normalize(name);
+return /^\p{L}{2,4}$/u.test(value)&&distance(value)===1;
+}))near.add(row);
+}
+if(near.size){
+let low=0,high=0;
+for(const score of combined.values()){low=Math.min(low,score);high=Math.max(high,score);}
+const token=' '+word+' ';
+for(const [row,score] of combined){
+const p=productOf(row);
+if([...displayed(p),p.brand,p.unit,p.size,p.internalSku,p.catalogNumber].some(value=>value&&(' '+normalize(value)+' ').includes(token))){
+combined.set(row,score-high+low-2);
+}else if(near.has(row))combined.set(row,low-1);
+}
+}
+}
+return combined;
+};
+if(!await engine.ready()||!valid())return null;
+const inScope=variantScope(raw,filter);
+const scope=hits=>new Map([...hits].filter(([row])=>inScope(row)));
+const literal=scope(engine.literal(raw));
+if(literal.size){
+if([...literal.values()].some(score=>score<=-5))return mergeTitles(scope(engine.exact(raw)));
+if(legacyNames&&literal.size<=128&&String(raw).trim().split(/\s+/).length>=4){
+const local=titleLookup([...literal.keys()],productOf,legacyNames,legacyCopy);
+if(await local.ready()&&valid()){const found=local.match(raw,true);if(found.size)return mergeTitles(found);}
+}
+return mergeTitles(literal);
+}
+if(!valid())return null;
+const exact=scope(engine.exact(raw));if(exact.size)return mergeTitles(exact);
+const similar=scope(engine.similar(raw));
+if(similar.size&&legacyNames&&similar.size<=128&&String(raw).trim().split(/\s+/).length>=2){
+const local=titleLookup([...similar.keys()],productOf,legacyNames,legacyCopy);
+if(await local.ready()&&valid()){const found=local.match(raw);if(found.size)return mergeTitles(found);}
+}
+if(!similar.size){
+const anchored=globalThis.DiracCatalogMatcher.recoverAnchoredTitle(raw,engine.anchorRows,
+row=>displayed(productOf(row)),inScope);
+if(anchored)return mergeTitles(new Map(anchored.map(row=>[row,0])));
+}
+return mergeTitles(similar.size||inScope!==filter?similar:null);
+};
+const byIdentifier=engine.direct;
+const mark='(?:sku|(?:kode|kod|code|c[oó]digo)(?:\\s+(?:produk|produit|producto))?|r[eé]f(?:[eé]rence|erencia)?|catalog(?:ue)?\\s+(?:no|number))';
+const prefixLabel=new RegExp('^(?:(.{1,70}?)\\s+)?'+mark+'\\b\\s*[:#./-]?\\s*([\\p{L}\\p{N}][\\p{L}\\p{N}\\s.,_/-]{0,70})$','iu');
+const suffixLabel=new RegExp('^(.+?)\\s*\\(\\s*'+mark+'\\s*\\)$','iu');
+const direct=raw=>{
+const hit=byIdentifier(raw);if(hit?.length)return hit;
+const source=String(raw).trim();
+const trailing=source.length<=500&&trailingReference(source);
+if(source.length>140&&!trailing)return hit;
+const keyWithTitle=/^([lp]\d{1,6})\s+(.+)$/i.exec(source);
+const prefix=prefixLabel.exec(source),suffix=prefix?null:suffixLabel.exec(source);
+const pair=prefix||suffix?null:/^(.+?)\s+(?:\/|—|–|-)\s+(.+)$/.exec(source);
+const choices=trailing&&prefix?.[2]!==trailing[1]?[[trailing[1],source.slice(0,-trailing[0].length)]]:prefix?[[prefix[2],prefix[1]]]:suffix?[[suffix[1],'']]:keyWithTitle?[[keyWithTitle[1],keyWithTitle[2]]]:pair?[[pair[1],pair[2]],[pair[2],pair[1]]]:[];
+for(const [id,brand] of choices){
+const referenced=byIdentifier(id);
+if(!referenced?.length)continue;
+if(!brand)return referenced;
+const phrase=' '+normalize(brand)+' ',label=titleKey(brand);
+const marked=Boolean(prefix||keyWithTitle||trailing),radius=globalThis.DiracCatalogMatcher.typoRadius(label);
+const near=marked&&label.length>=5&&label.length<=256?titleDistance(label,radius):null;
+const scope=variantScope(brand,()=>true);
+const scoped=referenced.filter(row=>{
+const p=productOf(row);
+if(!scope(row))return false;
+if([p.brand,p.confirmedBrand,p.title,p.catalogSearch?.[0],p.sourceName].some(name=>name&&(' '+normalize(name)+' ').includes(phrase)))return true;
+return near&&[...identityNames(p)].some(name=>titleForms(name).some(t=>digitsOf(t)===digitsOf(label)&&Math.abs(t.length-label.length)<=radius&&near(t)<=radius));
+});
+if(scoped.length){
+const identified=trailing&&scoped.find(row=>identifierRank(productOf(row),id)===0&&
+displayed(productOf(row)).some(name=>titleKey(name)===label));
+return identified?[identified]:scoped;
+}
+}
+return hit;
+};
+return Object.assign(engine,{direct,brandMatches,fastMatches,titleMatches},names?{namesReady:names.ready,nameMatches:names.match,namesBuilt:names.isReady,photoReady:photos.ready,photoMatches:photos.match,captionMatches}:{});
+};
+const original=[], illustrations=[], uploads=[];
+for(const row of rows) {
+const product=productOf(row);
+(product.assetVerified ? uploads : product.descriptionMode==='verified_product_v1' ? illustrations : original).push(row);
+}
+const lab=/\/laboratorium(?:\.html)?\/?$/.test(location.pathname);
+const groups=[[original,lab?'lab':'perfume'],[illustrations,'labExtra'],[uploads,lab?'newLab':'newPerfume']]
+.filter(([members])=>members.length)
+.map(([members,assetKey])=>indexGroup(members,productOf,getLanguage,legacyFields,assetKey));
+if(groups.length<=1)return withNames(groups[0]||indexGroup([],productOf,getLanguage,legacyFields));
+const combined=(method,query)=>{
+const hits=new Map();
+const missing=[];
+for(const group of groups){
+const result=group[method](query);
+if(!result?.size)missing.push(group);
+else for(const [row,score] of result)if(score<(hits.get(row)??Infinity))hits.set(row,score);
+}
+if(method==='exact' && hits.size && !Array.from(hits.values()).some(score=>score<=-5)){
+for(const group of missing)for(const [row,score] of group.fuzzyTitles(query))hits.set(row,score);
+}
+return hits;
+};
+const lists=(method,query)=>{const hits=groups.flatMap(group=>group[method](query)||[]);return hits.length?hits:null;};
+return withNames({
+ready:()=>Promise.all(groups.map(group=>group.ready())).then(outcomes=>outcomes.every(Boolean)),
+direct:query=>rankedIdentifiers(lists('direct',query),query,productOf),preview:query=>lists('preview',query),quickExact:query=>lists('quickExact',query),
+quickPrefix:(raw,filter,limit)=>groups.flatMap(group=>group.quickPrefix(raw,filter,limit)).slice(0,limit),
+anchorRows:term=>groups.flatMap(group=>group.anchorRows(term)).slice(0,257),
+byAssetNumber:query=>{const result=combined('byAssetNumber',query);if(!result.size)return null;const best=Math.min(...new Set(result.values()));return new Map([...result].filter(([,score])=>score===best));},
+literal:query=>combined('literal',query),exact:query=>combined('exact',query),similar:query=>combined('similar',query)
+});
+}
 
-  function indexGroup(rows, productOf, getLanguage, legacyFields, assetKey) {
-    const ids = new Map(), byNumber = new Map(), quickNames = new Map(), rowNumbers=new Map(rows.map((row,i)=>[row,i]));
-    for (const row of rows) {
-      const product = productOf(row);
-      const aliases = product.catalogSearch || [];
-      const name = compact(normalize(product.catalogKey ? aliases[0] : product.title));
-      if (name) {
-        const names=new Set([name,compact(searchableText(product.catalogKey ? aliases[0] : product.title))]);
-        if(product.sourceName)names.add(compact(searchableText(product.sourceName)));
-        if(product.unbrandedIllustration&&product.sourceName==='Stoples Kaca Bersegi Tutup Putih'&&/clear glass/i.test(product.locales?.en?.summary||'')){names.add(compact(searchableText('Square Glass Jar with White Lid')));names.add(compact(searchableText('Clear Square Glass Jar with White Lid')));}
-        if(product.locales)for(const code of searchLanguages) {
-          const title=product.locales[code]?.title || product.locales[code]?.name;
-          if(title){names.add(compact(searchableText(title)));names.add(compact(normalize(title)));}
-        }
-        for(const label of names)if(label)add(quickNames,label,row);
-        if (product.catalogVisual) {
-          const captions=new Set([name+compact(normalize(product.catalogVisual)),compact(searchableText(product.catalogKey ? aliases[0] : product.title))+compact(searchableText(product.catalogVisual))]);
-          for(const label of captions)add(quickNames,label,row);
-        }
-      }
-      const identifiers = new Set();
-      for (const value of [product.catalogKey, String(product.id ?? ''), product.code, product.catalogNumber,
-        product.internalSku, product.sourceProductId, product.ref, product.imageFile, product.img, ...aliases]) {
-        if (typeof value !== 'string' || !value) continue;
-        const id = identifierKey(value);
-        if (/^[a-z0-9.~*/:-]+$/.test(id) && (/\d/.test(id) || value === product.catalogNumber || value === product.internalSku) && (!/\s/.test(value) || value===product.ref || value===product.internalSku || value===product.catalogNumber || /\.webp$/i.test(value))) identifiers.add(id);
-        const file = (product.catalogKey || product.descriptionMode==='verified_product_v1') && /^(.*?)(\d+)\.webp$/i.exec(value);
-        if (file) {
-          let families = byNumber.get(file[2]);
-          if (!families) byNumber.set(file[2], families = new Map());
-          add(families, compact(normalize(file[1])), row);
-        }
-      }
-      for (const id of identifiers) add(ids, id, row);
-    }
+function indexGroup(rows, productOf, getLanguage, legacyFields, assetKey) {
+const ids = new Map(), byNumber = new Map(), quickNames = new Map(), rowNumbers=new Map(rows.map((row,i)=>[row,i]));
+for (const row of rows) {
+const product = productOf(row);
+const aliases = product.catalogSearch || [];
+const name = compact(normalize(product.catalogKey ? aliases[0] : product.title));
+if (name) {
+const names=new Set([name,compact(searchableText(product.catalogKey ? aliases[0] : product.title))]);
+if(product.sourceName)names.add(compact(searchableText(product.sourceName)));
+if(product.unbrandedIllustration&&product.sourceName==='Stoples Kaca Bersegi Tutup Putih'&&/clear glass/i.test(product.locales?.en?.summary||'')){names.add(compact(searchableText('Square Glass Jar with White Lid')));names.add(compact(searchableText('Clear Square Glass Jar with White Lid')));}
+if(product.locales)for(const code of searchLanguages) {
+const title=product.locales[code]?.title || product.locales[code]?.name;
+if(title){names.add(compact(searchableText(title)));names.add(compact(normalize(title)));}
+}
+for(const label of names)if(label)add(quickNames,label,row);
+if (product.catalogVisual) {
+const captions=new Set([name+compact(normalize(product.catalogVisual)),compact(searchableText(product.catalogKey ? aliases[0] : product.title))+compact(searchableText(product.catalogVisual))]);
+for(const label of captions)add(quickNames,label,row);
+}
+}
+const identifiers = new Set();
+for (const value of [product.catalogKey, String(product.id ?? ''), product.code, product.catalogNumber,
+product.internalSku, product.sourceProductId, product.ref, product.imageFile, product.img, ...aliases]) {
+if (typeof value !== 'string' || !value) continue;
+const id = identifierKey(value);
+if (/^[a-z0-9.~*/:-]+$/.test(id) && (/\d/.test(id) || value === product.catalogNumber || value === product.internalSku) && (!/\s/.test(value) || value===product.ref || value===product.internalSku || value===product.catalogNumber || /\.webp$/i.test(value))) identifiers.add(id);
+const file = (product.catalogKey || product.descriptionMode==='verified_product_v1') && /^(.*?)(\d+)\.webp$/i.exec(value);
+if (file) {
+let families = byNumber.get(file[2]);
+if (!families) byNumber.set(file[2], families = new Map());
+add(families, compact(normalize(file[1])), row);
+}
+}
+for (const id of identifiers) add(ids, id, row);
+}
 
-    function documentFields(product, lang) {
-      if(product.descriptionMode==='verified_product_v1') {
-        const locales=searchLanguages.map(code=>product.locales[code]);
-        const names=[product.locales[lang].title,product.title,product.sourceName,product.catalogNumber,product.internalSku,product.imageFile,...locales.map(entry=>entry.title)];
-        const focus=[product.brand, ...locales.flatMap(entry=>[entry.title,entry.category,entry.subcategory,entry.keywords,entry.summary])];
-        // Illustration descriptions are assembled only for a product detail view.
-        const text = product.unbrandedIllustration ? focus : [...focus,...locales.map(entry=>entry.description)];
-        return {names,text,focus};
-      }
-      if (!product.catalogKey) {
-        const result=legacyFields ? legacyFields(product, lang, translate) : {names:[product.title], text:[]};
-        const lab=product.category==='Alat'||product.category==='Bahan';
-        const focus=[product.title,product.brand,product.size,product.concentration,product.category,product.workbookCaption,product.desc].filter(Boolean);
-        const aliases=lab?aliasesFor(focus.join(' ')):[];
-        return {names:result.names,text:result.text.concat(focus,concentrationAliases(product.concentration),aliases),focus:[...result.names,...focus,...(result.focus||[]),...aliases]};
-      }
-      const current = product.localize ? product.localize(lang) : product.catalogLocale?.() || {};
-      const fields = locale => [locale.name || locale.title, locale.summary, locale.alt, locale.keywords, locale.category,
-        ...(locale.description || []), ...(locale.facts || []).map(pair => pair.slice(0,2).join(' '))];
-      const others = product.localize ? searchLanguages.filter(code=>code!==lang).map(code=>product.localize(code)) : [];
-      const originalNames=product.catalogSearch || [];
-      const visual=product.catalogKey.startsWith('l')?aliasesFor([originalNames[0],product.catalogVisual].filter(Boolean).join(' ')):[];
-      return {names:[current.name || current.title, ...originalNames, product.catalogKey,...others.map(locale=>locale.name || locale.title)],
-        text:[product.catalogVisual, product.catalogKey?'':product.brand, product.size, product.ref, product.target, product.concentration, product.category,concentrationAliases(product.concentration), ...fields(current), ...others.flatMap(fields),...visual],
-        focus:[...originalNames,current.name,current.summary,current.alt,...others.flatMap(locale=>[locale.name,locale.summary,locale.alt]),product.catalogVisual,...visual]};
-    }
+function documentFields(product, lang) {
+if(product.descriptionMode==='verified_product_v1') {
+const locales=searchLanguages.map(code=>product.locales[code]);
+const names=[product.locales[lang].title,product.title,product.sourceName,product.catalogNumber,product.internalSku,product.imageFile,...locales.map(entry=>entry.title)];
+const focus=[product.brand, ...locales.flatMap(entry=>[entry.title,entry.category,entry.subcategory,entry.keywords,entry.summary])];
+// Illustration descriptions are assembled only for a product detail view.
+const text = product.unbrandedIllustration ? focus : [...focus,...locales.map(entry=>entry.description)];
+return {names,text,focus};
+}
+if (!product.catalogKey) {
+const result=legacyFields ? legacyFields(product, lang, translate) : {names:[product.title], text:[]};
+const lab=product.category==='Alat'||product.category==='Bahan';
+const focus=[product.title,product.brand,product.size,product.concentration,product.category,product.workbookCaption,product.desc].filter(Boolean);
+const aliases=lab?aliasesFor(focus.join(' ')):[];
+return {names:result.names,text:result.text.concat(focus,concentrationAliases(product.concentration),aliases),focus:[...result.names,...focus,...(result.focus||[]),...aliases]};
+}
+const current = product.localize ? product.localize(lang) : product.catalogLocale?.() || {};
+const fields = locale => [locale.name || locale.title, locale.summary, locale.alt, locale.keywords, locale.category,
+...(locale.description || []), ...(locale.facts || []).map(pair => pair.slice(0,2).join(' '))];
+const others = product.localize ? searchLanguages.filter(code=>code!==lang).map(code=>product.localize(code)) : [];
+const originalNames=product.catalogSearch || [];
+const visual=product.catalogKey.startsWith('l')?aliasesFor([originalNames[0],product.catalogVisual].filter(Boolean).join(' ')):[];
+return {names:[current.name || current.title, ...originalNames, product.catalogKey,...others.map(locale=>locale.name || locale.title)],
+text:[product.catalogVisual, product.catalogKey?'':product.brand, product.size, product.ref, product.target, product.concentration, product.category,concentrationAliases(product.concentration), ...fields(current), ...others.flatMap(fields),...visual],
+focus:[...originalNames,current.name,current.summary,current.alt,...others.flatMap(locale=>[locale.name,locale.summary,locale.alt]),product.catalogVisual,...visual]};
+}
 
-    const RowIndex = rows.length <= 65536 ? Uint16Array : Uint32Array;
-    // Search-only, bounded memoization. No persistence, network requests or authorization changes.
-    const textMemo=new Map(), aliasMemo=new Map(), translationMemo=new Map();
-    function termList(value) {
-      const raw=String(value??'');if(!raw)return [];
-      const saved=textMemo.get(raw);if(saved)return saved;
-      const units=unitText(raw);
-      const terms=[...new Set(normalize(units).split(' ').filter(Boolean).concat(Array.from(units.matchAll(/(?<!\d)(?<!\d[.,])(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase())))];
-      if(raw.length<=1600){if(textMemo.size>=16000)textMemo.clear();textMemo.set(raw,terms);}
-      return terms;
-    }
-    function addText(terms,values) {
-      const distinct=new Set();
-      for(const value of values.flat(Infinity))if(value!==null&&value!==undefined&&value!==''){
-        for(const part of String(value).split(/\n+/))if(part)distinct.add(part);
-      }
-      for(const part of distinct)for(const term of termList(part))terms.add(term);
-    }
-    const translate=(value,code)=>{
-      if(!value||code==='id')return value;
-      const key=code+'\0'+value;
-      if(translationMemo.has(key))return translationMemo.get(key);
-      const translated=globalThis.SiteCoreI18n?.searchText?.(value,code)||value;
-      if(String(value).length<=1600){if(translationMemo.size>=16000)translationMemo.clear();translationMemo.set(key,translated);}
-      return translated;
-    };
-    const aliasesFor=value=>{
-      if(aliasMemo.has(value))return aliasMemo.get(value);
-      const aliases=labAliases(value);if(value.length<=600&&aliasMemo.size<6000)aliasMemo.set(value,aliases);
-      return aliases;
-    };
-    function addIndex(table,word,index,Type=RowIndex) {
-      const previous=table.get(word);
-      if (previous === undefined) { table.set(word,index); return; }
-      if (typeof previous === 'number') { table.set(word,[previous,index]); return; }
-      if (Array.isArray(previous)) {
-        if (previous.length < 24) { previous.push(index); return; }
-        const buffer=new Type(48);
-        buffer.set(previous);
-        buffer[previous.length]=index;
-        table.set(word,{buffer,used:previous.length+1});
-        return;
-      }
-      if (previous.used===previous.buffer.length) {
-        const buffer=new Type(previous.used*2);
-        buffer.set(previous.buffer);
-        previous.buffer=buffer;
-      }
-      previous.buffer[previous.used++]=index;
-    }
-    function scoreIndices(scores,hits,score) {
-      if (typeof hits === 'number') { const row=rows[hits]; if (score < (scores.get(row) ?? Infinity)) scores.set(row,score); return; }
-      for (const index of hits) { const row=rows[index]; if (score < (scores.get(row) ?? Infinity)) scores.set(row,score); }
-    }
-    let state;
-    const yieldTurn = () => new Promise(resolve => setTimeout(resolve,0));
-    function ready() {
-      const language = getLanguage();
-      if (state) return state.promise;
-      const data = {language, labels:new Map(), words:new Map(), body:new Map(), focus:new Map(), names:[], labelNames:[]};
-      state = data;
-      data.promise = (async () => {
-        await globalThis.SiteCoreI18n?.settled?.();
-        const localeReady=await globalThis.SiteCoreI18n?.searchReady?.().catch(()=>{});
-        const snapshot=Array.isArray(localeReady)&&localeReady[0]===true&&globalThis.SiteCoreI18n?.ready?.()===true?await loadSearchIndex(rows,productOf,language,assetKey):null;
-        if (state !== data) return false;
-        if(snapshot) {
-          data.labels=snapshot.labels;data.words=snapshot.words;data.body=snapshot.body;
-          data.focus=snapshot.focus;data.names=snapshot.names;
-        }
-        let stop = Date.now() + 12;
-        if(!snapshot) {
-        for (let i = 0; i < rows.length; i++) {
-          if (state !== data) return false;
-          const fields = documentFields(productOf(rows[i]), language);
-          const names = new Set(), terms = new Set();
-          for (const value of new Set(fields.names.concat(String(productOf(rows[i]).id ?? '')))) {
-            const text = searchableText(value);
-            if (!text) continue;
-            names.add(compact(text));
-            const literal=normalize(value);
-            names.add(compact(literal));
-            for(const word of literal.split(' '))terms.add(word);
-            for (const word of termList(value)) terms.add(word);
-          }
-          data.names[i] = compact(searchableText(fields.names[0]));
-          for (const name of names) addIndex(data.labels, name, i);
-          for (const term of terms) addIndex(data.words, term, i);
-          addText(terms,fields.text);
-          for (const term of terms) addIndex(data.body, term, i);
-          const focusTerms=new Set();addText(focusTerms,fields.focus);
-          for(const term of focusTerms)addIndex(data.focus,term,i);
-          if (i % 32 === 31 && Date.now() >= stop) {
-            await yieldTurn();
-            stop = Date.now() + 12;
-          }
-        }
-        }
-        data.labelNames=Array.from(data.labels.keys());
-        data.maxLabelLength=0;
-        data.namedByLength=new Map();
-        for(let i=0;i<data.labelNames.length;i++){
-          const label=data.labelNames[i],digits=label.replace(/[^0-9]/g,'');
-          let lengths=data.namedByLength.get(digits);
-          if(!lengths){lengths=new Map();data.namedByLength.set(digits,lengths);}
-          add(lengths,label.length,i);
-          data.maxLabelLength=Math.max(data.maxLabelLength,label.length);
-          if((i&1023)===1023 && Date.now()>=stop){await yieldTurn();stop=Date.now()+12;}
-        }
-        if(!snapshot){
-          for(const table of [data.body,data.labels,data.words,data.focus]){
-            let count=0;
-            for(const [word,hits] of table){
-              if(hits.used)table.set(word,hits.buffer.slice(0,hits.used));
-              if((++count&511)===0&&Date.now()>=stop){await yieldTurn();stop=Date.now()+12;}
-            }
-          }
-        }
-        data.vocabulary=Array.from(data.body.keys()).sort();
-        data.wordLengths=new Map();
-        for(const word of data.body.keys())if(!word.includes('@')&&!/\d/.test(word))add(data.wordLengths,word.length,word);
-        textMemo.clear();translationMemo.clear();aliasMemo.clear();
-        data.complete=true;
-        return true;
-      })().catch(error => { if (state === data) state = null; throw error; });
-      return data.promise;
-    }
+const RowIndex = rows.length <= 65536 ? Uint16Array : Uint32Array;
+// Search-only, bounded memoization. No persistence, network requests or authorization changes.
+const textMemo=new Map(), aliasMemo=new Map(), translationMemo=new Map();
+function termList(value) {
+const raw=String(value??'');if(!raw)return [];
+const saved=textMemo.get(raw);if(saved)return saved;
+const units=unitText(raw);
+const terms=[...new Set(normalize(units).split(' ').filter(Boolean).concat(Array.from(units.matchAll(/(?<!\d)(?<!\d[.,])(\d+(?:[.]\d+)?)\s+(ml|ul|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}_])/giu),m=>m[1]+'@'+m[2].toLowerCase())))];
+if(raw.length<=1600){if(textMemo.size>=16000)textMemo.clear();textMemo.set(raw,terms);}
+return terms;
+}
+function addText(terms,values) {
+const distinct=new Set();
+for(const value of values.flat(Infinity))if(value!==null&&value!==undefined&&value!==''){
+for(const part of String(value).split(/\n+/))if(part)distinct.add(part);
+}
+for(const part of distinct)for(const term of termList(part))terms.add(term);
+}
+const translate=(value,code)=>{
+if(!value||code==='id')return value;
+const key=code+'\0'+value;
+if(translationMemo.has(key))return translationMemo.get(key);
+const translated=globalThis.SiteCoreI18n?.searchText?.(value,code)||value;
+if(String(value).length<=1600){if(translationMemo.size>=16000)translationMemo.clear();translationMemo.set(key,translated);}
+return translated;
+};
+const aliasesFor=value=>{
+if(aliasMemo.has(value))return aliasMemo.get(value);
+const aliases=labAliases(value);if(value.length<=600&&aliasMemo.size<6000)aliasMemo.set(value,aliases);
+return aliases;
+};
+function addIndex(table,word,index,Type=RowIndex) {
+const previous=table.get(word);
+if (previous === undefined) { table.set(word,index); return; }
+if (typeof previous === 'number') { table.set(word,[previous,index]); return; }
+if (Array.isArray(previous)) {
+if (previous.length < 24) { previous.push(index); return; }
+const buffer=new Type(48);
+buffer.set(previous);
+buffer[previous.length]=index;
+table.set(word,{buffer,used:previous.length+1});
+return;
+}
+if (previous.used===previous.buffer.length) {
+const buffer=new Type(previous.used*2);
+buffer.set(previous.buffer);
+previous.buffer=buffer;
+}
+previous.buffer[previous.used++]=index;
+}
+function scoreIndices(scores,hits,score) {
+if (typeof hits === 'number') { const row=rows[hits]; if (score < (scores.get(row) ?? Infinity)) scores.set(row,score); return; }
+for (const index of hits) { const row=rows[index]; if (score < (scores.get(row) ?? Infinity)) scores.set(row,score); }
+}
+let state;
+const yieldTurn = () => new Promise(resolve => setTimeout(resolve,0));
+function ready() {
+const language = getLanguage();
+if (state) return state.promise;
+const data = {language, labels:new Map(), words:new Map(), body:new Map(), focus:new Map(), names:[], labelNames:[]};
+state = data;
+data.promise = (async () => {
+await globalThis.SiteCoreI18n?.settled?.();
+const localeReady=await globalThis.SiteCoreI18n?.searchReady?.().catch(()=>{});
+const snapshot=Array.isArray(localeReady)&&localeReady[0]===true&&globalThis.SiteCoreI18n?.ready?.()===true?await loadSearchIndex(rows,productOf,language,assetKey):null;
+if (state !== data) return false;
+if(snapshot) {
+data.labels=snapshot.labels;data.words=snapshot.words;data.body=snapshot.body;
+data.focus=snapshot.focus;data.names=snapshot.names;
+}
+let stop = Date.now() + 12;
+if(!snapshot) {
+for (let i = 0; i < rows.length; i++) {
+if (state !== data) return false;
+const fields = documentFields(productOf(rows[i]), language);
+const names = new Set(), terms = new Set();
+for (const value of new Set(fields.names.concat(String(productOf(rows[i]).id ?? '')))) {
+const text = searchableText(value);
+if (!text) continue;
+names.add(compact(text));
+const literal=normalize(value);
+names.add(compact(literal));
+for(const word of literal.split(' '))terms.add(word);
+for (const word of termList(value)) terms.add(word);
+}
+data.names[i] = compact(searchableText(fields.names[0]));
+for (const name of names) addIndex(data.labels, name, i);
+for (const term of terms) addIndex(data.words, term, i);
+addText(terms,fields.text);
+for (const term of terms) addIndex(data.body, term, i);
+const focusTerms=new Set();addText(focusTerms,fields.focus);
+for(const term of focusTerms)addIndex(data.focus,term,i);
+if (i % 32 === 31 && Date.now() >= stop) {
+await yieldTurn();
+stop = Date.now() + 12;
+}
+}
+}
+data.labelNames=Array.from(data.labels.keys());
+data.maxLabelLength=0;
+data.namedByLength=new Map();
+for(let i=0;i<data.labelNames.length;i++){
+const label=data.labelNames[i],digits=label.replace(/[^0-9]/g,'');
+let lengths=data.namedByLength.get(digits);
+if(!lengths){lengths=new Map();data.namedByLength.set(digits,lengths);}
+add(lengths,label.length,i);
+data.maxLabelLength=Math.max(data.maxLabelLength,label.length);
+if((i&1023)===1023 && Date.now()>=stop){await yieldTurn();stop=Date.now()+12;}
+}
+if(!snapshot){
+for(const table of [data.body,data.labels,data.words,data.focus]){
+let count=0;
+for(const [word,hits] of table){
+if(hits.used)table.set(word,hits.buffer.slice(0,hits.used));
+if((++count&511)===0&&Date.now()>=stop){await yieldTurn();stop=Date.now()+12;}
+}
+}
+}
+data.vocabulary=Array.from(data.body.keys()).sort();
+data.wordLengths=new Map();
+for(const word of data.body.keys())if(!word.includes('@')&&!/\d/.test(word))add(data.wordLengths,word.length,word);
+textMemo.clear();translationMemo.clear();aliasMemo.clear();
+data.complete=true;
+return true;
+})().catch(error => { if (state === data) state = null; throw error; });
+return data.promise;
+}
 
-    function direct(raw) {
+function direct(raw) {
 if(/^\s*\d+(?:[.,]\d+)?\s*(?:ml|ul|μl|µl|mm|cm|mg|kg|g|l)\s*$/iu.test(raw))return null;
 const key=identifierKey(raw);
 const hits=ids.get(key);
@@ -10958,8 +5554,8 @@ const score=name === query ? -6 : name.startsWith(query) ? -4 : name.includes(qu
 if (score < (matches.get(rows[i]) ?? Infinity)) matches.set(rows[i],score);
 }
 }
-      // A partially typed last word may occur only in the description.
-      const lastWord=text.slice(text.lastIndexOf(' ')+1);
+// A partially typed last word may occur only in the description.
+const lastWord=text.slice(text.lastIndexOf(' ')+1);
 if (!matches.size && lastWord.length>=2) {
 const previous=terms.filter(term => term!==lastWord).map(term=>state.body.get(term));
 if (previous.every(list => list!==undefined)) {
@@ -10989,9 +5585,9 @@ const hits=state.body.get(term);
 for(const row of matches.keys()){
 const i=rowNumbers.get(row);
 if(hits===undefined||(typeof hits==='number'?hits!==i:!includesRow(hits,i))){
-            // Joined model and volume digits are unambiguous only for the same complete name.
-            // Preserve decimal separators here: 7.5 ml must never become 75 ml.
-            const precise=value=>unitText(String(value??'').replace(/\s+/gu,'')).split(/(?<=\d)[.,](?=\d)/u).map(part=>compact(normalize(part))).join('.');
+// Joined model and volume digits are unambiguous only for the same complete name.
+// Preserve decimal separators here: 7.5 ml must never become 75 ml.
+const precise=value=>unitText(String(value??'').replace(/\s+/gu,'')).split(/(?<=\d)[.,](?=\d)/u).map(part=>compact(normalize(part))).join('.');
 const sameName=matches.get(row)<=-5 && documentFields(productOf(row),state.language).names.some(name=>precise(name)===precise(raw));
 if(!sameName)matches.delete(row);
 }
@@ -11000,8 +5596,8 @@ if(!sameName)matches.delete(row);
 if(matches.size<=512&&typeof raw==='string'&&raw.length<=8192){previousLiteral=raw;previousHits=new Map(matches);}
 return matches;
 }
-    // Letter edits preserve the digits and cannot change the length beyond the edit radius.
-    const fuzzyTitleMemo=new Map();
+// Letter edits preserve the digits and cannot change the length beyond the edit radius.
+const fuzzyTitleMemo=new Map();
 function fuzzyTitles(raw) {
 const canonical=compact(searchableText(raw)),literal=compact(normalize(raw)),quantities=quantityTerms(raw);
 const found=fuzzyTitleForm(canonical,quantities);
@@ -11083,8 +5679,8 @@ function exact(raw){
 const matches=exactPass(raw);
 const cleaned=String(raw).replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
 if(cleaned!==String(raw))for(const [row,score] of exactPass(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
-      // Preserve spelling matches alongside body matches.
-      if(matches.size && !Array.from(matches.values()).some(score=>score<=-5)) {
+// Preserve spelling matches alongside body matches.
+if(matches.size && !Array.from(matches.values()).some(score=>score<=-5)) {
 for(const [row,score] of repaired(queryTerms(cleaned)))if(score+2<(matches.get(row)??Infinity))matches.set(row,score+2);
 for(const [row,score] of fuzzyTitles(cleaned))if(score<(matches.get(row)??Infinity))matches.set(row,score);
 }else if(matches.size){
@@ -11105,8 +5701,8 @@ const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(cons
 for(const [order,term] of terms.entries()){
 const focus=state.focus.get(term),body=state.body.get(term);
 const weight=Math.log(1+rows.length/Math.max(1,postingSize(body)));
-        // Missing translations lower coverage.
-        possible+=Math.min(weight,4);
+// Missing translations lower coverage.
+possible+=Math.min(weight,4);
 const w=Math.min(weight,4);
 visit(body,i=>bodyScores.set(i,(bodyScores.get(i)||0)+w));
 visit(focus,i=>{
@@ -11133,157 +5729,157 @@ if(editMemo.has(term))return editMemo.get(term);
 const result=new Set();
 const keep=word=>{if(word!==term&&state.body.has(word))result.add(word);};
 if(/^[a-z0-9]{2,48}$/.test(term)&&/[a-z]/.test(term)){
- const letters='abcdefghijklmnopqrstuvwxyz';
-        for(let i=0;i<=term.length;i++){
-          const left=term.slice(0,i),right=term.slice(i),letter=right[0]>='a'&&right[0]<='z';
-          if(letter){
-            keep(left+right.slice(1));
-            if(right[1]>='a'&&right[1]<='z')keep(left+right[1]+right[0]+right.slice(2));
-          }
-          for(const replacement of letters){keep(left+replacement+right);if(letter)keep(left+replacement+right.slice(1));}
-        }
-      }
-      const words=Array.from(result);if(editMemo.size<4096)editMemo.set(term,words);return words;
-    }
-    function repaired(terms) {
-      const matches=new Map();
-      const quantities=terms.filter(term=>term.includes('@'));
-      const plain=terms.filter(term=>!term.includes('@'));
-      const groups=plain.map(term=>({term,hits:state.body.get(term)}));
-      if(!groups.length)return matches;
-      const alternatives=group=>group.alternatives||(group.alternatives=oneEditWords(group.term).map(word=>state.body.get(word)));
-      const size=hits=>typeof hits==='number'?1:hits?.length||0;
-      const contains=(hits,i)=>typeof hits==='number'?hits===i:!!hits&&includesRow(hits,i);
-      const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
-      const quantityHits=quantities.map(term=>state.body.get(term));if(quantityHits.some(hits=>hits===undefined))return matches;
-      // Require every search term in each repair.
-      const anchors=groups.filter(group=>group.hits!==undefined).sort((a,b)=>size(a.hits)-size(b.hits));
-      if(groups.length-anchors.length>10||groups.some(group=>group.hits===undefined&&!alternatives(group).length))return matches;
-      const candidates=new Set();
-      let orderedGroups=groups;
-      if(anchors.length>=11){orderedGroups=groups.slice().sort((a,b)=>size(a.hits)-size(b.hits));for(const anchor of anchors.slice(0,11))visit(anchor.hits,i=>candidates.add(i));}
-      else {
-        orderedGroups=groups.map(group=>({group,weight:size(group.hits)+alternatives(group).reduce((sum,hits)=>sum+size(hits),0)})).sort((a,b)=>a.weight-b.weight);
-        if(!orderedGroups[0].weight)return matches;
-        const seed=orderedGroups[0].group;
-        visit(seed.hits,i=>candidates.add(i));alternatives(seed).forEach(hits=>visit(hits,i=>candidates.add(i)));
-        orderedGroups=orderedGroups.map(item=>item.group);
-      }
-      // Preserve quantities and the ten-edit limit.
-      for(const i of candidates){
-        if(quantityHits.some(hits=>!contains(hits,i)))continue;
-        let errors=0,valid=true;
-        for(const group of orderedGroups){
-          if(contains(group.hits,i))continue;
-          if(++errors>10 || !alternatives(group).some(hits=>contains(hits,i))){valid=false;break;}
-        }
-        if(valid&&errors)matches.set(rows[i],errors);
-      }
-      if(anchors.length>=11||!matches.size||orderedGroups[0]===groups[0])return matches;
-      // Preserve tie order from the first group.
-      const ordered=new Map(),accept=i=>{const row=rows[i];if(matches.has(row)&&!ordered.has(row))ordered.set(row,matches.get(row));};
-      visit(groups[0].hits,accept);alternatives(groups[0]).forEach(hits=>visit(hits,accept));
-      return ordered;
-    }
-    function similar(raw) {
-      const text = searchableText(raw), query = compact(text), matches = new Map();
-      if (!state?.complete || !query) return matches;
-      const terms=queryTerms(raw);
-      const corrected=repaired(terms);
-      if(query.length<=state.maxLabelLength+10)for(const [row,score] of fuzzyTitles(raw))matches.set(row,score);
-      if(corrected.size){for(const [row,score] of corrected)update(matches,[row],score);return matches;}
-      if(terms.filter(term=>!state.body.has(term)).length>10)return matches.size?matches:contextual(raw);
-      let shared;
-      for (const part of terms.slice().sort((a,b)=>Number(state.body.has(a))-Number(state.body.has(b)))) {
-        const exactHits=state.body.get(part);
-        if(shared&&exactHits!==undefined){for(const row of shared.keys()){const i=rowNumbers.get(row);if(typeof exactHits==='number'?exactHits!==i:!includesRow(exactHits,i))shared.delete(row);}if(!shared.size)break;continue;}
-        const scores = new Map();
-        if(exactHits!==undefined) scoreIndices(scores,exactHits,0);
-        const limit = /[0-9]/.test(part) || part.length < 3 ? 0 : globalThis.DiracCatalogMatcher.typoRadius(part);
-        if(limit&&exactHits===undefined){
-          const evaluate=titleDistance(part,limit);
-          for(let length=Math.max(1,part.length-limit);length<=part.length+limit;length++)for(const word of state.wordLengths.get(length)||[]){
-            const d=evaluate(word);
-            if(d<=limit)scoreIndices(scores,state.body.get(word),d);
-          }
-        }
-        if (!shared) shared = scores;
-        else for (const [row,previous] of shared) {
-          const sum = previous + (scores.get(row) ?? Infinity);
-          if (sum <= 10) shared.set(row,sum);
-          else shared.delete(row);
-        }
-        if (!shared.size) break;
-      }
-      if (shared) for (const [row,score] of shared) update(matches,[row],score);
-      const quantities=terms.filter(term=>term.includes('@'));
-      if(quantities.length) {
-        const eligible=new Map();
-        const hits=state.body.get(quantities[0]);
-        if(hits!==undefined) scoreIndices(eligible,hits,0);
-        for(const row of matches.keys()) if(!eligible.has(row)) matches.delete(row);
-        if(quantities.length>1) for(const term of quantities.slice(1)){
-          const group=new Map(), postings=state.body.get(term);
-          if(postings!==undefined) scoreIndices(group,postings,0);
-          for(const row of matches.keys()) if(!group.has(row)) matches.delete(row);
-        }
-      }
-      return matches.size ? matches : contextual(raw);
-    }
-    function preview(raw) {
-      const source=String(raw??'');
-      const direct=quickNames.get(compact(normalize(source)));
-      if(direct)return direct;
-      // Preview name-plus-description hits before full search.
-      const cleaned=source.replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
-      const variants=cleaned===source?[source]:[source,cleaned];
-      const candidates=new Set();
-      for(const variant of variants){
-        const words=searchableText(variant).split(' ').slice(0,48);
-        let prefix='';
-        for(const word of words){
-          prefix+=word;
-          if(prefix.length>256)break;
-          const hits=quickNames.get(prefix);
-          if(hits)for(const row of hits){candidates.add(row);if(candidates.size>32)return null;}
-        }
-      }
-      if(!candidates.size)return null;
-      const queries=variants.map(queryTerms),verified=[];
-      for(const row of candidates){
-        const fields=documentFields(productOf(row),getLanguage()),terms=new Set();
-        addText(terms,fields.names);addText(terms,fields.text);
-        if(queries.some(query=>query.length&&query.every(term=>terms.has(term))))verified.push(row);
-      }
-      return verified.length?verified:null;
-    }
-    let sortedTitleKeys;
-    function quickPrefix(raw,filter,limit) {
-      const prefix=compact(searchableText(raw));
-      if(prefix.length<4 || quantityTerms(raw).length)return [];
-      sortedTitleKeys ||= [...quickNames.keys()].sort();
-      let low=0,high=sortedTitleKeys.length;
-      while(low<high){
-        const mid=(low+high)>>>1;
-        if(sortedTitleKeys[mid]<prefix)low=mid+1;else high=mid;
-      }
-      const found=new Set();
-      for(let i=low;i<sortedTitleKeys.length && sortedTitleKeys[i].startsWith(prefix);i++){
-        for(const row of quickNames.get(sortedTitleKeys[i]))if(filter(row)){
-          found.add(row);
-          if(found.size===limit)return [...found];
-        }
-      }
-      return [...found];
-    }
-    const quickExact=raw=>quickNames.get(compact(normalize(raw)))||quickNames.get(compact(searchableText(raw)))||null;
-    const anchorRows=term=>{
-      const positions=state?.words.get(term);
-      if(positions===undefined)return [];
-      return typeof positions==='number'?[rows[positions]]:Array.from(positions.slice(0,257),index=>rows[index]);
-    };
-    return {ready, direct, byAssetNumber, anchorRows, literal:raw=>new Map([...exactPass(raw)].filter(([,score])=>score<=0)), exact, similar, preview, fuzzyTitles,quickExact,quickPrefix};
-  }
+const letters='abcdefghijklmnopqrstuvwxyz';
+for(let i=0;i<=term.length;i++){
+const left=term.slice(0,i),right=term.slice(i),letter=right[0]>='a'&&right[0]<='z';
+if(letter){
+keep(left+right.slice(1));
+if(right[1]>='a'&&right[1]<='z')keep(left+right[1]+right[0]+right.slice(2));
+}
+for(const replacement of letters){keep(left+replacement+right);if(letter)keep(left+replacement+right.slice(1));}
+}
+}
+const words=Array.from(result);if(editMemo.size<4096)editMemo.set(term,words);return words;
+}
+function repaired(terms) {
+const matches=new Map();
+const quantities=terms.filter(term=>term.includes('@'));
+const plain=terms.filter(term=>!term.includes('@'));
+const groups=plain.map(term=>({term,hits:state.body.get(term)}));
+if(!groups.length)return matches;
+const alternatives=group=>group.alternatives||(group.alternatives=oneEditWords(group.term).map(word=>state.body.get(word)));
+const size=hits=>typeof hits==='number'?1:hits?.length||0;
+const contains=(hits,i)=>typeof hits==='number'?hits===i:!!hits&&includesRow(hits,i);
+const visit=(hits,fn)=>{if(typeof hits==='number')fn(hits);else if(hits)for(const i of hits)fn(i);};
+const quantityHits=quantities.map(term=>state.body.get(term));if(quantityHits.some(hits=>hits===undefined))return matches;
+// Require every search term in each repair.
+const anchors=groups.filter(group=>group.hits!==undefined).sort((a,b)=>size(a.hits)-size(b.hits));
+if(groups.length-anchors.length>10||groups.some(group=>group.hits===undefined&&!alternatives(group).length))return matches;
+const candidates=new Set();
+let orderedGroups=groups;
+if(anchors.length>=11){orderedGroups=groups.slice().sort((a,b)=>size(a.hits)-size(b.hits));for(const anchor of anchors.slice(0,11))visit(anchor.hits,i=>candidates.add(i));}
+else {
+orderedGroups=groups.map(group=>({group,weight:size(group.hits)+alternatives(group).reduce((sum,hits)=>sum+size(hits),0)})).sort((a,b)=>a.weight-b.weight);
+if(!orderedGroups[0].weight)return matches;
+const seed=orderedGroups[0].group;
+visit(seed.hits,i=>candidates.add(i));alternatives(seed).forEach(hits=>visit(hits,i=>candidates.add(i)));
+orderedGroups=orderedGroups.map(item=>item.group);
+}
+// Preserve quantities and the ten-edit limit.
+for(const i of candidates){
+if(quantityHits.some(hits=>!contains(hits,i)))continue;
+let errors=0,valid=true;
+for(const group of orderedGroups){
+if(contains(group.hits,i))continue;
+if(++errors>10 || !alternatives(group).some(hits=>contains(hits,i))){valid=false;break;}
+}
+if(valid&&errors)matches.set(rows[i],errors);
+}
+if(anchors.length>=11||!matches.size||orderedGroups[0]===groups[0])return matches;
+// Preserve tie order from the first group.
+const ordered=new Map(),accept=i=>{const row=rows[i];if(matches.has(row)&&!ordered.has(row))ordered.set(row,matches.get(row));};
+visit(groups[0].hits,accept);alternatives(groups[0]).forEach(hits=>visit(hits,accept));
+return ordered;
+}
+function similar(raw) {
+const text = searchableText(raw), query = compact(text), matches = new Map();
+if (!state?.complete || !query) return matches;
+const terms=queryTerms(raw);
+const corrected=repaired(terms);
+if(query.length<=state.maxLabelLength+10)for(const [row,score] of fuzzyTitles(raw))matches.set(row,score);
+if(corrected.size){for(const [row,score] of corrected)update(matches,[row],score);return matches;}
+if(terms.filter(term=>!state.body.has(term)).length>10)return matches.size?matches:contextual(raw);
+let shared;
+for (const part of terms.slice().sort((a,b)=>Number(state.body.has(a))-Number(state.body.has(b)))) {
+const exactHits=state.body.get(part);
+if(shared&&exactHits!==undefined){for(const row of shared.keys()){const i=rowNumbers.get(row);if(typeof exactHits==='number'?exactHits!==i:!includesRow(exactHits,i))shared.delete(row);}if(!shared.size)break;continue;}
+const scores = new Map();
+if(exactHits!==undefined) scoreIndices(scores,exactHits,0);
+const limit = /[0-9]/.test(part) || part.length < 3 ? 0 : globalThis.DiracCatalogMatcher.typoRadius(part);
+if(limit&&exactHits===undefined){
+const evaluate=titleDistance(part,limit);
+for(let length=Math.max(1,part.length-limit);length<=part.length+limit;length++)for(const word of state.wordLengths.get(length)||[]){
+const d=evaluate(word);
+if(d<=limit)scoreIndices(scores,state.body.get(word),d);
+}
+}
+if (!shared) shared = scores;
+else for (const [row,previous] of shared) {
+const sum = previous + (scores.get(row) ?? Infinity);
+if (sum <= 10) shared.set(row,sum);
+else shared.delete(row);
+}
+if (!shared.size) break;
+}
+if (shared) for (const [row,score] of shared) update(matches,[row],score);
+const quantities=terms.filter(term=>term.includes('@'));
+if(quantities.length) {
+const eligible=new Map();
+const hits=state.body.get(quantities[0]);
+if(hits!==undefined) scoreIndices(eligible,hits,0);
+for(const row of matches.keys()) if(!eligible.has(row)) matches.delete(row);
+if(quantities.length>1) for(const term of quantities.slice(1)){
+const group=new Map(), postings=state.body.get(term);
+if(postings!==undefined) scoreIndices(group,postings,0);
+for(const row of matches.keys()) if(!group.has(row)) matches.delete(row);
+}
+}
+return matches.size ? matches : contextual(raw);
+}
+function preview(raw) {
+const source=String(raw??'');
+const direct=quickNames.get(compact(normalize(source)));
+if(direct)return direct;
+// Preview name-plus-description hits before full search.
+const cleaned=source.replace(/(?<=\p{L})[\u200B-\u200D\uFEFF@#$*?!_]+(?=\p{L})/gu,'');
+const variants=cleaned===source?[source]:[source,cleaned];
+const candidates=new Set();
+for(const variant of variants){
+const words=searchableText(variant).split(' ').slice(0,48);
+let prefix='';
+for(const word of words){
+prefix+=word;
+if(prefix.length>256)break;
+const hits=quickNames.get(prefix);
+if(hits)for(const row of hits){candidates.add(row);if(candidates.size>32)return null;}
+}
+}
+if(!candidates.size)return null;
+const queries=variants.map(queryTerms),verified=[];
+for(const row of candidates){
+const fields=documentFields(productOf(row),getLanguage()),terms=new Set();
+addText(terms,fields.names);addText(terms,fields.text);
+if(queries.some(query=>query.length&&query.every(term=>terms.has(term))))verified.push(row);
+}
+return verified.length?verified:null;
+}
+let sortedTitleKeys;
+function quickPrefix(raw,filter,limit) {
+const prefix=compact(searchableText(raw));
+if(prefix.length<4 || quantityTerms(raw).length)return [];
+sortedTitleKeys ||= [...quickNames.keys()].sort();
+let low=0,high=sortedTitleKeys.length;
+while(low<high){
+const mid=(low+high)>>>1;
+if(sortedTitleKeys[mid]<prefix)low=mid+1;else high=mid;
+}
+const found=new Set();
+for(let i=low;i<sortedTitleKeys.length && sortedTitleKeys[i].startsWith(prefix);i++){
+for(const row of quickNames.get(sortedTitleKeys[i]))if(filter(row)){
+found.add(row);
+if(found.size===limit)return [...found];
+}
+}
+return [...found];
+}
+const quickExact=raw=>quickNames.get(compact(normalize(raw)))||quickNames.get(compact(searchableText(raw)))||null;
+const anchorRows=term=>{
+const positions=state?.words.get(term);
+if(positions===undefined)return [];
+return typeof positions==='number'?[rows[positions]]:Array.from(positions.slice(0,257),index=>rows[index]);
+};
+return {ready, direct, byAssetNumber, anchorRows, literal:raw=>new Map([...exactPass(raw)].filter(([,score])=>score<=0)), exact, similar, preview, fuzzyTitles,quickExact,quickPrefix};
+}
 
   const searchField = '#lab-search,[data-market-search]';
   const changed = new WeakSet();
@@ -11731,7 +6327,7 @@ const nativeSourceFields = (() => {
     const tags={description:summary,keywords:[m.terms,m.confirmedBrand,m.code].filter(Boolean).join(', '),'og:title':pageTitle,'og:description':summary,'og:type':'product','og:url':canonical(want),'og:image':verifiedImage(r.image,r),'og:image:alt':m.alt,'twitter:title':pageTitle,'twitter:description':summary,'twitter:image':verifiedImage(r.image,r),'twitter:image:alt':m.alt,'og:locale':['id_ID','en_US','ms_MY','fr_FR','es_ES'][index]};
     for(const [name,value]of Object.entries(tags)){const attr=name.startsWith('og:')?'property':'name';let e=document.head.querySelector('meta['+attr+'="'+name+'"]');if(!value){if(e)e.remove();continue;}if(!e){e=node('meta');e.setAttribute(attr,name);document.head.append(e);}e.content=value;}
     for(const l of ['canonical',...locales,'x-default']){const primary=l==='canonical';let e=document.head.querySelector(primary?'link[rel="canonical"]':'link[rel="alternate"][hreflang="'+l+'"]');if(!e){e=node('link');e.rel=primary?'canonical':'alternate';if(!primary)e.hreflang=l;document.head.append(e);}e.href=canonical(primary?want:l==='x-default'?'id':l);}
-    const robots=document.head.querySelector('meta[name="robots"]');if(robots)robots.content='index,follow';
+    const robots=document.head.querySelector('meta[name="robots"]');if(robots)robots.content='index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1';
   };
   const fallbackError=['Detail produk belum dapat dimuat.','Product details could not be loaded.','Butiran produk belum dapat dimuatkan.','La fiche produit n’a pas pu être chargée.','No se pudieron cargar los detalles del producto.'][index];
   const lswitch=control=>{
