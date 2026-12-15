@@ -706,8 +706,19 @@
       const query = input === rawInput ? requested : normalize(input,lang);
       const codeQuery = query.match(new RegExp(`^${series}\\s*([1-9][0-9]{0,2}|1000)$`));
       let matches;
-      const copied = !codeQuery && copiedArticle(records, query);
-      if (copied) {
+      const trimmed=input.trim().replace(/^(?:[★*]+\s*|(?:saya (?:cari|nak|mau beli)|looking for|je cherche|busco)\s+)/iu,'').replace(/\s*[×+@|]\s*\d{1,6}(?:[.,]\d{1,4})?\s*(?:pcs?|pieces?|units?|buah|unités?|piezas?|unidades?|ml|mg|kg|g|mm|cm|l)?[!?,.]*$/iu,'').trim();
+      const titles=!codeQuery&&query.length<=420&&recoveryTitles(searchIndex(records));
+      const direct=titles&&trimmed!==input&&(titles.get(query)||titles.get(normalize(trimmed,lang)));
+      const copied = !direct&&!codeQuery && copiedArticle(records, query);
+      if(direct){
+        const visible=new Set();
+        matches=[...new Set(direct)].filter(item=>{
+          const key=item.record.nativeKey;
+          if(!key)return true;
+          if(visible.has(key))return false;
+          visible.add(key);return true;
+        });
+      }else if (copied) {
         matches = [{record: copied}];
       } else if(codeQuery){
         const number=Number(codeQuery[1]),record=records.find(item=>item.id===number);
@@ -760,6 +771,21 @@
           const restored=anchored||(!ref&&/^\p{L}+$/u.test(raw)&&recoverSingleWord(index,query)?.filter(accepts));
           const repaired=restored||(!ref&&recoverShortTitle(index,query,accepts));
           if(repaired)repaired.forEach(item=>ranked.push([item,0]));
+        }
+        if(!ranked.length&&input.length<=215){
+          const exact=recoveryTitles(index);
+          const possible=new Set();
+          for(const m of input.matchAll(/(\d)([a-z]{1,10})(?=\d)/gi)){
+            const v=normalize(input.slice(0,m.index+1)+input.slice(m.index+m[0].length),lang);
+            for(const item of exact.get(v)||[])possible.add(item);
+          }
+          if(possible.size===1)ranked.push([possible.values().next().value,1]);
+          if(!ranked.length&&/\s[µμu]l\b/i.test(input)){
+            const key=normalize(input,lang).replace(/\s/g,'');
+            for(const item of index){
+              if(item.names.some(n=>n.replace(/\d+(?=[µμu]l)/gu,'').includes(key)))ranked.push([item,1]);
+            }
+          }
         }
         if (ranked.length > 1 && query.length >= 48 && !articleCode.test(query)) {
           for (const row of ranked) {

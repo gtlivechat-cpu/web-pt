@@ -138,7 +138,7 @@
     const summary = entry?.summary || listingSummary;
     document.title = title;
     setMeta('description', summary);
-    setMeta('keywords', entry?.keywords || listingKeywords);
+    setMeta('keywords', entry?.keywords || (entry?.name ? entry.name+', '+listingKeywords : listingKeywords));
     setMeta('robots', invalid ? 'noindex,follow' : initial.robots);
     setMeta('og:title', title, 'property');
     setMeta('og:description', summary, 'property');
