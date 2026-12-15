@@ -3208,6 +3208,7 @@ const inputAt=kind==='perfume'?Date.now():0;
 const replayInput=kind==='perfume'&&(!replayInputAt||inputAt-replayInputAt>=70)&&!event?.isComposing&&(!event?.inputType||['insertFromPaste','insertFromDrop','insertReplacementText','historyUndo','historyRedo'].includes(event.inputType));
 if(kind==='perfume')replayInputAt=inputAt;
 const token=++version,query=titleText(search.value);
+if(kind==='lab'&&query.length&&query.length<160&&!setCardSource&&!navigator.connection?.saveData&&/vial|toska|tosca|turqu|tabung|pipet|reage|flacon|probeta|pemutar|sentrifus|beaker|beker|gelas|suhu/i.test(query)){setCards().catch(()=>{});verifiedSetData().catch(()=>{})}
 clearTimeout(timer);
 hits=null;offset=0;lastQuery=spelling;
 if(!query){
@@ -3231,7 +3232,7 @@ if(lookupOnly)return {async lookup(raw,valid){
  await show(token,query);
  return valid()&&token===version&&hits?.length?hits:null;
 }};
-const warm=()=>{if(kind==='lab'){DiracJSON.read(DiracBatchLab.source).catch(()=>{});}Promise.all([fastDirectory(kind),kind==='lab'?extraDirectory():null]).then(([d,x])=>{if(!navigator.connection?.saveData&&!(navigator.deviceMemory<4)&&search.isConnected&&document.visibilityState==='visible')return wordIndex(d,x)}).catch(()=>{});};
+const warm=()=>{if(kind==='lab'){DiracJSON.read(DiracBatchLab.source).catch(()=>{});}Promise.all([fastDirectory(kind),kind==='lab'?extraDirectory():null]).then(([d,x])=>{if(!navigator.connection?.saveData&&!(navigator.deviceMemory<4)&&search.isConnected&&!search.value&&document.visibilityState==='visible')return wordIndex(d,x)}).catch(()=>{});};
 search.addEventListener('focus',()=>{warm();if(kind==="perfume"&&globalThis.SiteCoreContentV2&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType))void scentData()},{once:true});
 if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType))(globalThis.requestIdleCallback||setTimeout)(()=>{if(document.visibilityState==='visible'&&search.isConnected&&search!==document.activeElement)warm()});
 search.addEventListener('input',onInput);onInput();
@@ -4973,7 +4974,7 @@ return {ready, direct, byAssetNumber, anchorRows, literal:raw=>new Map([...exact
     button.addEventListener('click',() => { button.disabled = true; retry(); },{once:true});
     target.setAttribute('role','status'); target.textContent = copy[0]+' '; target.append(button);
   }
-  Object.defineProperty(globalThis, 'DiracProductSearch', {value: Object.freeze({index,initialTitles,primeTitles(kind){if(kind==='lab'||kind==='perfume')Promise.all([fastDirectory(kind),kind==='lab'?extraDirectory():null]).catch(()=>{})},async photoTitles(kind,valid,visit){
+  Object.defineProperty(globalThis, 'DiracProductSearch', {value: Object.freeze({index,initialTitles,primeTitles(kind){if(kind==='lab')Promise.all([DiracJSON.read(DiracBatchLab.extra),DiracJSON.read(DiracBatchLab.source)]).catch(()=>{})},async photoTitles(kind,valid,visit){
     if(kind!=="lab"&&kind!=="perfume")return;
     const lab=kind==="lab",groups=await Promise.all([fastDirectory(kind),lab?extraDirectory():null]);
     for(const group of groups)if(group)for(let j=0;j<group.entries.length;j++){
