@@ -964,6 +964,27 @@ if (document.querySelector('body[data-catalog]')) {
           if(selected.size<6)selected.set(key,word);
         }
       }
+      if(!selected.size&&!series&&leading&&input.length<100&&words.some(([k])=>k===prefix)){
+        const prior=/^(.*?)([\p{L}\p{M}]{5,35})(\s+)$/u.exec(leading);
+        if(prior&&!words.some(([k])=>k===normalize(prior[2]))){
+          correctedWords(kind,normalize(prior[2])).then(options=>{
+            if(options.length!==1||field.value!==input||document.activeElement!==field||uiLanguage()!==locale)return;
+            let list=suggestions.get(field);
+            if(list?.childElementCount)return;
+            if(!list){
+              list=document.createElement('datalist');
+              list.id='dirac-catalogue-suggestions-'+(field.id||'market-search');
+              list.setAttribute('data-dirac-no-translate','');
+              field.setAttribute('list',list.id);
+              field.closest('label')?.after(list);if(!list.isConnected)field.after(list);
+              suggestions.set(field,list);
+            }
+            const option=document.createElement('option');
+            option.value=prior[1]+options[0]+prior[3]+tail[1];
+            list.append(option);
+          }).catch(()=>{});
+        }
+      }
       if(!selected.size)return;
       const current=suggestions.get(field),list=current||document.createElement('datalist');
       if(!current){
@@ -5630,7 +5651,7 @@ if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname)) {
       if(!node.parentNode)document.head.append(node);
     }
     const ogLocale=['id_ID','en_US','ms_MY','fr_FR','es_ES'][languageIndex];
-    const tags={'description':m.summary,'keywords':m.keywords,'og:title':m.title,'og:description':m.summary,'og:url':canonical(lang),'og:locale':ogLocale,'og:type':key?'product':'website','og:image':m.image,'og:image:alt':m.alt,'twitter:card':m.image?'summary_large_image':'summary','twitter:title':m.title,'twitter:description':m.summary,'twitter:image':m.image,'twitter:image:alt':m.alt};
+    const tags={'description':m.summary,'keywords':[...new Set([m.title.split(' | ')[0],...String(m.keywords||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '),'og:title':m.title,'og:description':m.summary,'og:url':canonical(lang),'og:locale':ogLocale,'og:type':key?'product':'website','og:image':m.image,'og:image:alt':m.alt,'twitter:card':m.image?'summary_large_image':'summary','twitter:title':m.title,'twitter:description':m.summary,'twitter:image':m.image,'twitter:image:alt':m.alt};
     for(const [name,content] of Object.entries(tags)){
       const attr=name.startsWith('og:')?'property':'name';
       const node=document.head.querySelector('meta['+attr+'="'+name+'"]')||el('meta');
@@ -5776,7 +5797,7 @@ const nativeSourceFields = (() => {
     const brand=m.confirmedBrand,brandSuffix=brand&&!m.title.toLowerCase().includes(brand.toLowerCase())?' · '+brand:'';
     const pageTitle=m.title+brandSuffix+' · '+m.code+' · '+m.kind,summary=m.short+brandSuffix+' · '+r.key.toUpperCase();
     document.title=pageTitle;document.documentElement.lang=want;
-    const tags={description:summary,keywords:[m.terms,m.confirmedBrand,m.code].filter(Boolean).join(', '),'og:title':pageTitle,'og:description':summary,'og:type':'product','og:url':canonical(want),'og:image':verifiedImage(r.image,r),'og:image:alt':m.alt,'twitter:title':pageTitle,'twitter:description':summary,'twitter:image':verifiedImage(r.image,r),'twitter:image:alt':m.alt,'og:locale':['id_ID','en_US','ms_MY','fr_FR','es_ES'][index]};
+    const tags={description:summary,keywords:[...new Set([m.title,m.confirmedBrand,m.code,r.key.toUpperCase(),r.volume,r.concentration,m.category,...String(m.terms||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '),'og:title':pageTitle,'og:description':summary,'og:type':'product','og:url':canonical(want),'og:image':verifiedImage(r.image,r),'og:image:alt':m.alt,'twitter:title':pageTitle,'twitter:description':summary,'twitter:image':verifiedImage(r.image,r),'twitter:image:alt':m.alt,'og:locale':['id_ID','en_US','ms_MY','fr_FR','es_ES'][index]};
     for(const [name,value]of Object.entries(tags)){const attr=name.startsWith('og:')?'property':'name';let e=document.head.querySelector('meta['+attr+'="'+name+'"]');if(!value){if(e)e.remove();continue;}if(!e){e=node('meta');e.setAttribute(attr,name);document.head.append(e);}e.content=value;}
     for(const l of ['canonical',...locales,'x-default']){const primary=l==='canonical';let e=document.head.querySelector(primary?'link[rel="canonical"]':'link[rel="alternate"][hreflang="'+l+'"]');if(!e){e=node('link');e.rel=primary?'canonical':'alternate';if(!primary)e.hreflang=l;document.head.append(e);}e.href=canonical(primary?want:l==='x-default'?'id':l);}
     const robots=document.head.querySelector('meta[name="robots"]');if(robots)robots.content='index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1';
@@ -5888,4 +5909,12 @@ const nativeSourceFields = (() => {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 
+}
+
+function diracListingTerms(source,lang){
+ if(lang==='id')return '';
+ const phrases={"alat laboratorium, bahan laboratorium, instrumen, alat gelas, Sidoarjo, Indonesia, PT DINCORP INOVASI ASIA":["laboratory equipment, instruments and glassware, Indonesia","peralatan makmal dan radas kaca, Indonesia","matériel et verrerie de laboratoire, Indonésie","equipos y material de vidrio de laboratorio, Indonesia"],"parfum lokal Indonesia, merek dan aroma parfum lokal, PT DINCORP INOVASI ASIA":["Indonesian fragrances and local brands","minyak wangi tempatan Indonesia","parfums et marques d’Indonésie","perfumes y marcas de Indonesia"],"parfum designer, merek parfum, varian dan ukuran botol, PT DINCORP INOVASI ASIA":["designer fragrances, perfume brands and sizes","minyak wangi pereka dan jenama","parfums de créateurs, marques et formats","perfumes de diseñador, marcas y tamaños"],"parfum niche, karakter aroma, konsultasi parfum, PT DINCORP INOVASI ASIA":["niche fragrances, scent profiles","minyak wangi niche dan profil aroma","parfums de niche, profils olfactifs","perfumes de nicho, perfiles olfativos"],"parfum Timur Tengah, parfum Arab, karakter aroma, PT DINCORP INOVASI ASIA":["Middle Eastern fragrances, Arabian perfumes","minyak wangi Timur Tengah, wangian Arab","parfums du Moyen-Orient, parfums arabes","perfumes de Oriente Medio, fragancias árabes"]};
+ if(!Object.hasOwn(phrases,source))return '';
+ const local=phrases[source][['en','ms','fr','es'].indexOf(lang)];
+ return local?local+', PT DINCORP INOVASI ASIA':'';
 }
