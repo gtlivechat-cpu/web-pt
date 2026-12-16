@@ -1478,8 +1478,10 @@ function renderPreview(source, url, page, detail, record, translations) {
     ...(articleImage ? {'og:image':articleImage,'og:image:alt':articleAlt,
       'twitter:image':articleImage,'twitter:image:alt':articleAlt,'twitter:card':'summary_large_image'} : {})} : {};
   const facts = article ? date : sku;
-  const productView = !article && !record.workbookTopic && !detail.illustrationTopic;
+  const productView = !article && !record.workbookTopic && !detail.illustrationTopic && !detail.brandTopic;
   const factualTerms = productView ? [...new Set([title, instrument, record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
+  const topicTerms=article?[title,section,asText(record.sourceName),...points.filter(p=>p.length<=64&&!/^(?:publikasi resmi|tanggal sumber|sumber|source|date|fecha|fuente|référence|rujukan)\s*:/i.test(p)).slice(0,2)]:[title,productView?record.searchRef:'',productView?sku:'',productView?code:'',record.brand,record.searchSize,record.searchConcentration,localize(asText(record.category)),'Sidoarjo','Indonesia'];
+  const searchTerms=[...new Set([...topicTerms,...(record.keywords||'').split(/,\s+/),...factualTerms.split(/,\s+/),'PT DINCORP INOVASI ASIA'].flatMap(t=>String(t??'').trim().split(/,\s+/)).filter(t=>t&&!/\.(?:webp|png|jpg|jpeg|avif)$/i.test(t)))].join(', ');
   const originalSummary = record.productEntry?.summary || summary || [title, facts].filter(Boolean).join(' · ');
   const description = instrument ? descriptionSnippet([instrument,record.searchRef,originalSummary].filter(Boolean).join(' · ')) : originalSummary;
   const instrumentName = instrument ? '<p itemprop="alternateName">' + escapeMarkup(instrument) + '</p>' : '';
@@ -1518,7 +1520,7 @@ function renderPreview(source, url, page, detail, record, translations) {
     let value;
     if (Object.hasOwn(articleMeta,kind) && articleMeta[kind]) value = articleMeta[kind];
     else if (kind === 'description' || kind === 'og:description' || kind === 'twitter:description') value = description;
-    else if (kind === 'keywords' && (record.keywords || factualTerms || article)) value = [...new Set([...(record.keywords||'').split(','),...factualTerms.split(','),...(article?[title,section,...points]:[])].map(v=>String(v).trim()).filter(Boolean))].join(', ');
+    else if (kind === 'keywords') value = searchTerms;
     else if (kind === 'og:title' || kind === 'twitter:title') value = qualified;
     else if (kind === 'og:url') value = languageURL(lang);
     else if (kind === 'og:locale') value = {id:'id_ID', en:'en_US', ms:'ms_MY', fr:'fr_FR', es:'es_ES'}[lang];
@@ -1534,7 +1536,7 @@ function renderPreview(source, url, page, detail, record, translations) {
   });
   const detailShard = record.illustratedProduct ? ' data-dirac-visual-shard="' + escapeMarkup(detail.name) + '"' : '';
   return head.replace(/<html\b([^>]*?)\blang=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '<html$1lang="' + lang + '"' + detailShard) +
-    links + missingSeoMeta(articleMeta,socialFound) + source.slice(headEnd).replace(/<body(?:\s[^>]*)?>/i, body => body + preview);
+    links + missingSeoMeta({...articleMeta,keywords:searchTerms,description,'og:url':languageURL(lang),'og:title':qualified,'og:description':description},socialFound) + source.slice(headEnd).replace(/<body(?:\s[^>]*)?>/i, body => body + preview);
 }
 
 function streamPreview(body, url, page, detail, record, translations, preview, headLimit) {
@@ -1669,7 +1671,7 @@ function catalogueHead(source, url, page, lang, product) {
   const encoded = value => value == null ? '' : escapeMarkup(value);
   const title = entry ? encoded(entry.title || entry.name) : attr('title');
   const description = entry ? encoded(entry.summary || entry.description[0]) : attr('summary');
-  const keywords = entry ? encoded([...new Set([...(entry.keywords||'').split(','),entry.name,code,...(entry.facts||[]).filter(fact=>['sku','mpn','brand','category','size'].includes(fact[2])).map(fact=>fact[1])].map(v=>String(v||'').trim()).filter(Boolean))].join(', ')) : attr('keywords');
+  const keywords = entry ? encoded([...new Set([...(entry.keywords||'').split(','),entry.name,code,'Sidoarjo','Indonesia',...(entry.facts||[]).filter(fact=>['sku','mpn','brand','category','size'].includes(fact[2])).map(fact=>fact[1])].map(v=>String(v||'').trim()).filter(Boolean))].join(', ')) : attr('keywords');
   const rels = '<link rel="canonical" href="' + encoded(canonical) + '">' + [...languages, 'x-default'].map(language =>
     '<link rel="alternate" hreflang="' + language + '" href="' + encoded(catalogueAddress(url, page, language, code)) + '">').join('');
   const values = {
@@ -7887,7 +7889,7 @@ function compactHead(source,view,l,url) {
   const photo=view.imageMarker||(view.image?new URL(view.image,canonical).href:'');
   const ogLang={id:'id_ID',en:'en_US',ms:'ms_MY',fr:'fr_FR',es:'es_ES'}[l];
   const metadata={
-    description:view.summary,keywords:view.keywords,'og:title':view.title,'og:description':view.summary,'og:url':canonical,
+    description:view.summary,keywords:view.canonicalMarker?view.keywords:[...new Set([view.title.split(' | ')[0],...String(view.keywords||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '),'og:title':view.title,'og:description':view.summary,'og:url':canonical,
     'og:type':view.field==='item'?'product':'website','og:locale':ogLang,'twitter:title':view.title,'twitter:description':view.summary,
     'og:image':photo,'twitter:image':photo,'og:image:alt':view.alt||'','twitter:image:alt':view.alt||'',
     'og:image:width':'','og:image:height':'','twitter:card':photo?'summary_large_image':'summary'
@@ -8462,7 +8464,7 @@ async function nativeResponse(request,env,url,key,l){
     const near=await nativeRelatedCards(env,url,row,l);
     const article=nativeFillTemplate(shell.section[languages.indexOf(l)],row,l,url,canonical,local,near);
     const inherited=nativeProductFields[key]||[],cat=[row.brand||inherited[0],row.sku||inherited[1],row.unit||inherited[2]];
-    const keywords=[...new Set([...(local.keywords||'').split(',').map(x=>x.trim()),local.name,local.category,cat[0],cat[1],row.reference,key.toUpperCase(),row.source_name,row.volume,row.concentration,...local.facts.map(([,v])=>v)].filter(v=>typeof v==='string'&&v.trim()))].join(', ');
+    const keywords=[...new Set([...(local.keywords||'').split(',').map(x=>x.trim()),local.name,local.category,cat[0],cat[1],row.reference,key.toUpperCase(),row.source_name,row.volume,row.concentration,'Sidoarjo','Indonesia',...local.facts.map(([,v])=>v)].filter(v=>typeof v==='string'&&v.trim()))].join(', ');
     const entry={field:'item',value:key,title:local.name+(cat[0]&&!local.name.toLowerCase().includes(cat[0].toLowerCase())?' · '+cat[0]:'')+' · '+String(row.reference||key)+' · '+compactLex(row.kind,l),summary:local.summary+(cat[0]?' · '+cat[0]:'')+' · '+key.toUpperCase(),keywords,image:compactImage(row.image,row),alt:local.alt||local.name};
     const chunks=[...nativeMetadata(shell,entry,l,url,canonical),shell.body,nativeEncoder.encode(article),shell.after];
     const stream=new ReadableStream({start(controller){for(const chunk of chunks)if(chunk.length)controller.enqueue(chunk);controller.close()}});
@@ -8551,6 +8553,7 @@ function publicListingHead(head, file, lang, canonical, topic, reading) {
     const subject = reading?.field && reading.page > 1 ? parts.slice(0,2).join(', ') : parts[0];
     labels.keywords = keywords?.[i] ? (topic || reading ? subject + ', ' : '') + keywords[i] : subject;
   }
+  if(topic)labels.keywords=[title.split(' | ')[0],title.split(' | ')[1],'PT DINCORP INOVASI ASIA'].join(', ');
   const found=new Set();
   const result=head.replace(/<!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>|<html\b[^>]*>|<title>[^<]*<\/title>|<meta\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi, tag => {
     if (/^<title>/i.test(tag)) return !title ? tag : '<title '+sourceAttribute+'="'+tag.slice(7,-8).replace(/"/g,'&quot;')+'">' + escapeMarkup(title) + '</title>';
@@ -8560,7 +8563,7 @@ function publicListingHead(head, file, lang, canonical, topic, reading) {
     const name=attr && (attr[1] ?? attr[2] ?? attr[3]);
     if (!Object.hasOwn(labels,name)) return tag;
     found.add(name);
-    return tag.replace(/\scontent=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i, (_,dq,sq,uq)=> (name==='og:url'||name==='og:locale'?'':' '+sourceAttribute+'="'+(dq??sq??uq).replace(/"/g,'&quot;')+'"')+' content="'+(name==='keywords'&&!keywords?.[i]?(dq??sq??uq)+', ':'')+escapeMarkup(labels[name])+'"');
+    return tag.replace(/\scontent=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i, (_,dq,sq,uq)=> (name==='og:url'||name==='og:locale'?'':' '+sourceAttribute+'="'+(dq??sq??uq).replace(/"/g,'&quot;')+'"')+' content="'+(name==='keywords'&&!topic&&!keywords?.[i]?(dq??sq??uq)+', ':'')+escapeMarkup(labels[name])+'"');
   });
   return result+missingSeoMeta({'og:url':canonical},found);
 }
