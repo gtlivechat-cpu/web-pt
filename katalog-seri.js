@@ -160,6 +160,31 @@
       document.head.append(canonical);
     }
     canonical.href = target.href;
+    const main = document.querySelector('main');
+    if (main && (!main.hasAttribute('itemscope') || main.hasAttribute('data-catalog-page'))) {
+      const props = main.querySelectorAll(':scope > [data-catalog-field]');
+      props.forEach(field => field.remove());
+      if (invalid || key && !entry) {
+        main.removeAttribute('itemscope');
+        main.removeAttribute('itemtype');
+        main.removeAttribute('data-catalog-page');
+      } else {
+        main.setAttribute('itemscope', '');
+        main.setAttribute('data-catalog-page', '');
+        main.setAttribute('itemtype', entry ? 'https://schema.org/ItemPage' : 'https://schema.org/CollectionPage');
+        const fields = {name: entry?.name || title, description: summary, inLanguage: language, url: target.href};
+        if (entry) fields.isPartOf = routeURL('', language).href;
+        Object.entries(fields).forEach(([name, value]) => {
+          const url = name === 'url' || name === 'isPartOf';
+          const field = document.createElement(url ? 'link' : 'meta');
+          field.setAttribute('data-catalog-field', '');
+          field.setAttribute('itemprop', name);
+          field.setAttribute(url ? 'href' : 'content', value);
+          main.append(field);
+        });
+      }
+    }
+
 
     for (const lang of [...languages, 'x-default']) {
       let link = document.head.querySelector(`link[rel=alternate][hreflang="${lang}"]`);
