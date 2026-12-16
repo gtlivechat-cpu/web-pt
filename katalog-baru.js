@@ -312,7 +312,17 @@
   function entryAt(records, key) {
     const record = records[productNumber(key) - 1];
     const entry = record?.locales?.[language];
-    return entry && record.filename === `${key}.webp` ? {record, entry} : null;
+    if (!entry || record.filename !== `${key}.webp`) return null;
+    if (language !== 'id' && (key === 'jam503' || key === 'jam617')) {
+      const suffix = {en:'for women',ms:'untuk wanita',fr:'pour femme',es:'para mujer'}[language];
+      const local = text => typeof text === 'string' ? text
+        .replace(/Wanita Elizabeth Arden Untold Eau Fraiche/g, 'Elizabeth Arden Untold Eau Fraiche ' + suffix)
+        .replace(/Mykonos Verve EDP 50ml for Wanita/g, 'Mykonos Verve EDP 50ml ' + suffix) : text;
+      return {record, entry:{...entry, name:local(entry.name), title:local(entry.title), summary:local(entry.summary),
+        keywords:local(entry.keywords), alt:local(entry.alt), description:entry.description?.map(local),
+        facts:entry.facts?.map(row=>row.map(local))}};
+    }
+    return {record, entry};
   }
 
   function replaceParagraphs(container, paragraphs) {
@@ -1082,7 +1092,9 @@ path.setAttribute('d','M3 7.5Q3 6 4.5 6H8L9.5 3.8H14.5L16 6H19.5Q21 6 21 7.5V18Q
 path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.8');path.setAttribute('stroke-linejoin','round');path.setAttribute('fill','none');svg.append(path);trigger.append(svg);
 let panel;
 function updateLanguage(){
- trigger.title=tr(0);trigger.setAttribute('aria-label',tr(0));
+ const title=tr(0);
+ if(trigger.title===title)return;
+ trigger.title=title;trigger.setAttribute('aria-label',title);
  if(panel?.open)panel.close();
 }
 updateLanguage();
