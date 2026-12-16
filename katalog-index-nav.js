@@ -2605,8 +2605,20 @@ const terms=[...normalizedTerms];
 const row={id,file,names,terms,preview,previewDictionary,position:offset};
 return row;
 }
-const titleSources=new Map;
-async function decodedPacket(position){
+const titleSources=new Map,heldTitles=new Map;
+let priorSearch='',preparedTitles=false;
+// After an actual switch of search terms, overlap only the pending, signed title reads.
+// Leave the full packet decoder and all catalogue integrity checks on the normal path.
+function stageTitles(){
+ if(!active||handed||filtered||!search.isConnected||document.visibilityState!=='visible'||navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType)||navigator.deviceMemory<4)return;
+ parts.forEach((part,p)=>{
+  if(packets.has(p)||cardPackets.has(p)||titleSources.has(p)||heldTitles.has(p))return;
+  const request=titleCarrier(p);
+  heldTitles.set(p,request);
+  request.catch(()=>{if(heldTitles.get(p)===request)heldTitles.delete(p)});
+ });
+}
+async function titleCarrier(position){
 const [name,wireSize,wireHash,size,hash,count]=parts[position];
 let encoded=kind==='lab'?DiracJSON.takeSearchIndexCarrier(name,wireSize,wireHash):null;
 if(!encoded){
@@ -2618,6 +2630,13 @@ if(!encoded){
  }finally{clearTimeout(timeout);controller.abort();}
 }
 if(typeof encoded!=='string'||!encoded.length||encoded.length>wireSize)throw Error('Missing catalogue titles');
+return encoded;
+}
+async function decodedPacket(position){
+const [,,,size,hash,count]=parts[position];
+const request=heldTitles.get(position);
+heldTitles.delete(position);
+const encoded=await (request||titleCarrier(position));
 const stream=new Blob([unpack(encoded)]).stream().pipeThrough(new DecompressionStream('deflate'));
 const bytes=await searchIndexBytes(stream,size,{get aborted(){return !active||handed;}});
 if(await searchIndexDigest(bytes)!==hash)throw Error('Invalid catalogue titles');
@@ -3463,6 +3482,7 @@ const raw=search.value,lang=language();
 void show(token,query).then(()=>{
 if(!active||handed||token!==version||raw!==search.value||lang!==language())return;
 remember(search,true);
+if(kind==='lab'&&hits?.length)priorSearch=query;
 if(replayToken===token&&raw.length<=512&&replayReady()){
 const key=lang+'\0'+raw;
 if(key!==replayFirst){replaySecond=replayFirst;replayFirst=key;}
@@ -3520,6 +3540,10 @@ const delay=event?.inputType==='insertFromPaste'||!event?0:
   replayInput&&replayKey&&(replayKey===replayFirst||replayKey===replaySecond)&&replayReady()?16:
   index.rows.length===totalRows && index.exact.has(query)?3:query.length<4?24:6;
 timer=setTimeout(()=>runSearch(token,query),delay);
+if(event&&priorSearch&&!preparedTitles&&query.length>=3&&!query.startsWith(priorSearch)&&!priorSearch.startsWith(query)){
+ preparedTitles=true;
+ setTimeout(stageTitles,delay+40);
+}
 };
 if(lookupOnly)return {async lookup(raw,valid){
  const query=titleText(raw);if(!query||!valid())return null;
@@ -3535,7 +3559,7 @@ search.addEventListener('input',onInput);onInput();
 function suspend(paused=true){filtered=paused;++version;clearTimeout(timer);hits=null;lastQuery='';replayToken=0;replayFirst='';replaySecond='';replayInputAt=0;}
 function handoff(){
 if(handed)return;
-titleSources.clear();recentRows.clear();handoffQuery=search.value;handoffLanguage=language();
+heldTitles.clear();titleSources.clear();recentRows.clear();handoffQuery=search.value;handoffLanguage=language();
 retainedRows=grid.dataset.searchPreview===handoffQuery&&hits?hits.slice(offset,offset+pageSize()):null;
 handed=true;suspend(false);previous.disabled=true;next.disabled=true;
 verifiedFields.delete(index.rows);index.rows.length=0;index.byId.clear();index.exact.clear();index.refs.clear();index.words.clear();
