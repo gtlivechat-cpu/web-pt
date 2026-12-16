@@ -1479,7 +1479,7 @@ function renderPreview(source, url, page, detail, record, translations) {
       'twitter:image':articleImage,'twitter:image:alt':articleAlt,'twitter:card':'summary_large_image'} : {})} : {};
   const facts = article ? date : sku;
   const productView = !article && !record.workbookTopic && !detail.illustrationTopic;
-  const factualTerms = productView ? [...new Set([title, instrument, record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
+  const factualTerms = productView ? [...new Set([title, instrument, asText(record.alternateName), record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category), asText(record.subcategory) && localize(record.subcategory)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
   const originalSummary = record.productEntry?.summary || summary || [title, facts].filter(Boolean).join(' · ');
   const description = instrument ? descriptionSnippet([instrument,record.searchRef,originalSummary].filter(Boolean).join(' · ')) : originalSummary;
   const instrumentName = instrument ? '<p itemprop="alternateName">' + escapeMarkup(instrument) + '</p>' : '';
@@ -1682,6 +1682,20 @@ function catalogueHead(source, url, page, lang, product) {
     'og:image':encoded(image), 'og:image:alt':encoded(entry.alt),
     'twitter:image':encoded(image), 'twitter:image:alt':encoded(entry.alt), 'twitter:card':'summary_large_image'
   });
+  // Preview a published card on collection pages only. The head renderer
+  // streams before the product grid, so use its validated series metadata.
+  if (!product && Object.hasOwn(catalogueRoutes, page)) {
+    const [series, , first, last, , base] = catalogueRoutes[page];
+    const start = {"katalog-batulab":3,"katalog-bumilab":2,"katalog-cahayalab-2":503,"katalog-jam-2":502,"katalog-jendelalab":3,"katalog-kapaslab-2":503,"katalog-mentarilab":2,"katalog-tubelab-2":503,"katalog-wifilab-2":503}[page] || first;
+    const code = series + start;
+    if (start <= last && !isWithdrawnLab(code)) {
+      const preview = encoded(new URL(code + '.webp', base).href);
+      Object.assign(values, {
+        'og:image':preview,'og:image:alt':title,
+        'twitter:image':preview,'twitter:image:alt':title,'twitter:card':'summary_large_image'
+      });
+    }
+  }
   const found = new Set();
   let head = source.slice(0, headEnd).replace(/<!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>|<title>[^<]*<\/title>|<(link|meta)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi, tag => {
     if (title && /^<title>/i.test(tag)) return '<title>' + title + '</title>';
