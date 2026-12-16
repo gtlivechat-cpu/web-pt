@@ -135,10 +135,12 @@
     const listingKeywords = catalog.getAttribute(`data-keywords-${language}`) || initial.keywords;
     const target = routeURL(key, language);
     const title = entry?.title || listingTitle;
+    const fieldTerms=(entry?.facts||[]).filter(f=>['brand','sku','mpn','category','size'].includes(f[2])).map(f=>f[1]);
+    const terms=entry?[...new Set([entry.name,key,...fieldTerms,...(entry.keywords||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '):listingKeywords;
     const summary = entry?.summary || listingSummary;
     document.title = title;
     setMeta('description', summary);
-    setMeta('keywords', entry?.keywords || (entry?.name ? entry.name+', '+listingKeywords : listingKeywords));
+    setMeta('keywords', terms);
     setMeta('robots', invalid ? 'noindex,follow' : initial.robots);
     setMeta('og:title', title, 'property');
     setMeta('og:description', summary, 'property');
@@ -172,7 +174,7 @@
         main.setAttribute('itemscope', '');
         main.setAttribute('data-catalog-page', '');
         main.setAttribute('itemtype', entry ? 'https://schema.org/ItemPage' : 'https://schema.org/CollectionPage');
-        const fields = {name: entry?.name || title, description: summary, inLanguage: language, url: target.href};
+        const fields = {name: entry?.name || title, description: summary, inLanguage: language, url: target.href, keywords: terms};
         if (entry) fields.isPartOf = routeURL('', language).href;
         Object.entries(fields).forEach(([name, value]) => {
           const url = name === 'url' || name === 'isPartOf';
