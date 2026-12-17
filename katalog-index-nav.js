@@ -5651,6 +5651,8 @@ if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname)) {
       if(!node.parentNode)document.head.append(node);
     }
     const ogLocale=['id_ID','en_US','ms_MY','fr_FR','es_ES'][languageIndex];
+    const alternatives=['id_ID','en_US','ms_MY','fr_FR','es_ES'].filter((_,i)=>i!==languageIndex);
+    document.head.querySelectorAll('meta[property="og:locale:alternate"]').forEach((e,i)=>{if(alternatives[i]&&e.content!==alternatives[i])e.content=alternatives[i]});
     const tags={'description':m.summary,'keywords':[...new Set([m.title.split(' | ')[0],...String(m.keywords||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '),'og:title':m.title,'og:description':m.summary,'og:url':canonical(lang),'og:locale':ogLocale,'og:type':key?'product':'website','og:image':m.image,'og:image:alt':m.alt,'twitter:card':m.image?'summary_large_image':'summary','twitter:title':m.title,'twitter:description':m.summary,'twitter:image':m.image,'twitter:image:alt':m.alt};
     for(const [name,content] of Object.entries(tags)){
       const attr=name.startsWith('og:')?'property':'name';
@@ -5797,6 +5799,8 @@ const nativeSourceFields = (() => {
     const brand=m.confirmedBrand,brandSuffix=brand&&!m.title.toLowerCase().includes(brand.toLowerCase())?' · '+brand:'';
     const pageTitle=m.title+brandSuffix+' · '+m.code+' · '+m.kind,summary=m.short+brandSuffix+' · '+r.key.toUpperCase();
     document.title=pageTitle;document.documentElement.lang=want;
+    const alternatives=['id_ID','en_US','ms_MY','fr_FR','es_ES'].filter((_,i)=>i!==index);
+    document.head.querySelectorAll('meta[property="og:locale:alternate"]').forEach((e,i)=>{if(alternatives[i]&&e.content!==alternatives[i])e.content=alternatives[i]});
     const tags={description:summary,keywords:[...new Set([m.title,m.confirmedBrand,m.code,r.key.toUpperCase(),r.volume,r.concentration,m.category,...String(m.terms||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '),'og:title':pageTitle,'og:description':summary,'og:type':'product','og:url':canonical(want),'og:image':verifiedImage(r.image,r),'og:image:alt':m.alt,'twitter:title':pageTitle,'twitter:description':summary,'twitter:image':verifiedImage(r.image,r),'twitter:image:alt':m.alt,'og:locale':['id_ID','en_US','ms_MY','fr_FR','es_ES'][index]};
     for(const [name,value]of Object.entries(tags)){const attr=name.startsWith('og:')?'property':'name';let e=document.head.querySelector('meta['+attr+'="'+name+'"]');if(!value){if(e)e.remove();continue;}if(!e){e=node('meta');e.setAttribute(attr,name);document.head.append(e);}e.content=value;}
     for(const l of ['canonical',...locales,'x-default']){const primary=l==='canonical';let e=document.head.querySelector(primary?'link[rel="canonical"]':'link[rel="alternate"][hreflang="'+l+'"]');if(!e){e=node('link');e.rel=primary?'canonical':'alternate';if(!primary)e.hreflang=l;document.head.append(e);}e.href=canonical(primary?want:l==='x-default'?'id':l);}
@@ -5818,9 +5822,11 @@ const nativeSourceFields = (() => {
     const put=(s,t)=>fixed(select(s),t);
     detail.setAttribute('data-native-item',key);detail.setAttribute('data-compact-route',key);
     detail.setAttribute('itemscope','');detail.setAttribute('itemtype','https://schema.org/Product');detail.setAttribute('lang',want);
+    const identity=canonical(want)+'#product';
+    if(detail.getAttribute('itemid')!==identity)detail.setAttribute('itemid',identity);
     for (const button of all('[data-detail-back],[data-detail-all],[data-lab-detail-back],[data-lab-detail-all]'))button.href=listAddress();
     put('.ptd-market-back','← '+m.back);put('.ptd-market-secondary','← '+m.back);put('[data-detail-all],[data-lab-detail-all]',m.all+' →');
-    const crumbs=all('.ptd-market-breadcrumb a');if(crumbs[0]){fixed(crumbs[0],m.home);crumbs[0].href='./index.html'+(want==='id'?'':'?lang='+want);}if(crumbs[1]){fixed(crumbs[1],m.kind);crumbs[1].href=listAddress();}
+    const crumbs=all('.ptd-market-breadcrumb a');if(crumbs[0]){fixed(crumbs[0].querySelector('[itemprop="name"]')||crumbs[0],m.home);crumbs[0].href='./index.html'+(want==='id'?'':'?lang='+want);}if(crumbs[1]){fixed(crumbs[1].querySelector('[itemprop="name"]')||crumbs[1],m.kind);crumbs[1].href=listAddress();}
     const title=put('#lab-detail-title,[data-detail-title]',m.title);if(title)title.setAttribute('itemprop','name');
     put('#lab-detail-breadcrumb-name,[data-detail-breadcrumb-name]',m.title);
     put('#lab-detail-category,[data-detail-category]',m.category)?.setAttribute('itemprop','category');
@@ -5834,6 +5840,28 @@ const nativeSourceFields = (() => {
     const quote=put('#lab-detail-wa,[data-detail-wa]',m.quote);if(quote){const u=new URL('https://wa.me/6287892523968');u.searchParams.set('text',m.quoteText);quote.href=u.href;quote.rel='noopener noreferrer';quote.target='_blank';}
     const portal=put('.ptd-market-actions .primary',m.auth);
     if(portal){portal.setAttribute('data-customer-portal','');const guarded=document.querySelector('.site-header a[data-customer-portal]');if(guarded){const d=guarded.getAttribute('href');if(d)portal.setAttribute('href',d);else portal.removeAttribute('href');if(guarded.getAttribute('aria-disabled')==='true')portal.setAttribute('aria-disabled','true');else portal.removeAttribute('aria-disabled');}}
+    for(const link of all('a.ptd-market-related-card[data-dc-labels]')){
+      const dest=new URL(link.href,location.href);
+      if(dest.origin!==location.origin)continue;
+      const [names,categories,quoteOnly]=JSON.parse(link.dataset.dcLabels);
+      const localized=value=>Array.isArray(value)?value[index]:value;
+      const title=localized(names),category=localized(categories);
+      if(typeof title!=='string'||typeof category!=='string')continue;
+      const set=(selector,value)=>{const el=link.querySelector(selector);if(el&&el.textContent!==value)el.textContent=value;};
+      set('.ptd-market-related-category',category);
+      set('strong',title);
+      if(quoteOnly)set('.ptd-market-related-price',(lab?['Minta Penawaran','Request a Quote','Minta Sebut Harga','Demander un devis','Solicitar cotización']:['Harga melalui penawaran','Price on request','Harga atas permintaan','Prix sur devis','Precio bajo consulta'])[index]);
+      const caption=['Lihat detail','View details','Lihat butiran','Voir les détails','Ver detalles'][index]+' '+title;
+      if(link.getAttribute('aria-label')!==caption)link.setAttribute('aria-label',caption);
+      const img=link.querySelector('img');
+      if(img&&img.alt!==title){img.alt=title;img.dataset.previewProductTitle=title;}
+      if(want==='id')dest.searchParams.delete('lang');else dest.searchParams.set('lang',want);
+      if(link.href!==dest.href)link.href=dest.href;
+    }
+    if(portal?.title&&portal.getAttribute('aria-disabled')==='true'){
+      const hint=['Buka situs melalui domain perusahaan untuk mengakses akun pelanggan.','Open the company website to access your customer account.','Buka laman syarikat untuk mengakses akaun pelanggan.','Ouvrez le site de l’entreprise pour accéder à votre compte client.','Abra el sitio de la empresa para acceder a su cuenta de cliente.'];
+      if(hint.includes(portal.title)&&portal.title!==hint[index])portal.title=hint[index];
+    }
     const bank=put('.dirac-payment-inline a',m.bank);if(bank)bank.href='./kebijakan-transaksi.html'+(want==='id'?'':'?lang='+want)+'#dirac-payment-notice';
     for(const relatedLink of all('.dirac-discovery a[href]')){const u=new URL(relatedLink.getAttribute('href'),location.href);if(u.origin===location.origin){if(want==='id')u.searchParams.delete('lang');else u.searchParams.set('lang',want);relatedLink.href=u.href;}}
     const logo=select('.ptd-market-brand img');if(logo)logo.src=new URL(window.DiracArchivePath('favicon.png'),location.href).href;
