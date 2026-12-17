@@ -146,6 +146,10 @@
     setMeta('og:description', summary, 'property');
     setMeta('og:url', target.href, 'property');
     setMeta('og:locale', ogLanguages[language], 'property');
+    const otherLocales=Object.values(ogLanguages).filter(v=>v!==ogLanguages[language]);
+    document.head.querySelectorAll('meta[property="og:locale:alternate"]').forEach((tag,i)=>{
+      if(otherLocales[i]&&tag.content!==otherLocales[i])tag.content=otherLocales[i];
+    });
     setMeta('og:type', entry ? 'product' : 'website', 'property');
     setMeta('og:image', entry && image === '' ? '' : image || initial.ogImage, 'property');
     setMeta('og:image:alt', entry && image === '' ? '' : entry?.alt || initial.ogAlt, 'property');
