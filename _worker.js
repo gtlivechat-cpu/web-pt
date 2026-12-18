@@ -1159,7 +1159,7 @@ async function readRecord(env, origin, name, code, lang = 'id') {
     const eligible=entry=>!entry.canonicalId||entry.canonicalId===entry.id||
       (entry.kind==='penjelasan-konsep'&&entry.wordCount>=800&&entry.url==='berita-detail.html?id='+entry.id);
     const neighbour=entry=>{
-      if(entry.category===result.category&&entry.id!==code&&/^[A-Za-z0-9-]{1,190}$/.test(entry.id)&&entry.title&&eligible(entry))related.push([entry.id,entry.title]);
+      if(entry.category===result.category&&entry.id!==code&&/^[A-Za-z0-9-]{1,190}$/.test(entry.id)&&entry.title&&eligible(entry)&&!related.some(([id])=>id===entry.id))related.push([entry.id,entry.title]);
     };
     const select=fragment=>{
       readingOffset++;
@@ -1173,7 +1173,7 @@ async function readRecord(env, origin, name, code, lang = 'id') {
       if (entry.id !== code) return false;
       const standalone=entry.kind==='penjelasan-konsep'&&entry.wordCount>=800&&entry.url==='berita-detail.html?id='+entry.id;
       result = entry.canonicalId && entry.canonicalId !== entry.id && !standalone ? {alias:entry.canonicalId}
-        : {readingOffset,related,kind:entry.kind,title:entry.title, summary:entry.summary, date:entry.publishedAt || entry.date, reviewedAt:entry.reviewedAt, category:entry.category,
+        : {readingOffset,related,kind:entry.kind,sourceName:asText(entry.sourceName),wordCount:entry.wordCount,title:entry.title, summary:entry.summary, date:entry.publishedAt || entry.date, reviewedAt:entry.reviewedAt, category:entry.category,
           image:entry.detailImage || entry.image, imageAlt:entry.imageAlt,
           takeaways:Array.isArray(entry.takeaways) ? entry.takeaways.slice(0,3) : []};
       if(result.alias)return true;
@@ -1185,12 +1185,18 @@ async function readRecord(env, origin, name, code, lang = 'id') {
     };
     await visitArchive(payload, 'articles', add, select);
     if (!result) {recent.length=0;await visitArchive(payload._newsCollection, 'articles', add, select)}
+    if(result && !result.alias && related.length<2){
+      for(let d=2;d<30 && related.length<2;d++){
+        const prior=recent[(result.readingOffset+30-d)%30];
+        if(prior)neighbour(JSON.parse(prior));
+      }
+    }
   } else if (name === 'katalog-parfum-lokal.json') {
     const token = ',"code":' + JSON.stringify(code) + ',';
     await visitArchive(payload, 'perfume', item => {
       if (String(item.code) !== code) return false;
       const kind = {'Niche':'niche', 'Designer':'designer', 'Timur Tengah':'timur-tengah'}[item.category] || 'lokal';
-      result = {title:item.title, summary:item.desc, code:item.code, brand:item.brand, searchSize:item.size, searchConcentration:item.concentration, perfume:perfumeExcerpt(item), page:'parfum-' + kind};
+      result = {title:item.title, summary:item.desc, code:item.code, brand:item.brand, category:item.category, audience:asText(item.target), searchSize:item.size, searchConcentration:item.concentration, perfume:perfumeExcerpt(item), page:'parfum-' + kind};
       return true;
     }, fragment => fragment.includes(token));
   } else if (name === 'katalog-laboratorium-generated-01.json' && Number(code) >= 23923 && Number(code) <= 43922 && Array.isArray(payload)) {
@@ -1205,7 +1211,7 @@ async function readRecord(env, origin, name, code, lang = 'id') {
         result = {title:displayTitle, summary:generatedLabPreview(item, lang, locale, displayTitle), code:item.internalSku || item.sku, brand:item.brand, keywords:locale.keywords || '', category:locale.category || item.category, localized:true};
         if (name.startsWith('katalog-laboratorium-tambahan')) result.lab = labExcerpt(item);
       } else {
-        result = {title:item.title, displayTitle, summary:item.desc || item.description, code:item.internalSku || item.sku, brand:item.brand};
+        result = {title:item.title, displayTitle, summary:item.desc || item.description, code:item.internalSku || item.sku, brand:item.brand, category:asText(item.category)};
         if (name.startsWith('katalog-laboratorium-tambahan')) result.lab = labExcerpt(item);
       }
       result.searchRef = item.sourceProductId || item.catalogNumber;
@@ -1359,7 +1365,7 @@ function perfumeBrief(source, localize, lang) {
 }
 async function detailTranslations(env, origin, page, record) {
   const summary = asText(record.summary), paragraph = summary.split(/\n\s*\n|Status stok:/i)[0].trim();
-  const sourceKeys = [asText(record.title), summary, paragraph, ...(record.takeaways || []), record.lab?.group, record.lab?.tail, record.perfume?.packaging, record.perfume?.condition, record.category, record.imageAlt, ...(record.related||[]).map(pair=>pair[1])].filter(Boolean);
+  const sourceKeys = [asText(record.title), summary, paragraph, ...(record.takeaways || []), record.lab?.group, record.lab?.tail, record.audience, record.perfume?.packaging, record.perfume?.condition, record.category, record.imageAlt, ...(record.related||[]).map(pair=>pair[1])].filter(Boolean);
   const dictionary = page.startsWith('parfum-') && perfumeDictionary(record.code) || dictionaryName(page);
   // All four perfume catalogues share the note phrases published in the designer dictionary.
   const notes = page.startsWith('parfum-') && briefNotes(paragraph);
@@ -1568,12 +1574,14 @@ async function articleReading(env,origin,record,code,lang,translations) {
       (/[,–-]/.test(ref[2])?['verses','ayat','versets','aleyas']:['verse','ayat','verset','aleya'])[index]+' '+ref[2];
     return '';
   }
+  const topics=new Set();
   const body=originals.map(parts=>parts.map((v,i)=>{
     const value=local(v);if(!value)return '';
+    if(!i&&topics.size<3&&value.length<=65&&!/^(?:part|bagian|parte|partie) \d+$|^(?:kesimpulan|ringkasan|pengantar|penutup|sumber|referensi|daftar pustaka|baca juga|pendahuluan|catatan redaksi|introduction|introducción|conclusions?|conclusión|sources?|references|references? and links|fuentes|resumen|résumé|rujukan|pengenalan|rumusan)$/i.test(value))topics.add(value);
     const tag=i?'p':'h2',arabic=/[\u0600-\u06ff]/u.test(value)&&!/[a-z]/i.test(value);
     return '<'+tag+(arabic?' lang="ar" dir="rtl"':'')+'>'+escapeMarkup(value)+'</'+tag+'>';
   }).join('')).join('');
-  return body?'<div itemprop="articleBody">'+body+'</div>':'';
+  return body?{articleBody:'<div itemprop="articleBody">'+body+'</div>',topics:[...topics]}:null;
 }
 function localeAlternates(lang) {
   return ['id_ID','en_US','ms_MY','fr_FR','es_ES'].filter(v=>v.slice(0,2)!==lang)
@@ -1616,6 +1624,42 @@ function newsTopicLinks(topic,lang) {
     '<h2>'+escapeMarkup(label)+'</h2><ul>'+names[4].map(([id,...titles])=>'<li><a href="./berita-detail.html?id='+encodeURIComponent(id)+(i?'&amp;lang='+lang:'')+'">'+escapeMarkup(titles[i])+'</a></li>').join('')+'</ul></section></noscript>';
 }
 
+// Non-executable metadata. Only fields from the public, localized view are emitted.
+function seoText(s) {
+  return String(s || '').replace(/&(?:amp|lt|gt|quot|#39|#x27);/g, value =>
+    ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&#x27;':"'"})[value]);
+}
+function pageIdentity(address,lang,title,description,keywords,entity,collection=false) {
+  const u=new URL(address),root=escapeMarkup(u.origin)+'/';
+  const field=(k,v)=>v?'<meta itemprop="'+k+'" content="'+escapeMarkup(v)+'">':'';
+  const link=(k,v)=>v?'<link itemprop="'+k+'" href="'+escapeMarkup(v)+'">':'';
+  const scope=(relation,type,id)=>'<div '+(relation?'itemprop="'+relation+'" ':'')+'itemscope itemtype="https://schema.org/'+type+'" itemid="'+escapeMarkup(id)+'">';
+  const page=scope('',collection?'CollectionPage':'WebPage',u.href+'#webpage')+
+    link('url',u.href)+field('name',title)+field('description',description)+field('inLanguage',lang)+field('keywords',keywords)+
+    link('isPartOf',u.origin+'/#website')+
+    scope('publisher','Organization',u.origin+'/#organization')+field('name','PT DINCORP INOVASI ASIA')+
+    '<link itemprop="url" href="'+root+'"><div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">'+
+    field('addressLocality','Sidoarjo')+field('addressRegion','Jawa Timur')+field('addressCountry','ID')+'</div></div>';
+  if(!entity)return page+'</div>';
+  const article=entity.type!=='Product',id=u.href+(article?'#article':'#product');
+  const main=scope('mainEntity',entity.type,id)+field('name',entity.name)+link('url',u.href)+link('mainEntityOfPage',u.href)+
+    field('description',description)+field('keywords',keywords)+link('image',articleSeoImage(entity.image,u))+
+    (article?field('headline',entity.name)+field('inLanguage',lang)+field('datePublished',entity.date)+field('dateModified',entity.modified)+
+      field('articleSection',entity.section)+field('wordCount',entity.wordCount)+link('publisher',u.origin+'/#organization'):
+      field('sku',entity.sku)+field('identifier',entity.identifier)+field('mpn',entity.mpn)+field('category',entity.category)+
+      field('alternateName',entity.alternate)+field('size',entity.size)+(entity.brand?'<div itemprop="brand" itemscope itemtype="https://schema.org/Brand">'+field('name',entity.brand)+'</div>':''));
+  return page+main+'</div></div>';
+}
+function listingIdentity(head,canonical,lang,collection){
+  const title=/<title\b[^>]*>([^<]*)<\/title>/i.exec(head)?.[1],values={};
+  for(const [tag] of head.matchAll(/<meta\b[^>]*>/gi)){
+    const name=/\sname=["'](description|keywords)["']/i.exec(tag)?.[1];
+    if(name)values[name]=/\scontent="([^"]*)"/i.exec(tag)?.[1];
+    if(values.keywords&&values.description)break;
+  }
+  return title?pageIdentity(canonical,lang,seoText(title),seoText(values.description),seoText(values.keywords),null,collection):'';
+}
+
 function renderPreview(source, url, page, detail, record, translations) {
   const {key, code, lang} = detail;
   const localize = text => record.localized || lang === 'id' ? text : asText(translations.get(text)?.[languages.indexOf(lang)-1]);
@@ -1635,7 +1679,9 @@ function renderPreview(source, url, page, detail, record, translations) {
   const variant = [record.searchSize, record.searchConcentration, sku].filter(value =>
     asText(value) && !title.toLowerCase().replace(/\s+/g,'').includes(value.toLowerCase().replace(/\s+/g,'')));
   const instrument = page === 'laboratorium' && key === 'produk' && title === rawTitle ? instrumentAlias(title,lang) : '';
-  const qualifiedSource = record.productEntry?.title || [title, ...new Set(variant), 'PT DINCORP INOVASI ASIA'].join(' | ');
+  const subject=page==='berita-detail'?localize(asText(record.category)):asText(record.brand);
+  const qualifier=subject&&subject.length<=48&&title.length+subject.length<=105&&!title.toLowerCase().includes(subject.toLowerCase())?subject:'';
+  const qualifiedSource = record.productEntry?.title || [title, ...new Set([...variant,qualifier].filter(Boolean)), 'PT DINCORP INOVASI ASIA'].join(' | ');
   const qualified = instrument && lang !== 'en' && qualifiedSource.startsWith(title+' | ') ? instrument + qualifiedSource.slice(title.length) : qualifiedSource;
   const canonical = new URL('/' + (record.page || page) + '.html', url.origin);
   canonical.searchParams.set(key, code);
@@ -1660,10 +1706,18 @@ function renderPreview(source, url, page, detail, record, translations) {
   const facts = article ? date : sku;
   const productView = !article && !record.workbookTopic && !detail.illustrationTopic && !detail.brandTopic;
   const factualTerms = productView ? [...new Set([title, instrument, record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
-  const topicTerms=article?[title,section,asText(record.sourceName),...points.filter(p=>p.length<=64&&!/^(?:publikasi resmi|tanggal sumber|sumber|source|date|fecha|fuente|référence|rujukan)\s*:/i.test(p)).slice(0,2)]:[title,productView?record.searchRef:'',productView?sku:'',productView?code:'',record.brand,record.searchSize,record.searchConcentration,localize(asText(record.category)),'Sidoarjo','Indonesia'];
-  const searchTerms=[...new Set([...topicTerms,...(record.keywords||'').split(/,\s+/),...factualTerms.split(/,\s+/),'PT DINCORP INOVASI ASIA'].flatMap(t=>String(t??'').trim().split(/,\s+/)).filter(t=>t&&!/\.(?:webp|png|jpg|jpeg|avif)$/i.test(t)))].join(', ');
+  const topicTerms=article?[title,section,...(record.topics||[]),asText(record.sourceName),...points.filter(p=>p.length<=64&&!/^(?:publikasi resmi|tanggal sumber|sumber|source|date|fecha|fuente|référence|rujukan)\s*:/i.test(p)).slice(0,2)]:[title,productView?record.searchRef:'',productView?sku:'',productView?code:'',record.brand,record.searchSize,record.searchConcentration,localize(asText(record.category)),'Sidoarjo','Indonesia'];
+  const fact=k=>record.productEntry?.facts?.find(row=>row[2]===k)?.[1];
+  const category=localize(asText(record.category))||fact('category');
+  const audience=localize(asText(record.audience));
+  const searchTerms=[...new Set([...topicTerms,category,audience,record.alternateName,fact('mpn'),fact('size'),...(record.keywords||'').split(/,\s+/),...factualTerms.split(/,\s+/),'PT DINCORP INOVASI ASIA'].flatMap(t=>String(t??'').trim().split(/,\s+/)).filter(t=>t&&!/\.(?:webp|png|jpg|jpeg|avif)$/i.test(t)))].join(', ');
   const originalSummary = record.productEntry?.summary || summary || [title, facts].filter(Boolean).join(' · ');
   const description = instrument ? descriptionSnippet([instrument,record.searchRef,originalSummary].filter(Boolean).join(' · ')) : originalSummary;
+  const news=record.kind==='berita-faktual'||record.kind==='berita-perusahaan';
+  const identity=pageIdentity(languageURL(lang),lang,qualified,description,searchTerms,article?
+    {type:news?'NewsArticle':'Article',name:title,section,date,modified,image:articleImage,wordCount:lang==='id'&&Number.isSafeInteger(record.wordCount)&&record.wordCount>0?record.wordCount:null}:
+    productView?{type:'Product',name:title,alternate:instrument||record.alternateName,category,sku:sku||fact('sku'),identifier:record.searchRef||code,
+      brand:record.brand||fact('brand'),size:record.searchSize||fact('size'),image:record.image,mpn:record.verifiedPhoto?fact('mpn'):''}:null,!article&&!productView);
   const instrumentName = instrument ? '<p itemprop="alternateName">' + escapeMarkup(instrument) + '</p>' : '';
   const contactLabel = ['Hubungi tim di Sidoarjo, Jawa Timur, Indonesia', 'Contact the team in Sidoarjo, East Java, Indonesia', 'Hubungi pasukan di Sidoarjo, Jawa Timur, Indonesia', 'Contacter notre équipe à Sidoarjo, Java oriental, Indonésie', 'Contactar con el equipo en Sidoarjo, Java Oriental, Indonesia'][languages.indexOf(lang)];
   const contact = '<p><a href="./kontak.html' + (lang === 'id' ? '' : '?lang=' + lang) + '">' + contactLabel + '</a></p>';
@@ -1681,7 +1735,7 @@ function renderPreview(source, url, page, detail, record, translations) {
     (modified ? '<meta itemprop="dateModified" content="' + modified + '">' : '') +
     (section ? '<meta itemprop="articleSection" content="' + escapeMarkup(section) + '">' : '') +
     (articleImage ? '<img itemprop="image" src="' + escapeMarkup(articleImage) + '" alt="' + escapeMarkup(articleAlt) + '" width="640" height="360" loading="lazy" decoding="async">' : '') : '';
-  const preview = record.illustrationTopicBody || (record.workbookTopic ? workbookTopicPreview(record.workbookTopic,lang,href) : '<noscript><article lang="' + lang + '" itemscope itemtype="https://schema.org/' + (article ? 'Article' : 'Product') + '"' + (productView || article ? ' itemid="' + href + (article ? '#article' : '#product') + '"' : '') + '><h1' + (!localizedTitle && article ? ' lang="id"' : '') + ' itemprop="' +
+  const preview = record.illustrationTopicBody || (record.workbookTopic ? workbookTopicPreview(record.workbookTopic,lang,href) : '<noscript><article lang="' + lang + '" itemscope itemtype="https://schema.org/' + (article ? (news?'NewsArticle':'Article') : 'Product') + '"' + (productView || article ? ' itemid="' + href + (article ? '#article' : '#product') + '"' : '') + '><h1' + (!localizedTitle && article ? ' lang="id"' : '') + ' itemprop="' +
     (article ? 'headline' : 'name') + '">' + escapeMarkup(title) + '</h1>' + instrumentName + articleIdentity + (productView?'<link itemprop="mainEntityOfPage" href="' + href + '">':'') + productImage + (entry ? alternateName + fullDescription + workbookNote + productFacts + groupLink : (readable ? '<p itemprop="description">' + escapeMarkup(readable) + '</p>' : '')) + notes +
     (!entry ? '<link itemprop="url" href="' + href + '">' : '') +
     (date ? '<time itemprop="datePublished" datetime="' + date + '">' + date + '</time>' : '') +
@@ -1716,7 +1770,7 @@ function renderPreview(source, url, page, detail, record, translations) {
   });
   const detailShard = record.illustratedProduct ? ' data-dirac-visual-shard="' + escapeMarkup(detail.name) + '"' : '';
   return head.replace(/<html\b([^>]*?)\blang=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '<html$1lang="' + lang + '"' + detailShard) +
-    links + localeAlternates(lang) + missingSeoMeta({...articleMeta,keywords:searchTerms,description,'og:url':languageURL(lang),'og:title':qualified,'og:description':description},socialFound) + source.slice(headEnd).replace(/<body(?:\s[^>]*)?>/i, body => body + '<noscript>'+detailTrail(lang,page,record,title,section)+'</noscript>' + preview);
+    links + localeAlternates(lang) + missingSeoMeta({...articleMeta,keywords:searchTerms,description,'og:url':languageURL(lang),'og:title':qualified,'og:description':description},socialFound) + source.slice(headEnd).replace(/<body(?:\s[^>]*)?>/i, body => body + identity + '<noscript>'+detailTrail(lang,page,record,title,section)+'</noscript>' + preview);
 }
 
 function streamPreview(body, url, page, detail, record, translations, preview, headLimit) {
@@ -1815,7 +1869,7 @@ async function detailResponse(request, env, url, page, detail) {
     const translations = record.localized || detail.lang === 'id' ? null : await detailTranslations(env, url.origin, page, record);
     if(page==='berita-detail'&&request.method==='GET'&&Number.isSafeInteger(record.readingOffset)){
       const articleBody=await articleReading(env,url.origin,record,detail.code,detail.lang,translations).catch(()=>'');
-      if(articleBody)record={...record,articleBody};
+      if(articleBody)record={...record,...articleBody};
     }
     const body = request.method === 'HEAD' ? null : streamPreview(asset.body, url, page, detail, record, translations);
     if (request.method === 'HEAD') await asset.body?.cancel();
@@ -1881,8 +1935,11 @@ function catalogueHead(source, url, page, lang, product) {
   for (const [key, value] of Object.entries(values)) {
     if (value && !found.has(key)) head += '<meta ' + (key.startsWith('og:') ? 'property' : 'name') + '="' + key + '" content="' + value + '">';
   }
+  const fact=k=>entry?.facts?.find(row=>row[2]===k)?.[1];
+  const identity=pageIdentity(canonical,lang,seoText(title),seoText(description),seoText(keywords),entry?
+    {type:'Product',name:entry.name,identifier:code,sku:fact('sku'),category:fact('category'),brand:fact('brand'),size:fact('size'),image,mpn:fact('mpn')}:null,!entry);
   if (!entry) return head.replace(/<html\b([^>]*?)\blang="[^"]*"/i, '<html$1lang="' + lang + '"') + rels +
-    (head.includes('editorial-motion.css') ? '' : editorialMotionLink) + body.replace(/<body(?:\s[^>]*)?>/i,opening=>opening+editorialArrivalMarkup);
+    (head.includes('editorial-motion.css') ? '' : editorialMotionLink) + body.replace(/<body(?:\s[^>]*)?>/i,opening=>opening+identity+editorialArrivalMarkup);
   const details = entry.description.map(paragraph => '<p itemprop="description">' + encoded(paragraph) + '</p>').join('');
   const facts = Array.isArray(entry.facts) ? entry.facts.map(fact => {
     const [label, value, property] = fact;
@@ -1897,7 +1954,7 @@ function catalogueHead(source, url, page, lang, product) {
   const preview = '<noscript>'+trail+'<article class="wrap" lang="' + lang + '" itemscope itemtype="https://schema.org/Product" itemid="' + encoded(canonical) + '#product"><h1 itemprop="name">' + encoded(entry.name) + '</h1><link itemprop="mainEntityOfPage" href="'+encoded(canonical)+'"><link itemprop="url" href="' + encoded(canonical) + '">' +
     (image ? '<img itemprop="image" src="' + encoded(image) + '" alt="' + encoded(entry.alt || entry.name) + '" width="640" height="360" loading="lazy">' : '') +
     details + (facts ? '<dl>' + facts + '</dl>' : '') + price + '<p><a href="' + encoded(contact.href) + '">' + encoded(quote) + '</a></p></article></noscript>';
-  return head.replace(/<html\b([^>]*?)\blang="[^"]*"/i, '<html$1lang="' + lang + '"') + rels + body.replace(/<body(?:\s[^>]*)?>/i, opening => opening + preview);
+  return head.replace(/<html\b([^>]*?)\blang="[^"]*"/i, '<html$1lang="' + lang + '"') + rels + body.replace(/<body(?:\s[^>]*)?>/i, opening => opening + identity + preview);
 }
 
 async function catalogueRecord(env, url, config, code, lang) {
@@ -7983,7 +8040,7 @@ async function compactTopicView(g,n,l,load){
   const title=tag+' · '+type+' · '+slice,summary=tag+' · '+type+'. '+slice+'. '+list.slice(0,3).map(r=>r[1]).join(' · ');
   const nav=Array.from({length:count},(_,i)=>n===i+1?'<b aria-current="page">'+n+'</b>':compactLink(i+1,compactHref('daftar',compactSliceCode(g,i+1),l))).join(' ');
   const body=compactSelection('daftar',id,l)+'<nav>'+compactLink(compactLex('hub',l),compactHref('daftar','produk',l))+' / '+escapeMarkup(type)+'</nav><h1 itemprop="name">'+escapeMarkup(tag)+'</h1><p>'+escapeMarkup(slice)+'</p><ul>'+list.map(([k,t])=>'<li>'+compactLink(t,compactHref('item',k,l))+'</li>').join('')+'</ul>'+(count>1?'<nav aria-label="'+escapeMarkup(compactLex('page',l))+'">'+nav+'</nav>':'');
-  return {field:'daftar',value:id,title,summary,keywords:[tag,type,compactLex('hub',l)].join(', '),image:'',alt:'',html:compactArticle('CollectionPage',l,id,body,title,summary,[tag,type,compactLex('hub',l)].join(', '))};
+  return {field:'daftar',value:id,title,summary,keywords:[tag,type,compactLex('hub',l),...list.slice(0,3).map(row=>row[1])].join(', '),image:'',alt:'',html:compactArticle('CollectionPage',l,id,body,title,summary,[tag,type,compactLex('hub',l),...list.slice(0,3).map(row=>row[1])].join(', '))};
 }
 
 const compactVerified = new Map();
@@ -8160,7 +8217,7 @@ async function compactResponse(request,env,url,field,value,l,topic){
     hdrs.set('Content-Language',l);
     if(request.method==='HEAD'){await asset.body.cancel();return new Response(null,{status:200,headers:hdrs})}
     const template=await compactTemplate(asset,url,request);
-    return new Response(compactHead(template.head,view,l,url)+template.prefix+view.html+template.suffix,{status:200,headers:hdrs});
+    return new Response(compactHead(template.head,view,l,url)+template.prefix+pageIdentity(compactAddress(url,view.field,view.value,l).href,l,view.title,view.summary,view.keywords,null,true)+view.html+template.suffix,{status:200,headers:hdrs});
   }catch{return compactError(503)}
 }
 function compactDispatch(request,env,url) {
@@ -8662,7 +8719,8 @@ async function nativeResponse(request,env,url,key,l){
     const inherited=nativeProductFields[key]||[],cat=[row.brand||inherited[0],row.sku||inherited[1],row.unit||inherited[2]];
     const keywords=[...new Set([...(local.keywords||'').split(',').map(x=>x.trim()),local.name,local.category,cat[0],cat[1],row.reference,key.toUpperCase(),row.source_name,row.volume,row.concentration,'Sidoarjo','Indonesia',...local.facts.map(([,v])=>v)].filter(v=>typeof v==='string'&&v.trim()))].join(', ');
     const entry={field:'item',value:key,title:local.name+(cat[0]&&!local.name.toLowerCase().includes(cat[0].toLowerCase())?' · '+cat[0]:'')+' · '+String(row.reference||key)+' · '+compactLex(row.kind,l),summary:local.summary+(cat[0]?' · '+cat[0]:'')+' · '+key.toUpperCase(),keywords,image:compactImage(row.image,row),alt:local.alt||local.name};
-    const chunks=[...nativeMetadata(shell,entry,l,url,canonical),shell.body,nativeEncoder.encode(article),shell.after];
+    const identity=pageIdentity(canonical,l,entry.title,entry.summary,keywords,{type:'Product',name:local.name,identifier:row.reference||key.toUpperCase(),sku:cat[1],brand:cat[0],category:local.category,size:row.volume,image:entry.image});
+    const chunks=[...nativeMetadata(shell,entry,l,url,canonical),shell.body,nativeEncoder.encode(identity+article),shell.after];
     const stream=new ReadableStream({start(controller){for(const chunk of chunks)if(chunk.length)controller.enqueue(chunk);controller.close()}});
     return new Response(stream,{status:200,headers:out});
   }catch{return compactError(503)}
@@ -8711,14 +8769,29 @@ function readingRoute(file, params) {
   return {field, value, label, count, page:Number(page)};
 }
 
+function newsSubjects(topic,i) {
+  switch(topic){
+    case 'Antariksa': return ['misi Bulan NASA, Artemis III, observatorium Swift','NASA lunar missions, Artemis III, Swift Observatory','misi Bulan NASA, Artemis III, balai cerap Swift','missions lunaires de la NASA, Artemis III, observatoire Swift','misiones lunares de la NASA, Artemis III, observatorio Swift'][i];
+    case 'Data Kesehatan': return ['data kesehatan masyarakat, paket SCORE, WHO','public health data, SCORE package, WHO','data kesihatan awam, pakej SCORE, WHO','données de santé publique, programme SCORE, OMS','datos de salud pública, programa SCORE, OMS'][i];
+    case 'Ekonomi': return ['suku bunga Bank Indonesia, IHSG, inflasi nasional','Bank Indonesia interest rates, Jakarta Composite Index, inflation in Indonesia','kadar faedah Bank Indonesia, IHSG, inflasi Indonesia','taux de la Banque d’Indonésie, indice de Jakarta, inflation en Indonésie','tipos de interés del Banco de Indonesia, índice de Yakarta, inflación en Indonesia'][i];
+    case 'Infrastruktur Web': return 'Kubernetes, Kueue, Headlamp, Linux, cgroup v2';
+    case 'Keamanan': return 'PHP, PHP2Shell, Cloudflare WAF, Amazon';
+    case 'Sains & Laboratorium': return ['fisika, observatorium IceCube, pengukuran frekuensi optik','physics, the IceCube observatory, optical frequency measurement','fizik, balai cerap IceCube, pengukuran frekuensi optik','physique, observatoire IceCube, mesure des fréquences optiques','física, observatorio IceCube, medición de frecuencias ópticas'][i];
+    case 'Website & Teknologi': return 'Python, UTF-8, Rust, Node.js';
+    default: return '';
+  }
+}
 function listingSection(file, lang, topic, reading) {
   const i = languages.indexOf(lang);
   if (topic) {
     const label = i ? newsTopicNames[topic][i-1] : topic;
     const heading = ['Topik berita','News topics','Topik berita','Rubriques d’actualité','Temas de actualidad'][i];
-    const introduction = ['Baca berita dan wawasan tentang ', 'Read news and analysis about ', 'Baca berita dan ulasan tentang ',
-      'Consultez les actualités et les analyses sur le thème « ', 'Consulte noticias y análisis sobre '][i];
-    return [label+' | '+heading+' | PT DINCORP INOVASI ASIA', introduction+label+(lang==='fr'?' ».':'.')];
+    const subjects=newsSubjects(topic,i).split(', ');
+    const last=subjects.pop();
+    const phrase=subjects.length?subjects.join(', ')+[' dan ',' and ',' dan ',' et ',/^i/i.test(last)?' e ':' y '][i]+last:last||label;
+    const introduction=['Baca berita dan wawasan tentang ', 'Read news and analysis on ', 'Baca berita dan ulasan tentang ',
+      'Au sommaire de cette rubrique, ', 'Consulte noticias y análisis sobre '][i];
+    return [label+' | '+heading+' | PT DINCORP INOVASI ASIA', descriptionSnippet(introduction+phrase+'.')];
   }
   if (!reading) return [];
   const {field,value,label,count,page} = reading;
@@ -8749,7 +8822,7 @@ function publicListingHead(head, file, lang, canonical, topic, reading) {
     const subject = reading?.field && reading.page > 1 ? parts.slice(0,2).join(', ') : parts[0];
     labels.keywords = keywords?.[i] ? (topic || reading ? subject + ', ' : '') + keywords[i] : subject;
   }
-  if(topic)labels.keywords=[title.split(' | ')[0],title.split(' | ')[1],'PT DINCORP INOVASI ASIA'].join(', ');
+  if(topic)labels.keywords=[title.split(' | ')[0],title.split(' | ')[1],newsSubjects(topic,i+1),'PT DINCORP INOVASI ASIA'].join(', ');
   const found=new Set();
   const result=head.replace(/<!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>|<html\b[^>]*>|<title>[^<]*<\/title>|<meta\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi, tag => {
     if (/^<title>/i.test(tag)) return !title ? tag : '<title '+sourceAttribute+'="'+tag.slice(7,-8).replace(/"/g,'&quot;')+'">' + escapeMarkup(title) + '</title>';
@@ -8761,7 +8834,7 @@ function publicListingHead(head, file, lang, canonical, topic, reading) {
     found.add(name);
     return tag.replace(/\scontent=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i, (_,dq,sq,uq)=> (name==='og:url'||name==='og:locale'?'':' '+sourceAttribute+'="'+(dq??sq??uq).replace(/"/g,'&quot;')+'"')+' content="'+(name==='keywords'&&!topic&&!keywords?.[i]?(dq??sq??uq)+', ':'')+escapeMarkup(labels[name])+'"');
   });
-  return result+missingSeoMeta({'og:url':canonical},found);
+  return result+missingSeoMeta(labels,found);
 }
 async function publicSeoAsset(request, env, url) {
   let asset = await env.ASSETS.fetch(request);
@@ -8830,8 +8903,10 @@ function publicPageHead(source,url,file,localized,reference,topic,reading) {
   const motion=!(reference||file==='produk.html'||staticMotion);
   const searchCatalogue=/^(?:laboratorium|parfum-(?:designer|lokal|niche|timur-tengah))\.html$/.test(file);
   const animated=editorialArrivalMarkup+(searchCatalogue?'':editorialSheenMarkup);
+  const language=reference?(/-(en|ms|fr|es)\.html$/.exec(file)?.[1]||'id'):localized;
+  const identity=listingIdentity(head,reference?base.href:address(localized),language,!!(searchCatalogue||reading||topic||file==='berita.html'||file==='pengetahuan.html'||file==='sitemap.html'));
   return head+(motion&&!head.includes('editorial-motion.css')?editorialMotionLink:'')+source.slice(cut).replace(/<body(?:\s[^>]*)?>/i,tag=>tag+
-    (topic?newsTopicLinks(topic,localized):'')+(motion?animated:file==='produk.html'?editorialArrivalMarkup:''));
+    identity+(topic?newsTopicLinks(topic,localized):'')+(motion?animated:file==='produk.html'?editorialArrivalMarkup:''));
 }
 export default {
   async fetch(request, env) {
