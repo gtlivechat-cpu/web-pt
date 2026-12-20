@@ -243,11 +243,16 @@ function manikFold(s){
  return s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/μ/g,'u').replace(/α/g,'alpha').replace(/β/g,'beta').replace(/γ/g,'gamma').replace(/κ/g,'kappa').replace(/[™®℠]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 }
 function manikKey(s){
- return (!/[^\x00-\x7f·]/.test(s)?s.toLowerCase():manikFold(s)).replace(/[^a-z0-9]/g,'');
+ if(!/[^\x00-\x7f·]/.test(s))return s.toLowerCase().replace(/[^a-z0-9]+/g,'');
+ const text=s.normalize('NFKD').toLowerCase();
+ return (/[μαβγκ]/.test(text)?manikFold(text):text).replace(/[^a-z0-9]+/g,'');
 }
-function manikHash(s){
- let h=2166136261;
- for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
+function manikHashPart(s,start,end,h){
+ for(let i=start;i<end;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
+ return h;
+}
+function manikHash(s,start=0,seed=2166136261){
+ const h=manikHashPart(s,start,s.length,seed);
  return (h^(h>>>16))&8388607;
 }
 
@@ -267,9 +272,9 @@ function manikSearch(core,read){
   });
  }
  function slot(i){const n=i*3;return table[n]+(table[n+1]<<8)+(table[n+2]<<16)}
- function candidates(key){
+ function candidates(key,h=manikHash(key)){
   if(!key)return [];
-  const h=manikHash(key),b=h>>>7,start=slot(b),end=slot(b+1),ids=[];
+  const b=h>>>7,start=slot(b),end=slot(b+1),ids=[];
   if(start<65537||end<start||end*3>table.length)throw Error('Invalid lookup range');
   for(let j=start;j<end;j++){const v=slot(j);if((v>>>17)===(h&127))ids.push(v&131071)}
   return ids;
@@ -278,11 +283,19 @@ function manikSearch(core,read){
   for(const n of candidates(key))if(manikKey((await row(n))[0])===key)return n;
   return -1;
  }
- async function direct(key,prefix,locale=1){
+ async function direct(key,prefix,locale=1,raw,near=false,hash){
   const out=[];
-  for(const n of candidates(key)){
+  for(const n of candidates(key,hash)){
    const r=await row(n);
    if(prefix&&!labels[r[2]].has(prefix))continue;
+   if(near){
+    if(manikKey(prefix?target(subject(r),locale):r[1])===key)out.push(n);
+    continue;
+   }
+   if(raw&&(!prefix?raw===r[1]:locale!==1&&raw===title(r,locale))){
+    if(!out.length)out.literal=true;
+    out.push(n);continue;
+   }
    if(manikKey(r[0])===key||manikKey(r[1])===key){out.push(n);continue}
    const base=subject(r);
    if(manikKey(target(base,locale))===key||langs.some((_,i)=>i!==locale&&manikKey(target(base,i))===key))out.push(n);
@@ -290,6 +303,7 @@ function manikSearch(core,read){
   return out;
  }
  function ref(raw){
+  if(!/^(?:mn\d{6}|[a-z]+lab\d{1,4}(?:[.]webp)?)$/i.test(raw)&&!raw.includes("/"))return -1;
   const value=raw.trim().toLowerCase();
   let m=/^mn(\d{6})$/.exec(value);
   if(m&&+m[1]>0&&+m[1]<=100000)return +m[1]-1;
@@ -297,24 +311,61 @@ function manikSearch(core,read){
   if(m&&+m[2]<=1000){const k=dictionary.series.indexOf(m[1]);if(k>=0)return k*1000+Number(m[2])-1}
   return -1;
  }
- function present(key){
-  const h=manikHash(key),b=h>>>7,start=slot(b),end=slot(b+1);
+ function present(key,h=manikHash(key)){
+  const b=h>>>7,start=slot(b),end=slot(b+1);
   for(let j=start;j<end;j++)if((slot(j)>>>17)===(h&127))return true;
   return false;
  }
  // Remove a contiguous run of extra letters. Always recheck the complete label and preserve all digits.
- async function inserted(key,prefix,maximum=10){
-  const limit=Math.min(maximum,Math.max(1,Math.floor(key.length*.4)),key.length-(prefix?1:3));
-  const found=[];let boundary=limit;
+ async function inserted(key,prefix,maximum=10,body="",edit=null,active=valid,locale=1){
+  const normal=Math.max(1,Math.floor(key.length*.4)),numeric=!edit&&/\d/.test(key);
+  const extended=normal<maximum&&(prefix||body&&manikFold(body));
+  const single=prefix&&!numeric&&key.length<=11;
+  const limit=Math.min(maximum,Math.max(normal,extended?key.length-(single?1:prefix?2:4):0),key.length-(prefix?1:3));
+  const found=[];let boundary=edit?1:limit,weak=false,start=-1,span=0;
   for(let width=1;width<=boundary;width++){
-   for(let at=0;at<=key.length-width;at++){
-    if(/\d/.test(key.slice(at,at+width)))continue;
-    const test=key.slice(0,at)+key.slice(at+width);
-    if(present(test))found.push(...await direct(test,prefix));
+   const first=edit?Math.max(0,edit.start-2):0;
+   const end=edit?Math.min(key.length,edit.start+edit.span+2):key.length-width;
+   // For an exact short label, retain its spelling and check omissions and adjacent transpositions only.
+   const literal=edit?.literal;
+   const stride=literal?(key.length<6?27:1):edit&&prefix&&key.length<=6&&!/\d/.test(key)?63:53;
+   const stop=edit?stride*end+(end===key.length?Math.min(26,stride-1):stride):end+1;
+   let lead=first?manikHashPart(key,0,first-1,2166136261):2166136261,prev=lead;
+   for(let at=edit?stride*first:0;at<stop;at++){
+    if(edit){
+     // A missing letter, a substituted letter or a transposition inside the disputed part of the label.
+     const pos=Math.floor(at/stride),step=at%stride,op=literal&&step===stride-1?52:step,old=key[pos];
+     if(!step&&pos){prev=lead;lead=Math.imul(prev^key.charCodeAt(pos-1),16777619)}
+     if(op>=26&&op<52&&old<'a'||op===52&&(!pos||key[pos-1]===old||old<'a'&&key[pos-1]<'a'))continue;
+     const code=op===52?key.charCodeAt(pos-1):op>52?48+op-53:97+op%26;
+     if(key.charCodeAt(op<26?pos-1:pos)===code)continue;
+     const head=op===52?Math.imul(prev^key.charCodeAt(pos),16777619):lead;
+     const next=pos+Number(op>=26),hash=manikHash(key,next,Math.imul(head^code,16777619));
+     if(present(key,hash)){
+      if(!active())return [];
+      const probe=(op===52?key.slice(0,pos-1)+old:key.slice(0,pos))+String.fromCharCode(code)+key.slice(next);
+      found.push(...await direct(probe,prefix,locale,undefined,true,hash));
+     }
+     continue;
+    }
+    if(at)lead=Math.imul(lead^key.charCodeAt(at-1),16777619);
+    if(width===key.length-1&&!at)continue;
+    if(width>normal&&!prefix&&(!at||at+width===key.length||!extended.includes(key.slice(at-1,at+width+1))))continue;
+    if(at&&key[at-1]===key[at+width-1]||numeric&&/\d/.test(key.slice(at,at+width)))continue;
+    const hash=manikHash(key,at+width,lead);
+    if(present(key,hash)){
+     const test=key.slice(0,at)+key.slice(at+width);
+     const rows=await direct(test,prefix,1,undefined,false,hash);
+     if(rows.length&&start<0){start=at;span=width}
+     found.push(...rows);
+    }
    }
+   if(width===normal&&!found.length)weak=true;
    if(found.length)boundary=Math.min(boundary,width+2);
   }
-  return [...new Set(found)];
+  const out=[...new Set(found)];
+  if(!edit&&out.length){out.start=start;out.span=span;if(weak)out.weak=true}
+  return out;
  }
  async function measured(body,prefix){
   const marks=body.split(/\s+/);
@@ -499,22 +550,27 @@ function manikSearch(core,read){
   const num=digits(query),radius=Math.min(10,Math.max(1,Math.floor(query.length*.36)));
   const candidates=new Set();
   const tokens=terms(body).filter(t=>t&&!emptyWords.has(t));
-  const add=ids=>{if(ids.length<=1400)for(const n of ids)candidates.add(n)};
+  const brief=cat>=0&&query.length<=5&&tokens.length===1&&tokens[0]===query;
+  const add=ids=>{
+   if(brief&&ids.length<=1400)ids=intersect([ids,db.posting(':c'+cat)]);
+   if(ids.length<=1400)for(const n of ids)candidates.add(n)
+  };
   if(num)add(db.posting(':d'+num));
   for(const t of tokens.slice(0,12))add(db.posting(t));
   if(!candidates.size&&tokens.length<=5){
-   const unknown=tokens.filter(t=>t.length>=3&&!db.ranges.has(t)&&!db.links.has(t));
+   const unknown=brief?[query]:tokens.filter(t=>t.length>=(cat>=0?2:3)&&!db.ranges.has(t)&&!db.links.has(t));
    for(const t of unknown.slice(0,2)){
-    const limit=Math.min(5,Math.max(1,Math.floor(t.length/3))),distance=titleDistance(t,limit);
+    const numeric=digits(t),limit=Math.min(5,Math.max(1,Math.floor(t.length/3))),distance=titleDistance(t,limit);
     let best=limit,match=[];
     for(const key of db.ranges.keys()){
-     if(key[0]===':'||Math.abs(key.length-t.length)>best||digits(key)!==digits(t))continue;
-     const diff=distance(key);if(diff>best)continue;
+     if(key[0]===':'||Math.abs(key.length-t.length)>best)continue;
+     const diff=distance(key);if(diff>best||(numeric?digits(key)!==numeric:/\d/.test(key)))continue;
+     if(brief&&(!diff||!present(key)))continue;
      if(diff<best){match=[];best=diff}
-     if(match.length<12)match.push(key);
+     if(match.length<(brief?48:12))match.push(key);
     }
-    for(const k of match)add(db.posting(k));
-    if(match.length===1){
+    for(const k of match){if(!active())return [];add(brief?await direct(k,manikKey(dictionary.cat[cat][i]),i):db.posting(k));}
+    if(!brief&&match.length===1){
      const sets=tokens.map(v=>db.posting(v===t?match[0]:v));if(cat>=0)sets.push(db.posting(':c'+cat));
      const results=intersect(sets);if(results.length)return results;
     }
@@ -544,30 +600,45 @@ function manikSearch(core,read){
   if(raw.length<=480&&/\s(?:@|\+)\s*\d{1,5}\s*(?:pcs?|pi[eè]ces?|buah|unit[ée]?s?|unidades?|biji|piezas?)\s*[!#?*,]*$/i.test(raw))
    raw=raw.replace(/^[★•✓!#@\s]+/,'').replace(/\s(?:@|\+)\s*\d{1,5}\s*[^0-9]*$/,'').trim();
   if(!raw||raw.length>8192||!active())return [];
+  if(raw.length<=440&&/^(?:saya|aku|lagi|mau|ingin|butuh|nyari|pengen|cari(?:in|kan)?|beli|tolong|nak|mohon|perlukan|i|looking|show|please|je|busco|quiero|necesito|comprar)\b/i.test(raw)){
+   const request=raw.replace(/^(?:(?:saya|aku|lagi|mau|ingin|butuh|nyari|pengen|cari(?:in)?|beli|tolong|carikan|nak|mohon|perlukan|i need|i want|i(?: am|['’]m) looking for|looking for|show me|please|je (?:re)?cherche|je veux|busco|quiero|necesito|comprar)\s+)+/i,'');
+   if(request!==raw&&(request.includes(' · ')||/\s+(?:dong|ya|please|svp|por favor)[!?.]*$/i.test(request)))raw=request.replace(/\s+(?:dong|ya|please|svp|por favor)[!?.]*$/i,'');
+  }
   if(!table){
    if(/^mn\d{6}$/i.test(raw)){const n=Number(raw.slice(2));if(n>0&&n<=100000)return [n-1]}
    await warm();
   }
+  if(raw.length<=440&&/^[^\p{L}\d]/u.test(raw)){
+   const wrap=/^(?:[✓★•]\s*)?(?:[(](.+)[)]|«(.+)»|“(.+)”|【(.+)】|\[(.+)\]|¿(.+)\?|"(.*)"|··\s+(.+)…)$/u.exec(raw);
+   if(wrap)raw=(wrap[1]||wrap[2]||wrap[3]||wrap[4]||wrap[5]||wrap[6]||wrap[7]||wrap[8]||raw).trim();
+  }
   const id=ref(raw);if(id!==-1)return [id];
   const marker=/(?:kode katalog|catalogue reference|kod katalog|référence catalogue|referencia de catálogo)\s+([a-z0-9._/-]{2,24})[.](?:\s|$)/iu.exec(raw);
   if(marker){const n=await byCode(manikKey(marker[1]));if(n>=0)return [n]}
-  const fields=raw.split(/\s+·\s+/g),parts=fields.slice(0,10);
-  if(parts.length>1)for(const p of parts.slice(1).reverse())if(/^[a-zA-Z0-9._/-]{1,24}$/.test(p)){
+  const fields=raw.includes('·')?raw.split(/\s+·\s+/g):[raw],parts=fields.length>10?fields.slice(0,10):fields;
+  if(parts.length>(i===1?1:2))for(const p of parts.slice(1).reverse())if(/^[a-zA-Z0-9._/-]{1,24}$/.test(p)){
    const n=await byCode(manikKey(p));
    if(n>=0){const r=await row(n);if(p===r[0]&&raw.startsWith(title(r,i)+' · '+p))return [n]}
   }
-  const rawKey=manikKey(raw);
-  if(!rawKey||rawKey.length>500)return [];
   const prefix=fields.length>1?manikKey(fields[0]):'';
   const cat=prefix?(classes.get(prefix)??-1):-1;
-  const body=cat>=0?fields.slice(1).join(' '):raw;
-  const key=cat>=0?manikKey(body):rawKey;
-  const exact=await direct(key,cat>=0?prefix:'',i);
+  const body=cat>=0?fields.length===2?fields[1]:fields.slice(1).join(' '):raw;
+  const key=manikKey(body);
+  if(cat>=0?key.length+prefix.length>500:!key||key.length>500)return [];
+  const scope=cat>=0?prefix:'';
+  const exact=await direct(key,scope,i,raw);
   if(!active())return [];
   if(exact.length){
+   if(exact.literal&&(!scope||key.length>6))return exact;
    const r=await row(exact[0]);
    // Keep literal titles first when a short name also differs by a single letter.
-   const literal=raw===title(r,i),shortLabel=cat>=0&&/^[a-z]{4,6}$/.test(key);
+   const literal=exact.literal??(raw===title(r,i)),shortLabel=cat>=0&&/^[a-z]{2,6}$/.test(key);
+   if(scope&&key.length<=6&&/[a-z]{2}/.test(key)){
+    const near=await inserted(key,scope,1,'',{start:0,span:key.length,literal:literal&&(/[0-9]/.test(key)||/^[A-Z]+$/.test(body))},active,i);
+    if(!active())return [];
+    if(literal&&!shortLabel)return [...new Set([...exact,...near])];
+    exact.push(...near);
+   }
    if(raw===r[1]||(literal&&!shortLabel)||(cat<0&&key===manikKey(r[0]))||key.length>100||(!prefix&&key===manikKey(subject(r))))return exact;
    const alternatives=await inserted(key,cat>=0?prefix:'',literal?1:10);
    return [...new Set([...exact,...alternatives])];
@@ -582,15 +653,29 @@ function manikSearch(core,read){
    if(n>=0)return [n];
   }
   if(key.length<2)return [];
+  let alternate;
   if(key.length>=(cat>=0?2:4)&&key.length<=120){
-   const extra=await inserted(key,cat>=0?prefix:'');
-   if(extra.length||!active())return extra;
+   const extra=await inserted(key,cat>=0?prefix:'',10,body);
+   if(!active())return [];
+   if(extra.length){
+    if(key.length<=64&&(extra.span>1||scope&&key.length<=7)){
+     const near=await inserted(key,scope,1,'',key.length<=12||extra.weak?{start:0,span:key.length}:extra,active,i);
+     if(!active())return [];
+     if(near.length)return [...new Set(extra.span>1?[...near,...extra]:[...extra,...near])];
+    }
+    if(!extra.weak||scope)return extra;
+    alternate=extra;
+   }
   }
   if(!active())return [];
+  const near=!alternate&&key.length<=64&&(scope||key.length>=6)?await inserted(key,scope,1,'',{start:0,span:key.length},active,i):[];
+  if(!active())return [];
+  if(near.length)return near;
   const db=await pool();if(!active())return [];
   const matches=partial(body,db,cat);
-  if(matches.length||key.length<3||key.length>160||!active())return matches;
-  return closest(key,body,i,db,cat,active);
+  const best=matches.length||key.length<(cat>=0?2:3)||key.length>160?matches:await closest(key,body,i,db,cat,active);
+  if(!active())return [];
+  return alternate?[...new Set([...best,...alternate])]:best;
  }
  return {warm,find:async(...args)=>{
   const hits=await find(...args);
@@ -620,7 +705,7 @@ function manikScanner(core,api,read,language){
  async function exact(digest,active){
   if(!active()||!(digest instanceof Uint8Array)||digest.length!==32)return '';
   const data=await read('katalog-manik-foto.bin');
-  return scan(position(data,digest),active);
+  const n=position(data,digest);return n>=0&&!core.listed(n)?null:scan(n,active);
  }
  async function label(lines,active){
   const accepted=new Set();

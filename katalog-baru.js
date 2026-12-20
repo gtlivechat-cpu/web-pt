@@ -856,12 +856,41 @@ function makeCanvas(w,h){
 }
 // Find the photo inside a screen capture. Ignore status bars and floating
 // windows that cover only a small part of the width. Keep the original for editing.
+function scaledPoster(source,width){
+ const c=makeCanvas(width,Math.round(source.height*width/source.width)),ctx=c.getContext('2d');
+ ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,c.width,c.height);return c;
+}
 function cropPoster(source){
  const w=source.width,h=source.height;
- if(w<150||h<w*.78)return source;
+ if(w<150)return source;
+ const wide=h<w*.78;
+ if(wide&&Math.abs(w/h-16/9)<=.025){
+  if(w>=400||w<280)return source;
+  return scaledPoster(source,lab?480:544);
+ }
+ if(wide&&(w/h<1.46||w/h>1.8))return source;
  const data=source.getContext('2d').getImageData(0,0,w,h).data;
  let start=-1,choice,top=0;
+ const left=Math.round(w*.1),right=w-left;
+ let a=-1,b=-1,u=-1,v=-1;
+ const edge=i=>Math.min(data[i],data[i+1],data[i+2])<237;
  for(let y=0;y<=h;y++){
+  if(wide){
+   if(y>w*.15)return source;
+   const lo=y*w,hi=(h-y-1)*w;
+   if(a<0&&edge((lo+left)*4))a=y;
+   if(b<0&&edge((lo+right)*4))b=y;
+   if(u<0&&edge((hi+left)*4))u=y;
+   if(v<0&&edge((hi+right)*4))v=y;
+   if(Math.min(a,b,u,v)<0)continue;
+   const p=b-a,q=u-v;
+   if(p*q<=0||Math.abs(p-q)>w*.01||Math.abs(a-v)+Math.abs(b-u)>w*.02)return source;
+   const angle=Math.atan((p+q)/(2*(right-left))),cos=Math.cos(angle),sin=Math.abs(Math.sin(angle)),den=cos*cos-sin*sin;
+   const sw=Math.round((w*cos-h*sin)/den),sh=Math.round((h*cos-w*sin)/den);
+   if(sin<.012||sin>.14||Math.abs(sw/sh-16/9)>.025)return source;
+   const c=makeCanvas(sw,sh),ctx=c.getContext('2d');
+   ctx.translate(sw/2,sh/2);ctx.rotate(-angle);ctx.drawImage(source,-w/2,-h/2);return c;
+  }
   let dark=0,light=0;
   if(y<h)for(let j=0;j<64;j++){
    const a=4*(y*w+Math.floor((j+.5)*w/64));
@@ -1923,11 +1952,28 @@ function readReference(line,src,single){
 async function printedKey(lines,valid,src){
  const api=globalThis.DiracProductSearch;
  if(!api)return '';
+ let printed='';
  for(const t of lines.slice(0,10)){
   if(!valid())return '';
+  if(lab&&t.score>=.88&&!printed){
+   const mark=/^([a-z]{4,9}) mo[a-z]{4,15} (?:ant|ati)/i.exec(t.q)?.[1];
+   if(mark&&lines.some(a=>a.score>.84&&/\b(?:monoklonal|monoclonal)\b/i.test(a.q))){
+    const name=mark+' monoclonal antibody',verified=await api.fastList(kind,name,valid);
+    if(!valid())return '';
+    if(verified?.entries?.some(e=>e.labels.includes(compact(name))))printed=name;
+   }
+  }
   if(t.score<.68||!/^[a-z0-9 -]{3,64}$/i.test(t.q)||!/\d/.test(t.q))continue;
   const single=lines.every(a=>a===t||a.g.sign!==t.g.sign&&a.g.t<t.g.b&&a.g.b>t.g.t);
   const key=readReference(t,src,single);
+  if(lab&&!printed&&t.score>=.85){
+   const marker=/^([a-z]{3,9}\d[a-z0-9]{0,5})(?:$| (?:pol|mon|anti|recomb))/i.exec(t.q)?.[1];
+   if(marker){
+    const verified=await api.fastList(kind,marker,valid);
+    if(!valid())return '';
+    if(verified?.entries?.some(e=>e.labels.some(s=>s===marker||s.startsWith(marker+'antibod')||s.startsWith(marker+'polyclonal')||s.endsWith('antibodi'+marker))))printed=marker;
+   }
+  }
   if(!key&&single&&/^[a-z0-9]{22,64}$/i.test(t.q)){
    const hit=await api.fastList(kind,t.q,valid);
    if(!valid())return '';
@@ -1941,7 +1987,7 @@ async function printedKey(lines,valid,src){
    if(output?.entries?.some(e=>e.keys?.includes(key)))return query;
   }
  }
- return '';
+ return printed;
 }
 function observations(lines){
  const ok=lines.filter(({q,score})=>score>=.68&&compact(q).length>=3&&/[a-z]{2}/.test(q)&&!/(?:\d[ -]*){8}|@|https?|www\b|gmail|whatsapp|^bagikan$|^promosikan$|^siarkan$/.test(q)).slice(0,10);
@@ -1950,16 +1996,17 @@ function observations(lines){
   let text=a.q,last=a.g,confidence=a.score;
   for(let i=1;i<=3;i++){
    const h=last.b-last.t;
-   const b=ok.find(({g})=>g.t>=last.b-h*.17&&g.t-last.b<h*1.2&&g.sign===last.sign&&g.b-g.t>h*.36&&g.b-g.t<h*1.9&&g.l<last.r&&g.r>last.l);
+   const b=ok.find(({g})=>lab&&i===1&&/^\d/.test(text)&&g.sign===last.sign&&g.l>=last.r&&g.l-last.r<h*2&&Math.abs(g.t-last.t)<h*.22&&Math.abs(g.b-last.b)<h*.45||g.t>=last.b-h*.17&&g.t-last.b<h*1.2&&g.sign===last.sign&&g.b-g.t>h*.36&&g.b-g.t<h*1.9&&g.l<last.r&&g.r>last.l);
    if(!b)break;
+   const split=lab&&i===1&&b.g.l>=last.r&&Math.min(a.score,b.score)>=.8?fold(b.q):'';
    last=b.g;text+=' '+b.q;confidence+=b.score;
-   list.push({q:text,score:confidence/(i+1),g:a.g});
+   list.push({q:text,score:confidence/(i+1),g:a.g,split});
   }
  }
  const unique=new Map();
  for(const t of list){
   const key=fold(t.q);
-  if(!lab&&/^(?:(?:eau|extrait)(?:de|dc)|[ep][db][pct])[a-z0-9]{0,15}$/.test(key))continue;
+  if(!lab&&/^(?:(?:(?:eau|extra?1?t)(?:d4?[ec])|[ep][db][pct])[a-z0-9]{0,15}|p0urh?[0f]mm[e3]|p0urfe?mme)$/.test(key))continue;
   if(key.length<3||key.length>115||/^(?:eaude(?:parfum|c010gne|t01ette|t011ette)|tester|parfum|perfume|un1sex|wan1ta|extra1tdeparfum|ant1b0d1|p01yc10na1|ant1b0dy|\d+m1)$/.test(key))continue;
   if((unique.get(key)?.score||0)<t.score)unique.set(key,{...t,key});
  }
@@ -1973,6 +2020,12 @@ async function matches(lines,kind,valid){
   const k=compact(name||q);
   if(k.length>=3&&rank>(choices.get(k)?.rank||0))choices.set(k,{q,rank,from,name});
  };
+ const sizes=new Set();let clearVolume='';
+ for(const a of lines){
+  const m=/([0-9oli]{1,4})\s*m[l1i]\b/.exec(a.q);
+  if(m&&a.score>=.85&&/^\d{1,4}\s*ml$/.test(a.q.trim()))clearVolume=clearVolume&&clearVolume!==m[1]+'ml'?null:clearVolume===null?null:m[1]+'ml';
+  if(m&&a.score>.68)sizes.add(m[1].replace(/o/g,'0').replace(/[li]/g,'1')+'ml');
+ }
  const grams=new Uint32Array(16384);
  const gram=(s,j)=>((s.charCodeAt(j-1)<<7)|s.charCodeAt(j))&16383;
  const bins=words.map(({key},i)=>{
@@ -1980,9 +2033,9 @@ async function matches(lines,kind,valid){
   return [];
  });
  const count=new Uint8Array(words.length);
- await api.photoTitles(kind,valid,(name,full)=>{
+ const consider=(name,full)=>{
   if(!name||name.length<3||name.length>132)return;
-  const k=(lab?name:name.replace(/^parfum/,'')).replace(/[il1]/g,'1').replace(/o/g,'0');
+  const k=(lab?name.replace(/\./g,''):name.replace(/^parfum/,'')).replace(/[il1]/g,'1').replace(/o/g,'0');
   count.fill(0);
   for(let i=1;i<k.length;i++){
    let bits=grams[gram(k,i)];
@@ -1993,27 +2046,27 @@ async function matches(lines,kind,valid){
    if(length>k.length*1.55||count[i]<.43*(length-1))continue;
    // Many photographs print only the brand and variant. Size, concentration
    // and other suffixes may appear in smaller type on a separate line.
-   if((length<8&&k.length>length*1.5)||(lab&&k.length>1.6*length&&!k.startsWith(t.key.slice(0,4))))continue;
+   const joint=t.split&&t.split.length>=6&&k[0]===t.key[0]&&k.includes(t.split.slice(0,5));
+   if((length<8&&k.length>length*1.5)||(lab&&!joint&&k.length>1.6*length&&!k.startsWith(t.key.slice(0,4))))continue;
    const v=bins[i],approx=(Math.min(count[i],length-1)-Math.max(0,length-k.length)*.55)/(length-1)
-    +(k.slice(0,3)===t.key.slice(0,3)?.28:0)+(k.includes(t.key)?.3:0)-(lab?Math.max(0,k.length-length)*.004:0);
+    +(k.slice(0,3)===t.key.slice(0,3)?.28:0)+(k.includes(t.key)?.3:0)+(joint?.3:0)+(!lab&&length<12&&clearVolume&&clearVolume===name.match(/\d+ml/)?.[0]?.35:0)-(lab?Math.max(0,k.length-length)*.004:0);
    if(v.length===28&&approx<=v[27].approx)continue;
    v.push({approx,k,full,name});v.sort((a,b)=>b.approx-a.approx);if(v.length>28)v.length=28;
   }
+ };
+ await api.photoTitles(kind,valid,(name,full,alt)=>{
+  consider(name,full);
+  if(lab&&!full&&alt&&alt!==name)consider(alt,'');
  });
  if(!valid())return [];
- const sizes=new Set();
  const attributes=lines.filter(a=>a.score>.76).map(a=>a.q).join(' ');
  const tester=/\btester\b/i.test(attributes);
  const women=/\b(?:women|wanita|femm|pour femm)/.test(attributes);
  const men=/\b(?:men|pria|homme|pour homme)/.test(attributes);
- for(const a of lines){
-  const m=/([0-9oli]{1,4})\s*m[l1i]\b/.exec(a.q);
-  if(m&&a.score>.68)sizes.add(m[1].replace(/o/g,'0').replace(/[li]/g,'1')+'ml');
- }
  for(const [i,bin] of bins.entries()){
   const t=words[i],n=t.key.length;
   for(const {k,full,name} of bin){
-   let sim=0;
+   let sim=0,paired=false;
    if(k.length<=n*1.55)sim=similarity(t.key,k);
    if(n>=8&&k.length>n*.85){
     const offset=k.indexOf(t.key.slice(0,5));
@@ -2025,16 +2078,29 @@ async function matches(lines,kind,valid){
      }
     }
    }
+   if(t.split&&t.split.length>=6&&k[0]===t.key[0]){
+    // A gap inside a line may hide part of a word. Require matching text on both sides.
+    const left=fold(t.q.slice(t.q.indexOf(' ')+1)).slice(0,-t.split.length),at=k.indexOf(t.split.slice(0,5));
+    if(left.length>=4&&at>=left.length&&at<=left.length+6&&k.slice(1,at).startsWith(left.slice(0,-1))){
+     const end=at+t.split.length,tail=similarity(t.split,k.slice(at,end+Number(k[end]===t.split[t.split.length-1])));
+     if(tail>=.83){sim=Math.max(sim,tail);paired=true}
+    }
+   }
    if(n>=14&&sim<.78&&t.q.includes(' ')){
     // Partial last line or joined glyphs at the edge of the label.
     const prefix=t.key.slice(0,-3);
     if(k.length>=prefix.length)sim=Math.max(sim,similarity(prefix,k.slice(0,prefix.length))-.04);
    }
-   if(sim<(n<6?1:n<10?.82:n<16?.74:n>=24?.635:.66))continue;
+   // Corroborate a partially read name with a second reading from the same area.
+   const repeated=!lab&&n>=12&&n<=24&&sim>=.59&&sim<.74&&Math.abs(k.length-n)<=5&&t.score>=.8&&words.some(v=>
+    v!==t&&v.key.length>=12&&v.score>=.8&&v.g.l<t.g.r&&v.g.r>t.g.l&&v.g.t<t.g.b&&v.g.b>t.g.t
+    &&!v.key.startsWith(t.key)&&!t.key.startsWith(v.key)&&Math.abs(v.key.length-n)<=4&&similarity(v.key,k)>=.58);
+   if(!repeated&&sim<(n<6?1:n<10?.82:n<16?.74:n>=24?.635:.66))continue;
    const size=name.match(/\d+ml/g);
    const weight=!lab&&size&&sizes.size?size.some(s=>sizes.has(s))?.26:-.16:0;
-   let detail=0;
+   let detail=paired?.27:0;
    if(!lab){
+    if(n>=12&&sim>=.8&&Math.abs(k.length-n)<=3&&t.score>=.8)detail+=.36;
     if(tester)detail+=name.includes('tester')?.32:-.06;
     if(women&&!men)detail+=/women|femme|wanita/.test(name)?.25:0;
     if(men&&!women)detail+=/formen|homme|pria/.test(name)?.17:0;
@@ -2069,7 +2135,7 @@ async function matches(lines,kind,valid){
   try{
    titleResolver??=api.initialTitles(kind,{value:''},null,null,null,null,null,null,true);
    const rows=await titleResolver.lookup(item.name,valid);
-   const row=rows?.find(e=>e.names?.some(s=>compact(s)===item.name));
+   const row=rows?.find(e=>e.names?.some(s=>compact(s)===compact(item.name)));
    if(row)item.q=row.names[languageIndex()]||row.names[0];
   }catch{/* The compact catalogue name is still searchable. */}
  }
@@ -2263,12 +2329,20 @@ function openPanel(){
   }
   const exact=file?await pictureKey(file,active).catch(()=>''):'';
   if(!active())return;
+  if(exact===null){status.textContent=tr(15);result.hidden=false;return}
   if(exact)return show(exact,true);
   const focus=cropPoster(c),wide=focus.width/focus.height>1.42&&focus.width/focus.height<2.12;
   const scanner=lab&&globalThis.DiracManikPhoto;
   let candidate;
   if(scanner?.poster){
-   try{candidate=await scanner.poster(posterGrid(focus),active,focus.width)}catch{/* The OCR path works independently. */}
+   try{
+    const pixels=posterGrid(focus);
+    candidate=await scanner.poster(pixels,active,focus.width);
+    if(!candidate&&pixels&&active()&&focus.width>=620&&focus.width<=1240){
+     const reduced=scaledPoster(focus,576);
+     candidate=await scanner.poster(posterGrid(reduced),active,reduced.width);
+    }
+   }catch{/* The OCR path works independently. */}
    if(!active())return;
    if(candidate&&candidate.score>=.965)return show(candidate,false);
   }
@@ -2281,7 +2355,7 @@ function openPanel(){
    if(identified)return show(identified,false);
    if(candidate)return show(candidate,false);
   }
-  const usable=lines.filter(t=>!/(?:\d[ -]*){8}|@|gma[i1l]|gm[an]i|dincorp|companydirac|mut?lti[au]|multi\s+usaha|ilustrasi kemasan/i.test(t.q));
+  const useful=t=>!/(?:\d[ -]*){8}|@|gma[i1l]|gm[an]i|dincorp|companydirac|mut?lti[au]|multi\s+usaha|ilustrasi kemasan/i.test(t.q),usable=lines.filter(useful);
   const seen=observations(usable);
   const readable=seen.filter(t=>t.score>.88&&t.q.length<=80);
   const raw=[...new Set(readable.map(t=>t.q))].slice(0,2);
@@ -2295,6 +2369,16 @@ function openPanel(){
    try{items=await matches(usable,kind,active)}catch{offline=true}
   }
   if(!active()||version!==edit)return;
+  const tiny=lab&&c.width<400&&focus!==c;
+  if(!key&&!offline&&!failed&&(tiny&&!items[0]?.name||!lab&&seen.length&&(!items.length||items[1]?.rank===items[0].rank))&&focus.width>=400&&focus.width<1088&&Math.abs(focus.width/focus.height-16/9)<=.025){
+   try{
+    const fine=await readText(threshold(scaledPoster(tiny?c:focus,tiny?544:1088)),active);
+    if(!active()||version!==edit)return;
+    const other=await matches(fine.filter(useful),kind,active);
+    if(other[0]?.name&&(!items[0]?.name||other[0].rank>items[0].rank||other[0].rank>=2.08&&other[0].rank>other[1]?.rank&&other[0].from.length>items[0].from.length))items=other;
+   }catch{/* Keep the original reading. */}
+   if(!active()||version!==edit)return;
+  }
   const best=items[0],specific=best&&(key||best.rank>=2.08||best.rank>=1.78&&readable.some(t=>compact(t.q)===compact(best.q)&&t.key.length>=6));
   let evidence={types:[]};
   // Do not let a silhouette of the phone frame, reflection or video overlay
