@@ -3,5 +3,5 @@ layout: null
 ---
 {%- assign o = site.github.url -%}{%- if site.url and site.url != empty -%}{%- assign o = site.url | append: site.baseurl -%}{%- endif -%}{%- assign o = o | replace_first: 'http://', 'https://' -%}<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for n in (96001..99000) %}<url><loc>{{o}}/katalog-manik.html?produk={{n}}</loc></url><url><loc>{{o}}/katalog-manik.html?produk={{n}}&amp;lang=en</loc></url><url><loc>{{o}}/katalog-manik.html?produk={{n}}&amp;lang=ms</loc></url><url><loc>{{o}}/katalog-manik.html?produk={{n}}&amp;lang=fr</loc></url><url><loc>{{o}}/katalog-manik.html?produk={{n}}&amp;lang=es</loc></url>
+{% for n in (96001..99000) %}<url><loc>{{o}}/laboratorium.html?produk=MN{{ n | prepend: '000000' | slice: -6, 6 }}</loc></url><url><loc>{{o}}/laboratorium.html?produk=MN{{ n | prepend: '000000' | slice: -6, 6 }}&amp;lang=en</loc></url><url><loc>{{o}}/laboratorium.html?produk=MN{{ n | prepend: '000000' | slice: -6, 6 }}&amp;lang=ms</loc></url><url><loc>{{o}}/laboratorium.html?produk=MN{{ n | prepend: '000000' | slice: -6, 6 }}&amp;lang=fr</loc></url><url><loc>{{o}}/laboratorium.html?produk=MN{{ n | prepend: '000000' | slice: -6, 6 }}&amp;lang=es</loc></url>
 {% endfor %}</urlset>
