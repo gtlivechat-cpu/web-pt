@@ -1476,6 +1476,7 @@ async function pictureKey(file,valid){
    return valid()&&result?.entries?.length===1&&result.entries[0].id===id?{id,label:''}:'';
   }
  }
+ if(lab&&valid()&&globalThis.DiracManikPhoto)return DiracManikPhoto.exact(digest,valid);
  return '';
 }
 
@@ -2034,6 +2035,14 @@ function openPanel(){
   const usable=lab&&objects.length?lines.filter(t=>t.score>=.84&&
     (t.score>=.94||!/^1*[uvj]?1*$/.test(fold(t.q)))&&
     (/[a-z]{4}/.test(t.q)||t.score>.93&&compact(t.q).length>=5)):lines;
+  if(lab&&globalThis.DiracManikPhoto&&active()&&!match){
+   const identified=await DiracManikPhoto.label(lines,active).catch(()=>'');
+   if(identified&&active()&&!match&&version===edit){
+    query.value=identified.id;result.hidden=false;changed();status.textContent=tr(14);
+    button(choices,identified.label,()=>{edit++;query.value=identified.id;changed()},{textAlign:'left',maxWidth:'100%'});
+    return;
+   }
+  }
   const seen=observations(usable);
   const readable=seen.filter(t=>t.score>.88&&t.q.length<=80);
   const raw=[...new Set(readable.map(t=>t.q))].slice(0,2);
