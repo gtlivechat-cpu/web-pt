@@ -243,6 +243,7 @@ function manikFold(s){
  return s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/μ/g,'u').replace(/α/g,'alpha').replace(/β/g,'beta').replace(/γ/g,'gamma').replace(/κ/g,'kappa').replace(/[™®℠]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 }
 function manikKey(s){
+ if(!/[^a-z0-9]/i.test(s))return s.toLowerCase();
  if(!/[^\x00-\x7f·]/.test(s))return s.toLowerCase().replace(/[^a-z0-9]+/g,'');
  const text=s.normalize('NFKD').toLowerCase();
  return (/[μαβγκ]/.test(text)?manikFold(text):text).replace(/[^a-z0-9]+/g,'');
@@ -276,7 +277,7 @@ function manikSearch(core,read){
   if(!key)return [];
   const b=h>>>7,start=slot(b),end=slot(b+1),ids=[];
   if(start<65537||end<start||end*3>table.length)throw Error('Invalid lookup range');
-  for(let j=start;j<end;j++){const v=slot(j);if((v>>>17)===(h&127))ids.push(v&131071)}
+  for(let j=start;j<end;j++)if((table[j*3+2]>>>1)===(h&127))ids.push(slot(j)&131071);
   return ids;
  }
  async function byCode(key){
@@ -313,7 +314,7 @@ function manikSearch(core,read){
  }
  function present(key,h=manikHash(key)){
   const b=h>>>7,start=slot(b),end=slot(b+1);
-  for(let j=start;j<end;j++)if((slot(j)>>>17)===(h&127))return true;
+  for(let j=start*3+2,stop=end*3,bits=h&127;j<stop;j+=3)if((table[j]>>>1)===bits)return true;
   return false;
  }
  // Remove a contiguous run of extra letters. Always recheck the complete label and preserve all digits.
@@ -322,7 +323,7 @@ function manikSearch(core,read){
   const extended=normal<maximum&&(prefix||body&&manikFold(body));
   const single=prefix&&!numeric&&key.length<=11;
   const limit=Math.min(maximum,Math.max(normal,extended?key.length-(single?1:prefix?2:4):0),key.length-(prefix?1:3));
-  const found=[];let boundary=edit?1:limit,weak=false,start=-1,span=0;
+  const found=[];let boundary=edit?1:limit,weak=false,start=-1,span=0,firstDigit=-1;
   for(let width=1;width<=boundary;width++){
    const first=edit?Math.max(0,edit.start-2):0;
    const end=edit?Math.min(key.length,edit.start+edit.span+2):key.length-width;
@@ -330,30 +331,31 @@ function manikSearch(core,read){
    const literal=edit?.literal;
    const stride=literal?(key.length<6?27:1):edit&&prefix&&key.length<=6&&!/\d/.test(key)?63:53;
    const stop=edit?stride*end+(end===key.length?Math.min(26,stride-1):stride):end+1;
-   let lead=first?manikHashPart(key,0,first-1,2166136261):2166136261,prev=lead;
+   let lead=first?manikHashPart(key,0,first-1,2166136261):2166136261,prev=lead,digit=firstDigit;
    for(let at=edit?stride*first:0;at<stop;at++){
     if(edit){
      // A missing letter, a substituted letter or a transposition inside the disputed part of the label.
-     const pos=Math.floor(at/stride),step=at%stride,op=literal&&step===stride-1?52:step,old=key[pos];
+     const pos=(at/stride)|0,step=at-pos*stride,op=literal&&step===stride-1?52:step,old=key.charCodeAt(pos);
      if(!step&&pos){prev=lead;lead=Math.imul(prev^key.charCodeAt(pos-1),16777619)}
-     if(op>=26&&op<52&&old<'a'||op===52&&(!pos||key[pos-1]===old||old<'a'&&key[pos-1]<'a'))continue;
+     if(op>=26&&op<52&&old<97||op===52&&(!pos||key.charCodeAt(pos-1)===old||old<97&&key.charCodeAt(pos-1)<97))continue;
      const code=op===52?key.charCodeAt(pos-1):op>52?48+op-53:97+op%26;
-     if(key.charCodeAt(op<26?pos-1:pos)===code)continue;
-     const head=op===52?Math.imul(prev^key.charCodeAt(pos),16777619):lead;
+     if((op<26?key.charCodeAt(pos-1):old)===code)continue;
+     const head=op===52?Math.imul(prev^old,16777619):lead;
      const next=pos+Number(op>=26),hash=manikHash(key,next,Math.imul(head^code,16777619));
      if(present(key,hash)){
       if(!active())return [];
-      const probe=(op===52?key.slice(0,pos-1)+old:key.slice(0,pos))+String.fromCharCode(code)+key.slice(next);
+      const probe=(op===52?key.slice(0,pos-1)+key[pos]:key.slice(0,pos))+String.fromCharCode(code)+key.slice(next);
       found.push(...await direct(probe,prefix,locale,undefined,true,hash));
      }
      continue;
     }
     if(at)lead=Math.imul(lead^key.charCodeAt(at-1),16777619);
-    if(width===key.length-1&&!at)continue;
-    if(width>normal&&!prefix&&(!at||at+width===key.length||!extended.includes(key.slice(at-1,at+width+1))))continue;
-    if(at&&key[at-1]===key[at+width-1]||numeric&&/\d/.test(key.slice(at,at+width)))continue;
+    if(numeric&&key.charCodeAt(at+width-1)<=57)digit=at+width-1;
+    if(!at)firstDigit=digit;
+    if(!at&&width===key.length-1||at&&key[at-1]===key[at+width-1]||digit>=at)continue;
     const hash=manikHash(key,at+width,lead);
     if(present(key,hash)){
+     if(width>normal&&!prefix&&(!at||at+width===key.length||!extended.includes(key.slice(at-1,at+width+1))))continue;
      const test=key.slice(0,at)+key.slice(at+width);
      const rows=await direct(test,prefix,1,undefined,false,hash);
      if(rows.length&&start<0){start=at;span=width}
