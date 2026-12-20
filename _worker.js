@@ -9200,7 +9200,7 @@ async function manikResponse(request,env,url){
    asset=await env.ASSETS.fetch(new Request(target,{redirect:'manual'}));
   }
   if(asset.status!==200||asset.redirected||!asset.body)return compactError(503);
-  const reader=asset.body.getReader(),bytes=new Uint8Array(1837226);let at=0,done=false;
+  const reader=asset.body.getReader(),bytes=new Uint8Array(1837234);let at=0,done=false;
   try{
    for(let k=0;k<=bytes.length;k++){
     const chunk=await reader.read();
@@ -9209,7 +9209,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='h2UjtF5PLzakHLIEJZCgVtpjowVfa0tOHSKunKAXv9JSOy4wBs/5TiyY40SLQ4mabdzY6mfj6Pt7k2U8va3Oww==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='1gs9HEwqFgFUC4l4KsyY2QqFjBt59FRzHnNvNqvhhtaIvvaHvQHCsVrBK/j+8+9AvnlSY7Wb5CD6z6fjWnTptA==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');
