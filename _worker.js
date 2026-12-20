@@ -1366,6 +1366,7 @@ function perfumeBrief(source, localize, lang) {
   const lead = [' combines notes of ',' menggabungkan nota ',' associe ',' combina notas de '][i];
   return source.slice(0,source.lastIndexOf(' memadukan nuansa ')) + lead + (terms.length ? terms.join(', ') + join : '') + last + '.';
 }
+const articleCorrections=Object.freeze({"Membedakan hasil find yang tidak ditemukan dari item yang bernilai undefined":["How to tell a failed find() search from a match with the value undefined","Membezakan carian find() tanpa padanan daripada padanan bernilai undefined","Distinguer une recherche find() sans résultat d’une valeur undefined trouvée","Cómo distinguir una búsqueda find() sin resultados de una coincidencia con valor undefined"],"Metode find mengembalikan elemen pertama yang memenuhi kondisi. Jika tidak ada elemen yang cocok, hasilnya undefined, sehingga pemeriksaan perlu mempertimbangkan bentuk data yang digunakan aplikasi.":["The find() method returns the first element that meets the condition. If there is no match, it returns undefined. When checking the result, consider how the application stores its data.","Kaedah find() mengembalikan unsur pertama yang memenuhi syarat. Jika tiada padanan, hasilnya ialah undefined. Semak hasil mengikut struktur data aplikasi.","La méthode find() renvoie le premier élément qui remplit la condition. Si aucun élément ne correspond, elle renvoie undefined. Pour vérifier le résultat, tenez compte de la structure des données de l’application.","El método find() devuelve el primer elemento que cumple la condición. Si no hay coincidencias, devuelve undefined. Al comprobar el resultado, tenga en cuenta la estructura de datos de la aplicación."],"Besaran sasaran: definisi yang jelas mendahului pemilihan alat":["Define the quantity to be measured before choosing an instrument","Tentukan kuantiti yang hendak diukur sebelum memilih alat","Définir la grandeur à mesurer avant de choisir un instrument","Definir la magnitud que se va a medir antes de elegir un instrumento"],"Hasil pengukuran perlu berkaitan dengan besaran yang didefinisikan jelas. Menyatakan objek, sifat yang diukur, serta keadaan yang relevan membantu menghindari perbedaan tafsir hasil.":["A measurement result must refer to a clearly defined quantity. Specifying the object, the property being measured and the relevant conditions helps readers interpret the result consistently.","Hasil pengukuran mesti merujuk kepada kuantiti yang ditakrifkan dengan jelas. Nyatakan objek, sifat yang diukur dan keadaan yang berkaitan untuk mengelakkan perbezaan tafsiran.","Le résultat doit se rapporter à une grandeur clairement définie. Préciser l’objet, la propriété mesurée et les conditions pertinentes aide à éviter les divergences d’interprétation.","El resultado de una medición debe referirse a una magnitud bien definida. Especificar el objeto, la propiedad medida y las condiciones pertinentes ayuda a evitar interpretaciones distintas."]});
 async function detailTranslations(env, origin, page, record) {
   const summary = asText(record.summary), paragraph = summary.split(/\n\s*\n|Status stok:/i)[0].trim();
   const sourceKeys = [asText(record.title), summary, paragraph, ...(record.takeaways || []), record.lab?.group, record.lab?.tail, record.audience, record.perfume?.packaging, record.perfume?.condition, record.category, record.imageAlt, ...(record.related||[]).map(pair=>pair[1])].filter(Boolean);
@@ -1388,6 +1389,7 @@ async function detailTranslations(env, origin, page, record) {
   if (keys.size) {
     for (const [key, values] of await lookupTranslations(env, origin, supplemental, keys)) found.set(key, values);
   }
+  if(page==='berita-detail')for(const key of sourceKeys)if(Object.hasOwn(articleCorrections,key))found.set(key,articleCorrections[key]);
   return found;
 }
 const labs = [[650,''], [1050,'-tambahan-01'], [1250,'-tambahan-02'], [1450,'-tambahan-02b'], [1650,'-tambahan-03'], [1900,'-tambahan-04'], [2150,'-tambahan-05'], [2650,'-hutanlab-01'], [3136,'-hutanlab-02'], [3344,'-ombaklab'], [3844,'-mentarilab-01'], [4335,'-mentarilab-02'], [4835,'-langitlab-01'], [5329,'-langitlab-02'], [5829,'-kayulab-01'], [6322,'-kayulab-02'], [6822,'-kapaslab-01'], [7311,'-kapaslab-02'], [7326,'-generated-01'], [7726,'-generated-02'], [8126,'-generated-03'], [8526,'-generated-04'], [8926,'-generated-05'], [9326,'-generated-06'], [9726,'-generated-07'], [10126,'-generated-08'], [10526,'-generated-09'], [10926,'-generated-10'], [11326,'-generated-11'], [11726,'-generated-12'], [12126,'-generated-13'], [12526,'-generated-14'], [12926,'-generated-15'], [13326,'-generated-16'], [13726,'-generated-17'], [14126,'-generated-18'], [14526,'-generated-19'], [14926,'-generated-20'], [15326,'-generated-21'], [15726,'-generated-22'], [16126,'-generated-23'], [16526,'-generated-24'], [16926,'-generated-25'], [17326,'-generated-26'], [17726,'-generated-27'], [18126,'-generated-28'], [18526,'-generated-29'], [18926,'-generated-30'], [19326,'-generated-31'], [19726,'-generated-32'], [20126,'-generated-33'], [20526,'-generated-34'], [20926,'-generated-35'], [21326,'-generated-36'], [21726,'-generated-37'], [22126,'-generated-38'], [22526,'-generated-39'], [22926,'-generated-40'], [23326,'-generated-41'], [23726,'-generated-42'], [23922,'-generated-43']];
@@ -1569,6 +1571,7 @@ async function articleReading(env,origin,record,code,lang,translations) {
     const base=v.replace(/^Pendalaman: /u,'');
     const start=base===v?'':['In depth: ','Kupasan lanjut: ','Pour approfondir : ','Para profundizar: '][index];
     if(!/[a-z]/i.test(base)||base.startsWith('QS. '))return start+base;
+    if(Object.hasOwn(articleCorrections,base))return start+articleCorrections[base][index];
     if(Object.hasOwn(labels,base))return start+labels[base][index];
     if(words.has(v))return words.get(v);
     if(words.has(base))return start+words.get(base);
@@ -8915,7 +8918,7 @@ function publicPageHead(source,url,file,localized,reference,topic,reading) {
 function manikCore(read){
  'use strict';
  const langs=['id','en','ms','fr','es'],N=100000;
- const groups=new Map(), slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ const groups=new Map(),decoded=[], slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
  const bytes=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),x=>x.charCodeAt(0));
  let d,terms,pattern,topics,labels;
  const accept=(v)=>{if(!v)throw Error('Invalid Manik data');return v};
@@ -8953,7 +8956,7 @@ function manikCore(read){
   accept(Array.isArray(a)&&a.length===1000&&a.every(x=>Array.isArray(x)&&x.length===6&&
    typeof x[0]==='string'&&/^[a-zA-Z0-9._/-]{1,24}$/.test(x[0])&&typeof x[1]==='string'&&x[1].length&&x[1].length<=96&&!/[<>\x00-\x1f]/.test(x[1])&&
    [x[2],x[3],x[5]].every(Number.isSafeInteger)&&d.cat[x[2]]&&d.units[x[3]]&&d.pics[x[5]]&&['','BT LAB','Elabscience','HiMedia','Invitrogen'].includes(x[4])));
-  return a;
+  decoded[k]=a;return a;
  }
  async function group(k){
   accept(Number.isInteger(k)&&k>=0&&k<100);
@@ -8963,7 +8966,7 @@ function manikCore(read){
  }
  async function row(n){
   accept(Number.isInteger(n)&&n>=0&&n<N);
-  return (await group(Math.floor(n/1000)))[n%1000];
+  const k=Math.floor(n/1000);return (decoded[k]||await group(k))[n%1000];
  }
  function subject(r){
   const name=r[1],c=r[2];
@@ -9028,7 +9031,7 @@ function manikCore(read){
   description.push(text('visual'));
   if(description.join('\n\n').length<1020)description.splice(-1,0,text('signal'));
   const summary=[name,sku,brand,pack,i===1?cat:''].filter(Boolean).join(' · ');
-  const keywords=[...new Set([name,term,sku,brand,cat,pack,photo.series,raw,['bahan laboratorium','laboratory supplies','bahan makmal','matériel de laboratoire','material de laboratorio'][i],'Sidoarjo','Jawa Timur','Indonesia'].filter(Boolean))].join(', ');
+  const keywords=[...new Set([name,code(n),term,sku,brand,cat,pack,photo.series,raw,['bahan laboratorium','laboratory supplies','bahan makmal','matériel de laboratoire','material de laboratorio'][i],'Sidoarjo','Jawa Timur','Indonesia'].filter(Boolean))].join(', ');
   return {name,term,sku,raw,cat,brand,pack,summary,pic,keywords,photo,description,notice:d.copy.notice[i],id:code(n)};
  }
  return {langs,ready,group,row,subject,target,title,product,image,code,bytes,get topics(){return topics}};
@@ -9056,7 +9059,7 @@ function manikView(core){
  };
  const h=(name,attrs,...kids)=>[name,attrs,...kids.filter(x=>x!==null&&x!==undefined&&x!==false)];
  const tr=(key,i)=>copy[key][i],page='laboratorium.html';
- const format=(n,i)=>n.toLocaleString(langs[i]);
+ const formats=langs.map(l=>new Intl.NumberFormat(l)),format=(n,i)=>formats[i].format(n);
  function path(q,i){
   const s=new URLSearchParams(q);if(typeof q.produk==='number')s.set('produk',core.code(q.produk-1));if(i)s.set('lang',langs[i]);
   return './'+page+(s.size?'?'+s:'');
@@ -9126,7 +9129,7 @@ function manikView(core){
    heading=name+' · '+t('page')+' '+pg;
    const grid=await tiles(ids,i);
    const names=await Promise.all(ids.slice(0,3).map(async id=>core.title(await core.row(id),i)));
-   summary=[heading,t('lab'),...names].join(' · ');keywords=[name,t('lab'),...names,'Sidoarjo','Indonesia'].join(', ');
+   summary=[heading,t('lab'),...names].join(' · ');keywords=[...new Set([heading,name,t('lab'),...names,'Sidoarjo','Jawa Timur','Indonesia'])].join(', ');
    content=h('section',{},h('h1',{},name),h('p',{},t('product')+' '+format(from+1,i)+'–'+format(to,i)+' / '+format(count,i)),grid,
     h('nav',{class:'mn-pages'},pg>1?a(address(pg-1),'‹ '+t('previous')):null,h('span',{},t('page')+' '+pg+' / '+max),pg<max?a(address(pg+1),t('next')+' ›'):null));
   }
@@ -9195,7 +9198,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='2my+TcLnFBcrT+8qnMkTuQepHuyG29vdVS7GyyuPbdjDhJhy4nyV6KtXWU0xnXqooX3j+LpxV3or+xSpx9aY3A==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='MOnIPhA+pKNuOWJSff9HdK8Nt33OedC37YaQSiG+6tqIaovbQsuCby/mDluqaCzR9y+baEP9M0qVGhL+a6FKLg==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');
