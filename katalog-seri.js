@@ -136,7 +136,7 @@
     const target = routeURL(key, language);
     const title = entry?.title || listingTitle;
     const fieldTerms=(entry?.facts||[]).filter(f=>['brand','sku','mpn','category','size'].includes(f[2])).map(f=>f[1]);
-    const terms=entry?[...new Set([entry.name,key,...fieldTerms,...(entry.keywords||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '):listingKeywords;
+    const terms=entry?[...new Set([entry.name,key,...fieldTerms,...(entry.keywords||'').split(/,\s+/),'Sidoarjo','Jawa Timur','Indonesia'].filter(Boolean))].join(', '):listingKeywords;
     const summary = entry?.summary || listingSummary;
     document.title = title;
     setMeta('description', summary);
@@ -169,7 +169,7 @@
     const main = document.querySelector('main');
     if (main && (!main.hasAttribute('itemscope') || main.hasAttribute('data-catalog-page'))) {
       const props = main.querySelectorAll(':scope > [data-catalog-field]');
-      props.forEach(field => field.remove());
+      props.forEach(field => field.remove());const product=detail?.querySelector('article[itemscope]');if(product){if(entry&&!invalid){product.setAttribute('itemprop','mainEntity');product.setAttribute('itemtype','https://schema.org/Product');product.setAttribute('itemid',target.href+'#product')}else{product.removeAttribute('itemprop');product.removeAttribute('itemid');product.setAttribute('itemtype','https://schema.org/ItemPage')}}
       if (invalid || key && !entry) {
         main.removeAttribute('itemscope');
         main.removeAttribute('itemtype');

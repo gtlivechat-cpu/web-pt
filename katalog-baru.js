@@ -128,7 +128,7 @@
     const target = routeURL(key, language);
     const title = entry?.title || listingTitle;
     const fieldTerms=(entry?.facts||[]).filter(f=>['brand','sku','mpn','category','size'].includes(f[2])).map(f=>f[1]);
-    const terms=entry?[...new Set([entry.name,key,...fieldTerms,...(entry.keywords||'').split(/,\s+/),'Sidoarjo','Indonesia'].filter(Boolean))].join(', '):listingKeywords;
+    const terms=entry?[...new Set([entry.name,key,...fieldTerms,...(entry.keywords||'').split(/,\s+/),'Sidoarjo','Jawa Timur','Indonesia'].filter(Boolean))].join(', '):listingKeywords;
     const summary = entry?.summary || listingSummary;
     document.title = title;
     setMeta('description', summary);
@@ -161,7 +161,7 @@
     const main = document.querySelector('main');
     if (main && (!main.hasAttribute('itemscope') || main.hasAttribute('data-catalog-page'))) {
       const props = main.querySelectorAll(':scope > [data-catalog-field]');
-      props.forEach(field => field.remove());
+      props.forEach(field => field.remove());const product=detail?.querySelector('article[itemscope]');if(product){if(entry&&!invalid){product.setAttribute('itemprop','mainEntity');product.setAttribute('itemtype','https://schema.org/Product');product.setAttribute('itemid',target.href+'#product')}else{product.removeAttribute('itemprop');product.removeAttribute('itemid');product.setAttribute('itemtype','https://schema.org/ItemPage')}}
       if (invalid || key && !entry) {
         main.removeAttribute('itemscope');
         main.removeAttribute('itemtype');
@@ -2423,3 +2423,57 @@ const diracNameGroups=(()=>{
   if(v)return [groups,235669,...v]
  }
 })();
+
+/* Interpret requests for a function before typo matching. Keep specifications intact. */
+Object.defineProperty(globalThis,'DiracWording',{value:function(kind,q){
+ if(typeof q!=='string'||q.length<5||q.length>128)return q;
+ const c=q.charCodeAt(0);
+ if(c>=48&&c<=57||c===34||c===40)return q;
+ if(c>=65&&c<=90&&!/^(?:What |Alat |Je |I |Saya |Busco |Para |Pour |Something |Wangi|Minyak |Parfum |Perfume |Outil |Digital |Tool |Scent |Small |Gel[aá]s |Bau |Aroma |Pipet |Wadah |Container |Kertas |Tester |Appareil |Aparato |Medidor |Fragancia |Balance |Balanza |Scale |Cup |Paper |Therm|Term[oó])/.test(q))return q;
+ if(!/^(?:al|ap|ar|ba|be|bu|ci|co|cu|di|fr|ge|gl|he|i |je |ke|li|ma|me|mi|oc|od|ol|ou|pa|pe|pi|po|re|ré|ro|sa|sc|se|si|sm|so|te|th|to|un|va|wa|wh|wo|ép|ep|\s|[✓★•«“¿¡])/i.test(q))return q;
+ if(q.length>55&&!/^(?:i |saya |je |busco |tolong |what |please |pour |para )/i.test(q))return q;
+ const raw=/^[\s✓★•«“¿¡]|[»”!?\s]$| [@+] \d/.test(q)?q.trim().replace(/^[✓★•«“¿¡]\s*/,'').replace(/\s*[»”!?]+$/,'').replace(/\s*(?:\+|@)\s*\d{1,5}\s*(?:pcs?|pi[eè]ces?|buah|unit[ée]?s?|unidades?|biji|piezas?)\s*[!#?*,]*$/i,'').trim():q;
+ if(/^(?:thermometer|digital [^ ]+meter)$/i.test(raw)&&!/^digital thermom/i.test(raw))return q;
+ if(raw!==q&&!/^(?:al|ap|ar|ba|be|bu|ci|co|cu|di|fr|ge|gl|he|i |je |ke|li|ma|me|mi|oc|od|ol|ou|pa|pe|pi|po|re|ré|ro|sa|sc|se|si|sm|so|te|th|to|un|va|wa|wh|wo|ép|ep)/i.test(raw))return q;
+ const intent=/^(?:sample|things|remuer|nimbang|bacteries|penitis|weighing|measure|beaker|silinder|stirring|cover|balance|tester|menyukat|termometre|liter|sehari|alat|apa|algo|appareil|aparato|aroma|balanza|bau|bekas|busco|citrus|coffee|container|cup|digital|dropper|fragrance|fragancia|frasco|fresh|gelas|glass|herramienta|i|je|kertas|light|mau|measuring|medidor|minyak|microscope|microscopio|mikroskop|ocean|odeur|olor|outil|papier|papel|paper|para|parfum|perfume|petit|pengukur|pipet|pour|recipient|recipiente|room|saya|scale|sent|senteur|small|smells|soft|something|testeur|thermometer|thermometre|termometer|termometro|tool|une|unisex|vaso|wadah|wangi|wangian|what|woody|eprouvette|mengukur|ngukur|untuk|cherche|drops|gouttes|mesurer|medir|objetos|muestras|melihat|bunga|seperti|vanilla|sweet|powder|liquids|roses|bacterias|menimbang|perempuan|cuerpo|melanger|mezclar|temperature|calentar|filtrer|filtrar|voir|menyaring|mengaduk|pengaduk|corong|stir|acidity|dispense|sampel|suhu|office|bottle|manis|benda|kecil|harian|amaderado|citrico|dulce|sucree|rosas|marino|frais|bakteri|cairan|verre|bureau|trabajo|pesar|tiny|vanille|pekerjaan|kantor|kerja|keasidan|meneteskan|cocok|tetes|timbangan|menitiskan|kegunaan|lembut|titis|segar|fresco|cafe|pejabat|ringan|legere|agrumes|probetas?)$/;
+ const flat=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(/[a-zÀ-ÿ] [A-Z][a-zÀ-ÿ]/.test(raw))return q;
+ if(/[A-Z][A-Z0-9]{2,}|\d{5}/.test(raw)||/ [A-Z][a-z]+ [A-Z]/.test(raw))return q;
+ const corrected=raw.replace(/\b[a-zÀ-ÿ]{5,16}(?=\s|$)/i,word=>{
+  const w=flat(word);
+  if(intent.test(w))return word;
+  if(kind==='lab'){
+   if(/^t(?:h?emr|hrem)om{1,2}(?:e?ter|e?tre|e?tro)$/.test(w))return w.endsWith('tro')?'termómetro':w.endsWith('tre')?'thermomètre':'thermometer';
+   if(raw===word&&/^mi(?:rc|rk|cr|kr)os(?:co|oc|ko|ok)p(?:e|io)?$/.test(w))return 'microscope';
+  }
+  const swap=(v,i)=>v.slice(0,i)+v[i+1]+v[i]+v.slice(i+2);
+  const i=[...w].findIndex((letter,j)=>j+1<w.length&&letter!==w[j+1]&&intent.test(swap(w,j)));
+  return i<0?word:swap(word,i);
+ });
+ if(corrected===q&&!q.includes(' '))return q;
+ const a=flat(corrected).replace(/[’']/g,' ').replace(/[!?.,]+$/,'').replace(/\s+/g,' ').trim().replace(/^(?:saya (?:mau|nak|cari)(?: beli)?|i (?:need|want)(?: a)?|je cherche(?: un| une)?|busco(?: un| una)?) /,'');
+ if(kind==='lab'){
+  const b=a.replace(/^(?:(?:alat|bekas|gelas|wadah|pipet) (?:buat|untuk)|(?:tool|something|what can i use) (?:for|to)|(?:outil |appareil )?pour|(?:algo |herramienta |aparato )?para) /,'');
+  if(/^(?:thermometre d ambiance|termometro de ambiente|room temperature meter|pengukur suhu (?:bilik|ruangan)|alat pengukur suhu (?:bilik|ruangan))$/.test(b))return 'room temperature meter';
+  if(/^(?:(?:measure|measuring) body temperature|mesurer la temperature du corps|medir la temperatura del cuerpo|(?:mengukur|ngukur|cek) suhu badan|th?ermomm?(?:e?ter|etre|etro))$/.test(b))return 'thermometer';
+  if(/^(?:digital thermome?ter|th?ermom(?:e?ter|e?tre|e?tro) (?:digital|numerique))$/.test(b))return 'thermometer digital';
+  if(/^(?:(?:melihat|ngeliat|lihat) (?:benda kecil|bakteria?)|see (?:tiny things|bacteria|small objects)|voir (?:les |des )?(?:petits objets|bacteries)|ver (?:objetos pequenos|bacterias))$/.test(b))return 'microscope';
+  const vol=b.match(/^(?:(?:menyukat|mengukur|ngukur) air|cup for measuring water|recipient pour mesurer|vaso para medir) (\d{1,4}(?:[.,]\d+)?)\s*ml(?: d eau| de agua)?$/);
+  if(vol)return 'gelas ukur '+vol[1]+' ml';
+  if(/^(?:(?:menimbang|nimbang) (?:bubuk|serbuk)|scale for weighing powder|balance pour peser (?:la )?poudre|balanza para pesar polvo)$/.test(b))return 'digital balance';
+  if(/^(?:(?:menaruh |menyimpan |simpan )?sampel|container for samples|recipient pour echantillons|recipiente para muestras)$/.test(b))return 'sample container';
+  if(/^(?:meneteskan cairan|menitiskan cecair|dispense drops|verser des gouttes|echar gotas)$/.test(b))return 'dropper pipette';
+  if(/^(?:mengacau cecair|mengaduk cairan|stir liquids|remuer des liquides|mezclar liquidos)$/.test(b))return 'stirring rod';
+  if(/^(?:mengukur keasidan|cek asam basa|tester for acidity|testeur d acidite|medidor de acidez)$/.test(b))return 'ph meter';
+  if(/^(?:memanaskan air|heating water|heat water|chauffer de l eau|calentar agua)$/.test(b))return 'hot plate';
+  if(/^(?:kertas (?:buat|untuk) (?:menapis|menyaring) air|paper for filtering water|papier pour filtrer l eau|papel para filtrar agua)$/.test(b))return 'filter paper';
+ }else if(kind==='perfume'){
+  const size=a.match(/^(?:(?:parfum|minyak wangi|wangian) botol kecil|small bottle of perfume|petit flacon de parfum|frasco pequeno de perfume) (\d{1,3}(?:[.,]\d+)?)\s*ml$/);
+  if(size)return (+size[1].replace(',','.')<=10?'parfum decant ':'parfum ')+size[1]+' ml';
+  if(/^(?:(?:wangi|wangian|minyak wangi|parfum)(?: yang cocok)? (?:buat|untuk) (?:ke kantor|pejabat|kerja|kegunaan harian|(?:dipakai )?sehari[ -]hari)|something that smells nice for work|fragrance for (?:everyday|daily) use|parfum (?:pour le bureau|de tous les jours)|perfume para (?:todos los dias|la oficina))$/.test(a))return 'parfum segar';
+  if(/^(?:smells like roses?|olor a rosas?|sent la rose|bau bunga mawar)$/.test(a))return 'parfum aroma mawar';
+  if(/^(?:bau laut|aroma (?:laut|marino)|senteur marine)$/.test(a))return 'ocean scent';
+  if(/^(?:(?:minyak wangi|wangian|parfum)(?: yang)? (?:ringan|lembut(?: (?:buat|untuk) kerja)?)|parfum (?:leger|doux pour le travail)|perfume suave para el trabajo|fragancia ligera|soft office perfume)$/.test(a))return 'light fragrance';
+ }
+ return corrected!==q&&(corrected!==raw||/^[a-zà-ÿ]/.test(raw))&&intent.test(flat(corrected.split(' ',1)[0]))?corrected:q;
+}});
