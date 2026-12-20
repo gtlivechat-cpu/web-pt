@@ -6,7 +6,7 @@ const detailPage = /^\/(berita-detail|produk|laboratorium|parfum-(?:lokal|design
 const resourceIntegrity = {
   "katalog-manik-1.json": [1278793,"m2l6SJmbrwFKETwhYkWMFUQkl0MYVW7ITRlQWqQNo0XaHxRrWW9QdCJpD3VIfCIsYxc7dJxORvgY4l+wSmgANw=="],
   "katalog-manik-2.json": [1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],
-  "katalog-manik-teks.json": [532767,"rz00Wik7/KKATYyP0IixZiTHC4/JHL2cqNakeu4Rm/lmbs1aCxtrMwKt0N5qfcLhfmPu1mIWCFWpUM6OkVbBtw=="],
+  "katalog-manik-teks.json": [550632,"D947wBY4ld9vHCrV0QC+Q5ZnSokc6bMo9Fd6smuwpxuV6vT680VZ6a1a/bABfeK6GnC6PS49v6/jp4jegH6Nzg=="],
   "bacaan-berita-brief-website.json": [307673,"TUxffnNWzQIBNLNZ6GHeAbbMGZu5YrHtB6Z9Bi8RzomdiaD8CkuZ557Dv0JSth3NTNRh2vxOu8WWF44sPz66Zg=="],
   "bacaan-berita-checklist-domain.json": [317185,"B3FRKGT/svHMtmkHM7Cdfzyd5mrGHjTU95DWELabHXngA43UZpVmEX41LzoRwO+VIBLuQR5mXWcCyDP5lR4tWQ=="],
   "bacaan-berita-panduan-parfum.json": [324337,"lu/0h4Vv9efSQP7sGkWGSZEfbyKvPxUBCHHdiI4tQUgsASFziuqmvZH10ng2POxyBOkWQIjftFsRMJNUb6NnmA=="],
@@ -8917,7 +8917,7 @@ function manikCore(read){
  const langs=['id','en','ms','fr','es'],N=100000;
  const groups=new Map(), slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
  const bytes=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),x=>x.charCodeAt(0));
- let d,terms,pattern,topics;
+ let d,terms,pattern,topics,labels;
  const accept=(v)=>{if(!v)throw Error('Invalid Manik data');return v};
  async function ready(){
   if(d)return d;
@@ -8927,6 +8927,8 @@ function manikCore(read){
   accept([...v.cat,...v.units,...v.words,...v.context,...v.pics,...Object.values(v.copy)].every(locales)&&v.words.every(a=>/^[a-zA-Z -]{1,65}$/.test(a[1])));
   accept(v.index.length===69&&v.count.length===69&&v.count.reduce((a,b)=>a+b,0)===N&&v.index.every((s,i)=>s.length===4*v.count[i])&&/^https:\/\/[a-z0-9.-]+\/$/.test(v.asset));
   accept(/^https:\/\/wa\.me\/62\d{9,13}$/.test(v.wa));
+  accept(Array.isArray(v.labels)&&v.labels.length===6&&v.labels.every(locales));
+  labels=new Map(v.labels.map(a=>[a[1],a]));
   terms=new Map(v.words.map(a=>[a[1].toLowerCase(),a]));
   pattern=new RegExp('\\b(?:'+[...terms.keys()].sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
   topics=v.cat.map(a=>slug(a[0]));accept(new Set(topics).size===69);
@@ -8974,7 +8976,7 @@ function manikCore(read){
   return s.replace(/^[ ,·-]+|[ ,·-]+$/g,'').replace(/\s+,/g,',').replace(/\s{2,}/g,' ')||name;
  }
  function target(base,i){
-  return i===1?base:base.replace(pattern,m=>terms.get(m.toLowerCase())[i]);
+  return i===1?base:labels.get(base)?.[i]??base.replace(pattern,m=>/^(?:OF|AS|IN|OR)$/.test(m)?m:terms.get(m.toLowerCase())[i]);
  }
  const title=(r,i,base=subject(r))=>i===1?r[1]:d.cat[r[2]][i]+' · '+target(base,i);
  function code(n){return 'MN'+String(n+1).padStart(6,'0')}
@@ -9066,7 +9068,7 @@ function manikView(core){
   const s=new URLSearchParams(q);if(i)s.set('lang',langs[i]);
   return './'+page+(s.size?'?'+s:'');
  }
- const lab=i=>'./laboratorium.html'+(i?'?lang='+langs[i]:'')+'#katalog';
+ const lab=i=>'./laboratorium.html?lang='+langs[i]+'#katalog';
  const a=(href,label,attrs)=>h('a',{href,...attrs},label);
  const photo=(p,i,lazy=true)=>h('div',{class:'mn-visual'},h('span',{},tr('unavailable',i)),h('img',{src:p.photo.src,alt:p.name+' · '+p.sku,width:1600,height:900,loading:lazy?'lazy':'eager',decoding:'async',referrerpolicy:'no-referrer',...(lazy?{}:{itemprop:'image'})}));
  function tile(n,r,i){
@@ -9101,11 +9103,11 @@ function manikView(core){
   const {i,q,n,pg,cat,g,size,count,max}=args,t=k=>tr(k,i),base=new URL('./',url);
   const absolute=j=>new URL(path(q,j),base).href;
   const link=(j,label)=>a(path(q,j),label,{lang:langs[j],hreflang:langs[j],...(j===i?{'aria-current':'page'}:{})});
-  const header=h('header',{class:'mn-header'},a('./index.html'+(i?'?lang='+langs[i]:''),brand,{class:'mn-brand'}),
+  const header=h('header',{class:'mn-header'},a('./index.html?lang='+langs[i],brand,{class:'mn-brand'}),
     h('nav',{'aria-label':t('language')},...['ID','EN','MS','FR','ES'].map((x,j)=>link(j,x))));
   const form=h('form',{action:'./laboratorium.html#katalog',role:'search',class:'mn-search'},
    h('input',{type:'search',name:'cari',maxlength:'8192',placeholder:t('search'),'aria-label':t('search'),required:''}),
-   i?h('input',{type:'hidden',name:'lang',value:langs[i]}):null,h('button',{type:'submit'},t('submit')));
+   h('input',{type:'hidden',name:'lang',value:langs[i]}),h('button',{type:'submit'},t('submit')));
   const crumbs=[a(lab(i),t('lab')),a(path({},i),t('home'))];
   let heading=t('home'),summary=[t('lab'),t('browse'),brand].join(' · '),keywords=[t('lab'),t('home'),'Sidoarjo','Indonesia'].join(', '),image='',content;
   if(n!==-1){
@@ -9118,7 +9120,7 @@ function manikView(core){
    const msg=encodeURIComponent(t('photo')+' · '+p.sku+' · '+p.id+' · '+p.name);
    const host=url.hostname.toLowerCase().replace(/\.$/,'').split('.');
    if(host.length>2&&/^(www|cs|shop|pt|cv|parfum|order|panel|auth|dev|dev1|secure|security|api|project|domain|topup)$/.test(host[0]))host.shift();
-   const dns=host.join('.'),email=/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(dns)?'mailto:pt@'+dns+'?subject='+msg:'./kontak.html'+(i?'?lang='+langs[i]:'');
+   const dns=host.join('.'),email=/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(dns)?'mailto:pt@'+dns+'?subject='+msg:'./kontak.html?lang='+langs[i];
    const fact=(k,v,prop)=>h('div',{},h('dt',{},k),h('dd',prop?{itemprop:prop}:{},v));
    const details=h('div',{class:'mn-info'},h('span',{class:'mn-label',itemprop:'category'},p.cat),
     h('h1',{itemprop:'name'},p.name),
@@ -9158,7 +9160,7 @@ function manikView(core){
  return {tr,render,tiles,path,route,h};
 }
 
-const MANIK_TOP="<!doctype html>\n<html lang=\"id\"><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self';base-uri 'none';object-src 'none';frame-src 'none';child-src 'none';worker-src 'none';script-src 'sha512-9T8guBoyttkCqMuHdGhCeoRmP+08uwFSUGWDasJEcFUec7GJgDBWtZNAt0paoJmW6jNOj90Wwn1DBmrv1M9O5Q==';script-src-attr 'none';style-src 'self';style-src-attr 'none';img-src 'self' https:;media-src 'none';font-src 'self';connect-src 'self';manifest-src 'self';form-action 'self';upgrade-insecure-requests;require-trusted-types-for 'script';trusted-types 'none';\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"format-detection\" content=\"telephone=no\"><link rel=\"icon\" href=\"./favicon.png\"><link rel=\"stylesheet\" href=\"./katalog-manik.css?v=hOjTL4a10Z5aoO-jx6npVCGWx4K9havo5CTaAAYeH7GIMg8hR5DSVWTIJOL87cRH1zt7WxZgNNLzbZ0-iJsSrw\" integrity=\"sha512-hOjTL4a10Z5aoO+jx6npVCGWx4K9havo5CTaAAYeH7GIMg8hR5DSVWTIJOL87cRH1zt7WxZgNNLzbZ0+iJsSrw==\" crossorigin=\"anonymous\"><script defer src=\"./katalog-manik.js?v=9T8guBoyttkCqMuHdGhCeoRmP-08uwFSUGWDasJEcFUec7GJgDBWtZNAt0paoJmW6jNOj90Wwn1DBmrv1M9O5Q\" integrity=\"sha512-9T8guBoyttkCqMuHdGhCeoRmP+08uwFSUGWDasJEcFUec7GJgDBWtZNAt0paoJmW6jNOj90Wwn1DBmrv1M9O5Q==\" crossorigin=\"anonymous\"></script>\n", MANIK_BODY="</head><body class=\"mn-page\"><main id=\"manik-root\" data-rendered>", MANIK_POLICY="default-src 'self';base-uri 'none';object-src 'none';frame-src 'none';child-src 'none';worker-src 'none';script-src 'sha512-9T8guBoyttkCqMuHdGhCeoRmP+08uwFSUGWDasJEcFUec7GJgDBWtZNAt0paoJmW6jNOj90Wwn1DBmrv1M9O5Q==';script-src-attr 'none';style-src 'self';style-src-attr 'none';img-src 'self' https:;media-src 'none';font-src 'self';connect-src 'self';manifest-src 'self';form-action 'self';upgrade-insecure-requests;require-trusted-types-for 'script';trusted-types 'none';";
+const MANIK_TOP="<!doctype html>\n<html lang=\"id\"><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self';base-uri 'none';object-src 'none';frame-src 'none';child-src 'none';worker-src 'none';script-src 'sha512-9W/rh7OjA4CHJpgd9Cc5T43HxsQkulj5BYI6RJ7LEgfQ7K+IBUpWQCUWdRsn9v6hLlBd/fr4VgIDaEOH59AuvQ==';script-src-attr 'none';style-src 'self';style-src-attr 'none';img-src 'self' https:;media-src 'none';font-src 'self';connect-src 'self';manifest-src 'self';form-action 'self';upgrade-insecure-requests;require-trusted-types-for 'script';trusted-types 'none';\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"format-detection\" content=\"telephone=no\"><link rel=\"icon\" href=\"./favicon.png\"><link rel=\"stylesheet\" href=\"./katalog-manik.css?v=hOjTL4a10Z5aoO-jx6npVCGWx4K9havo5CTaAAYeH7GIMg8hR5DSVWTIJOL87cRH1zt7WxZgNNLzbZ0-iJsSrw\" integrity=\"sha512-hOjTL4a10Z5aoO+jx6npVCGWx4K9havo5CTaAAYeH7GIMg8hR5DSVWTIJOL87cRH1zt7WxZgNNLzbZ0+iJsSrw==\" crossorigin=\"anonymous\"><script defer src=\"./katalog-manik.js?v=9W_rh7OjA4CHJpgd9Cc5T43HxsQkulj5BYI6RJ7LEgfQ7K-IBUpWQCUWdRsn9v6hLlBd_fr4VgIDaEOH59AuvQ\" integrity=\"sha512-9W/rh7OjA4CHJpgd9Cc5T43HxsQkulj5BYI6RJ7LEgfQ7K+IBUpWQCUWdRsn9v6hLlBd/fr4VgIDaEOH59AuvQ==\" crossorigin=\"anonymous\"></script>\n", MANIK_BODY="</head><body class=\"mn-page\"><main id=\"manik-root\" data-rendered>", MANIK_POLICY="default-src 'self';base-uri 'none';object-src 'none';frame-src 'none';child-src 'none';worker-src 'none';script-src 'sha512-9W/rh7OjA4CHJpgd9Cc5T43HxsQkulj5BYI6RJ7LEgfQ7K+IBUpWQCUWdRsn9v6hLlBd/fr4VgIDaEOH59AuvQ==';script-src-attr 'none';style-src 'self';style-src-attr 'none';img-src 'self' https:;media-src 'none';font-src 'self';connect-src 'self';manifest-src 'self';form-action 'self';upgrade-insecure-requests;require-trusted-types-for 'script';trusted-types 'none';";
 function manikMarkup(value){
  if(!Array.isArray(value))return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const [name,attrs,...kids]=value;
