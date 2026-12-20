@@ -4,6 +4,19 @@
 function manikCore(read){
  'use strict';
  const langs=['id','en','ms','fr','es'],N=100000;
+ const excluded=[1,229,247,548,627,637,749,877,966,1048,1167,1269,1823,1854,2037,2104,2708,2730,2750,3201,3235,3273,3472,3480,3667,3805,3811,3861,4003,4155,4315,4433,4500,4565,4681,4959,5074,5238,5385,5386,5427,5507,5677,5705,6074,6134,6166,6200,6342,6676,6683,6688,6964,7000,7097,7171,7759,8089,8261,8418,8518,8727,9159,9402,9575,9650,9850,10335,10388,10396,10475,10502,10566,10682,10757,11176,11268,11611,11632,11904,12024,12101,12269,12368,12757,12918,12963,13096,13276,13474,13660,13781,13801,13994,14304,14408,14458,14598,16597],held=new Set(excluded),total=N-held.size;
+ const listed=n=>n>=0&&n<N&&!held.has(n);
+ // Rank in the active list and the stable record offset are distinct.
+ function before(n){
+  let lo=0,hi=excluded.length;
+  while(lo<hi){const m=(lo+hi)>>1;if(excluded[m]<n)lo=m+1;else hi=m}
+  return n-lo;
+ }
+ function offset(rank){
+  let lo=0,hi=excluded.length;
+  while(lo<hi){const m=(lo+hi)>>1;if(excluded[m]-m<=rank)lo=m+1;else hi=m}
+  return rank+lo;
+ }
  const groups=new Map(),decoded=[], slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
  const bytes=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),x=>x.charCodeAt(0));
  let d,terms,pattern,topics,labels;
@@ -14,7 +27,7 @@ function manikCore(read){
   const locales=a=>Array.isArray(a)&&a.length===5&&a.every(t=>typeof t==='string'&&t.length<2100);
   accept(v.series.length===100&&new Set(v.series).size===100&&v.series.every(s=>/^[a-z]{1,20}lab$/.test(s))&&v.cat.length===69&&v.units.length===141&&v.pics.length===14&&v.words.length<600&&v.context.length===13);
   accept([...v.cat,...v.units,...v.words,...v.context,...v.pics,...Object.values(v.copy)].every(locales)&&v.words.every(a=>/^[a-zA-Z -]{1,65}$/.test(a[1])));
-  accept(v.index.length===69&&v.count.length===69&&v.count.reduce((a,b)=>a+b,0)===N&&v.index.every((s,i)=>s.length===4*v.count[i])&&/^https:\/\/[a-z0-9.-]+\/$/.test(v.asset));
+  accept(v.index.length===69&&v.count.length===69&&v.count.reduce((a,b)=>a+b,0)===total&&v.index.every((s,i)=>s.length===4*v.count[i])&&/^https:\/\/[a-z0-9.-]+\/$/.test(v.asset));
   accept(/^https:\/\/wa\.me\/62\d{9,13}$/.test(v.wa));
   accept(Array.isArray(v.labels)&&v.labels.length===6&&v.labels.every(locales));
   labels=new Map(v.labels.map(a=>[a[1],a]));
@@ -120,7 +133,7 @@ function manikCore(read){
   const keywords=[...new Set([name,code(n),term,sku,brand,cat,pack,photo.series,raw,['bahan laboratorium','laboratory supplies','bahan makmal','matériel de laboratoire','material de laboratorio'][i],'Sidoarjo','Jawa Timur','Indonesia'].filter(Boolean))].join(', ');
   return {name,term,sku,raw,cat,brand,pack,summary,pic,keywords,photo,description,notice:d.copy.notice[i],id:code(n)};
  }
- return {langs,ready,group,row,subject,target,title,product,image,code,bytes,get topics(){return topics}};
+ return {total,listed,before,offset,langs,ready,group,row,subject,target,title,product,image,code,bytes,get topics(){return topics}};
 }
 
 function manikView(core){
@@ -172,8 +185,8 @@ function manikView(core){
   const q={},k=keys[0],v=p.get(k),pg=+(p.get('halaman')||1);
   if(k)q[k]=v;
   const cat=k==='kategori'?core.topics.indexOf(v):-1,g=k==='seri'?d.series.indexOf(v):-1,n=k==='produk'?Number(v.slice(2))-1:-1;
-  if(!k||k==='produk'&&n<0||n>=100000||p.has('topik')||p.has('sku')||k==='seri'&&g<0||k==='kategori'&&cat<0||p.has('halaman')&&cat<0&&g<0)return null;
-  const size=40,count=cat>=0?d.count[cat]:g>=0?1000:0,max=Math.ceil(count/size);
+  if(!k||k==='produk'&&!core.listed(n)||p.has('topik')||p.has('sku')||k==='seri'&&g<0||k==='kategori'&&cat<0||p.has('halaman')&&cat<0&&g<0)return null;
+  const size=40,count=cat>=0?d.count[cat]:g>=0?core.before(1000*(g+1))-core.before(1000*g):0,max=Math.ceil(count/size);
   if(pg>1&&pg>max)return null;
   if(pg>1)q.halaman=pg;
   return {i,q,n,pg,cat,g,size,count,max};
@@ -188,7 +201,7 @@ function manikView(core){
   let heading,summary,keywords,image='',content,item;
   if(n!==-1){
    const r=await core.row(n),p=core.product(n,r,i);
-   const category=path({kategori:core.topics[r[2]]},i),part=Math.floor(n%1000/size)+1;
+   const category=path({kategori:core.topics[r[2]]},i),part=Math.floor((core.before(n)-core.before(n-n%1000))/size)+1;
    const series=path({seri:p.photo.series,...(part>1?{halaman:part}:{})},i);
    heading=p.name+' · '+p.sku;
    keywords=p.keywords;summary=p.summary+' — '+p.description[1].replace(/\s+/g,' ').split('. ')[0].replace(/\.$/,'')+'.';image=p.photo.src;
@@ -205,7 +218,7 @@ function manikView(core){
   }else if(g>=0||cat>=0){
    const name=g>=0?d.series[g]:d.cat[cat][i],from=(pg-1)*size,to=Math.min(from+size,count);
    const positions=cat>=0?core.bytes(d.index[cat].slice(4*from,4*to)):null;
-   const ids=Array.from({length:to-from},(_,j)=>positions?positions[j*3]+positions[j*3+1]*256+positions[j*3+2]*65536:g*1000+from+j);
+   const ids=Array.from({length:to-from},(_,j)=>positions?positions[j*3]+positions[j*3+1]*256+positions[j*3+2]*65536:core.offset(core.before(g*1000)+from+j));
    const address=p=>path({...g>=0?{seri:d.series[g]}:{kategori:core.topics[cat]},...(p>1?{halaman:p}:{})},i);
    heading=name+' · '+t('page')+' '+pg;
    const grid=await tiles(ids,i);
@@ -579,7 +592,10 @@ function manikSearch(core,read){
   if(matches.length||key.length<3||key.length>160||!active())return matches;
   return closest(key,body,i,db,cat,active);
  }
- return {warm,find,byCode,pool};
+ return {warm,find:async(...args)=>{
+  const hits=await find(...args);
+  return hits.length===1?(core.listed(hits[0])?hits:[]):hits.filter(core.listed);
+ },byCode:async key=>{const n=await byCode(key);return core.listed(n)?n:-1},pool};
 }
 
 function manikScanner(core,api,read,language){
@@ -597,7 +613,7 @@ function manikScanner(core,api,read,language){
   return -1;
  }
  const scan=async(n,active)=>{
-  if(!active()||!Number.isInteger(n)||n<0||n>=100000)return '';
+  if(!active()||!Number.isInteger(n)||!core.listed(n))return '';
   const r=await core.row(n);
   return active()?{id:core.code(n),label:core.title(r,language())+' · '+r[0]}:'';
  };
@@ -713,7 +729,7 @@ function manikClient(pins){
   return list([...direct,...extra],direct.length&&!ids?{nearby:true}:{});
  }
 
- const api=manikSearch(core,read),batchSet=new Set(["Antibodi","Antibodi monoklonal","Antibodi poliklonal","Antibodi sitometri alir","Kimia dan biokimia","Kit ELISA","Kit ELISA · manusia","Kit ELISA · mencit","Kit ELISA · tikus","Kit ELISA tanpa pelapis","Kit ELISPOT","Kontrol isotipe","Larutan penyangga","Protein rekombinan","Reagen kultur jaringan tanaman","Antibodi rekombinan","Media kultur dehidrasi","Media kultur sel","Kit CLIA","Kit pengujian laboratorium","Pasangan antibodi","Kit laboratorium","Larutan laboratorium","Kit uji fluoresensi","Kit uji kolorimetri","Media siap pakai","Kit pewarnaan","Kultur jaringan tanaman","Biologi sel","Pewarna laboratorium","Reagen laboratorium","Antibodi berlabel EF450","Antibodi berlabel EF506","Antibodi berlabel APC","Antibodi berlabel SB702","Antibodi berlabel AF488","Antibodi berlabel AF660","Antibodi berlabel PE","Antibodi berlabel AF647","Antibodi berlabel EF660","Antibodi berlabel AF561","Antibodi berlabel SB436","Antibodi berlabel NB 510","Antibodi berlabel NR 710","Antibodi berlabel PE-CYN7","Antibodi berlabel AF532","Antibodi berlabel BV650","Antibodi berlabel BUV805","Antibodi berlabel APC-EF780","Antibodi berlabel FITC","Antibodi berlabel NR 700","Antibodi berlabel BUV661","Antibodi berlabel BV480","Antibodi berlabel AF700","Antibodi berlabel EF615","Antibodi berlabel SB780","Antibodi berlabel BV605","Antibodi berlabel EF570","Antibodi berlabel SB600","Kit ELISA manusia","Antibodi berlabel PE-EF610","Antibodi berlabel BUV395","Antibodi berlabel BUV737","Antibodi berlabel PE-CYN5","Antibodi berlabel NR 755","Antibodi berlabel NB 585","Kit ELISA mencit","Antibodi berlabel SB645","Antibodi berlabel NR 685","Antibodi berlabel BV711","Antibodi berlabel NR 725","Antibodi berlabel NB 690","Antibodi berlabel BUV496","Antibodi berlabel NB 555","Antibodi berlabel BUV563","Antibodi berlabel BV786","Antibodi berlabel NB 530","Antibodi berlabel BUV615","Kit ELISA babi","Antibodi berlabel BV421","Kit ELISA tikus","Antibodi berlabel NR 660","Kit ELISA ayam","Kit ELISA sapi"]),start=Math.floor(Math.random()*100000);
+ const api=manikSearch(core,read),batchSet=new Set(["Antibodi","Antibodi monoklonal","Antibodi poliklonal","Antibodi sitometri alir","Kimia dan biokimia","Kit ELISA","Kit ELISA · manusia","Kit ELISA · mencit","Kit ELISA · tikus","Kit ELISA tanpa pelapis","Kit ELISPOT","Kontrol isotipe","Larutan penyangga","Protein rekombinan","Reagen kultur jaringan tanaman","Antibodi rekombinan","Media kultur dehidrasi","Media kultur sel","Kit CLIA","Kit pengujian laboratorium","Pasangan antibodi","Kit laboratorium","Larutan laboratorium","Kit uji fluoresensi","Kit uji kolorimetri","Media siap pakai","Kit pewarnaan","Kultur jaringan tanaman","Biologi sel","Pewarna laboratorium","Reagen laboratorium","Antibodi berlabel EF450","Antibodi berlabel EF506","Antibodi berlabel APC","Antibodi berlabel SB702","Antibodi berlabel AF488","Antibodi berlabel AF660","Antibodi berlabel PE","Antibodi berlabel AF647","Antibodi berlabel EF660","Antibodi berlabel AF561","Antibodi berlabel SB436","Antibodi berlabel NB 510","Antibodi berlabel NR 710","Antibodi berlabel PE-CYN7","Antibodi berlabel AF532","Antibodi berlabel BV650","Antibodi berlabel BUV805","Antibodi berlabel APC-EF780","Antibodi berlabel FITC","Antibodi berlabel NR 700","Antibodi berlabel BUV661","Antibodi berlabel BV480","Antibodi berlabel AF700","Antibodi berlabel EF615","Antibodi berlabel SB780","Antibodi berlabel BV605","Antibodi berlabel EF570","Antibodi berlabel SB600","Kit ELISA manusia","Antibodi berlabel PE-EF610","Antibodi berlabel BUV395","Antibodi berlabel BUV737","Antibodi berlabel PE-CYN5","Antibodi berlabel NR 755","Antibodi berlabel NB 585","Kit ELISA mencit","Antibodi berlabel SB645","Antibodi berlabel NR 685","Antibodi berlabel BV711","Antibodi berlabel NR 725","Antibodi berlabel NB 690","Antibodi berlabel BUV496","Antibodi berlabel NB 555","Antibodi berlabel BUV563","Antibodi berlabel BV786","Antibodi berlabel NB 530","Antibodi berlabel BUV615","Kit ELISA babi","Antibodi berlabel BV421","Kit ELISA tikus","Antibodi berlabel NR 660","Kit ELISA ayam","Kit ELISA sapi"]),start=Math.floor(Math.random()*core.total);
  const scanner=manikScanner(core,api,read,language);
  Object.defineProperty(globalThis,'DiracManikPhoto',{value:Object.freeze(scanner),configurable:false,writable:false});
  const placeholder=n=>{
@@ -723,11 +739,11 @@ function manikClient(pins){
  const batch=key=>batchSet.has(key)&&!categories.has(key);
  const categories=new Map();
  let words,positions,topicsReady=false;
- function position(n){return(start+n)%100000}
+ function position(n){return core.offset((start+n)%core.total)}
  // Only materialize the requested page of the extra catalogue.
  function mix(old,items){
   if(items)return old.concat(items);
-  const base=old.length,length=base+100000;
+  const base=old.length,length=base+core.total;
   return {length,slice(a=0,b=length){
    const part=old.slice(a,b);
    const first=Math.max(base,a),last=Math.min(b,length);
@@ -880,7 +896,7 @@ function manikClient(pins){
   if(category&&!selected||!valid())return old;
   const q=raw.trim(),i=Math.max(0,langs.indexOf(lang));
   if(!q&&!category&&sort==='catalog')return mix(old);
-  let next=q?await find(q,lang,valid):selected?Array.from(selected,placeholder):Array.from({length:100000},(_,j)=>placeholder(position(j)));
+  let next=q?await find(q,lang,valid):selected?Array.from(selected,placeholder):Array.from({length:core.total},(_,j)=>placeholder(position(j)));
   if(!valid())return old;
   if(q&&selected){const exact=next.exact;next=next.filter(x=>selected.has(x.n));next.exact=exact}
   if(!next.length)return old;
@@ -941,7 +957,7 @@ function nativeDetailModel(record,cp,lang,fields){
     const select=s=>detail.querySelector(s), all=s=>detail.querySelectorAll(s);
     const put=(s,t)=>fixed(select(s),t);
     detail.setAttribute('data-native-item',key);detail.setAttribute('data-compact-route',key);
-    detail.setAttribute('itemscope','');detail.setAttribute('itemtype','https://schema.org/Product');detail.setAttribute('lang',want);
+    detail.setAttribute('itemscope','');detail.setAttribute('itemtype','https://schema.org/ItemPage');detail.setAttribute('lang',want);
     const identity=item.canonical+'#product';
     if(detail.getAttribute('itemid')!==identity)detail.setAttribute('itemid',identity);
     for (const button of all('[data-detail-back],[data-detail-all],[data-lab-detail-back],[data-lab-detail-all]'))button.href=listAddress();
@@ -949,9 +965,9 @@ function nativeDetailModel(record,cp,lang,fields){
     const crumbs=all('.ptd-market-breadcrumb a');if(crumbs[0]){fixed(crumbs[0].querySelector('[itemprop="name"]')||crumbs[0],m.home);crumbs[0].href='./index.html'+(want==='id'?'':'?lang='+want);}if(crumbs[1]){fixed(crumbs[1].querySelector('[itemprop="name"]')||crumbs[1],m.kind);crumbs[1].href=listAddress();}
     const title=put('#lab-detail-title,[data-detail-title]',m.title);if(title)title.setAttribute('itemprop','name');
     put('#lab-detail-breadcrumb-name,[data-detail-breadcrumb-name]',m.title);
-    put('#lab-detail-category,[data-detail-category]',m.category)?.setAttribute('itemprop','category');
-    put('#lab-detail-sku,[data-detail-status]',m.code)?.setAttribute('itemprop','mpn');
-    const brand=put('#lab-detail-brand,[data-detail-brandline]',m.brand);if(brand){if(m.confirmedBrand)brand.setAttribute('itemprop','brand');else brand.removeAttribute('itemprop');}
+    put('#lab-detail-category,[data-detail-category]',m.category)?.setAttribute('itemprop','keywords');
+    put('#lab-detail-sku,[data-detail-status]',m.code)?.setAttribute('itemprop','identifier');
+    const brand=put('#lab-detail-brand,[data-detail-brandline]',m.brand);if(brand){if(m.confirmedBrand)brand.setAttribute('itemprop','keywords');else brand.removeAttribute('itemprop');}
     put('#lab-detail-subcategory,[data-detail-notes]',m.category);put('#lab-detail-price,[data-detail-price]',m.quote);
     put('#lab-detail-meta,[data-detail-meta]',m.status);put('#lab-detail-shortdesc,[data-detail-shortdesc]',m.short);
     put('.ptd-market-panel h2',m.specHeading);put('.ptd-market-related-head h2',m.related);
@@ -962,7 +978,7 @@ function nativeDetailModel(record,cp,lang,fields){
     tbody.setAttribute('data-dirac-no-translate','');
     replaceContents(tbody,...m.facts.map(([k,v],pos)=>{
       const tr=node('tr'),th=node('th',k),td=node('td',v);th.scope='row';
-      if(k==='SKU')td.setAttribute('itemprop','sku');
+      if(k==='SKU')td.setAttribute('itemprop','identifier');
       if(pos===1||v===item.local.facts[1][1]){
        const a=node('a',v);a.href=pos===1?item.category:item.series;replaceContents(td,a);
       }
@@ -1057,8 +1073,8 @@ function nativeDetailModel(record,cp,lang,fields){
  }
  const search=document.getElementById('lab-search');
  search?.addEventListener('focus',()=>{if(!navigator.connection?.saveData)api.warm().catch(()=>{})},{once:true});
- Object.defineProperty(globalThis,'DiracManik',{value:Object.freeze({prioritize,related,batch,mix,rows,find,join,card,options,filter,detail,recover,pair}),configurable:false,writable:false});
+ Object.defineProperty(globalThis,'DiracManik',{value:Object.freeze({total:core.total,prioritize,related,batch,mix,rows,find,join,card,options,filter,detail,recover,pair}),configurable:false,writable:false});
 }
 
-manikClient({"katalog-manik-1.json":[1278793,"m2l6SJmbrwFKETwhYkWMFUQkl0MYVW7ITRlQWqQNo0XaHxRrWW9QdCJpD3VIfCIsYxc7dJxORvgY4l+wSmgANw=="],"katalog-manik-2.json":[1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],"katalog-manik-cari.bin":[1439286,"+2kfWK5SzVH6eujg14FwlgvmcDhg2fz9Vvj3x6DFwwpYYByn21syCBRyP6SfMt3IjueEOah/e4axSOwDiXRCWw=="],"katalog-manik-foto.bin":[1500000,"LkLeUjj5Qn28izOzDUG7P4FcSLNm7lmBJGmPUY7WSibxVJ6+Y6t+VB3ZRink4qFXUpOMmi4vJVPO07TGE6Av9A=="],"katalog-manik-istilah.bin":[1201198,"uX7Tei7LBPS1Czo0Vhpq19DgYFwvAp78FJXlG30HspQdEIEuU/VAMzGnA43v0lMkTOMKk5QyDk7ph2JKRFWQtA=="],"katalog-manik-teks.json":[550632,"D947wBY4ld9vHCrV0QC+Q5ZnSokc6bMo9Fd6smuwpxuV6vT680VZ6a1a/bABfeK6GnC6PS49v6/jp4jegH6Nzg=="]});
+manikClient({"katalog-manik-1.json":[1277717,"Eq99s7A91pQSpzT+S6Xov5wN4yPCg0cC7Y9E4SnAV7Z5kwHkJSMj1ObH4SNCF9rTzybznT1u5EmAqxjWuswiPw=="],"katalog-manik-2.json":[1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],"katalog-manik-cari.bin":[1439286,"+2kfWK5SzVH6eujg14FwlgvmcDhg2fz9Vvj3x6DFwwpYYByn21syCBRyP6SfMt3IjueEOah/e4axSOwDiXRCWw=="],"katalog-manik-foto.bin":[1500000,"LkLeUjj5Qn28izOzDUG7P4FcSLNm7lmBJGmPUY7WSibxVJ6+Y6t+VB3ZRink4qFXUpOMmi4vJVPO07TGE6Av9A=="],"katalog-manik-istilah.bin":[1201198,"uX7Tei7LBPS1Czo0Vhpq19DgYFwvAp78FJXlG30HspQdEIEuU/VAMzGnA43v0lMkTOMKk5QyDk7ph2JKRFWQtA=="],"katalog-manik-teks.json":[550236,"bdvxkLvZ+RS/lKzvm2JaBa+C2HngVry5U7pZHiyuNdxGa0/lcDi+jYoExmZPlOl6usCGuiN/qN+u+XR4F9RCfw=="]});
 })();
