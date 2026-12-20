@@ -2427,8 +2427,8 @@ const diracNameGroups=(()=>{
 /* Interpret requests for a function before typo matching. Keep specifications intact. */
 Object.defineProperty(globalThis,'DiracWording',{value:function(kind,q){
  if(typeof q!=='string'||q.length<5||q.length>128)return q;
- const c=q.charCodeAt(0);
- if(c>=48&&c<=57||c===34||c===40)return q;
+ const c=q.charCodeAt(0); if(kind==='lab'&&(q[0]==='m'||q[0]==='M')&&/^mi[ck]ro[\s-]?h(?:ae|[eé])mato[ck]rit[oe]?[?!]?$/i.test(q.trim()))return 'Micro Haematocrit';
+ if(c>=48&&c<=57||c===34||c===40)return q;if(c>=65&&c<=90&&q.charCodeAt(1)>=65&&q.charCodeAt(1)<=90&&!q.includes(' '))return q;
  if(c>=65&&c<=90&&!/^(?:What |Alat |Je |I |Saya |Busco |Para |Pour |Something |Wangi|Minyak |Parfum |Perfume |Outil |Digital |Tool |Scent |Small |Gel[aá]s |Bau |Aroma |Pipet |Wadah |Container |Kertas |Tester |Appareil |Aparato |Medidor |Fragancia |Balance |Balanza |Scale |Cup |Paper |Therm|Term[oó])/.test(q))return q;
  if(!/^(?:al|ap|ar|ba|be|bu|ci|co|cu|di|fr|ge|gl|he|i |je |ke|li|ma|me|mi|oc|od|ol|ou|pa|pe|pi|po|re|ré|ro|sa|sc|se|si|sm|so|te|th|to|un|va|wa|wh|wo|ép|ep|\s|[✓★•«“¿¡])/i.test(q))return q;
  if(q.length>55&&!/^(?:i |saya |je |busco |tolong |what |please |pour |para )/i.test(q))return q;
