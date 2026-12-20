@@ -854,6 +854,60 @@ function readLine(pix,steps){
 function makeCanvas(w,h){
  const c=document.createElement('canvas'); c.width=w;c.height=h;return c;
 }
+// Find the photo inside a screen capture. Ignore status bars and floating
+// windows that cover only a small part of the width. Keep the original for editing.
+function cropPoster(source){
+ const w=source.width,h=source.height;
+ if(w<150||h<w*.78)return source;
+ const data=source.getContext('2d').getImageData(0,0,w,h).data;
+ let start=-1,choice,top=0;
+ for(let y=0;y<=h;y++){
+  let dark=0,light=0;
+  if(y<h)for(let j=0;j<64;j++){
+   const a=4*(y*w+Math.floor((j+.5)*w/64));
+   if(Math.max(data[a],data[a+1],data[a+2])<29)dark++;
+   if(Math.min(data[a],data[a+1],data[a+2])>241)light++;
+  }
+  if(y<h&&dark<49&&light<54){if(start<0)start=y;continue}
+  if(start<0)continue;
+  const height=y-start,ratio=height/w;
+  if(ratio>.42&&ratio<1.38){
+   const rank=(Math.abs(ratio-.5625)<.028?3:1)-Math.abs((start+y)/h-1);
+   if(rank>top){choice=[start,height];top=rank}
+  }
+  start=-1;
+ }
+ if(!choice||choice[1]>.94*h)return source;
+ const c=makeCanvas(w,choice[1]);
+ c.getContext('2d').drawImage(source,0,-choice[0]);return c;
+}
+// Integrate over pixel areas so the reference grid is independent of device scale.
+function posterGrid(c){
+ const w=c.width,h=c.height;
+ if(w<400||Math.abs(w/h-16/9)>.025)return;
+ const data=c.getContext('2d').getImageData(0,0,w,h).data;
+ const row=new Float32Array(400),sums=new Float32Array(400*225),dx=400/w,dy=dx,off=(h-w*9/16)*.5;
+ for(let y=0;y<h;y++){
+  row.fill(0);
+  for(let x=0;x<w;x++){
+   const j=(y*w+x)*4,v=(data[j]*77+data[j+1]*150+data[j+2]*29)/256;
+   const pos=x*dx,l=Math.floor(pos),end=(x+1)*dx;
+   if(end<=l+1)row[l]+=v*dx;
+   else{row[l]+=v*(l+1-pos);if(l<399)row[l+1]+=v*(end-l-1)}
+  }
+  const ya=(y-off)*dy,j=Math.max(0,Math.floor(ya)),end=(y+1-off)*dy;
+  for(let k=j;k<Math.min(225,Math.ceil(end));k++){
+   const r=Math.min(end,k+1)-Math.max(k,ya);
+   for(let x=0;x<400;x++)sums[k*400+x]+=row[x]*r;
+  }
+ }
+ const p=new Uint8Array(30584);let n=0;
+ const box=(x0,y0,w,h)=>{
+  for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)p[n++]=Math.min(255,Math.round(sums[y*400+x]));
+ };
+ box(6,36,236,90);box(245,120,108,72);box(243,209,112,14);
+ return p;
+}
 function threshold(c){
  const w=c.width,h=c.height,n=w*h,p=c.getContext('2d').getImageData(0,0,w,h).data;
  const y=new Uint8Array(n),sum=new Uint32Array((w+1)*(h+1)),u=w+1;
@@ -913,7 +967,7 @@ function lines({mask,w,h},sign){
   if(g.count<2)continue;
   const cut=Math.max(1,Math.floor((g.r-g.l)*.023));
   const ink=y=>{let cnt=0;for(let x=g.l;x<g.r;x++)if(mask[y*w+x]===sign)cnt++;return cnt};
-  const start=g.t,end=g.b;
+  const start=g.t,end=g.b;g.bottom=end;
   for(let y=start;y<Math.min(start+(end-start)*.27,end-5)&&ink(y)<cut;y++)g.t=y+1;
   for(let y=end-1;y>Math.max(end-(end-start)*.24,start+5)&&ink(y)<cut;y--)g.b=y;
   const H=g.b-g.t,W=g.r-g.l;
@@ -942,14 +996,52 @@ function recognize({mask,w},g,scale=1){
  }
  return readLine(x,steps);
 }
+// On catalogue posters the brand and variant may be split across lines or
+// attached to shadows. Check horizontal bands independently of connected glyphs.
+function captions({mask,w,h}){
+ if(w<260||w/h<1.42||w/h>2.12)return [];
+ const left=Math.floor(w*.026),right=Math.floor(w*(lab?.558:.536));
+ const first=Math.floor(h*.17),last=Math.floor(h*.634);
+ const result=[];let top=-1,l=right,r=0,ink=0;
+ for(let y=first;y<=last;y++){
+  let n=0,x0=right,x1=0;
+  if(y<last)for(let x=left;x<right;x++){
+   if(mask[y*w+x]===1){n++;x0=Math.min(x0,x);x1=x+1}
+  }
+  if(n>=Math.max(2,w*.003)){
+   if(top<0)top=y;
+   ink+=n;l=Math.min(l,x0);r=Math.max(r,x1);continue;
+  }
+  if(top<0)continue;
+  const H=y-top,W=r-l;
+  if(H>=8&&H<h*.19&&W>H*1.3&&W<H*32&&ink>H*W*.06&&ink<H*W*.65)
+   result.push({l,r,t:top,b:y,sign:1,priority:H*3,caption:true});
+  l=right;r=0;top=-1;ink=0;
+ }
+ return result.slice(0,5);
+}
 async function readText(src,active){
- const list=[...lines(src,1),...lines(src,-1)].sort((a,b)=>b.priority-a.priority).slice(0,14);
- const found=[];
- let budget=1600;
+ const {w,h}=src,wide=w/h>1.42&&w/h<2.12;
+ const list=[...lines(src,1),...lines(src,-1)];
  for(const g of list){
+  if(!wide||g.sign!==1)continue;
+  if(g.t>.16*h&&g.t<.57*h&&g.l<.48*w&&g.r<.65*w)g.priority+=160;
+  if(lab&&g.l>.5*w&&g.t>.49*h&&g.b-g.t>=8)g.priority+=120;
+ }
+ for(const g of captions(src)){
+  if(!list.some(a=>a.sign===1&&Math.abs(a.l-g.l)+Math.abs(a.r-g.r)+Math.abs(a.t-g.t)+Math.abs(a.b-g.b)<6))list.push(g);
+ }
+ const found=[];
+ let budget=wide?2450:2100;
+ for(const g of list.sort((a,b)=>b.priority-a.priority).slice(0,24)){
   if(!active()||budget<0)break;
-  const a=recognize(src,g);
-  budget-=8*(g.r-g.l)/(g.b-g.t);
+  let a=recognize(src,g);
+  const cost=8*(g.r-g.l)/(g.b-g.t);
+  budget-=cost;
+  if(wide&&g.sign===1&&g.l<.48*w&&g.r<.65*w&&g.t>.16*h&&g.t<.55*h&&a.score<.91&&budget>cost){
+   const b=recognize(src,g,1.17);budget-=cost;
+   if(b.score>a.score+.03&&compact(b.q).length>=compact(a.q).length*.75)a=b;
+  }
   if(a.q.length>=2&&a.score>.49)found.push({...a,g});
   await new Promise(done=>setTimeout(done,0));
  }
@@ -1757,24 +1849,131 @@ function similarity(a,b){
  }
  return 1-d[b.length]/Math.max(a.length,b.length);
 }
+// Vocabulary of image-series prefixes. The query comes from pixels, never
+// from the uploaded file name. Only accept a key verified by the search index.
+const photoPrefixes=(lab?'ablaq aksaralab alatujilab anggreklab anilalab arunalab arunikalab auroralab awanlab bajingberpitalab batulab bayamlab bayulab belalangwaltzlab belibisberponilab belutberjaslab berangberangmerajutlab beringinlab buanalab bumilab burungmadubercelemeklab buslab cahayalab camarlab cecakberjaslab cemaralab cempakalab cendanalab cengkehlab damarlab daunalab delimalab deltalab dinlab dukulab eelh eelr elanglab embunlab fokuslab gambirlab garudalab guritaberpayunglab harmonilab hutanlab intilab jalakmenyetirlab jamlab jayalab jendelalab jinggalab kabellab kacalab kambojalab kapaslab kapuklab karanglab kasturilab kasurlab kayulab kemangilab kemilaulab kenangalab kenarilab kencanalab kerangbersepatulab ketapanglab kiranalab kodokberdasilab kometkesandunglab kukangbermonokellab kulkasbersayaplab kumbangmemanahlab kursilab lab lampulab landakmenyelamlab langitlab langitunmp layanglab lb lenteralab mahakamlab mahkotalab mahonilab mandalalab manggislab mangrovelab matoalab mejalab melatilab mentarilab merantilab mitralab motorlab mumlab nilalab novalab nusalab ombaklab orbitlab organiserlab padmalab palemlab pantailab pelangilab pelitalab pendarlab pijarlab pipetlab porcshe purnamalab puyuhberpayunglab rajawalilab raklab rambailab rambutanlab rantalab rotanlab sagulab salaklab samudraunmp segaralab selasihlab sembadalab seri001lab seri002lab seri003lab seri004lab seri005lab seri006lab seri007lab serunilab siputberhelmlab soraklab sungailab surialab suryalab tapirberdasilab tarsiusbersyallab telagalab teratailab terralab tirtalab tokekbersepatulab tubelab tuliplab ularlab walangbertopilab widurilab wifilab':'awanunmp baru bintangunmp din embununmp gelang jam kelyvo+ lampu langitprfm langitunmp lyzaro+ mei new nuvako+ parfum pelangiunmp pf qevuno+ ruvexa+ samudraprfm samudraunmp sarung senjaunmp sky trvl tv vemiku+ xalrei+ zefiru+').split(' ');
+function seriesText(q,glyphs){
+ const key=compact(q);
+ if(key.length<3||key.length>34||!/\d/.test(key))return '';
+ const tagged=/\d[0-9ilo]*[pbd]?rfm$/.test(key);
+ const part=tagged?key.replace(/[pbd]?rfm$/,''):key;
+ const split=/^(.+?)([ilo\d]{1,6})$/.exec(part);
+ if(!split)return '';
+ let result='',best=0,tie=false;
+ for(const marker of photoPrefixes){
+  if(tagged!==marker.endsWith('+'))continue;
+  const name=tagged?marker.slice(0,-1):marker;
+  const boundary=part.startsWith(name)?name.length:split[1].length;
+  if(Math.abs(name.length-boundary)>3)continue;
+  const prefix=part.slice(0,boundary),number=part.slice(boundary);
+  if(!/^[ilo0-9]{1,6}$/.test(number))continue;
+  const sim=prefix===name?1:similarity(fold(name),fold(prefix));
+  if(sim<(name.length<6?1:name.length<10?.82:.78)||sim<best)continue;
+  let digits=fold(number);
+  if(tagged&&digits.length===5&&/[obp]rfm$/.test(key))digits=digits.slice(0,-1);
+  if(tagged&&digits.length===3&&!prefix.endsWith('o'))continue;
+  if(tagged&&digits.length===3)digits=digits.padStart(4,'0');
+  if(tagged&&digits.length!==4)continue;
+  if(!tagged&&name.endsWith('unmp')&&prefix.endsWith('m')&&/^o/.test(number)&&digits.length===4)digits=digits.slice(1);
+  const ref=name+digits+(tagged?'prfm':'');
+  if(ref===key)return ref;
+  if(sim===best){
+   if(glyphs&&result.length!==glyphs&&ref.length===glyphs){result=ref;tie=false}
+   else if(!glyphs||result.length!==glyphs||ref.length===glyphs)tie=true;
+   continue;
+  }
+  result=ref;best=sim;tie=false;
+ }
+ return tie?'':result;
+}
+function readReference(line,src,single){
+ const {q,score,g}=line;
+ const value=s=>{
+  const key=compact(s);
+  if(single&&/^[a-z]\d{3,5}[a-z]$/.test(key))return key;
+  if(single&&/^[0-9oil]{4,5}$/.test(key)&&/\d{2}/.test(key))return fold(key);
+  return seriesText(s,g?.count);
+ };
+ const first=value(q);
+ const clean=first&&score>=.84&&(!g?.count||g.count===first.length&&g.count===compact(q).length);
+ if(clean&&(!single||!q.includes('9')))return first;
+ if(!g?.count||!src||!single&&!first)return '';
+ const votes=new Map();
+ for(const scale of [.88,1.13,.76]){
+  const alt=recognize(src,g,scale);
+  if(alt.score<.74)continue;
+  const key=value(alt.q);
+  if(!key||key.length!==g.count&&(!key.endsWith('prfm')||key.length!==g.count+1))continue;
+  if(key===first&&(clean||score>.9&&alt.score>.9&&key===compact(q)))return first;
+  const n=(votes.get(key)||0)+1;
+  if(n===2)return key;
+  votes.set(key,n);
+ }
+ if(clean||votes.size===1&&votes.has(first))return first;
+ if(!first&&votes.size===1)return votes.keys().next().value;
+ // A lone descender can fall below the row's ink threshold. Recheck with
+ // the original lower edge only when the trimmed reading was inconclusive.
+ if(single&&g.bottom>g.b&&g.bottom-g.b<=(g.b-g.t)*.5){
+  const full={...g,b:g.bottom};
+  const a=recognize(src,full),b=recognize(src,full,.88);
+  if(a.score>.84&&b.score>.84&&value(a.q)===value(b.q))return value(a.q);
+ }
+ return '';
+}
+async function printedKey(lines,valid,src){
+ const api=globalThis.DiracProductSearch;
+ if(!api)return '';
+ for(const t of lines.slice(0,10)){
+  if(!valid())return '';
+  if(t.score<.68||!/^[a-z0-9 -]{3,64}$/i.test(t.q)||!/\d/.test(t.q))continue;
+  const single=lines.every(a=>a===t||a.g.sign!==t.g.sign&&a.g.t<t.g.b&&a.g.b>t.g.t);
+  const key=readReference(t,src,single);
+  if(!key&&single&&/^[a-z0-9]{22,64}$/i.test(t.q)){
+   const hit=await api.fastList(kind,t.q,valid);
+   if(!valid())return '';
+   const close=hit?.entries?.length===1&&hit.entries[0].keys?.find(k=>similarity(fold(k),fold(t.q))>.88);
+   if(close)return close;
+  }
+  if(!key)continue;
+  for(const query of [key,key+'.webp']){
+   const output=await api.fastList(kind,query,valid);
+   if(!valid())return '';
+   if(output?.entries?.some(e=>e.keys?.includes(key)))return query;
+  }
+ }
+ return '';
+}
 function observations(lines){
- const ok=lines.filter(({q,score})=>score>=.68&&compact(q).length>=3&&/[a-z]{2}/.test(q)&&!/(?:\d[ -]*){8}|@|https?|www\b|gmail|whatsapp|^bagikan$|^promosikan$|^siarkan$/.test(q)).slice(0,8);
+ const ok=lines.filter(({q,score})=>score>=.68&&compact(q).length>=3&&/[a-z]{2}/.test(q)&&!/(?:\d[ -]*){8}|@|https?|www\b|gmail|whatsapp|^bagikan$|^promosikan$|^siarkan$/.test(q)).slice(0,10);
  const list=[...ok];
  for(const a of ok){
-  const h=a.g.b-a.g.t;
-  const b=ok.find(({g})=>g.t>=a.g.b-h*.08&&g.t-a.g.b<h*1.2&&g.sign===a.g.sign&&g.b-g.t>h*.47&&g.b-g.t<h*1.85&&g.l<a.g.r&&g.r>a.g.l);
-  if(b)list.push({q:a.q+' '+b.q,score:(a.score+b.score)/2,g:a.g});
+  let text=a.q,last=a.g,confidence=a.score;
+  for(let i=1;i<=3;i++){
+   const h=last.b-last.t;
+   const b=ok.find(({g})=>g.t>=last.b-h*.17&&g.t-last.b<h*1.2&&g.sign===last.sign&&g.b-g.t>h*.36&&g.b-g.t<h*1.9&&g.l<last.r&&g.r>last.l);
+   if(!b)break;
+   last=b.g;text+=' '+b.q;confidence+=b.score;
+   list.push({q:text,score:confidence/(i+1),g:a.g});
+  }
  }
- return list.map(t=>({...t,key:fold(t.q)})).filter(t=>t.key.length<=104);
+ const unique=new Map();
+ for(const t of list){
+  const key=fold(t.q);
+  if(!lab&&/^(?:(?:eau|extrait)(?:de|dc)|[ep][db][pct])[a-z0-9]{0,15}$/.test(key))continue;
+  if(key.length<3||key.length>115||/^(?:eaude(?:parfum|c010gne|t01ette|t011ette)|tester|parfum|perfume|un1sex|wan1ta|extra1tdeparfum|ant1b0d1|p01yc10na1|ant1b0dy|\d+m1)$/.test(key))continue;
+  if((unique.get(key)?.score||0)<t.score)unique.set(key,{...t,key});
+ }
+ return Array.from(unique.values()).slice(0,30);
 }
+let titleResolver;
 async function matches(lines,kind,valid){
  const words=observations(lines),choices=new Map(),api=globalThis.DiracProductSearch;
  if(!words.length||!api)return [];
- const add=(q,rank,from)=>{
-  const k=compact(q);
-  if(k.length>=3&&rank>(choices.get(k)?.rank||0))choices.set(k,{q,rank,from});
+ const add=(q,rank,from,name)=>{
+  const k=compact(name||q);
+  if(k.length>=3&&rank>(choices.get(k)?.rank||0))choices.set(k,{q,rank,from,name});
  };
- const grams=new Uint16Array(16384);
+ const grams=new Uint32Array(16384);
  const gram=(s,j)=>((s.charCodeAt(j-1)<<7)|s.charCodeAt(j))&16383;
  const bins=words.map(({key},i)=>{
   for(let j=1;j<key.length;j++)grams[gram(key,j)]|=1<<i;
@@ -1783,28 +1982,68 @@ async function matches(lines,kind,valid){
  const count=new Uint8Array(words.length);
  await api.photoTitles(kind,valid,(name,full)=>{
   if(!name||name.length<3||name.length>132)return;
-  const k=name.replace(/[il1]/g,'1').replace(/o/g,'0');
+  const k=(lab?name:name.replace(/^parfum/,'')).replace(/[il1]/g,'1').replace(/o/g,'0');
   count.fill(0);
   for(let i=1;i<k.length;i++){
    let bits=grams[gram(k,i)];
    for(let b=bits;b;b&=b-1)count[31-Math.clz32(b&-b)]++;
   }
   for(let i=0;i<count.length;i++){
-   const t=words[i],m=Math.max(t.key.length,k.length);
-   if(count[i]<.41*(m-1)||Math.abs(k.length-t.key.length)>m*.36)continue;
-   const v=bins[i],approx=(count[i]-Math.abs(k.length-t.key.length)*.55)/(m-1);
+   const t=words[i],length=t.key.length;
+   if(length>k.length*1.55||count[i]<.43*(length-1))continue;
+   // Many photographs print only the brand and variant. Size, concentration
+   // and other suffixes may appear in smaller type on a separate line.
+   if((length<8&&k.length>length*1.5)||(lab&&k.length>1.6*length&&!k.startsWith(t.key.slice(0,4))))continue;
+   const v=bins[i],approx=(Math.min(count[i],length-1)-Math.max(0,length-k.length)*.55)/(length-1)
+    +(k.slice(0,3)===t.key.slice(0,3)?.28:0)+(k.includes(t.key)?.3:0)-(lab?Math.max(0,k.length-length)*.004:0);
    if(v.length===28&&approx<=v[27].approx)continue;
    v.push({approx,k,full,name});v.sort((a,b)=>b.approx-a.approx);if(v.length>28)v.length=28;
   }
  });
  if(!valid())return [];
+ const sizes=new Set();
+ const attributes=lines.filter(a=>a.score>.76).map(a=>a.q).join(' ');
+ const tester=/\btester\b/i.test(attributes);
+ const women=/\b(?:women|wanita|femm|pour femm)/.test(attributes);
+ const men=/\b(?:men|pria|homme|pour homme)/.test(attributes);
+ for(const a of lines){
+  const m=/([0-9oli]{1,4})\s*m[l1i]\b/.exec(a.q);
+  if(m&&a.score>.68)sizes.add(m[1].replace(/o/g,'0').replace(/[li]/g,'1')+'ml');
+ }
  for(const [i,bin] of bins.entries()){
-  const t=words[i];
+  const t=words[i],n=t.key.length;
   for(const {k,full,name} of bin){
-   const sim=similarity(t.key,k);
-   if(sim<(k.length<6?1:k.length<10?.82:.68))continue;
-   const rank=sim*1.5+Math.min(k.length,45)*.018+t.score*.21+(compact(t.q)===name?.15:0);
-   add(full||t.q,rank,t.q);
+   let sim=0;
+   if(k.length<=n*1.55)sim=similarity(t.key,k);
+   if(n>=8&&k.length>n*.85){
+    const offset=k.indexOf(t.key.slice(0,5));
+    for(const start of offset>0&&!lab?[0,offset]:[0]){
+     for(const extra of [0,-1,1,-2,2]){
+      if(start+n+extra>k.length)continue;
+      const score=similarity(t.key,k.slice(start,start+n+extra))-(start?.045:.012);
+      if(score>sim)sim=score;
+     }
+    }
+   }
+   if(n>=14&&sim<.78&&t.q.includes(' ')){
+    // Partial last line or joined glyphs at the edge of the label.
+    const prefix=t.key.slice(0,-3);
+    if(k.length>=prefix.length)sim=Math.max(sim,similarity(prefix,k.slice(0,prefix.length))-.04);
+   }
+   if(sim<(n<6?1:n<10?.82:n<16?.74:n>=24?.635:.66))continue;
+   const size=name.match(/\d+ml/g);
+   const weight=!lab&&size&&sizes.size?size.some(s=>sizes.has(s))?.26:-.16:0;
+   let detail=0;
+   if(!lab){
+    if(tester)detail+=name.includes('tester')?.32:-.06;
+    if(women&&!men)detail+=/women|femme|wanita/.test(name)?.25:0;
+    if(men&&!women)detail+=/formen|homme|pria/.test(name)?.17:0;
+    const leading=words.some(v=>v.key.length>=6&&v.score>.82&&k.startsWith(v.key)&&!t.key.startsWith(v.key));
+    if(leading)detail+=.27;
+    if(name.startsWith('parfum')&&!t.key.startsWith('parfum'))detail-=.018;
+   }
+   const rank=detail+sim*1.65+Math.min(n,42)*.023+t.score*.2+(compact(t.q)===name?.21:0)+weight;
+   add(full||name,rank,t.q,name);
   }
  }
  // Also try the existing multilingual matcher for partial names, sets and translated labels.
@@ -1821,7 +2060,20 @@ async function matches(lines,kind,valid){
   if(good||(!res.typo&&t.score>.93&&t.key.length>=5&&res.entries.length<500))
    add(t.q,(good?1.53:1.22)+t.score*.2+Math.min(t.key.length,32)*.015,t.q);
  }
- return [...choices.values()].sort((a,b)=>b.rank-a.rank).slice(0,4);
+ const picked=[...choices.values()].sort((a,b)=>b.rank-a.rank).slice(0,4);
+ // Resolve the signed catalogue entry so a corrected OCR character does not
+ // leak back into the search field. Keep the original text on read failures.
+ for(const item of picked.slice(0,2)){
+  if(!valid())return [];
+  if(!item.name||item.q!==item.name)continue;
+  try{
+   titleResolver??=api.initialTitles(kind,{value:''},null,null,null,null,null,null,true);
+   const rows=await titleResolver.lookup(item.name,valid);
+   const row=rows?.find(e=>e.names?.some(s=>compact(s)===item.name));
+   if(row)item.q=row.names[languageIndex()]||row.names[0];
+  }catch{/* The compact catalogue name is still searchable. */}
+ }
+ return picked;
 }
 const translations={
  id:['Cari dengan foto','Ambil foto','Pilih gambar','Tutup','Foto diproses di perangkat ini. Foto satu barang utuh di tengah dengan latar polos. Label tidak diperlukan.','Membaca gambar…','Mencocokkan dengan katalog…','Seret pada foto untuk memilih label atau satu barang.','Putar','Foto penuh','Perkiraan dari teks','Perkiraan dari bentuk','Kata pencarian','Cari produk','Periksa hasil sebelum mencari. Anda bisa mengubah kata pencarian.','Belum dikenali. Pilih area yang lebih dekat atau ketik nama produk.','Gunakan gambar JPG, PNG, atau WebP hingga 16 MB dan 50 megapiksel.','Gambar tidak terbaca. Coba foto yang lebih terang.','Katalog belum siap. Coba lagi atau ketik kata pencarian.','Teks yang terbaca','Foto produk','Botol reagen','Vial','Pipet tetes','Pipet','Tabung reaksi','Labu Erlenmeyer','Cawan Petri','Gelas beker','Parfum','Mikropipet','Gelas ukur','Corong','Pinset','Mikroskop','Spatula'],
@@ -2002,74 +2254,67 @@ function openPanel(){
   reset();view=c;frame.width=c.width;frame.height=c.height;frame.getContext('2d').drawImage(c,0,0);
   privacy.hidden=true;preview.hidden=false;status.textContent=tr(5);
   await new Promise(ok=>setTimeout(ok,20));if(!active())return;
-  let visual=[];
-  try{visual=photoObjects(c)}catch{/* Text can still be read. */}
-  const exact=file?pictureKey(file,active).catch(()=>''):Promise.resolve('');
-  let evidence;
-  try{evidence=await pictureEvidence(c,active,visual)}catch{evidence={types:visual}}
-  if(!active())return;
-  const objects=[...new Set(evidence.types.map(v=>labelFor(v.type)).filter(Boolean))];
-  const first=evidence.types[0]?.type;
-  let match;
-  exact.then(value=>{
-   if(!value||!active())return;
-   match=value;
+  function show(value,exact){
+   if(!active()||version!==edit)return;
    const {id,label}=value;
-   el('div',choices,{...subtle,marginBottom:'5px'},visualText(2));
+   const text=exact?visualText(2):tr(14);
    button(choices,[label,id.toUpperCase()].filter(Boolean).join(' · '),()=>{edit++;query.value=id;changed()},{textAlign:'left',maxWidth:'100%'});
-   if(version===edit){query.value=id;result.hidden=false;changed();status.textContent=visualText(2)}
-  });
-  if(objects.length){
-   if(version===edit)query.value=objects[0];
-   result.hidden=false;changed();suggest(11,objects);
-   status.textContent=tr(11)+' · '+objects[0];
-   await new Promise(ok=>setTimeout(ok,0));if(!active())return;
+   query.value=id;result.hidden=false;changed();status.textContent=text;
   }
-  if(match)return;
-  let lines=[],failed=false;
-  try{lines=await readText(threshold(c),active)}catch{failed=true}
+  const exact=file?await pictureKey(file,active).catch(()=>''):'';
   if(!active())return;
-  if(match)return;
-  // Small reflections and scale marks often resemble short fragments of text.
-  // Keep the original label path when there is no visual candidate.
-  const usable=lab&&objects.length?lines.filter(t=>t.score>=.84&&
-    (t.score>=.94||!/^1*[uvj]?1*$/.test(fold(t.q)))&&
-    (/[a-z]{4}/.test(t.q)||t.score>.93&&compact(t.q).length>=5)):lines;
-  if(lab&&globalThis.DiracManikPhoto&&active()&&!match){
-   const identified=await DiracManikPhoto.label(lines,active).catch(()=>'');
-   if(identified&&active()&&!match&&version===edit){
-    query.value=identified.id;result.hidden=false;changed();status.textContent=tr(14);
-    button(choices,identified.label,()=>{edit++;query.value=identified.id;changed()},{textAlign:'left',maxWidth:'100%'});
-    return;
-   }
+  if(exact)return show(exact,true);
+  const focus=cropPoster(c),wide=focus.width/focus.height>1.42&&focus.width/focus.height<2.12;
+  const scanner=lab&&globalThis.DiracManikPhoto;
+  let candidate;
+  if(scanner?.poster){
+   try{candidate=await scanner.poster(posterGrid(focus),active,focus.width)}catch{/* The OCR path works independently. */}
+   if(!active())return;
+   if(candidate&&candidate.score>=.965)return show(candidate,false);
   }
+  let lines=[],src,failed=false;
+  try{src=threshold(focus);lines=await readText(src,active)}catch{failed=true}
+  if(!active())return;
+  if(scanner){
+   const identified=await scanner.label(lines,active).catch(()=>'');
+   if(!active())return;
+   if(identified)return show(identified,false);
+   if(candidate)return show(candidate,false);
+  }
+  const usable=lines.filter(t=>!/(?:\d[ -]*){8}|@|gma[i1l]|gm[an]i|dincorp|companydirac|mut?lti[au]|multi\s+usaha|ilustrasi kemasan/i.test(t.q));
   const seen=observations(usable);
   const readable=seen.filter(t=>t.score>.88&&t.q.length<=80);
   const raw=[...new Set(readable.map(t=>t.q))].slice(0,2);
   let items=[],offline=false;
-  const key=seen.length===1&&seen[0].score>=.82?objectWord(compact(seen[0].q)):'';
+  const ref=await printedKey(usable,active,src).catch(()=>'');
+  if(!active()||version!==edit)return;
+  const key=ref||(seen.length===1&&seen[0].score>=.82?objectWord(compact(seen[0].q)):'');
   if(key)items=[{q:key,rank:2.1}];
   else if(seen.length){
-   if(!objects.length)status.textContent=tr(6);
+   status.textContent=tr(6);
    try{items=await matches(usable,kind,active)}catch{offline=true}
   }
-  if(!active())return;
-  if(match)return;
-  const names=items.map(t=>t.q).filter(q=>!objects.some(v=>compact(v)===compact(q)));
-  suggest(10,names);
-  if(!items.length&&!objects.length)suggest(19,raw);
-  // Preserve a strong label or specific title. Short OCR artefacts should
-  // not replace a recognised instrument. Never replace a user's own edit.
-  const best=items[0];
-  const cleanLabel=best&&readable.some(t=>t.score>=.92&&compact(t.q)===compact(best.q)&&compact(t.q).length>=6);
-  const specific=best&&(!objects.length||key||best.rank>=2.08&&cleanLabel||
-    cleanLabel&&(!lab||objects.some(q=>compact(best.q).includes(compact(q)))));
-  const matched=(await exact)?.id;
-  if(!active())return;
-  if(version===edit)query.value=matched||(specific&&best.q)||objects[0]||best?.q||raw[0]||'';
-  status.textContent=matched?visualText(2):evidence.ambiguous&&!specific?visualText(3):!lab&&objects.length&&!specific?visualText(1):tr(objects.length||items.length?14:failed?17:offline?18:15);
+  if(!active()||version!==edit)return;
+  const best=items[0],specific=best&&(key||best.rank>=2.08||best.rank>=1.78&&readable.some(t=>compact(t.q)===compact(best.q)&&t.key.length>=6));
+  let evidence={types:[]};
+  // Do not let a silhouette of the phone frame, reflection or video overlay
+  // take precedence over text. A weak shape is only an optional suggestion.
+  if(!specific){
+   let visual=[];
+   try{visual=photoObjects(focus)}catch{}
+   try{evidence=await pictureEvidence(focus,active,visual)}catch{evidence={types:visual}}
+  }
+  if(!active()||version!==edit)return;
+  const objects=[...new Set(evidence.types.map(v=>labelFor(v.type)).filter(Boolean))];
+  const first=evidence.types[0]?.type;
+  suggest(10,items.map(t=>t.q));
+  if(!items.length)suggest(19,raw);
+  if(!specific&&objects.length)suggest(11,objects);
+  const shape=!evidence.ambiguous&&focus===c&&(!wide||!seen.length)&&objects[0];
+  query.value=best?.q||shape||raw[0]||'';
+  status.textContent=best?tr(14):evidence.ambiguous?visualText(3):shape?tr(11)+' · '+shape:tr(failed?17:offline?18:15);
   result.hidden=false;changed();
-  if(!lab&&!matched&&!specific&&first==='perfume'&&evidence.sample){
+  if(!lab&&!specific&&first==='perfume'&&evidence.sample){
    try{otherBottles(bottleChoices(evidence.sample,first),active).catch(()=>{})}catch{}
   }
  }

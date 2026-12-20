@@ -624,9 +624,20 @@ function manikScanner(core,api,read,language){
  }
  async function label(lines,active){
   const accepted=new Set();
-  for(const line of lines.slice(0,20)){
+  for(const line of lines.slice(0,24)){
    if(!active()||!(line.score>=.88)||typeof line.q!=='string'||line.q.length>140||/@|https?:|www\./i.test(line.q))continue;
    const keys=[line.q,...line.q.split(/\s+/)].map(manikKey).filter(x=>/^(?=.*[a-z])(?=.*\d)[a-z0-9]{6,21}$/.test(x));
+   // A complete, high-confidence line can also be a numeric or alphabetic
+   // catalogue code. Never split phone numbers into possible product IDs.
+   const raw=line.q.trim();
+   if(line.score>=.94&&(/^[0-9]{7,12}$/.test(raw)&&line.score>=.98||/^[a-z0-9]{5,6}$/i.test(raw)||/^\d{2,4}(?:-\d{2,6}){1,3}$/.test(raw)||/^[a-z]{2,8}(?:-[a-z]{1,8}){1,2}$/i.test(raw))){
+    const k=manikKey(raw);
+    if(k.length>=5&&k.length<=16&&!keys.includes(k)){
+     await api.warm();
+     const n=await api.byCode(k);
+     if(n>=0&&active()&&String((await core.row(n))[0]).toLowerCase()===raw.toLowerCase())accepted.add(n);
+    }
+   }
    if(!keys.length)continue;
    await api.warm();
    for(const key of new Set(keys)){const n=await api.byCode(key);if(n>=0)accepted.add(n)}
@@ -634,7 +645,111 @@ function manikScanner(core,api,read,language){
   }
   return accepted.size===1?scan(accepted.values().next().value,active):'';
  }
- return {exact,label};
+ // Luminance projections of the title, package, label and printed reference.
+ // Only catalogue data are fetched. Pixel buffers never leave the device.
+ function describe(p){
+  const acc=new Int32Array(144);
+  function block(base,w,h,x0,x1,y0,y1,r,bias,bits,offset){
+   let seed=6973;
+   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+    const i=base+y*w+x;
+    const sum=p[base+y*w+Math.max(0,x-r)]+p[base+y*w+Math.min(w-1,x+r)]+p[base+Math.max(0,y-r)*w+x]+p[base+Math.min(h-1,y+r)*w+x];
+    const v=Math.max(0,((sum+2)>>2)-p[i]-bias);
+    for(let k=0;k<2;k++){
+     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+     acc[offset+(seed>>>16)%bits]+=seed&8192?v:-v;
+    }
+   }
+  }
+  block(0,236,90,2,234,3,70,4,11,64,0);
+  block(0,236,90,2,234,70,86,3,9,16,64);
+  block(21240,108,72,6,97,5,69,4,12,16,80);
+  block(29016,112,14,48,106,2,12,2,7,48,96);
+  return acc;
+ }
+ function costTable(acc,small){
+  const lut=new Uint16Array(18*256),ref=new Uint8Array(18);
+  let strength=0;
+  for(const [start,end,gain] of [[0,64,10],[64,80,8],[80,96,8],[96,144,small?5:11]]){
+   let sum=0;
+   for(let b=start;b<end;b++)sum+=Math.abs(acc[b]);
+   if(start===0&&sum<7000||start===96&&sum<550)return;
+   const avg=Math.max(1,Math.floor(sum/(end-start)));
+   for(let b=start;b<end;b++){
+    const v=Math.abs(acc[b]),cost=Math.min(12,Math.floor((Math.floor(48*v/5)+Math.floor(avg/3))/avg))*gain;
+    const byte=b>>3,mask=1<<(b&7);
+    if(acc[b]>0)ref[byte]|=mask;
+    strength+=cost;
+    for(let j=0;j<mask;j++)lut[byte*256+mask+j]=lut[byte*256+j]+cost;
+   }
+  }
+  return {ref,lut,strength};
+ }
+ function nearest(data,table,small){
+  const {ref,lut}=table;
+  const hits=[];
+  let limit=Math.floor(table.strength*(small?.143:.092));
+  for(let i=0,n=0;i<1800000;i+=18,n++){
+   let d=0;
+   for(let j=0;j<18&&d<=limit;j++)d+=lut[(j<<8)+(ref[j]^data[i+j])];
+   if(d>limit||!core.listed(n))continue;
+   hits.push({n,d});hits.sort((a,b)=>a.d-b.d);
+   if(hits.length>10)hits.pop();
+   limit=Math.min(limit,hits[0].d+(small?440:300));
+  }
+  return hits.filter(e=>e.d<=limit);
+ }
+ // For nearly identical variants, inspect only locations that differ in the
+ // two catalogue originals. Each sorted record holds two IDs and five samples.
+ function compare(p,data,a,b){
+  const left=Math.min(a,b),right=Math.max(a,b);
+  const next=i=>data[i]+(data[i+1]<<8)+(data[i+2]<<16);
+  let lo=0,hi=data.length/26-1;
+  for(let n=0;n<17&&lo<=hi;n++){
+   const mid=(lo+hi)>>>1,i=mid*26,delta=next(i)-left||next(i+3)-right;
+   if(delta<0)lo=mid+1;
+   else if(delta>0)hi=mid-1;
+   else{
+    let score=0,sum=0;
+    for(let j=i+6;j<i+26;j+=4){
+     const k=data[j]+(data[j+1]<<8),x=data[j+2],y=data[j+3];
+     score+=Math.abs(p[k]-y)-Math.abs(p[k]-x);sum+=Math.abs(x-y);
+    }
+    if(sum<48||Math.abs(score)<sum*.28)return 0;
+    return score>0?left+1:right+1;
+   }
+  }
+  return 0;
+ }
+ async function poster(p,active,width){
+  if(!active()||!(p instanceof Uint8Array)||p.length!==30584)return '';
+  // A small screenshot retains more title strokes than footer strokes.
+  const small=width>=400&&width<620;
+  const t=costTable(describe(p),small);
+  if(!t)return '';
+  const data=await read('katalog-manik-visual.bin');
+  if(!active()||data.length!==1800000)return '';
+  const hits=nearest(data,t,small);
+  if(!hits.length)return '';
+  let winner=hits[0],doubt=false,wins=0;
+  const windowCost=small?220:180;
+  if(hits.length>1&&hits[1].d-hits[0].d<windowCost){
+   const extra=await read('katalog-manik-detail.bin');
+   if(!active()||extra.length%26)return '';
+   for(const e of hits.slice(1)){
+    if(e.d-hits[0].d>=windowCost)break;
+    const id=compare(p,extra,winner.n,e.n);
+    const margin=small?(winner.d>t.strength*.084?175:110):85;
+    if(!id&&Math.abs(winner.d-e.d)<margin)doubt=true;
+    if(id===winner.n+1)wins++;
+    if(id===e.n+1){winner=e;wins=1}
+   }
+  }
+  if(doubt&&(!small||wins<2))return '';
+  const value=await scan(winner.n,active);
+  return value&&{...value,score:1-winner.d/t.strength};
+ }
+ return {exact,label,poster};
 }
 
 function manikClient(pins){
@@ -1076,5 +1191,5 @@ function nativeDetailModel(record,cp,lang,fields){
  Object.defineProperty(globalThis,'DiracManik',{value:Object.freeze({total:core.total,prioritize,related,batch,mix,rows,find,join,card,options,filter,detail,recover,pair}),configurable:false,writable:false});
 }
 
-manikClient({"katalog-manik-1.json":[1277717,"Eq99s7A91pQSpzT+S6Xov5wN4yPCg0cC7Y9E4SnAV7Z5kwHkJSMj1ObH4SNCF9rTzybznT1u5EmAqxjWuswiPw=="],"katalog-manik-2.json":[1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],"katalog-manik-cari.bin":[1439286,"+2kfWK5SzVH6eujg14FwlgvmcDhg2fz9Vvj3x6DFwwpYYByn21syCBRyP6SfMt3IjueEOah/e4axSOwDiXRCWw=="],"katalog-manik-foto.bin":[1500000,"LkLeUjj5Qn28izOzDUG7P4FcSLNm7lmBJGmPUY7WSibxVJ6+Y6t+VB3ZRink4qFXUpOMmi4vJVPO07TGE6Av9A=="],"katalog-manik-istilah.bin":[1201198,"uX7Tei7LBPS1Czo0Vhpq19DgYFwvAp78FJXlG30HspQdEIEuU/VAMzGnA43v0lMkTOMKk5QyDk7ph2JKRFWQtA=="],"katalog-manik-teks.json":[550236,"bdvxkLvZ+RS/lKzvm2JaBa+C2HngVry5U7pZHiyuNdxGa0/lcDi+jYoExmZPlOl6usCGuiN/qN+u+XR4F9RCfw=="]});
+manikClient({"katalog-manik-1.json":[1277717,"Eq99s7A91pQSpzT+S6Xov5wN4yPCg0cC7Y9E4SnAV7Z5kwHkJSMj1ObH4SNCF9rTzybznT1u5EmAqxjWuswiPw=="],"katalog-manik-2.json":[1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],"katalog-manik-cari.bin":[1439286,"+2kfWK5SzVH6eujg14FwlgvmcDhg2fz9Vvj3x6DFwwpYYByn21syCBRyP6SfMt3IjueEOah/e4axSOwDiXRCWw=="],"katalog-manik-foto.bin":[1500000,"LkLeUjj5Qn28izOzDUG7P4FcSLNm7lmBJGmPUY7WSibxVJ6+Y6t+VB3ZRink4qFXUpOMmi4vJVPO07TGE6Av9A=="],"katalog-manik-istilah.bin":[1201198,"uX7Tei7LBPS1Czo0Vhpq19DgYFwvAp78FJXlG30HspQdEIEuU/VAMzGnA43v0lMkTOMKk5QyDk7ph2JKRFWQtA=="],"katalog-manik-teks.json":[550236,"bdvxkLvZ+RS/lKzvm2JaBa+C2HngVry5U7pZHiyuNdxGa0/lcDi+jYoExmZPlOl6usCGuiN/qN+u+XR4F9RCfw=="],"katalog-manik-visual.bin":[1800000,"g+ScrWtoUrzqqAUOLW81GagpQ97TDVF/aGNEQ1YbCwS0+n91Hfn9423DP3D6oKxaaw0I8CDiUusvxvXKWfE4hQ=="],"katalog-manik-detail.bin":[1898000,"yZz2LyRRbib+mO1vuQhxCGy/er5KPBThKKHiI7TWvvYM9mLMvNcSnXFxoDUwr0wc8kjolXLArcgqIC4lj7AMPg=="]});
 })();
