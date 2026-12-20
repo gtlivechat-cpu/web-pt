@@ -865,8 +865,8 @@ function cropPoster(source){
  if(w<150)return source;
  const wide=h<w*.78;
  if(wide&&Math.abs(w/h-16/9)<=.025){
-  if(w>=400||w<280)return source;
-  return scaledPoster(source,lab?480:544);
+  if(w>=400||w<280||lab&&h>=200)return source;
+  return scaledPoster(source,lab?480:h<200?544:640);
  }
  if(wide&&(w/h<1.46||w/h>1.8))return source;
  const data=source.getContext('2d').getImageData(0,0,w,h).data;
@@ -889,7 +889,7 @@ function cropPoster(source){
    const sw=Math.round((w*cos-h*sin)/den),sh=Math.round((h*cos-w*sin)/den);
    if(sin<.012||sin>.14||Math.abs(sw/sh-16/9)>.025)return source;
    const c=makeCanvas(sw,sh),ctx=c.getContext('2d');
-   ctx.translate(sw/2,sh/2);ctx.rotate(-angle);ctx.drawImage(source,-w/2,-h/2);return c;
+   ctx.translate(sw/2,sh/2);ctx.rotate(-angle);ctx.drawImage(source,-w/2,-h/2);return lab&&sw>720?scaledPoster(c,720):c;
   }
   let dark=0,light=0;
   if(y<h)for(let j=0;j<64;j++){
@@ -2336,8 +2336,9 @@ function openPanel(){
   let candidate;
   if(scanner?.poster){
    try{
-    const pixels=posterGrid(focus);
-    candidate=await scanner.poster(pixels,active,focus.width);
+    const ref=focus.width<400&&focus.height>=200&&Math.abs(focus.width/focus.height-16/9)<=.025?scaledPoster(focus,448):focus;
+    const pixels=posterGrid(ref);
+    candidate=await scanner.poster(pixels,active,ref.width);
     if(!candidate&&pixels&&active()&&focus.width>=620&&focus.width<=1240){
      const reduced=scaledPoster(focus,576);
      candidate=await scanner.poster(posterGrid(reduced),active,reduced.width);
@@ -2372,7 +2373,7 @@ function openPanel(){
   const tiny=lab&&c.width<400&&focus!==c;
   if(!key&&!offline&&!failed&&(tiny&&!items[0]?.name||!lab&&seen.length&&(!items.length||items[1]?.rank===items[0].rank))&&focus.width>=400&&focus.width<1088&&Math.abs(focus.width/focus.height-16/9)<=.025){
    try{
-    const fine=await readText(threshold(scaledPoster(tiny?c:focus,tiny?544:1088)),active);
+    const fine=await readText(threshold(scaledPoster(tiny?c:focus,tiny?544:focus!==c&&focus.width>768&&!items.length?768:Math.min(1088,64*Math.ceil(focus.width*1.5/64)))),active);
     if(!active()||version!==edit)return;
     const other=await matches(fine.filter(useful),kind,active);
     if(other[0]?.name&&(!items[0]?.name||other[0].rank>items[0].rank||other[0].rank>=2.08&&other[0].rank>other[1]?.rank&&other[0].from.length>items[0].from.length))items=other;
