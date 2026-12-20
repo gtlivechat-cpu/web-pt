@@ -9099,7 +9099,7 @@ function manikView(core){
   const {i,q,n,pg,cat,g,size,count,max}=args,t=k=>tr(k,i),base=new URL('./',url);
   const absolute=j=>new URL(path(q,j),base).href;
   const crumbs=[a(lab(i),t('lab'))];
-  let heading,summary,keywords,image='',content;
+  let heading,summary,keywords,image='',content,item;
   if(n!==-1){
    const r=await core.row(n),p=core.product(n,r,i);
    const category=path({kategori:core.topics[r[2]]},i),part=Math.floor(n%1000/size)+1;
@@ -9111,16 +9111,11 @@ function manikView(core){
    const host=url.hostname.toLowerCase().replace(/\.$/,'').split('.');
    if(host.length>2&&/^(www|cs|shop|pt|cv|parfum|order|panel|auth|dev|dev1|secure|security|api|project|domain|topup)$/.test(host[0]))host.shift();
    const dns=host.join('.'),email=/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(dns)?'mailto:pt@'+dns+'?subject='+msg:'./kontak.html?lang='+langs[i];
-   const fact=(k,v,prop)=>h('div',{},h('dt',{},k),h('dd',prop?{itemprop:prop}:{},v));
-   const details=h('div',{class:'mn-info'},h('span',{class:'mn-label',itemprop:'category'},p.cat),
-    h('h1',{itemprop:'name'},p.name),
-    h('dl',{},fact(t('sku'),p.sku,'mpn'),fact('SKU',p.id,'sku'),p.brand?fact(['Merek','Brand','Jenama','Marque','Marca'][i],p.brand,'brand'):null,
-      fact(t('pack'),p.pack||t('size')),fact(t('series'),a(series,p.photo.series))),
-    h('aside',{class:'mn-note',role:'note'},p.notice,h('div',{class:'mn-actions'},a(email,t('mail')),a(d.wa+'?text='+msg,'WhatsApp',{rel:'noopener noreferrer',referrerpolicy:'no-referrer'}))));
-   content=h('article',{itemscope:'',itemtype:'https://schema.org/Product'},
-    h('link',{itemprop:'url',href:absolute(i)}),h('div',{class:'mn-detail'},photo(p,i,false),details),
-    h('section',{class:'mn-copy'},h('h2',{},t('about')),h('div',{itemprop:'description'},...p.description.flatMap(s=>s.split('\n\n').map(v=>h('p',{},v)))),
-     h('nav',{class:'mn-pages'},n>0?a(path({produk:n},i),'‹ '+t('previous')):null,a(series,p.photo.series),n<99999?a(path({produk:n+2},i),t('next')+' ›'):null)));
+   const record={key:p.id,kind:'lab',image,brand:p.brand,sku:p.sku,reference:p.sku};
+   const local={name:p.name,category:p.cat,summary:p.summary,keywords:p.keywords,alt:p.name+' · '+p.sku,
+    description:p.description.flatMap(s=>s.split('\n\n')),unit:p.pack,facts:[['SKU',p.id],[t('series'),p.photo.series]]};
+   const notice=[p.notice,' ',a(email,t('mail')),' · ',a(d.wa+'?text='+msg,'WhatsApp',{target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'})];
+   item={record,local,notice,category,series,canonical:absolute(i),back:path({},i)+'#katalog'};
   }else if(g>=0||cat>=0){
    const name=g>=0?d.series[g]:d.cat[cat][i],from=(pg-1)*size,to=Math.min(from+size,count);
    const positions=cat>=0?core.bytes(d.index[cat].slice(4*from,4*to)):null;
@@ -9133,14 +9128,14 @@ function manikView(core){
    content=h('section',{},h('h1',{},name),h('p',{},t('product')+' '+format(from+1,i)+'–'+format(to,i)+' / '+format(count,i)),grid,
     h('nav',{class:'mn-pages'},pg>1?a(address(pg-1),'‹ '+t('previous')):null,h('span',{},t('page')+' '+pg+' / '+max),pg<max?a(address(pg+1),t('next')+' ›'):null));
   }
-  const root=h('div',{class:'mn-wrap'},h('nav',{class:'mn-crumbs'},...crumbs),content);
+  const root=item?null:h('div',{class:'mn-wrap'},h('nav',{class:'mn-crumbs'},...crumbs),content);
   const title=heading+' | PT DINCORP INOVASI ASIA',canonical=absolute(i);
   const meta=(name,value)=>h('meta',{[name.startsWith('og:')?'property':'name']:name,content:value});
   const head=[h('title',{},title),meta('description',summary),meta('keywords',keywords),meta('robots','index,follow,max-image-preview:large,max-snippet:-1'),
    h('link',{rel:'canonical',href:canonical}),...[...langs,'x-default'].map((lang,j)=>h('link',{rel:'alternate',hreflang:lang,href:absolute(j%5)})),
    meta('og:title',title),meta('og:description',summary),meta('og:url',canonical),meta('og:type',n>=0?'product':'website'),meta('og:locale',['id_ID','en_US','ms_MY','fr_FR','es_ES'][i]),
    meta('twitter:title',title),meta('twitter:description',summary),meta('twitter:card',image?'summary_large_image':'summary'),...(image?[meta('og:image',image),meta('og:image:alt',heading),meta('twitter:image',image)]:[])];
-  return {head,root,lang:langs[i]};
+  return {head,root,item,lang:langs[i]};
  }
  return {tr,render,tiles,path,route,h};
 }
@@ -9198,7 +9193,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='MOnIPhA+pKNuOWJSff9HdK8Nt33OedC37YaQSiG+6tqIaovbQsuCby/mDluqaCzR9y+baEP9M0qVGhL+a6FKLg==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='YcS8RzJu3Rv0cwWHpmPvxvuK6a/l60Xi3axw5ZEBlp2abj7kEceiW2XTxf6UtlUQhbTCDiPuaF8tJMYBn0n6Bg==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');
@@ -9206,7 +9201,33 @@ async function manikResponse(request,env,url){
   const start=source.slice(0,a).replace('lang="id"','lang="'+result.lang+'"').replace('<head>','<head data-workbook-product="">')
    .replace(/<title>[^<]*<\/title>|<meta\b(?=[^>]*\b(?:property="og:[^"]+"|name="(?:robots|keywords|description|twitter:[^"]+)"))[^>]*>|<link\b(?=[^>]*(?:rel="canonical"|hreflang="))[^>]*>/gi,'')
    .replace('</head>',()=>result.head.map(manikMarkup).join('')+'</head>');
-  const html=start+'<section class="mn-page" id="lab-detail" data-dirac-no-translate data-rendered>'+manikMarkup(result.root)+'</section>'+source.slice(b);
+  let html;
+  if(result.item){
+   const {record,local,notice,category,series,canonical,back}=result.item;
+   const section=source.indexOf('<section class="ptd-market-detail lab-detail-view" id="lab-detail"',a);
+   if(section<a||section>=b)return compactError(503);
+   const template=nativeSectionTemplate(source.slice(section,b),true,result.lang)
+    .replace('itemprop="sku"','itemprop="mpn"').replace('id="lab-detail"','id="lab-detail" data-rendered');
+   const m=nativeDetailModel(record,local,result.lang,{brand:record.brand,catalog:record.sku,unit:local.unit});
+   const portal=nativePortalDestination(url.href),lf=result.lang==='id'?'':'?lang='+result.lang;
+   const email=portal?'pt@'+new URL(portal).hostname.slice(5):'';
+   const fields=Object.fromEntries(Object.entries({title:m.title,alt:m.alt,category:m.category,code:m.code,quote:m.quote,status:m.status,short:m.short,auth:m.auth,key:record.key,home:'./index.html'+lf,back,itemid:canonical+'#product',emailText:email||nativeLabel('alamat email resmi situs ini',result.lang),whatsapp:'https://wa.me/6287892523968?text='+encodeURIComponent(m.quoteText)}).map(([k,v])=>[k,escapeMarkup(v)]));
+   fields.portal=portal?'href="'+escapeMarkup(portal)+'"':'role="link" aria-disabled="true" tabindex="0"';
+   fields.brand=m.confirmedBrand?'<span itemprop="brand">'+escapeMarkup(m.brand)+'</span>':escapeMarkup(m.brand);
+   const n=Number(record.key.slice(2))-1;
+   if(core.code(n)!==record.key||core.image(n).src!==record.image)return compactError(503);
+   fields.picture='src="'+escapeMarkup(record.image)+'" fetchpriority="high" referrerpolicy="no-referrer"';
+   fields.pictureNote=notice.map(manikMarkup).join('');
+   fields.rows=m.facts.map(([k,v],pos)=>{
+    const value=pos===1?compactLink(v,category):v===local.facts[1][1]?compactLink(v,series):escapeMarkup(v);
+    return '<tr><th scope="row">'+escapeMarkup(k)+'</th><td'+(k==='SKU'?' itemprop="sku"':'')+'>'+value+'</td></tr>';
+   }).join('');
+   fields.description=m.description.map(s=>'<p>'+escapeMarkup(s)+'</p>').join('');
+   const article=template.replace(/~d\.([A-Za-z]+)~/g,(_,name)=>fields[name]??'');
+   html=start.replace('<html ','<html data-native-detail-active ').replace('<body ','<body class="ptd-market-open lab-detail-open" ')+article+source.slice(b);
+  }else{
+   html=start+'<section class="mn-page" id="lab-detail" data-dirac-no-translate data-rendered>'+manikMarkup(result.root)+'</section>'+source.slice(b);
+  }
   const out=new Headers(asset.headers);
   for(const n of ['content-length','content-encoding','etag','last-modified','content-range','accept-ranges'])out.delete(n);
   for(const [name,value] of Object.entries(headers))out.set(name,value);

@@ -185,7 +185,7 @@ function manikView(core){
   const {i,q,n,pg,cat,g,size,count,max}=args,t=k=>tr(k,i),base=new URL('./',url);
   const absolute=j=>new URL(path(q,j),base).href;
   const crumbs=[a(lab(i),t('lab'))];
-  let heading,summary,keywords,image='',content;
+  let heading,summary,keywords,image='',content,item;
   if(n!==-1){
    const r=await core.row(n),p=core.product(n,r,i);
    const category=path({kategori:core.topics[r[2]]},i),part=Math.floor(n%1000/size)+1;
@@ -197,16 +197,11 @@ function manikView(core){
    const host=url.hostname.toLowerCase().replace(/\.$/,'').split('.');
    if(host.length>2&&/^(www|cs|shop|pt|cv|parfum|order|panel|auth|dev|dev1|secure|security|api|project|domain|topup)$/.test(host[0]))host.shift();
    const dns=host.join('.'),email=/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(dns)?'mailto:pt@'+dns+'?subject='+msg:'./kontak.html?lang='+langs[i];
-   const fact=(k,v,prop)=>h('div',{},h('dt',{},k),h('dd',prop?{itemprop:prop}:{},v));
-   const details=h('div',{class:'mn-info'},h('span',{class:'mn-label',itemprop:'category'},p.cat),
-    h('h1',{itemprop:'name'},p.name),
-    h('dl',{},fact(t('sku'),p.sku,'mpn'),fact('SKU',p.id,'sku'),p.brand?fact(['Merek','Brand','Jenama','Marque','Marca'][i],p.brand,'brand'):null,
-      fact(t('pack'),p.pack||t('size')),fact(t('series'),a(series,p.photo.series))),
-    h('aside',{class:'mn-note',role:'note'},p.notice,h('div',{class:'mn-actions'},a(email,t('mail')),a(d.wa+'?text='+msg,'WhatsApp',{rel:'noopener noreferrer',referrerpolicy:'no-referrer'}))));
-   content=h('article',{itemscope:'',itemtype:'https://schema.org/Product'},
-    h('link',{itemprop:'url',href:absolute(i)}),h('div',{class:'mn-detail'},photo(p,i,false),details),
-    h('section',{class:'mn-copy'},h('h2',{},t('about')),h('div',{itemprop:'description'},...p.description.flatMap(s=>s.split('\n\n').map(v=>h('p',{},v)))),
-     h('nav',{class:'mn-pages'},n>0?a(path({produk:n},i),'‹ '+t('previous')):null,a(series,p.photo.series),n<99999?a(path({produk:n+2},i),t('next')+' ›'):null)));
+   const record={key:p.id,kind:'lab',image,brand:p.brand,sku:p.sku,reference:p.sku};
+   const local={name:p.name,category:p.cat,summary:p.summary,keywords:p.keywords,alt:p.name+' · '+p.sku,
+    description:p.description.flatMap(s=>s.split('\n\n')),unit:p.pack,facts:[['SKU',p.id],[t('series'),p.photo.series]]};
+   const notice=[p.notice,' ',a(email,t('mail')),' · ',a(d.wa+'?text='+msg,'WhatsApp',{target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'})];
+   item={record,local,notice,category,series,canonical:absolute(i),back:path({},i)+'#katalog'};
   }else if(g>=0||cat>=0){
    const name=g>=0?d.series[g]:d.cat[cat][i],from=(pg-1)*size,to=Math.min(from+size,count);
    const positions=cat>=0?core.bytes(d.index[cat].slice(4*from,4*to)):null;
@@ -219,14 +214,14 @@ function manikView(core){
    content=h('section',{},h('h1',{},name),h('p',{},t('product')+' '+format(from+1,i)+'–'+format(to,i)+' / '+format(count,i)),grid,
     h('nav',{class:'mn-pages'},pg>1?a(address(pg-1),'‹ '+t('previous')):null,h('span',{},t('page')+' '+pg+' / '+max),pg<max?a(address(pg+1),t('next')+' ›'):null));
   }
-  const root=h('div',{class:'mn-wrap'},h('nav',{class:'mn-crumbs'},...crumbs),content);
+  const root=item?null:h('div',{class:'mn-wrap'},h('nav',{class:'mn-crumbs'},...crumbs),content);
   const title=heading+' | PT DINCORP INOVASI ASIA',canonical=absolute(i);
   const meta=(name,value)=>h('meta',{[name.startsWith('og:')?'property':'name']:name,content:value});
   const head=[h('title',{},title),meta('description',summary),meta('keywords',keywords),meta('robots','index,follow,max-image-preview:large,max-snippet:-1'),
    h('link',{rel:'canonical',href:canonical}),...[...langs,'x-default'].map((lang,j)=>h('link',{rel:'alternate',hreflang:lang,href:absolute(j%5)})),
    meta('og:title',title),meta('og:description',summary),meta('og:url',canonical),meta('og:type',n>=0?'product':'website'),meta('og:locale',['id_ID','en_US','ms_MY','fr_FR','es_ES'][i]),
    meta('twitter:title',title),meta('twitter:description',summary),meta('twitter:card',image?'summary_large_image':'summary'),...(image?[meta('og:image',image),meta('og:image:alt',heading),meta('twitter:image',image)]:[])];
-  return {head,root,lang:langs[i]};
+  return {head,root,item,lang:langs[i]};
  }
  return {tr,render,tiles,path,route,h};
 }
@@ -900,14 +895,131 @@ function manikClient(pins){
   return sort==='catalog'?(q?join(old,next):mix(old,next)):old.concat(next);
  }
  const routed=url=>/^MN/.test(url.searchParams.get('produk')||'')||['seri','kategori'].some(k=>url.searchParams.has(k));
+ // Populate the existing #lab-detail. Identical label and field rules to the imported lab catalogue.
+const nativeDetailWords={
+  home:['Beranda','Home','Utama','Accueil','Inicio'], lab:['Laboratorium','Laboratory','Makmal','Laboratoire','Laboratorio'], perfume:['Parfum','Perfume','Minyak wangi','Parfums','Perfumes'],
+  backLab:['Katalog laboratorium','Laboratory catalogue','Katalog makmal','Catalogue du laboratoire','Catálogo de laboratorio'],
+  backPerfume:['Katalog parfum','Perfume catalogue','Katalog minyak wangi','Catalogue de parfums','Catálogo de perfumes'],
+  quote:['Minta penawaran','Request a Quote','Minta sebut harga','Demander un devis','Solicitar presupuesto'],
+  auth:['Masuk / Daftar untuk membeli','Sign in / Register to purchase','Log masuk / Daftar untuk membeli','Se connecter / S’inscrire pour acheter','Iniciar sesión / Registrarse para comprar'],
+  price:['Harga katalog','Catalogue price','Harga katalog','Prix catalogue','Precio de catálogo'],
+  status:['Ketersediaan','Availability','Ketersediaan','Disponibilité','Disponibilidad'],
+  confirm:['Dikonfirmasi saat penawaran','Availability confirmed when quoting','Ketersediaan disahkan semasa sebut harga','Disponibilité à confirmer lors du devis','La disponibilidad se confirma al cotizar'],
+  unknown:['Konfirmasi dalam penawaran','Confirm in quotation','Sahkan dalam sebut harga','À confirmer dans le devis','Confirmar en el presupuesto'],
+  type:['Jenis','Type','Jenis','Type','Tipo'],cat:['Kategori','Category','Kategori','Catégorie','Categoría'],sku:['Kode produk','Product code','Kod produk','Code produit','Código de producto'],catalog:['No. katalog','Catalogue no.','No. katalog','Nº de catalogue','N.º de catálogo'],brand:['Merek','Brand','Jenama','Marque','Marca'],unit:['Kemasan / satuan','Pack / unit','Bungkusan / unit','Conditionnement / unité','Envase / unidad'],ref:['Referensi pemasok','Supplier reference','Rujukan pembekal','Référence fournisseur','Referencia del proveedor'],bottle:['Volume botol sumber','Source bottle volume','Isi padu botol sumber','Volume du flacon source','Volumen del frasco de origen'],
+  specs:['Spesifikasi produk','Product specifications','Spesifikasi produk','Caractéristiques du produit','Especificaciones del producto'],
+  photo:['Ilustrasi katalog membantu identifikasi awal. Mintalah foto aktual jika Anda perlu memeriksa bentuk, kemasan, atau label produk.','The catalogue illustration helps identify the item. Request an actual photo to check the product shape, packaging or label.','Ilustrasi katalog membantu mengenal pasti item. Minta foto sebenar untuk memeriksa bentuk, bungkusan atau label produk.','L’illustration du catalogue aide à identifier l’article. Demandez une photo réelle pour vérifier sa forme, son emballage ou son étiquette.','La ilustración del catálogo ayuda a identificar el artículo. Pida una foto real para verificar la forma, el envase o la etiqueta.'],
+  pending:['Foto produk sedang disiapkan.','The product photo is being prepared.','Foto produk sedang disediakan.','La photo du produit est en préparation.','La foto del producto está en preparación.'],
+  correction:['Label ilustrasi perlu dikonfirmasi.','The illustration label needs confirmation.','Label ilustrasi memerlukan pengesahan.','L’étiquette de l’illustration reste à confirmer.','La etiqueta de la ilustración requiere confirmación.'],
+  askPhoto:['Mohon foto asli produk','Please send an actual photo of','Mohon foto sebenar produk','Merci de m’envoyer une photo réelle de','Quisiera una foto real de'],
+  ask:['Saya ingin meminta penawaran untuk','I would like a quotation for','Saya ingin meminta sebut harga untuk','Je souhaite demander un devis pour','Deseo solicitar un presupuesto para'],
+  bank:['Periksa rekening resmi','Check the official accounts','Semak akaun rasmi','Vérifier les coordonnées bancaires officielles','Verificar las cuentas oficiales'],
+  related:['Produk lainnya','Other products','Produk lain','Autres produits','Otros productos'],
+  all:['Lihat semua produk','View all products','Lihat semua produk','Voir tous les produits','Ver todos los productos']
+};
+function nativeDetailModel(record,cp,lang,fields){
+  const i=Math.max(0,['id','en','ms','fr','es'].indexOf(lang));
+  const word=k=>nativeDetailWords[k][i];
+  const key=record.key,lab=record.kind==='lab',safe=value=>String(value??'').replaceAll('Ã—','×').replaceAll('Î¦','Φ').replaceAll('(Selang Silikon)',['(Selang Silikon)','(Silicone tubing)','(Tiub silikon)','(Tube en silicone)','(Tubo de silicona)'][i]).replace(/\b[a-z0-9][a-z0-9_.-]*\.webp\b/gi,key.toUpperCase()),code=safe(record.reference||record.sku||key.toUpperCase());
+  const brand=(record.assetVerified===true&&record.brand)||fields?.brand||'',brandUnknown=['Merek belum terverifikasi','Brand not verified','Jenama belum disahkan','Marque non vérifiée','Marca no verificada'][i],catalog=safe(record.sku||fields?.catalog||''),unit=cp.unit||(record.assetVerified===true&&record.unit)||fields?.unit||'';
+  const title=safe(cp.name.trim()),category=cp.category;
+  const facts=[[word('type'),cp.topic||category],[word('cat'),category],[word('sku'),code],[word('catalog'),catalog||word('unknown')],[word('brand'),brand||brandUnknown],[word('unit'),unit||word('unknown')],[word('status'),word('confirm')],[word('price'),word('quote')]];
+  for (const row of cp.facts) if (row[1] && !facts.some(f=>f[1]===row[1])) facts.push([row[0],row[1]]);
+  if (record.reference && !facts.some(f=>f[1]===safe(record.reference))) facts.push([word('ref'),safe(record.reference)]);
+  if (record.bottle_volume && !facts.some(f=>f[0]===word('bottle'))) facts.push([word('bottle'),record.bottle_volume]);
+  const quoteText=word('ask')+' '+title+' ('+code+').';
+  const imageNote=(!record.image||record.status==='Menunggu gambar')?word('pending'):record.status==='Gambar perlu koreksi label'?word('correction'):record.assetVerified===true?'':word('photo');
+  return {title,code,category,brand:brand||brandUnknown,confirmedBrand:brand,quote:word('quote'),auth:word('auth'),status:word('confirm'),short:safe(cp.summary),terms:safe(cp.keywords),description:cp.description.map(safe),facts:facts.map(row=>[row[0],safe(row[1])]),imageNote,quoteText,photoText:word('askPhoto')+' '+title+' ('+code+').',specHeading:word('specs'),bank:word('bank'),home:word('home'),kind:word(lab?'lab':'perfume'),back:word(lab?'backLab':'backPerfume'),related:word('related'),all:word('all'),alt:cp.alt||title};
+}
+ function showProduct(detail,item,want,first){
+  const r=item.record,key=r.key,file='laboratorium.html',index=langs.indexOf(want);
+  const m=nativeDetailModel(r,item.local,want,{brand:r.brand,catalog:r.sku,unit:item.local.unit});
+  const listAddress=(term='')=>{const u=new URL(file,location.href),lang=detail.lang;if(lang!=='id')u.searchParams.set('lang',lang);if(term)u.searchParams.set('cari',term);u.hash='#katalog';return u.href;};
+  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+  const replaceContents=(target,...children)=>{target.textContent='';target.append(...children);};
+  const fixed=(n,value)=>{if(n){n.setAttribute('data-dirac-no-translate','');n.textContent=value||'';}return n;};
+    const select=s=>detail.querySelector(s), all=s=>detail.querySelectorAll(s);
+    const put=(s,t)=>fixed(select(s),t);
+    detail.setAttribute('data-native-item',key);detail.setAttribute('data-compact-route',key);
+    detail.setAttribute('itemscope','');detail.setAttribute('itemtype','https://schema.org/Product');detail.setAttribute('lang',want);
+    const identity=item.canonical+'#product';
+    if(detail.getAttribute('itemid')!==identity)detail.setAttribute('itemid',identity);
+    for (const button of all('[data-detail-back],[data-detail-all],[data-lab-detail-back],[data-lab-detail-all]'))button.href=listAddress();
+    put('.ptd-market-back','← '+m.back);put('.ptd-market-secondary','← '+m.back);put('[data-detail-all],[data-lab-detail-all]',m.all+' →');
+    const crumbs=all('.ptd-market-breadcrumb a');if(crumbs[0]){fixed(crumbs[0].querySelector('[itemprop="name"]')||crumbs[0],m.home);crumbs[0].href='./index.html'+(want==='id'?'':'?lang='+want);}if(crumbs[1]){fixed(crumbs[1].querySelector('[itemprop="name"]')||crumbs[1],m.kind);crumbs[1].href=listAddress();}
+    const title=put('#lab-detail-title,[data-detail-title]',m.title);if(title)title.setAttribute('itemprop','name');
+    put('#lab-detail-breadcrumb-name,[data-detail-breadcrumb-name]',m.title);
+    put('#lab-detail-category,[data-detail-category]',m.category)?.setAttribute('itemprop','category');
+    put('#lab-detail-sku,[data-detail-status]',m.code)?.setAttribute('itemprop','mpn');
+    const brand=put('#lab-detail-brand,[data-detail-brandline]',m.brand);if(brand){if(m.confirmedBrand)brand.setAttribute('itemprop','brand');else brand.removeAttribute('itemprop');}
+    put('#lab-detail-subcategory,[data-detail-notes]',m.category);put('#lab-detail-price,[data-detail-price]',m.quote);
+    put('#lab-detail-meta,[data-detail-meta]',m.status);put('#lab-detail-shortdesc,[data-detail-shortdesc]',m.short);
+    put('.ptd-market-panel h2',m.specHeading);put('.ptd-market-related-head h2',m.related);
+    const txt=select('#lab-detail-summary');
+    txt.setAttribute('data-dirac-no-translate','');txt.setAttribute('itemprop','description');
+    replaceContents(txt,...m.description.map(p=>node('p',p)));
+    const tbody=select('#lab-detail-specs');
+    tbody.setAttribute('data-dirac-no-translate','');
+    replaceContents(tbody,...m.facts.map(([k,v],pos)=>{
+      const tr=node('tr'),th=node('th',k),td=node('td',v);th.scope='row';
+      if(k==='SKU')td.setAttribute('itemprop','sku');
+      if(pos===1||v===item.local.facts[1][1]){
+       const a=node('a',v);a.href=pos===1?item.category:item.series;replaceContents(td,a);
+      }
+      tr.append(th,td);return tr;
+    }));
+    const quote=put('#lab-detail-wa,[data-detail-wa]',m.quote);if(quote){const u=new URL('https://wa.me/6287892523968');u.searchParams.set('text',m.quoteText);quote.href=u.href;quote.rel='noopener noreferrer';quote.target='_blank';}
+    const portal=put('.ptd-market-actions .primary',m.auth);
+    if(portal){portal.setAttribute('data-customer-portal','');const guarded=document.querySelector('.site-header a[data-customer-portal]');if(guarded){const d=guarded.getAttribute('href');if(d)portal.setAttribute('href',d);else portal.removeAttribute('href');if(guarded.getAttribute('aria-disabled')==='true')portal.setAttribute('aria-disabled','true');else portal.removeAttribute('aria-disabled');}}
+    if(portal?.title&&portal.getAttribute('aria-disabled')==='true'){
+      const hint=['Buka situs melalui domain perusahaan untuk mengakses akun pelanggan.','Open the company website to access your customer account.','Buka laman syarikat untuk mengakses akaun pelanggan.','Ouvrez le site de l’entreprise pour accéder à votre compte client.','Abra el sitio de la empresa para acceder a su cuenta de cliente.'];
+      if(hint.includes(portal.title)&&portal.title!==hint[index])portal.title=hint[index];
+    }
+    const bank=put('.dirac-payment-inline a',m.bank);if(bank)bank.href='./kebijakan-transaksi.html'+(want==='id'?'':'?lang='+want)+'#dirac-payment-notice';
+    for(const relatedLink of all('.dirac-discovery a[href]')){const u=new URL(relatedLink.getAttribute('href'),location.href);if(u.origin===location.origin){if(want==='id')u.searchParams.delete('lang');else u.searchParams.set('lang',want);relatedLink.href=u.href;}}
+    const logo=select('.ptd-market-brand img');if(logo)logo.src=new URL(window.DiracArchivePath('favicon.png'),location.href).href;
+    const note=select('#lab-workbook-photo-note');
+    note.replaceChildren(...item.notice.map(dom));note.hidden=false;
+    const img=select('#lab-detail-image');
+    img.alt=m.alt;
+    if(first){
+      img.fetchPriority='high';img.loading='eager';img.referrerPolicy='no-referrer';
+      img.setAttribute('itemprop','image');
+      const missing=()=>{
+        img.removeAttribute('itemprop');
+        img.addEventListener('error',()=>{img.hidden=true},{once:true});
+        img.src=DiracCatalogImport.preview(select('#lab-detail-title').textContent);
+      };
+      if(img.currentSrc===r.image&&img.complete&&!img.naturalWidth)missing();
+      else{
+        img.addEventListener('error',missing,{once:true});
+        if(img.getAttribute('src')!==r.image)img.src=r.image;
+      }
+      const form=select('[data-detail-search-form]');
+      form.action=file;form.method='get';
+      form.addEventListener('submit',event=>{event.preventDefault();location.assign(listAddress(form.querySelector('input[type=search]')?.value.trim()));});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.querySelector('dialog[open]'))location.assign(listAddress());});
+      const footer=document.querySelector('footer.site-footer');if(footer&&!detail.contains(footer))detail.append(footer);
+      if(detail.parentElement!==document.body)document.body.append(detail);
+      document.documentElement.setAttribute('data-native-detail-active','');
+      document.body.classList.add('ptd-market-open','lab-detail-open');
+      detail.hidden=false;detail.scrollTop=0;
+    }
+    const grid=select('#lab-related-grid'),section=select('.ptd-market-related');
+    grid.diracIO?.disconnect();
+    DiracCatalogImport.quickRelated('lab',key,grid).catch(()=>false).then(ok=>{
+      if(want===detail.lang)section.hidden=!ok;
+    });
+ }
  function detail(){
   const initial=new URL(location.href);
   if(!routed(initial))return false;
   const panel=document.getElementById('lab-detail');document.head.setAttribute('data-workbook-product','');
   if(!panel)return false;
-  panel.className='mn-page';panel.hidden=false;panel.setAttribute('data-dirac-no-translate','');
+  const product=initial.searchParams.has('produk');
+  if(!product){panel.className='mn-page';panel.hidden=false;panel.setAttribute('data-dirac-no-translate','');}
   for(const s of document.querySelectorAll('#main>.lab-intro,#main>.lab-promo-section,#katalog,#indeks-produk-lab,#produk-tambahan-penawaran'))s.hidden=true;
-  let token=0,showing;
+  let token=0,showing,mounted=false;
   async function refresh(first){
    const u=new URL(location.href);
    if(!routed(u))return;
@@ -921,24 +1033,21 @@ function manikClient(pins){
     const result=await view.render(u);
     if(v!==token)return;
     if(result){
-     const content=dom(result.root),head=result.head.map(dom);
+     const head=result.head.map(dom);
      document.head.querySelectorAll('title,meta[name="description"],meta[name="robots"],meta[name="keywords"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang]').forEach(el=>el.remove());
      document.head.append(...head);
      panel.setAttribute('aria-label',tr('lab',i));
-     if(u.searchParams.has('produk')){
-      const title=['Produk lainnya','Other products','Produk lain','Autres produits','Otros productos'][i];
-      const section=dom(h('section',{class:'ptd-market-related'},h('h2',{},title)));
-      const grid=dom(h('div',{class:'ptd-market-related-grid',id:'lab-related-grid'}));
-      section.append(grid);content.append(section);
-      DiracCatalogImport.quickRelated('lab',u.searchParams.get('produk'),grid).catch(()=>{section.hidden=true}).then(ok=>{if(!ok)section.hidden=true});
-     }
-     panel.querySelector?.('#lab-related-grid')?.diracIO?.disconnect();
-     panel.replaceChildren(content);
+     if(result.item){
+      showProduct(panel,result.item,result.lang,!mounted);
+      mounted=true;
+     }else panel.replaceChildren(dom(result.root));
      return;
     }
    }catch{error='error'}
    if(v!==token)return;
    showing=undefined;
+   if(mounted||panel.hasAttribute('data-rendered'))return;
+   panel.className='mn-page';panel.hidden=false;
    const l=Math.max(0,i);
    document.head.querySelector('meta[name="robots"]')?.setAttribute('content','noindex,follow');
    panel.replaceChildren(dom(h('div',{class:'mn-wrap'},h('h1',{},tr(error,l)),h('a',{href:view.path({},l)+'#katalog'},tr('lab',l)))));
