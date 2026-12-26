@@ -1,0 +1,14 @@
+{
+  "id": "./index.html?game=nusa-rush",
+  "name": "Nusa Rush",
+  "short_name": "Nusa Rush",
+  "start_url": "./index.html?game=nusa-rush",
+  "scope": "./index.html",
+  "display": "standalone",
+  "background_color": "#091c2e",
+  "theme_color": "#091c2e",
+  "icons": [
+    { "src": "./favicon.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

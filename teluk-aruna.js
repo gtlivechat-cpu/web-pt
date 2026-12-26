@@ -15,7 +15,15 @@ let lang=0;
 const words={
 cockpit:'Kokpit|Cockpit|Kokpit|Habitacle|Cabina',hood:'Kap|Hood|Bonet|Capot|Capó',nose:'Bumper|Bumper|Bampar|Pare-chocs|Parachoques',
 expand:'Layar penuh|Full screen|Skrin penuh|Plein écran|Pantalla completa',minimise:'Keluar layar penuh|Exit full screen|Keluar skrin penuh|Quitter le plein écran|Salir de pantalla completa',
-fullTip:'Untuk ruang ekstra di Safari, buka menu halaman lalu sembunyikan bar alat.|For more room in Safari, open the page menu and hide the toolbar.|Dalam Safari, buka menu halaman dan sembunyikan bar alat.|Dans Safari, ouvrez le menu de la page et masquez la barre d’outils.|En Safari, abre el menú de página y oculta la barra de herramientas.',
+fullTip:'Main tanpa bilah Safari|Play without Safari bars|Main tanpa bar Safari|Jouer sans les barres Safari|Jugar sin barras de Safari',
+fullGuide:'Panduan layar penuh|Full screen help|Panduan skrin penuh|Aide au plein écran|Ayuda para pantalla completa',
+fullNow:'Sekarang di Safari|In Safari now|Dalam Safari sekarang|Dans Safari|En Safari',
+fullNowText:'Ketuk Menu Halaman di samping alamat, pilih Lainnya (•••), lalu Sembunyikan Bar Alat.|Tap the Page Menu beside the address, then More (•••) and Hide Toolbar.|Ketik Menu Halaman di sisi alamat, kemudian Lagi (•••) dan Sembunyikan Bar Alat.|Près de l’adresse, ouvrez le menu de la page, puis Plus (•••) et Masquer la barre d’outils.|Junto a la dirección, toca Menú de página, Más (•••) y Ocultar barra de herramientas.',
+fullHome:'Tanpa tab dan alamat|No tabs or address bar|Tanpa tab dan alamat|Sans onglets ni barre d’adresse|Sin pestañas ni barra de direcciones',
+fullHomeText:'Ketuk Bagikan, lalu Tambah ke Layar Utama. Aktifkan Buka sebagai App Web jika tersedia, ketuk Tambah, lalu buka ikon Nusa Rush.|Tap Share, then Add to Home Screen. Enable Open as Web App if shown, tap Add, then launch Nusa Rush from its icon.|Ketik Kongsi, kemudian Tambah ke Skrin Utama. Hidupkan Buka sebagai App Web jika tersedia, ketik Tambah dan buka ikon Nusa Rush.|Touchez Partager, puis Sur l’écran d’accueil. Activez Ouvrir comme app web si proposé, touchez Ajouter, puis ouvrez Nusa Rush depuis son icône.|Toca Compartir y Añadir a pantalla de inicio. Activa Abrir como app web si aparece, toca Añadir y abre Nusa Rush desde su icono.',
+fullProgress:'Progres di ikon dan Safari bisa tersimpan terpisah.|The app and Safari may keep separate saves.|Simpanan app dan Safari mungkin berasingan.|Les sauvegardes de l’app et de Safari peuvent être distinctes.|La app y Safari pueden guardar el progreso por separado.',
+fullBrowser:'Opsi layar penuh|Full screen options|Pilihan skrin penuh|Options de plein écran|Opciones de pantalla completa',
+fullDenied:'Browser belum mengizinkan layar penuh. Gunakan menu layar penuh browser atau pasang game ke layar utama jika tersedia.|Full screen is unavailable. Use your browser’s full screen menu or install the game on the home screen if available.|Skrin penuh tidak tersedia. Gunakan menu skrin penuh pelayar atau pasang permainan ke skrin utama jika tersedia.|Le plein écran est indisponible. Utilisez le menu du navigateur ou installez le jeu sur l’écran d’accueil si possible.|Pantalla completa no disponible. Usa el menú del navegador o instala el juego en la pantalla de inicio si es posible.',
 arrange:'Atur posisi tombol|Move buttons|Alih butang|Déplacer les boutons|Mover botones',
 dragHere:'Geser tombol ke posisi pilihanmu|Drag the controls into place|Seret kawalan ke tempat pilihan|Faites glisser les commandes|Arrastra los controles',
 occupied:'Posisi terpakai. Geser ke area kosong.|Occupied. Try a free spot.|Tempat digunakan. Pilih ruang kosong.|Emplacement occupé.|Elige un espacio libre.',
@@ -23,19 +31,19 @@ apply:'Simpan|Save|Simpan|Enregistrer|Guardar',discard:'Batal|Cancel|Batal|Annul
 layoutInfo:'Tata letak tegak dan mendatar disimpan terpisah.|Portrait and landscape layouts are saved separately.|Susun atur potret dan landskap disimpan berasingan.|Les dispositions portrait et paysage sont enregistrées séparément.|Los diseños vertical y horizontal se guardan por separado.',
 rice:'Sawah Teras|Rice terraces|Sawah teres|Rizières|Arrozales',trackside:'Paddock|Paddock|Paddok|Paddock|Paddock',
 slalom:'Slalom|Slalom|Slalom|Slalom|Eslalon',cargo:'Kargo|Cargo|Kargo|Fret|Carga',parcel:'Kondisi|Condition|Keadaan|État|Estado',
-goal8:'Lewati 10 pasang kerucut secara zig-zag dalam 55 detik. Ikuti penanda kuning.|Weave through 10 pairs of cones in 55 seconds. Follow the gold markers.|Pandu melalui 10 pasang kon dalam 55 saat. Ikut penanda kuning.|Franchissez 10 portes en zigzag en 55 secondes. Suivez les repères dorés.|Pasa en zigzag entre 10 pares de conos en 55 segundos. Sigue las marcas doradas.',
-goal9:'Bawa barang pecah belah ke 5 titik. Berhenti 1 detik di tiap titik. Benturan merusak muatan.|Deliver fragile cargo to 5 stops. Hold still for 1 second at each. Crashes damage your cargo.|Hantar barang rapuh ke 5 lokasi. Berhenti 1 saat di setiap lokasi. Elakkan perlanggaran.|Livrez une cargaison fragile à 5 arrêts. Marquez une pause de 1 seconde à chaque point. Évitez les chocs.|Transporta carga frágil a 5 puntos. Para 1 segundo en cada uno. Evita los choques.',
-broken:'Muatan rusak|Cargo broken|Muatan rosak|Cargaison brisée|Carga dañada',
+goal8:'Lewati kerucut secara zig-zag mengikuti penanda kuning. Jarak berubah setiap 10 pasang kerucut.|Weave through the cones using the gold markers. Spacing changes every 10 pairs.|Pandu berzigzag mengikut penanda emas. Jarak berubah setiap 10 pasang kon.|Slalomez en suivant les repères dorés. L’espacement change toutes les 10 paires de cônes.|Zigzaguea entre los conos siguiendo las señales doradas. La separación cambia cada 10 pares.',
+goal9:'Berhenti 1 detik di tiap tujuan. Setiap 5 kiriman, ambil rute baru. Muatan yang pecah diganti otomatis.|Stop for 1 second at each destination. Take a new route every 5 deliveries. Broken cargo is replaced automatically.|Berhenti 1 saat di setiap lokasi. Ambil laluan baharu setiap 5 penghantaran. Muatan rosak diganti secara automatik.|Arrêtez-vous 1 seconde à chaque destination. Changez de circuit toutes les 5 livraisons. La cargaison brisée est remplacée automatiquement.|Para 1 segundo en cada destino. Cambia de ruta cada 5 entregas. La carga rota se repone automáticamente.',
+broken:'Muatan diganti. Lanjutkan ke titik yang sama.|Cargo replaced. Continue to the same stop.|Muatan diganti. Teruskan ke lokasi yang sama.|Chargement remplacé. Continuez vers le même arrêt.|Carga repuesta. Sigue hasta la misma parada.',
 
 link:'Main Nusa Rush 3D|Play Nusa Rush 3D|Main Nusa Rush 3D|Jouer à Nusa Rush 3D|Jugar a Nusa Rush 3D',
 tag:'Petualangan kota 3D|3D city adventure|Pengembaraan bandar 3D|Aventure urbaine en 3D|Aventura urbana en 3D',
-intro:'Jelajahi kota pesisir dengan mobil atau berjalan kaki. Antar paket, pacu mobil melewati gerbang waktu, dan kumpulkan koin untuk membuka mobil baru.|Explore a coastal city on foot or by car. Deliver parcels, race the clock and collect coins to unlock new cars.|Terokai bandar pantai dengan kereta atau berjalan kaki. Hantar bungkusan, berlumba dan kutip syiling untuk membuka kereta baharu.|Explorez la côte à pied ou en voiture. Livrez des colis, défiez le chrono et récoltez des pièces pour débloquer de nouvelles voitures.|Explora la costa a pie o en coche. Reparte paquetes, compite contrarreloj y recoge monedas para desbloquear coches.',
+intro:'Jelajahi kota pesisir dengan mobil atau berjalan kaki. Antar paket, lewati gerbang tanpa batas waktu, dan kumpulkan koin untuk membuka mobil baru.|Explore a coastal city on foot or by car. Deliver parcels, race through gates at your own pace and collect coins to unlock new cars.|Terokai bandar pantai dengan kereta atau berjalan kaki. Hantar bungkusan, berlumba dan kutip syiling untuk membuka kereta baharu.|Explorez la côte à pied ou en voiture. Livrez des colis, franchissez les portes à votre rythme et récoltez des pièces pour débloquer de nouvelles voitures.|Explora la costa a pie o en coche. Reparte paquetes, cruza las puertas a tu ritmo y recoge monedas para desbloquear coches.',
 play:'Mulai bermain|Play now|Mula bermain|Jouer|Jugar',
 free:'Jelajah|Explore|Teroka|Explorer|Explorar',courier:'Kurir|Delivery|Kurier|Livraison|Reparto',race:'Sprint|Sprint|Pecut|Sprint|Carrera',hunt:'Buru koin|Coin hunt|Cari syiling|Pièces|Monedas',
 goal0:'Pilih jalan sesukamu. Lompat dari papan biru dan lakukan drift untuk meraih poin.|Roam the city, jump off blue ramps and drift for points.|Terokai bandar, lompat di tanjakan biru dan drift untuk mata.|Parcourez la ville, sautez sur les rampes bleues et dérapez pour marquer.|Explora la ciudad, salta en las rampas azules y derrapa para puntuar.',
 goal1:'Ambil paket di lingkaran kuning. Antar ke lingkaran biru. Makin cepat, makin besar bonusnya.|Collect a parcel at the gold ring. Deliver it to the blue ring for a speed bonus.|Ambil bungkusan di bulatan kuning. Hantar ke bulatan biru untuk bonus kelajuan.|Prenez le colis au cercle jaune et livrez-le au cercle bleu. La rapidité rapporte un bonus.|Recoge el paquete en el círculo amarillo y llévalo al azul. Hay premio por rapidez.',
-goal2:'Lewati delapan gerbang sebelum waktu habis. Setiap gerbang menambah waktu. Rute berubah tiap balapan.|Beat the clock through eight gates. Each gate adds time. A new route every race.|Lalui lapan gerbang sebelum masa tamat. Setiap gerbang menambah masa. Laluan berubah setiap perlumbaan.|Franchissez huit portes à temps. Chaque porte ajoute du temps. Nouveau circuit à chaque course.|Cruza ocho puertas antes de que se agote el tiempo. Cada puerta da más tiempo. La ruta cambia en cada carrera.',
-goal3:'Temukan 12 koin emas dengan panduan peta. Raih pengali poin dengan mengumpulkannya beruntun.|Find 12 coins with the map. Chain pickups to multiply your points.|Cari 12 syiling di peta. Kutip berturut-turut untuk gandakan mata.|Repérez 12 pièces sur la carte. Enchaînez les prises pour multiplier vos points.|Encuentra 12 monedas en el mapa. Encadena recogidas para multiplicar puntos.',
+goal2:'Ikuti gerbang kuning. Setiap 8 gerbang, catat waktu terbaik dan lanjut ke rute baru.|Follow the gold gates. Set a personal best every 8 gates and continue on a new route.|Ikut gerbang emas. Catat masa terbaik setiap 8 gerbang dan teruskan ke laluan baharu.|Suivez les portes dorées. Après 8 portes, tentez de battre votre record sur un nouveau parcours.|Sigue las puertas doradas. Cada 8 puertas, intenta superar tu récord en una ruta nueva.',
+goal3:'Ikuti peta untuk berburu koin. Setiap 12 koin memberi bonus 225 XP. Ambil beruntun untuk melipatgandakan poin.|Use the map to hunt for coins. Earn 225 extra XP every 12 coins. Chain pickups for a multiplier.|Ikut peta dan kumpul syiling. Setiap 12 syiling memberi bonus 225 XP. Kutip berturut-turut untuk gandakan mata.|Suivez la carte. Gagnez 225 XP de plus toutes les 12 pièces et enchaînez les prises pour multiplier vos points.|Usa el mapa. Gana 225 XP extra cada 12 monedas. Encadena recogidas para multiplicar tus puntos.',
 start:'Berangkat|Start|Mula|Démarrer|Empezar',resume:'Lanjutkan|Resume|Sambung|Reprendre|Continuar',restart:'Mulai ulang|Restart|Mula semula|Rejouer|Reiniciar',
 pause:'Jeda|Pause|Jeda|Pause|Pausa',music:'Suara game|Game audio|Bunyi permainan|Son du jeu|Sonido del juego',change:'Ganti misi|Change mission|Tukar misi|Changer de mission|Cambiar misión',
 exit:'Tutup game|Close game|Tutup permainan|Quitter le jeu|Cerrar juego',camera:'Kamera|Camera|Kamera|Caméra|Cámara',
@@ -48,7 +56,8 @@ touch:'Tahan gas dan sentuh panah untuk berbelok. Tahan rem untuk mundur. Geser 
 reset:'Kembali ke jalan|Return to road|Kembali ke jalan|Retour sur route|Volver a la vía',garage:'Garasi|Garage|Garaj|Garage|Garaje',
 collect:'Ambil paket|Collect parcel|Ambil bungkusan|Prendre le colis|Recoge el paquete',deliver:'Antar paket|Deliver parcel|Hantar bungkusan|Livrer le colis|Entrega el paquete',
 coins:'Koin|Coins|Syiling|Pièces|Monedas',gate:'Gerbang|Gate|Gerbang|Porte|Puerta',score:'Poin|Points|Mata|Points|Puntos',again:'Coba lagi|Try again|Cuba lagi|Réessayer|Reintentar',
-win:'Misi selesai|Mission complete|Misi selesai|Mission réussie|Misión cumplida',over:'Waktu habis|Time up|Masa tamat|Temps écoulé|Tiempo agotado',
+endless:'Tanpa batas waktu|No time limit|Tanpa had masa|Sans limite de temps|Sin límite de tiempo',
+roundName:'Putaran|Round|Pusingan|Tour|Ronda',
 taken:'Paket siap diantar|Parcel collected|Bungkusan diambil|Colis récupéré|Paquete recogido',done:'Paket terkirim|Parcel delivered|Berjaya dihantar|Colis livré|Paquete entregado',
 air:'Melayang|Air time|Melayang|En vol|En el aire',brake:'Berhenti dulu|Stop first|Berhenti dahulu|Arrêtez-vous|Detente primero',
 near:'Dekati mobil di peta|Go to your car on the map|Dekati kereta pada peta|Rejoignez la voiture sur la carte|Acércate al coche del mapa',
@@ -58,10 +67,10 @@ session:'Progres hanya untuk sesi ini|Progress for this session only|Kemajuan un
 beach:'Pantai|Beach|Pantai|Plage|Playa',city:'Pusat Kota|Downtown|Pusat Bandar|Centre-ville|Centro',pier:'Dermaga|Harbour|Jeti|Port|Puerto',park:'Taman|Park|Taman|Parc|Parque',
 help:'Kontrol|Controls|Kawalan|Commandes|Controles',loading:'Menyiapkan kota…|Preparing city…|Menyediakan bandar…|Préparation de la ville…|Preparando la ciudad…',
 shuttle:'Shuttle|Shuttle|Ulang-alik|Navette|Traslado',skid:'Drift|Drift|Drift|Dérapage|Derrape',stunt:'Akrobat|Stunts|Aksi|Cascades|Acrobacia',parking:'Parkir|Parking|Parkir|Parking|Aparcar',
-goal4:'Jemput dan antar penumpang di 6 halte. Berhenti di setiap lingkaran selama 1,5 detik.|Serve six stops. Stay still inside each ring for 1.5 seconds to board passengers.|Singgah di 6 hentian. Berhenti di setiap bulatan selama 1.5 saat.|Desservez 6 arrêts. Restez dans chaque cercle à l’arrêt pendant 1,5 seconde.|Visita 6 paradas. Detente en cada círculo durante 1,5 segundos.',
-goal5:'Kumpulkan 180 poin drift dalam 90 detik. Belok sambil menahan drift, lalu lepas untuk mencatat poin.|Bank 180 drift points in 90 seconds. Hold drift through a turn and release to score.|Kumpul 180 mata drift dalam 90 saat. Tahan drift semasa membelok dan lepaskan untuk mata.|Marquez 180 points de dérapage en 90 s. Dérapez en virage puis relâchez pour valider.|Suma 180 puntos de derrape en 90 s. Derrapa en las curvas y suelta para puntuar.',
-goal6:'Lompati tiga papan biru berurutan. Laju dari sisi rendah dengan kecepatan di atas 36 km/jam.|Jump three marked ramps in order. Approach from the low end at over 36 km/h.|Lompat di tiga tanjakan biru mengikut turutan. Pandu dari sisi rendah melebihi 36 km/j.|Sautez sur trois rampes dans l’ordre. Abordez le côté bas à plus de 36 km/h.|Salta en tres rampas en orden. Entra por el lado bajo a más de 36 km/h.',
-goal7:'Parkir di tiga kotak kuning. Sejajarkan kendaraan dengan garis tepi, lalu berhenti selama 2 detik.|Park in three yellow bays. Align the vehicle with the long lines and stop for 2 seconds.|Parkir dalam tiga petak kuning. Sejajarkan kenderaan dan berhenti selama 2 saat.|Garez-vous dans trois cases jaunes. Alignez la voiture et arrêtez-vous 2 secondes.|Aparca en tres plazas amarillas. Alinea el coche y para 2 segundos.',
+goal4:'Berhenti 1,5 detik di tiap halte untuk menaikkan penumpang. Setelah 6 halte, ikuti trayek baru.|Stay still for 1.5 seconds at each stop to board passengers. A new line starts every 6 stops.|Berhenti 1.5 saat di setiap hentian untuk mengambil penumpang. Laluan baharu selepas 6 hentian.|Arrêtez-vous 1,5 seconde à chaque arrêt pour prendre des passagers. Changez de ligne tous les 6 arrêts.|Para 1,5 segundos en cada parada para recoger pasajeros. Cambia de línea cada 6 paradas.',
+goal5:'Tahan drift saat berbelok, lalu lepas untuk mencatat poin. Setiap 180 poin memberi bonus 280 XP. Sisa poin tetap dihitung.|Hold drift in a turn and release to score. Earn 280 extra XP every 180 points. Extra points carry over.|Tahan drift semasa membelok dan lepaskan untuk mata. Bonus 280 XP setiap 180 mata. Baki mata dibawa ke hadapan.|Dérapez dans les virages puis relâchez pour valider. Gagnez 280 XP tous les 180 points. Le surplus est conservé.|Derrapa en las curvas y suelta para puntuar. Gana 280 XP cada 180 puntos. Los puntos sobrantes se conservan.',
+goal6:'Pacu dari sisi rendah papan biru di atas 36 km/jam. Setiap 3 lompatan memberi bonus. Ikuti penanda ke papan berikutnya.|Approach each blue ramp from the low end above 36 km/h. Earn a bonus every 3 jumps and follow the next marker.|Pandu dari sisi rendah tanjakan biru melebihi 36 km/j. Dapatkan bonus setiap 3 lompatan dan ikut penanda seterusnya.|Prenez les rampes bleues du côté bas à plus de 36 km/h. Gagnez un bonus tous les 3 sauts et suivez le repère suivant.|Entra por el lado bajo de las rampas azules a más de 36 km/h. Gana un bono cada 3 saltos y sigue la siguiente señal.',
+goal7:'Sejajarkan mobil di kotak kuning. Berhenti 2 detik, lalu cari kotak berikutnya. Bonus setiap 3 kali parkir.|Line up in the yellow bay. Stop for 2 seconds and find the next bay. Earn a bonus every 3 parks.|Sejajarkan kereta dalam petak kuning. Berhenti 2 saat dan cari petak seterusnya. Bonus setiap 3 kali parkir.|Alignez la voiture dans la case jaune. Arrêtez-vous 2 secondes et cherchez la suivante. Bonus tous les 3 stationnements.|Alinea el coche en la plaza amarilla. Para 2 segundos y busca la siguiente. Gana un bono cada 3 aparcamientos.',
 startArea:'Titik mulai|Start area|Titik mula|Départ|Salida',market:'Pasar Senja|Sunset Market|Pasar Senja|Marché du soir|Mercado del Sol',runway:'Bandara|Airport|Lapangan terbang|Aéroport|Aeropuerto',
 stopAt:'Halte|Stop|Hentian|Arrêt|Parada',steady:'Tahan posisi|Hold still|Kekal di sini|Restez ici|No te muevas',align:'Luruskan mobil|Line up|Luruskan kereta|Alignez-vous|Alinéate',
 swap:'Ketuk dua tombol dalam satu grup untuk bertukar posisi.|Tap two buttons in one group to swap them.|Ketik dua butang dalam satu kumpulan untuk bertukar tempat.|Touchez deux boutons du même groupe pour les intervertir.|Toca dos botones del mismo grupo para intercambiarlos.',
@@ -91,11 +100,11 @@ const cars=[
  {name:'Fortuner',paint:0xf3eee3,need:1350,max:46,grip:7.8,accel:12.6,steer:.94,w:1.078,l:2.48,r:.438,axle:1.55,tone:38},
  {name:'Hilux',paint:0x157cb9,need:1650,max:48,grip:6.7,accel:13.2,steer:.94,w:1.08,l:2.73,r:.455,axle:1.68,tone:35},
  {name:'GR Yaris',paint:0xffc131,need:1950,max:52,grip:8.5,accel:14,steer:1.15,w:1.03,l:2.058,r:.36,axle:1.29,tone:72},
- {name:'GT-R',paint:0x547de5,need:2350,max:78.33,grip:8.8,accel:14.6,steer:1,w:1.1,l:2.39,r:.399,axle:1.497,tone:49},
- {name:'Huracán',paint:0xade53c,need:2800,max:84.72,grip:8.6,accel:15.3,steer:1.04,w:1.135,l:2.315,r:.37,axle:1.464,tone:62},
- {name:'F40',paint:0xb41328,need:2950,max:87.5,grip:8.1,accel:15.75,steer:1.03,w:1.09,l:2.28,r:.347,axle:1.349,tone:52},
- {name:'720S Spider',paint:0xff9945,need:3100,max:91.67,grip:8.7,accel:16,steer:1.09,w:1.08,l:2.33,r:.359,axle:1.415,tone:47},
- {name:'911 GT3 RS',paint:0xfa3929,need:3200,max:97.22,grip:9.1,accel:16.2,steer:1.08,w:1.11,l:2.37,r:.371,axle:1.48,tone:58}
+ {name:'GT-R',paint:0x547de5,need:2350,max:81.94,grip:8.8,accel:14.6,steer:1,w:1.1,l:2.39,r:.399,axle:1.497,tone:49},
+ {name:'Huracán',paint:0xade53c,need:2800,max:88.89,grip:8.6,accel:15.3,steer:1.04,w:1.135,l:2.315,r:.37,axle:1.464,tone:62},
+ {name:'F40',paint:0xb41328,need:2950,max:93.06,grip:8.1,accel:15.75,steer:1.03,w:1.09,l:2.28,r:.347,axle:1.349,tone:52},
+ {name:'720S Spider',paint:0xff9945,need:3100,max:97.22,grip:8.7,accel:16,steer:1.09,w:1.08,l:2.33,r:.359,axle:1.415,tone:47},
+ {name:'911 GT3 RS',paint:0xfa3929,need:3200,max:102.78,grip:9.1,accel:16.2,steer:1.08,w:1.11,l:2.37,r:.371,axle:1.48,tone:58}
 ];
 const storeKey='ta.progress.v1';
 let xp=0,best=0,deliveries=0,chosen=0,saved=true,muted=true,mode=1,phase='off',priorMode=-1;
@@ -138,8 +147,8 @@ function savePrefs(){
  prefs.muted=muted;
  try{localStorage.setItem(configKey,JSON.stringify(prefs));preferencesSaved=true}catch{preferencesSaved=false}
 }
-const SP=72,N=128,R=11.5,L=SP*N,edge=L+R;
-let frame=0,clock=0,previous=0,world,hero,parked,route,stage,timeLeft,elapsed,score,streak,chain,drift,boost,turn,side,cam=prefs.camera,camHeading,orbit,shake,notice,notifyAt,carIndex,delTime,hitCD,trails,traffic,pickups,particles,delivered,runCoins,marker,night,quality=1,perf=0;
+const SP=72,N=160,R=11.5,L=SP*N,edge=L+R;
+let frame=0,clock=0,previous=0,world,hero,parked,route,stage,round=1,lapStart=0,elapsed,score,streak,chain,drift,boost,turn,side,cam=prefs.camera,camHeading,orbit,shake,notice,notifyAt,carIndex,delTime,hitCD,trails,traffic,pickups,particles,delivered,runCoins,marker,night,quality=1,perf=0;
 const ramps=[];
 const pressed=new Set(),touches=new Map();
 function held(key){
@@ -185,10 +194,11 @@ function exhaustNote(load,gear,rpm,volume){
  if(now<lockUntil||!(push||shift||lift&&rpm>.18))return;
  fadeTake();
  const [start,seconds,overrun]=banks[carIndex];
- const offset=lift?overrun:shift?start+seconds*.23:start;
- const span=lift?1.14:shift?seconds*.68:seconds;
+ const high=carIndex>=5,cut=shift&&high?.19+Math.min(rpm,1)*.23:shift?.23:0;
+ const offset=lift?overrun:start+seconds*cut;
+ const span=lift?1.14:shift?seconds*(.91-cut):seconds;
  const node=audio.createBufferSource(),amp=audio.createGain();
- const rate=clamp(.94+rpm*.18+(shift?.045:0),.9,1.19);
+ const rate=clamp(.94+rpm*.18+(shift?.045:0)+(carIndex===9&&load?.045:0),.9,1.21);
  const duration=span/rate,level=volume*(carIndex>=5?1.23:.98)*(lift?.7:1);
  node.buffer=bank;node.playbackRate.value=rate;
  amp.gain.setValueAtTime(0,now);amp.gain.linearRampToValueAtTime(level,now+.044);
@@ -242,6 +252,13 @@ function radioPlay(){
   if(song===radio&&previewing){previewing=false;musicLabel()}
  });
 }
+function wakeRideAudio(){
+ if(phase!=='play'||muted||!audio||!prefs.master||document.hidden)return;
+ if(audio.state==='interrupted'||audio.state==='suspended')audio.resume().catch(()=>{});
+ if(!radio||!prefs.track||radio.error||!radio.paused)return;
+ if(radio.ended)station=(station+1)%recordings.length;
+ radioPlay();
+}
 function audioOn(){
  if(muted)return;
  try{
@@ -249,7 +266,7 @@ function audioOn(){
    audio=new (window.AudioContext||window.webkitAudioContext)();
    gain=audio.createGain();gain.gain.value=0;gain.connect(audio.destination);
    motor=audio.createOscillator();motor.type='triangle';motor.connect(gain);motor.start();
-   overtone=audio.createOscillator();overtone.type='sawtooth';
+   overtone=audio.createOscillator();overtone.type='triangle';
    partial=audio.createGain();partial.gain.value=.13;
    subBass=audio.createOscillator();subBass.type='triangle';
    exhaust=audio.createGain();exhaust.gain.value=0;
@@ -266,6 +283,7 @@ function audioOn(){
   }
   if(audio.state!=='running')audio.resume().catch(()=>{});
   mix();
+  if(phase==='play'&&radio?.ended&&tuned===station)station=(station+1)%recordings.length;
   if(phase==='play'||previewing)radioPlay();
  }catch{muted=true;silence()}
 }
@@ -307,7 +325,8 @@ function engine(){
  const [cyl,idle,limit,h2,h3,h4]=powertrains[carIndex];
  if(voice!==carIndex){
   voice=carIndex;
-  const wave=Float32Array.of(0,1,h2,h3,h4,.14,.08,.072,.06,.04,.03,.021,.018);
+  const wave=carIndex===9?Float32Array.of(0,1,h2,h3,h4,.36,.18,.115,.053,.12,.077,.061,.059,.03,.026,.019):
+   Float32Array.of(0,1,h2,h3,h4,.14,.08,.072,.06,.04,.03,.021,.018);
   motor.setPeriodicWave(audio.createPeriodicWave(new Float32Array(wave.length),wave));
  }
  const floor=gear===0?0:.48+.26*gear/gears;
@@ -317,9 +336,9 @@ function engine(){
  exhaustNote(load,gear,rpm,volume);
  motor.frequency.setTargetAtTime(rate,now,.055);
  overtone.frequency.setTargetAtTime(rate*(carIndex===0?2.02:carIndex===6?1.501:carIndex===9?2.006:1.993),now,.056);
- partial.gain.setTargetAtTime(exotic?.106+rev*.09:.112,now,.056);
- subBass.frequency.setTargetAtTime(rate*(carIndex===9?.333:carIndex===6?.201:.501),now,.052);
- exhaust.gain.setTargetAtTime(exotic?(load?.84:.54):.35,now,.064);
+ partial.gain.setTargetAtTime(exotic?.122+rev*.14:.132,now,.056);
+ subBass.frequency.setTargetAtTime(rate*(carIndex===9?1/3:carIndex===6?.2:.5),now,.052);
+ exhaust.gain.setTargetAtTime(exotic?(load?.91:.58):.39,now,.064);
  gain.gain.setTargetAtTime(parked?0:volume*(.063+Math.min(rpm,1)*thrust+(load?.041:0)+(boost?.016:0)),now,.042);
  skid.gain.setTargetAtTime(!parked&&held('drift')&&speed>6?abs(turn)*.029:0,now,.056);
 }
@@ -743,10 +762,12 @@ function takeMesh(x,z,r){
  const part={x,z,r,data,coarse:buffer.length/6};
  detailBuffer=[];buffer=[];origin();uploadChunk(part);return part;
 }
+const otherX=()=>baseX+(baseX>0?-SP:SP);
+const rampDirection=i=>mode===6&&i*SP===otherX()?-1:1;
 function rampAt(i,j){
- if(mode===8&&i===baseX/SP&&j>=baseZ/SP&&j<baseZ/SP+6)return false;
+ if(mode===8&&(i*SP===baseX||i*SP===otherX()))return false;
  if(mode===7&&targets.some(p=>abs(p.x-i*SP+3)<7&&abs(p.z-(j+.5)*SP-11)<11))return false;
- if(mode===6&&i===baseX/SP&&j>=baseZ/SP&&j<=baseZ/SP+4)return (j-baseZ/SP)%2===0;
+ if(mode===6&&(i*SP===baseX||i*SP===otherX()))return (j-baseZ/SP)%2===0;
  return (i*7+j*3+2)%9===0||(i%8===0&&(j+N)%4===1);
 }
 function tile(i,j){
@@ -804,7 +825,10 @@ function tile(i,j){
    Object.assign(boxes[boxes.length-1],{post:-s,start});
   }
  const ramp=rampAt(i,j);
- if(ramp)launchRamp(i*SP-3,z+11);
+ if(ramp){
+  if(rampDirection(i)<0){origin(i*SP-3,0,z+11,pi);launchRamp(0,0);origin()}
+  else launchRamp(i*SP-3,z+11);
+ }
  const part=takeMesh(x,z,54);
  Object.assign(part,{i,j,park,ramp,boxes});boxes=null;seed=runSeed;
  return part;
@@ -840,7 +864,7 @@ function loadDistrict(force=false){
   if(!cache.has(id))cache.set(id,tile(i,j));
   const part=cache.get(id);
   if(part.park)parks.push(part);
-  if(part.ramp)ramps.push([i*SP-3,part.z+11]);
+  if(part.ramp)ramps.push([i*SP-3,part.z+11,rampDirection(i)]);
  }
  scenes=Array.from(cache.values());
  pickups=collectables();refreshShadows();
@@ -1827,8 +1851,16 @@ function collide(b,dx,dz,speed){
 function touchesCar(o,h,spec){
  const dx=o.x-h.x,dz=o.z-h.z,c=cos(h.a),s=sin(h.a),C=cos(o.a),S=sin(o.a);
  const a=abs(c*C+s*S),b=abs(s*C-c*S);
- return abs(dx*c-dz*s)<spec.w+a+2*b&&abs(dx*s+dz*c)<spec.l+b+2*a&&
-  abs(dx*C-dz*S)<1+spec.w*a+spec.l*b&&abs(dx*S+dz*C)<2+spec.l*a+spec.w*b;
+ const u=dx*c-dz*s,v=dx*s+dz*c,U=dx*C-dz*S,V=dx*S+dz*C;
+ const p=spec.w+a+2*b-abs(u),q=spec.l+b+2*a-abs(v);
+ const r=1+spec.w*a+spec.l*b-abs(U),t=2+spec.l*a+spec.w*b-abs(V);
+ const depth=Math.min(p,q,r,t);
+ if(depth<=0)return false;
+ // Minimum separation along the shallowest axis, from driver to traffic.
+ const dir=(depth===p?u:depth===q?v:depth===r?U:V)<0?-1:1;
+ const nx=depth===p?c:depth===q?s:depth===r?C:S;
+ const nz=depth===p?-s:depth===q?c:depth===r?-S:C;
+ return {dx:dir*nx,dz:dir*nz,depth:depth+.001};
 }
 function hop(p,prev){
  let list=[{x:p.x,z:p.z+SP,a:0},{x:p.x+SP,z:p.z,a:pi/2},{x:p.x,z:p.z-SP,a:pi},{x:p.x-SP,z:p.z,a:-pi/2}];
@@ -1873,7 +1905,7 @@ const districts=[['beach',-N,-N],['city',0,0],['village',34,-17],['park',-37,26]
 let districtIndex=0;
 function startRun(){
  if(radio)radio.currentTime=0;
- station=chosen;carIndex=chosen;priorMode=mode;clock=0;elapsed=0;timeLeft=mode===5?90:mode===8?55:18;score=0;streak=0;chain=0;drift=0;boost=false;turn=0;
+ station=chosen;carIndex=chosen;priorMode=mode;clock=0;elapsed=0;round=1;lapStart=0;score=0;streak=0;chain=0;drift=0;boost=false;turn=0;
  side=0;camHeading=0;orbit=0;shake=0;notice='';notifyAt=0;delTime=0;hitCD=0;delivered=0;runCoins=0;stage=0;night=0;
  impactFlash=0;cargoHealth=100;propMotion.length=0;
  holdTime=0;driftBank=0;consumed.clear();regionReset=true;targets=[];
@@ -1903,21 +1935,49 @@ function startRun(){
  if(targets.length)marker=targets[0];
  save();go();
 }
+function rewardRound(bonus,count=1){
+ round+=count;stage=0;holdTime=0;hero.fuel=1;
+ addXP(bonus);save();chime(525,1320,.28);
+ toast(t('roundName')+' '+round+'  ·  +'+bonus+' XP',2);
+}
+function nextTargets(last){
+ if(mode===6||mode===8){
+  // At the coast return along the next street, facing the opposite direction.
+  let dir=last.a?-1:1,z=last.z,road=lane(last.x);
+  const gap=mode===6?2*SP:[43,35,40,38][round%4];
+  return targets.map((_,i)=>{
+   if(abs(z+dir*gap)>L-SP){dir=-dir;road=road===baseX?otherX():baseX}
+   z+=dir*gap;
+   return {x:road+(mode===6?-3:i%2?3.6:-3.6),z,a:dir===1?0:pi};
+  });
+ }
+ let p={x:lane(last.x),z:lane(last.z)},prev={x:lane(targets[0].x),z:lane(targets[0].z)};
+ return targets.map((_,i)=>{
+  const next=hop(p,prev);prev=p;p=next;
+  if(mode!==7)return {x:p.x-3,z:p.z};
+  return (round+i)%2?{x:p.x+3,z:p.z+(p.z>0?-20:20),a:0}:
+   {x:p.x+(p.x>0?-24:24),z:p.z+3,a:pi/2};
+ });
+}
 function awardStop(){
  const previous=marker;stage++;holdTime=0;
  addXP(mode===6?60:80);burst(previous,0x78fff0,16);chime(460,1020);hero.fuel=1;
- if(stage>=targets.length){marker=null;addXP(200);finish(true);return}
- marker=targets[stage];toast(t(modes[mode])+'  '+stage+'/'+targets.length);
+ if(stage>=targets.length){
+  rewardRound(200);targets=nextTargets(previous);marker=targets[0];
+  if(mode===9)cargoHealth=100;
+  return;
+ }
+ marker=targets[stage];toast(t(modes[mode])+'  '+((round-1)*targets.length+stage)+'  ✓');
 }
 function extraMissions(dt){
  if(mode===5){
-  if(driftBank>=180){addXP(280);finish(true)}
+  if(driftBank>=180){const sets=Math.floor(driftBank/180);driftBank%=180;rewardRound(sets*280,sets)}
   return;
  }
- if(mode===9&&cargoHealth<=0){showResult('result','broken');chime(193,76);return}
+ if(mode===9&&cargoHealth<=0){cargoHealth=100;holdTime=0;toast(t('broken'));chime(193,76);return}
  if(!marker||parked){holdTime=0;return}
  if(mode===8){
-  if(abs(hero.z-marker.z)<1.79&&abs(hero.x-marker.x)<2.28&&cos(hero.a)*hero.v>2)awardStop();
+  if(abs(hero.z-marker.z)<1.79&&abs(hero.x-marker.x)<2.28&&cos(hero.a-(marker.a||0))*hero.v>2)awardStop();
   return;
  }
  if(mode===9){
@@ -1928,7 +1988,7 @@ function extraMissions(dt){
   return;
  }
  if(mode===6){
-  if(hero.y>1.4&&hero.vy>1&&dist(hero,marker)<9&&cos(hero.a)*hero.v>10)awardStop();
+  if(hero.y>1.4&&hero.vy>1&&dist(hero,marker)<9&&cos(hero.a-(marker.a||0))*hero.v>10)awardStop();
   return;
  }
  const bay=mode===7,dx=hero.x-marker.x,dz=hero.z-marker.z;
@@ -1966,10 +2026,6 @@ function rescue(){
 }
 function missions(dt){
  chain=Math.max(0,chain-dt);
- if(mode===2||mode===5||mode===8){
-  timeLeft-=dt;
-  if(timeLeft<=0){finish(false);return}
- }
  if(mode===1&&stage)delTime+=dt;
  for(const c of pickups){
   if(c.gone||dist(c,hero)>(parked?1.7:2.86))continue;
@@ -1977,8 +2033,10 @@ function missions(dt){
   chime(480+50*streak,920+120*streak);burst(c,0xffdf51,12);
   toast(t('coins')+'  +'+(streak*25)+(streak>1?'   ×'+streak:''),1.45);
   addXP(streak*25);hero.fuel=Math.min(1,hero.fuel+.25);
-  if(consumed.size>=2*(N*2+1)*2*N){consumed.clear();pickups=collectables()}
-  if(mode===3&&runCoins>=12){addXP(225);finish(true);return}
+  if(consumed.size>=(mode===3?36:2*(N*2+1)*2*N)){
+   consumed.clear();consumed.add(c.key);pickups=collectables();
+  }
+  if(mode===3&&runCoins%12===0)rewardRound(225);
   if(mode===3)marker=nearest();
  }
  if(mode===3&&Math.floor(clock*3)!==Math.floor((clock-dt)*3))marker=nearest();
@@ -1994,9 +2052,15 @@ function missions(dt){
    }
    marker=nextStop();
   }else if(mode===2){
-   stage++;timeLeft+=6.5;toast(t('gate')+'  '+stage+'/8   +6.5 s');chime(440,880);
+   stage++;toast(t('gate')+'  '+((round-1)*8+stage)+'   +55 XP');chime(440,880);
    addXP(55);hero.fuel=Math.min(1,hero.fuel+.33);
-   if(stage===route.length){best=best?Math.min(best,Math.round(elapsed*100)):Math.round(elapsed*100);addXP(250);finish(true);return}
+   if(stage===route.length){
+    const record=Math.max(1,Math.round((elapsed-lapStart)*100)),last=route[7];
+    best=best?Math.min(best,record):record;lapStart=elapsed;
+    route=[hop(last,route[6])];
+    for(let i=1;i<8;i++)route.push(hop(route[i-1],i===1?last:route[i-2]));
+    rewardRound(250);
+   }
    marker=route[stage];
   }
  }
@@ -2056,11 +2120,14 @@ function step(dt){
   side=0;
  }
  let rampY=0;
- for(const [x,z] of ramps)if(abs(h.x-x)<2.39&&h.z>=z-5&&h.z<z+5)rampY=.075+(h.z-z+5)*.159;
+ for(const [x,z,dir] of ramps){
+  const dz=(h.z-z)*dir;
+  if(abs(h.x-x)<2.39&&dz>=-5&&dz<5){rampY=.075+(dz+5)*.159;h.rampDir=dir}
+ }
  if(rampY>0&&h.y<=rampY+.18&&h.vy<=0){h.y=rampY;h.pitch=.144;h.vy=0}
  else{
-  if(h.pitch>.1&&!rampY&&h.y>1.4&&!foot&&cos(h.a)*h.v>10&&h.vy===0){
-   h.vy=Math.min(9,v*.246);toast(t('air')+'   +45');addXP(45);chime(260,490);
+  if(h.pitch>.1&&!rampY&&h.y>1.4&&!foot&&cos(h.a)*h.v*(h.rampDir||1)>10&&h.vy===0){
+   h.vy=Math.min(9,v*.246,mode===6?690/Math.max(v,1):9);toast(t('air')+'   +45');addXP(45);chime(260,490);
   }
   h.y+=h.vy*dt;h.vy-=14*dt;
   h.pitch=towards(h.pitch,clamp(h.vy*.016,-.19,.125),dt*.64);
@@ -2087,22 +2154,40 @@ function step(dt){
   const offset=clamp(lanePos+o.slide,road*SP-R+2.22,road*SP+R-2.22);
   o.x=o.vertical?offset:along;o.z=o.vertical?along:offset;
   o.hidden=abs(road)>N||abs(along)>L+5;
-  if(o.hidden||h.y>=1.4||hitCD>0||dist(h,o)>5.72)continue;
-  if(foot){if(dist(o,h)<1.8){h.v*=.3;hitCD=.85;o.brake=1.13}continue}
-  if(!touchesCar(o,h,spec))continue;
-  const d=dist(h,o)||1,dx=(o.x-h.x)/d,dz=(o.z-h.z)/d;
-  const relative=dx*(sin(h.a)*h.v+cos(h.a)*side-sin(o.a)*cruise)+dz*(cos(h.a)*h.v-sin(h.a)*side-cos(o.a)*cruise);
-  if(relative<.6)continue;
-  const power=clamp(relative/24,.22,1),cross=dx*cos(o.a)-dz*sin(o.a);
-  const sign=abs(cross)>.07?Math.sign(cross):o.sign;
-  o.brake=1+power*1.11;o.shove=sign*(o.vertical?o.sign:-o.sign)*power*17;
-  o.turnRate=sign*power*6.2;
-  o.pos+=(o.vertical?dz:dx)*power*1.74;
-  dentAt(o,1,2,-dx,-dz,power);
-  const impulse=Math.min(38,relative*.88);
-  h.v-=impulse*(dx*sin(h.a)+dz*cos(h.a));
-  side=clamp(side-impulse*(dx*cos(h.a)-dz*sin(h.a)),-10,10);
-  collide(o,dx,dz,relative);
+  if(o.hidden||h.y>=1.4||dist(h,o)>8.5){o.contact=false;continue}
+  if(foot){if(hitCD<=0&&dist(o,h)<1.8){h.v*=.3;hitCD=.85;o.brake=1.13}continue}
+  const hit=touchesCar(o,h,spec);
+  if(!hit)continue;
+  const {dx, dz, depth}=hit,axis=o.vertical?dz:dx;
+  const front=dx*sin(h.a)+dz*cos(h.a),across=dx*cos(h.a)-dz*sin(h.a);
+  const normal=h.v*front+side*across,relative=normal-axis*o.sign*cruise;
+  // Resolve contact every physics step, even while damage feedback is cooling down.
+  const x=h.x-dx*depth,z=h.z-dz*depth;
+  if(abs(axis)>.7){
+   const shift=depth/axis;
+   o.pos+=shift;if(o.vertical)o.z+=shift;else o.x+=shift;
+  }else if(!blocked(x,z,false,h.a,h.y)){h.x=x;h.z=z}
+  else{
+   const shift=depth/(o.vertical?dx:dz);
+   o.slide+=shift;if(o.vertical)o.x+=shift;else o.z+=shift;
+  }
+  const strike=!o.contact&&relative>=.6;
+  if(strike){
+   o.contact=true;
+   const power=clamp(relative/24,.22,1),cross=dx*cos(o.a)-dz*sin(o.a);
+   const sign=abs(cross)>.07?Math.sign(cross):o.sign;
+   o.brake=1+power*1.11;o.shove=sign*(o.vertical?o.sign:-o.sign)*power*17;
+   o.turnRate=sign*power*6.2;
+   dentAt(o,1,2,-dx,-dz,power);
+   if(hitCD<=0)collide(o,dx,dz,relative);
+  }
+  // Match the braking car's velocity along the normal, retaining tangential motion.
+  const direction=axis*o.sign;
+  if(direction<-.7)o.brake=Math.max(o.brake,1);
+  const target=Math.max(0,direction)*(strike?o.speed*.025:cruise);
+  const impulse=Math.max(0,normal-target+(strike?Math.min(4,relative*.15):0));
+  h.v-=impulse*front;
+  side=clamp(side-impulse*across,-10,10);
  }
  for(const p of particles){p.life-=dt;p.x+=p.u*dt;p.z+=p.w*dt;p.y+=p.v*dt;p.v-=10*dt}
  particles=particles.filter(p=>p.life>0);
@@ -2255,8 +2340,8 @@ function drawHUD(){
  const hue=mode===1&&stage?aqua:gold;
  const area=district(Math.floor(hero.x/SP),Math.floor(hero.z/SP));
  const title=mode===0?t(area):mode===1?t(stage?'deliver':'collect'):
-  mode===2?t('gate')+' '+(stage+1)+'/8':mode===3?t('coins')+' '+runCoins+'/12':
-  mode===5?'Drift '+driftBank+'/180':t(mode===4?'stopAt':modes[mode])+' '+(stage+1)+'/'+targets.length;
+  mode===2?t('gate')+' '+((round-1)*8+stage+1):mode===3?t('coins')+' '+runCoins:
+  mode===5?'Drift '+driftBank+'/180':t(mode===4?'stopAt':modes[mode])+' '+((round-1)*targets.length+stage+1);
  hud.clearRect(0,0,w,h);
  if(!parked&&(cam===2||cam===3))driverTrim(w,h);
  if(impactFlash>0){
@@ -2266,15 +2351,13 @@ function drawHUD(){
  }
  panel(margin,top,sw,mh);
  text(title,margin+12,top+mh*.31,compact?15:20,hue,'left',sw-23);
- const second=mode===9?(holdTime>0?t('steady'):t('parcel')+'  '+cargoHealth+'%'):mode===2||mode===5||mode===8?Math.max(0,timeLeft).toFixed(1)+' s    '+(mode===5?'+'+Math.floor(drift):score+' XP'):
+ const second=mode===9?(holdTime>0?t('steady'):t('parcel')+'  '+cargoHealth+'%'):
   holdTime>0?t('steady')+' '+Math.ceil(((mode===7?2:1.5)-holdTime)*10)/10+' s':
   (mode===7||mode===4)&&marker&&dist(hero,marker)<5?t(mode===7?'align':'brake'):
-  score+' XP    '+(mode===1?'◆ '+delivered:'● '+runCoins);
+  mode===5&&drift>0?'+'+Math.floor(drift):
+  score+' XP    '+(mode===1?'◆ '+delivered:mode===0?'● '+runCoins:t('roundName')+' '+round);
  const notify=clock<notifyAt;
- const timed=mode===2||mode===5||mode===8;
- const timerSpace=notify&&timed?Math.min(sw*.36,61):0;
- if(timerSpace)text(Math.max(0,timeLeft).toFixed(1)+' s',margin+12,top+mh*.72,compact?12:16,timeLeft<5?'#ff9983':ice,'left',timerSpace-4);
- text(notify?notice:second,margin+12+timerSpace,top+mh*.72,compact?12:16,notify?gold:timed&&timeLeft<5?'#ff9983':ice,'left',sw-23-timerSpace);
+ text(notify?notice:second,margin+12,top+mh*.72,compact?12:16,notify?gold:ice,'left',sw-23);
  if(h-safeTop-safeBottom>335||!flat)mapAt(margin,top+mh+7,size,hue);
  if(marker){
   const a=Math.atan2(marker.x-hero.x,marker.z-hero.z)-camHeading;
@@ -2318,13 +2401,50 @@ function restoreLayer(){
  }
  syncFull();
 }
+const gameEntry=!!window.location&&new URLSearchParams(window.location.search).get('game')==='nusa-rush';
+const appleTouch='standalone' in navigator||/iPhone|iPod|iPad/.test(navigator.userAgent);
+const displayApp=window.matchMedia?.('(display-mode: standalone)');
+const installed=()=>!!(navigator.standalone||displayApp?.matches);
+const appTags=[];
+let guideReturn='select',guideFocus;
+function prepareApp(){
+ if(appTags.length||installed()||document.querySelector('link[rel~="manifest"]'))return;
+ const app=document.createElement('link');
+ app.rel='manifest';app.href='./nusa-rush.webmanifest';
+ appTags.push(app);
+ for(const [name,value] of [['mobile-web-app-capable','yes'],['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title','Nusa Rush'],['apple-mobile-web-app-status-bar-style','black-translucent']]){
+  if(document.querySelector('meta[name="'+name+'"]'))continue;
+  const tag=document.createElement('meta');
+  tag.name=name;tag.content=value;appTags.push(tag);
+ }
+ document.head.append(...appTags);
+}
+function showGuide(){
+ if(!dialog.open||phase==='play'||phase==='guide'||editing||installed())return;
+ guideReturn=phase;guideFocus=document.activeElement;
+ $('safari-guide').hidden=!appleTouch;
+ $('other-guide').hidden=appleTouch;
+ screen('guide');
+}
+function closeGuide(){
+ if(phase!=='guide')return;
+ screen(guideReturn);
+ if(guideFocus&&dialog.contains(guideFocus))guideFocus.focus({preventScroll:true});
+}
+$('guide-back').addEventListener('click',closeGuide);
+$('full-hint').addEventListener('click',showGuide);
+function nativeScreen(){
+ return document.fullscreenEnabled!==false&&root.requestFullscreen||document.webkitFullscreenEnabled!==false&&root.webkitRequestFullscreen;
+}
 function syncFull(){
- const active=!!fullTarget();
+ const active=!!fullTarget(),standalone=installed(),help=!active&&!standalone&&(screenHint||!nativeScreen());
  if(!active&&!requesting)ownedScreen=false;
- const supported=!!((root.requestFullscreen&&document.fullscreenEnabled!==false)||(root.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false));
- fullButton.setAttribute('aria-label',t(active?'minimise':'expand'));fullButton.title=fullButton.getAttribute('aria-label');
+ const label=t(active?'minimise':help?'fullGuide':'expand');
+ fullButton.setAttribute('aria-label',label);fullButton.title=label;
  fullButton.setAttribute('aria-pressed',String(active));
- $('full-hint').hidden=active||(!screenHint&&supported)||!!navigator.standalone;
+ fullButton.hidden=standalone||!['select','pause','result'].includes(phase);
+ $('full-hint').hidden=!help||phase!=='select';
+ put($('full-hint'),t(appleTouch?'fullTip':'fullBrowser'));
  if(phase==='play')fit();
 }
 function releaseScreen(){
@@ -2333,16 +2453,21 @@ function releaseScreen(){
  const exit=document.exitFullscreen||document.webkitExitFullscreen;
  try{exit?.call(document)?.catch(()=>{})}catch{}
 }
-function requestScreen(){
- if(requesting||fullTarget())return;
- const ask=document.fullscreenEnabled!==false&&root.requestFullscreen||document.webkitFullscreenEnabled!==false&&root.webkitRequestFullscreen;
- if(!ask){screenHint=true;syncFull();return}
+function requestScreen(manual=false){
+ if(requesting||fullTarget()||installed())return;
+ const ask=nativeScreen();
+ if(!ask){
+  screenHint=true;syncFull();
+  if(manual)showGuide();
+  return;
+ }
  ownedScreen=requesting=true;
  const complete=failed=>{
   requesting=false;screenHint=failed;
   if(failed)ownedScreen=false;
   if(!dialog.open)releaseScreen();
   syncFull();
+  if(failed&&manual)showGuide();
  };
  try{
   const done=ask===root.requestFullscreen?ask.call(root,{navigationUI:'hide'}):ask.call(root);
@@ -2352,7 +2477,13 @@ function requestScreen(){
 }
 fullButton.addEventListener('click',()=>{
  if(fullTarget())releaseScreen();
- else requestScreen();
+ else if(screenHint||!nativeScreen())showGuide();
+ else requestScreen(true);
+});
+for(const event of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(event,e=>{
+ if(dialog.open&&ownedScreen&&e.target===root){
+  ownedScreen=false;requesting=false;screenHint=true;syncFull();
+ }
 });
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,restoreLayer);
 // Locations are normalized within the safe viewport, independently per orientation.
@@ -2634,7 +2765,7 @@ function options(){
   btn.disabled=car.need>xp;btn.setAttribute('aria-pressed',String(i===chosen));
   put(btn.lastElementChild,btn.disabled?car.need+' XP':Math.round(car.max*3.6)+' km/h');
  });
- put($('target'),t('goal'+mode));
+ put($('target'),t('goal'+mode)+(mode?'  ·  ∞ '+t('endless'):''));
  put($('area'),t(districts[districtIndex][0])+'  ›');
  put($('tune'),'♫  '+stationNames[chosen]);
  put($('stats'),xp+' XP  ·  '+t('done')+' '+deliveries+(best?'  ·  '+t('record')+' '+(best/100).toFixed(2)+' s':''));
@@ -2660,16 +2791,18 @@ function screen(state){
  phase=state;
  const playing=state==='play',lobby=state==='select',error=state==='error',paused=state==='pause';
  $('sheet').hidden=playing;$('pad').hidden=!playing;$('lobby').hidden=!lobby;
- const settings=state==='settings';
+ const settings=state==='settings',guide=state==='guide';
+ $('guide').hidden=!guide;
  editToggle(playing);
- fullButton.hidden=playing||settings||error;
+ fullButton.hidden=playing||settings||error||guide||installed();
  $('full-hint').hidden=true;
- if(lobby||paused)syncFull();
- $('config').hidden=!settings;$('settings').hidden=settings||playing||error;
- $('break').hidden=lobby||playing||settings;$('resume').hidden=!paused;$('reset').hidden=!paused;
+ if(lobby||paused||state==='result')syncFull();
+ $('config').hidden=!settings;$('settings').hidden=settings||playing||error||guide;
+ $('break').hidden=lobby||playing||settings||guide;$('resume').hidden=!paused;$('reset').hidden=!paused;
  $('restart').hidden=error;$('summary').hidden=error;
  $('pause').hidden=!playing;$('camera').hidden=!playing;
  if(playing){dialog.focus({preventScroll:true});return}
+ if(guide){$('sheet').scrollTop=0;$('guide-back').focus({preventScroll:true});return}
  if(settings)return;
  if(lobby){thumbnails();options();modesUI[mode].focus({preventScroll:true})}
  else (paused?$('resume'):error?$('select'):$('restart')).focus({preventScroll:true});
@@ -2677,7 +2810,7 @@ function screen(state){
 }
 function showResult(state,key){
  halt();save();put($('heading'),t(key));
- put($('summary'),t(modes[mode])+'   ·   '+score+' XP   ·   '+elapsed.toFixed(1)+' s'+(mode===2&&best?'   ·   '+t('record')+' '+(best/100).toFixed(2)+' s':''));
+ put($('summary'),t(modes[mode])+(mode>=2?'   ·   '+t('roundName')+' '+round:'')+'   ·   '+score+' XP   ·   '+elapsed.toFixed(1)+' s'+(mode===2&&best?'   ·   '+t('record')+' '+(best/100).toFixed(2)+' s':''));
  put($('restart'),t(state==='pause'?'restart':'again'));
  screen(state);
 }
@@ -2686,7 +2819,6 @@ function pause(){
  showResult('pause','pause');
  if(audio)audio.suspend().catch(()=>{});
 }
-function finish(win){showResult('result',win?'win':'over');chime(win?525:196,win?1320:85,.34)}
 function problem(){
  halt();save();put($('heading'),t('error'));screen('error');
 }
@@ -2723,6 +2855,8 @@ function leave(){
  halt();if(hero)save();phase='off';
  silence();
  releaseScreen();
+ for(const tag of appTags)tag.remove();
+ appTags.length=0;guideFocus=null;screenHint=false;
  if(editing){finishEdit(false);phase='off'}
  editToggle(false);
  if(dialog.open)dialog.close();
@@ -2732,12 +2866,19 @@ function changeCam(){
  cam=(cam+1)%choices.camera.length;prefs.camera=cam;camHeading=hero.a;orbit=0;
  savePrefs();labels();toast(t(choices.camera[cam]),1.22);
 }
-openButton.addEventListener('click',()=>{
+function openGame(gesture){
  if(dialog.open)return;
- localize();dialog.showModal();requestScreen();screen('select');
-});
+ localize();
+ if(gameEntry||appleTouch||!nativeScreen())prepareApp();
+ dialog.showModal();screen('select');
+ if(gesture)requestScreen();
+}
+openButton.addEventListener('click',()=>openGame(true));
 $('area').addEventListener('click',()=>{districtIndex=(districtIndex+1)%districts.length;options()});
-$('start').addEventListener('click',startRun);
+$('start').addEventListener('click',()=>{
+ if(gameEntry&&!screenHint&&!fullTarget()&&!installed())requestScreen();
+ startRun();
+});
 $('restart').addEventListener('click',startRun);
 $('resume').addEventListener('click',go);
 $('pause').addEventListener('click',pause);
@@ -2755,9 +2896,9 @@ $('audio').addEventListener('click',()=>{
 modesUI.forEach((el,i)=>el.addEventListener('click',()=>{mode=i;options()}));
 carsUI.forEach((el,i)=>el.addEventListener('click',()=>{if(xp>=cars[i].need){chosen=i;options()}}));
 dialog.addEventListener('close',()=>{if(!dialog.open)leave()});
-dialog.addEventListener('cancel',e=>{e.preventDefault();if(editing)finishEdit(false);else if(phase==='play')pause();else if(phase==='settings')closeConfig();else leave()});
+dialog.addEventListener('cancel',e=>{e.preventDefault();if(phase==='guide')closeGuide();else if(editing)finishEdit(false);else if(phase==='play')pause();else if(phase==='settings')closeConfig();else leave()});
 dialog.addEventListener('contextmenu',e=>{if(phase==='play')e.preventDefault()});
-dialog.addEventListener('pointerdown',()=>{lastInput=performance.now()});
+dialog.addEventListener('pointerdown',()=>{lastInput=performance.now();wakeRideAudio()});
 for(const b of moveButtons){
  b.addEventListener('pointerdown',e=>{
   if(phase!=='play'||e.button!==0)return;
@@ -2790,6 +2931,7 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();if(!e.repeat){if(phase==='pause')go();else pause()}return;
  }
  if(phase!=='play'||!key)return;
+ if(!e.repeat)wakeRideAudio();
  e.preventDefault();
  if(key==='camera'||key==='board'){
   if(!e.repeat){if(key==='camera')changeCam();else board()}
@@ -2812,5 +2954,6 @@ document.addEventListener('change',e=>{
  if(e.target.id==='dirac-pref-language')Promise.resolve(globalThis.SiteCoreI18n?.settled?.()).then(localize,localize);
 });
 localize();
+if(gameEntry)openGame(false);
 Promise.resolve(globalThis.SiteCoreI18nReady).then(()=>globalThis.SiteCoreI18n?.settled?.()).then(localize,localize);
 })();

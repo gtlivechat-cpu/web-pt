@@ -314,3 +314,21 @@ html:has(#ta-game[open]){overflow:hidden!important}
  #ta-game #ta-lobby .ta-cars .ta-model{min-height:0}
  #ta-game #ta-lobby .ta-cover{position:static}
 }
+#ta-game #ta-lobby #ta-full-hint:not([hidden]){display:flex;gap:8px;justify-content:center;align-items:center;width:100%;font:700 13px/1.25 system-ui;min-height:36px;margin:8px 0;padding:7px 10px;border:1px solid #4cb4a8}
+#ta-game #ta-full-hint::after{content:"›";font-size:18px}
+#ta-game #ta-guide{padding:18px;width:min(620px,100%)}
+#ta-game #ta-guide-back{min-height:39px;background:#65efd2;color:#062139!important;font-weight:750;padding:6px 16px}
+#ta-game #ta-guide .ta-route{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 9px}
+#ta-game #ta-guide .ta-route>div{border:1px solid #33546a;background:#12324a;border-radius:14px;padding:13px}
+#ta-game #ta-guide .ta-route strong{font:750 15px/1.25 system-ui;color:#ffda81!important}
+#ta-game #ta-guide .ta-route p{font:500 14px/1.43 system-ui;margin:6px 0 0}
+#ta-game #ta-guide small{display:block;color:#c1dae9;font:500 12px/1.4 system-ui}
+@media(max-width:560px){
+ #ta-game #ta-guide .ta-route{grid-template-columns:1fr}
+}
+@media(max-height:390px){
+ #ta-game #ta-guide{padding:10px 13px}
+ #ta-game #ta-guide .ta-route{margin:7px 0;gap:7px}
+ #ta-game #ta-guide .ta-route>div{padding:9px}
+ #ta-game #ta-guide .ta-route p{font-size:13px}
+}
