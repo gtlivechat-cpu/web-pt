@@ -154,11 +154,153 @@ const DiracGuide=(()=>{
   put('Istilah pencarian terkait',related);
   return out;
  }
- function mount(node,p){
+ function localGuide(p,lang){
+  const i=['en','ms','fr','es'].indexOf(lang);
+  if(i<0)return describe(p);
+  const lab=p.lab!==false,ref=clean(p.sku,62)||clean(p.id,48),name=clean(p.title);
+  const brand=identify(lab,p.original||name,p.brand,p.visual);
+  const raw=clean(p.original||name),rows=[];
+  const add=(h,t)=>rows.push([h[i],t[i]]);
+  const model=Array.from(new Set([name,brand,ref].filter(Boolean))).join(' · ');
+  add(['Identifying your selection','Kenali pilihan anda','Identifier la référence','Identificar la referencia'],[
+   model+'. Use the complete name and reference when requesting a quote. A different suffix, letter or number can indicate another version.',
+   model+'. Gunakan nama penuh dan kod rujukan semasa meminta sebut harga. Akhiran, huruf atau nombor yang berbeza boleh menunjukkan versi lain.',
+   model+'. Indiquez le nom complet et la référence dans la demande de devis. Une lettre, un chiffre ou un suffixe différent peut désigner une autre version.',
+   model+'. Incluye el nombre completo y la referencia en tu solicitud de presupuesto. Una letra, cifra o terminación distinta puede indicar otra versión.'
+  ]);
+  if(lab){
+   const g=profile(raw,clean(p.category,85))[0];
+   if(g==='bio'){
+    add(['Reading the label','Membaca label','Lire l’étiquette','Leer la etiqueta'],[
+     'Copy the complete designation, including brackets and plus signs. If the outer box lists only a product family, request a photograph of the label on the individual container.',
+     'Salin nama lengkap termasuk kurungan dan tanda tambah. Jika kotak luar hanya menyatakan kumpulan produk, minta gambar label pada bekas individu.',
+     'Recopiez la désignation complète, y compris les crochets et les signes plus. Si la boîte ne précise que la gamme, demandez une photo de l’étiquette du contenant individuel.',
+     'Copia la denominación completa, incluidos los corchetes y los signos más. Si la caja solo indica la familia del producto, pide una foto de la etiqueta del envase individual.'
+    ]);
+    add(['Catalogue number and lot','Nombor katalog dan lot','Référence et lot','Referencia y lote'],[
+     'The catalogue number identifies the item for reordering. The lot number identifies a production batch. Keep both, along with the brand and printed date, so that a later batch does not overwrite the earlier record.',
+     'Nombor katalog mengenal pasti item untuk pesanan semula. Nombor lot mengenal pasti kelompok pengeluaran. Rekodkan kedua-duanya bersama jenama dan tarikh yang dicetak agar rekod lot terdahulu dapat dikekalkan.',
+     'La référence permet de commander le même article. Le numéro de lot identifie une série de fabrication. Conservez les deux avec la marque et la date imprimée pour garder la trace des lots successifs.',
+     'La referencia permite volver a pedir el artículo. El número de lote identifica una partida de producción. Registra ambos, junto con la marca y la fecha impresa, para conservar el historial de cada lote.'
+    ]);
+    add(['Product documentation','Dokumen produk','Documents du produit','Documentación del producto'],[
+     'Request the information sheet for the quoted version. Where supplied, check the lot on the certificate of analysis against the package and retain the applicable safety data sheet.',
+     'Minta helaian maklumat bagi versi yang ditawarkan. Jika disediakan, padankan lot pada sijil analisis dengan bungkusan dan simpan helaian data keselamatan yang berkaitan.',
+     'Demandez la fiche de la version proposée. Le cas échéant, vérifiez que le lot du certificat d’analyse correspond à celui de l’emballage et conservez la fiche de données de sécurité applicable.',
+     'Solicita la ficha de la versión ofertada. Cuando proceda, compara el lote del certificado de análisis con el del envase y conserva la ficha de datos de seguridad correspondiente.'
+    ]);
+   }else if(g==='set'){
+    add(['Set contents','Kandungan set','Contenu du lot','Contenido del conjunto'],[
+     'Ask for a written list of components. Match each part to the photograph and check the quantity supplied per set. Accessories pictured for scale may be separate.',
+     'Minta senarai komponen bertulis. Padankan setiap bahagian dengan foto dan semak jumlah dalam setiap set. Aksesori dalam foto mungkin dijual berasingan.',
+     'Demandez la liste écrite des composants. Repérez chaque pièce sur la photo et vérifiez la quantité fournie par lot. Les accessoires illustrés peuvent être vendus séparément.',
+     'Pide una lista escrita de componentes. Identifica cada pieza en la foto y comprueba cuántas incluye cada conjunto. Los accesorios de la imagen pueden venderse por separado.'
+    ]);
+    add(['Quantities and replacements','Kuantiti dan penggantian','Quantités et pièces de rechange','Cantidades y repuestos'],[
+     'Count the parts needed at each workstation and identify any shared components. For a replacement, state the original set, the part required, connection dimensions and any colour used to distinguish parts.',
+     'Kira bilangan bahagian bagi setiap stesen kerja dan kenal pasti komponen yang dikongsi. Untuk penggantian, nyatakan set asal, bahagian yang diperlukan, ukuran sambungan serta warna jika penting.',
+     'Comptez les pièces par poste et repérez celles qui sont partagées. Pour un remplacement, précisez le lot initial, la pièce, les dimensions du raccord et la couleur si elle sert de repère.',
+     'Cuenta las piezas por puesto e identifica las que se comparten. Para un repuesto, indica el conjunto original, la pieza, las medidas de conexión y el color si permite distinguirla.'
+    ]);
+   }else{
+    const checks={
+     optik:['mount, thread and compatible optical models','pelekap, ulir dan model optik yang serasi','monture, filetage et modèles optiques compatibles','montura, rosca y modelos ópticos compatibles'],
+     ukur:['measuring range, display and supplied probes','julat ukuran, paparan dan prob yang dibekalkan','plage de mesure, afficheur et sondes fournies','rango de medición, pantalla y sondas incluidas'],
+     mesin:['footprint, opening clearance and connector positions','ruang tapak, ruang bukaan dan kedudukan penyambung','encombrement, dégagement à l’ouverture et position des connecteurs','espacio de instalación, apertura y posición de los conectores'],
+     cair:['rated volume, scale and accessory dimensions','isipadu terkadar, skala dan ukuran aksesori','volume nominal, graduations et dimensions des accessoires','volumen nominal, graduación y medidas de los accesorios'],
+     wadah:['outside diameter, height with lid and rack spacing','diameter luar, tinggi termasuk penutup dan jarak rak','diamètre extérieur, hauteur avec couvercle et espacement du support','diámetro exterior, altura con tapa y espacio en el soporte'],
+     mekanik:['mounting points, fasteners and space for moving parts','titik pemasangan, pengikat serta ruang bahagian bergerak','points de fixation, attaches et débattement des pièces mobiles','puntos de montaje, fijaciones y espacio para piezas móviles']
+    }[g]||['material, dimensions and pack contents','bahan, dimensi dan kandungan pek','matière, dimensions et contenu de l’emballage','material, dimensiones y contenido del paquete'];
+    add(['Compatibility','Keserasian','Compatibilité','Compatibilidad'],[
+     'Compare the supplier’s specifications with your requirements for '+checks[0]+'. If you are replacing one part, include the model of the existing equipment and a photo of the connection.',
+     'Bandingkan spesifikasi pembekal dengan keperluan anda dari segi '+checks[1]+'. Untuk menggantikan satu bahagian, sertakan model peralatan sedia ada dan foto sambungan.',
+     'Vérifiez les points suivants sur la fiche du fournisseur : '+checks[2]+'. Pour remplacer une pièce, indiquez le modèle de l’équipement existant et joignez une photo du raccord.',
+     'Comprueba estos datos en la ficha del proveedor: '+checks[3]+'. Si vas a sustituir una pieza, indica el modelo del equipo existente y adjunta una foto de la conexión.'
+    ]);
+    add(['Material and finish','Bahan dan kemasan','Matière et finition','Material y acabado'],[
+     'Confirm which part the material description refers to. Ask for a dimensioned drawing if the outside measurements or clearance matter. A photograph alone cannot establish the finish or exact dimensions.',
+     'Sahkan bahagian yang dirujuk dalam keterangan bahan. Minta lukisan berdimensi jika ukuran luar atau ruang kelegaan penting. Foto sahaja tidak dapat memastikan kemasan atau ukuran tepat.',
+     'Vérifiez à quelle pièce se rapporte la matière indiquée. Demandez un plan coté si les dimensions extérieures ou le jeu disponible sont déterminants. La photo seule ne permet pas de vérifier la finition ou les cotes.',
+     'Comprueba a qué pieza se refiere el material indicado. Pide un plano acotado si importan las dimensiones exteriores o el espacio libre. Una foto por sí sola no confirma el acabado ni las medidas exactas.'
+    ]);
+   }
+   add(['Comparing pack sizes','Membandingkan saiz pek','Comparer les conditionnements','Comparar presentaciones'],[
+    'Check whether each figure describes the net amount per container, the number of containers or the total per box. Compare quotations using the same units. Include accessories and delivery when calculating the cost per usable unit.',
+    'Semak sama ada angka menunjukkan kandungan bersih setiap bekas, bilangan bekas atau jumlah sekotak. Gunakan unit yang sama bagi setiap sebut harga. Masukkan kos aksesori dan penghantaran dalam kos seunit.',
+    'Vérifiez si le chiffre indique le contenu net par récipient, le nombre de récipients ou le total de la boîte. Comparez les devis dans la même unité et tenez compte des accessoires et du transport.',
+    'Comprueba si la cifra indica el contenido neto por envase, el número de envases o el total por caja. Compara las ofertas con las mismas unidades e incluye accesorios y transporte en el coste unitario.'
+   ]);
+   add(['Alternative models','Model alternatif','Modèles de remplacement','Modelos alternativos'],[
+    'Have each alternative listed on a separate line with its own reference. Ask the supplier to identify changes in dimensions, material, quantity and included parts before confirming a substitution.',
+    'Minta setiap pilihan disenaraikan secara berasingan dengan kodnya sendiri. Semak perubahan dimensi, bahan, kuantiti dan bahagian yang disertakan sebelum bersetuju dengan penggantian.',
+    'Demandez une ligne et une référence distinctes pour chaque option. Faites préciser les changements de dimensions, de matière, de quantité et de pièces fournies avant de valider un remplacement.',
+    'Pide que cada alternativa aparezca en una línea independiente con su referencia. Antes de aceptar un cambio, confirma las diferencias de dimensiones, material, cantidad y piezas incluidas.'
+   ]);
+  }else{
+   const t=fold(raw),format=/decant|dekant|travel spray/.test(t)?['decant','dekant','décant','decant']:/tester|penguji/.test(t)?['tester','penguji','testeur','probador']:/vial|sample|sampel|miniatur/.test(t)?['sample or miniature','sampel atau miniatur','échantillon ou miniature','muestra o miniatura']:['fragrance','wangian','parfum','perfume'];
+   const size=(raw+' '+clean(p.unit,50)).match(/\d+(?:[.,]\d+)?\s*ml\b/i)?.[0]||'';
+   const grade=(raw+' '+clean(p.concentration,48)).match(/\b(?:extrait de parfum|eau de parfum|eau de toilette|eau de cologne|EDP|EDT|EDC|extrait)\b/i)?.[0]||'';
+   const label=[format[i],size,grade].filter(Boolean).join(' · ');
+   add(['Bottle and presentation','Botol dan pembungkusan','Flacon et présentation','Frasco y presentación'],[
+    label+'. Check the edition, volume and type of container. A photograph of the original bottle may illustrate the scent offered in a smaller spray. Confirm the actual bottle, cap, box and seal.',
+    label+'. Semak edisi, isi padu dan jenis bekas. Foto botol asal mungkin digunakan bagi wangian yang dijual dalam semburan kecil. Sahkan botol sebenar, penutup, kotak dan pengedap.',
+    label+'. Vérifiez l’édition, le volume et le conditionnement. La photo du flacon d’origine peut illustrer une fragrance vendue en petit vaporisateur. Confirmez le flacon livré, le bouchon, la boîte et le scellé.',
+    label+'. Verifica la edición, el volumen y el tipo de envase. La foto del frasco original puede ilustrar una fragancia vendida en un atomizador pequeño. Confirma el frasco que recibirás, la tapa, la caja y el precinto.'
+   ]);
+   add(['Concentration and character','Kepekatan dan karakter','Concentration et caractère','Concentración y carácter'],[
+    'Keep the concentration and edition in the name when comparing offers. A different concentration can change the balance of the notes. The designation alone cannot predict how long a fragrance will last on you.',
+    'Kekalkan nama edisi dan kepekatan semasa membandingkan tawaran. Kepekatan yang berbeza boleh mengubah keseimbangan nota wangian. Tempoh wangian pada kulit anda tidak dapat ditentukan melalui nama sahaja.',
+    'Conservez la concentration et l’édition dans le nom pour comparer les offres. La concentration peut changer l’équilibre des notes. La seule appellation ne permet pas de prévoir la tenue sur votre peau.',
+    'Conserva la concentración y la edición en el nombre al comparar ofertas. La concentración puede cambiar el equilibrio de las notas. La denominación por sí sola no predice cuánto durará en tu piel.'
+   ]);
+   add(['From first impression to dry-down','Daripada semburan awal hingga nota akhir','De l’ouverture au fond','De la salida al fondo'],[
+    'If a sample of this edition is available, compare the first impression with the notes that remain later. Record which accords you enjoy and any that feel too strong in your usual surroundings.',
+    'Jika sampel edisi ini tersedia, bandingkan kesan awal dengan nota yang kekal kemudian. Catat gabungan yang anda sukai dan aroma yang terasa terlalu kuat dalam persekitaran harian.',
+    'Si un échantillon de cette édition est disponible, comparez la première impression aux notes qui persistent. Notez les accords que vous appréciez et ceux qui semblent trop puissants dans votre environnement habituel.',
+    'Si hay una muestra de esta edición, compara la primera impresión con las notas que permanecen más tarde. Anota los acordes que disfrutas y los que resultan demasiado intensos en tu entorno habitual.'
+   ]);
+   add(['Projection and wear time','Sebaran dan ketahanan','Sillage et tenue','Proyección y duración'],[
+    'Projection describes how far the scent travels. Wear time describes how long it remains noticeable. For shared spaces, consider the impression at close range and how it changes throughout the day.',
+    'Sebaran ialah jarak wangian dapat dihidu. Ketahanan ialah tempoh wangian masih dapat dikesan. Untuk ruang bersama, pertimbangkan kesan pada jarak dekat dan perubahannya sepanjang hari.',
+    'Le sillage décrit la diffusion du parfum. La tenue indique combien de temps il reste perceptible. Dans un espace partagé, appréciez son effet à courte distance et son évolution au fil de la journée.',
+    'La proyección describe hasta dónde llega el aroma. La duración indica cuánto tiempo se percibe. En espacios compartidos, valora su intensidad de cerca y cómo cambia durante el día.'
+   ]);
+   add(['Comparing prices','Membandingkan harga','Comparer les prix','Comparar precios'],[
+    'Divide the quoted price by the confirmed volume to compare the cost per millilitre of the same edition. For a gift, confirm packaging condition, accessories and delivery date separately.',
+    'Bahagikan harga tawaran dengan isi padu yang disahkan untuk membandingkan harga setiap mililiter bagi edisi yang sama. Untuk hadiah, sahkan keadaan bungkusan, aksesori dan tarikh penghantaran.',
+    'Divisez le prix proposé par le volume confirmé pour comparer le prix au millilitre de la même édition. Pour un cadeau, vérifiez aussi l’état du coffret, les accessoires et la date de livraison.',
+    'Divide el precio ofertado por el volumen confirmado para comparar el precio por mililitro de la misma edición. Si es un regalo, pregunta también por el estado de la caja, los accesorios y la fecha de entrega.'
+   ]);
+  }
+  add(['Request a quotation','Minta sebut harga','Demander un devis','Solicitar presupuesto'],[
+   'I am interested in '+model+'. Could you send a photo of the label, confirm the contents and availability, and quote the total including applicable taxes and delivery?',
+   'Saya berminat dengan '+model+'. Boleh berikan gambar label, sahkan kandungan serta ketersediaan dan nyatakan jumlah harga termasuk cukai yang berkenaan dan penghantaran?',
+   'Je souhaite obtenir un devis pour '+model+'. Pourriez-vous joindre une photo de l’étiquette, confirmer le contenu et la disponibilité, et préciser le prix total avec les taxes applicables et la livraison ?',
+   'Me interesa '+model+'. ¿Podrían enviarme una foto de la etiqueta, confirmar el contenido y la disponibilidad e indicar el precio total con los impuestos aplicables y el envío?'
+  ]);
+  add(['On delivery','Semasa penerimaan','À la réception','Al recibir el pedido'],[
+   'Match the label, reference and quantity to the invoice before discarding the packaging. Photograph any discrepancy and keep the order details for follow-up or reordering.',
+   'Padankan label, rujukan dan kuantiti dengan invois sebelum membuang bungkusan. Ambil gambar jika ada perbezaan dan simpan maklumat pesanan untuk susulan atau pesanan semula.',
+   'Avant de jeter l’emballage, comparez l’étiquette, la référence et la quantité à la facture. Photographiez tout écart et gardez les détails de commande pour le suivi ou le réassort.',
+   'Antes de desechar el embalaje, compara la etiqueta, la referencia y la cantidad con la factura. Fotografía cualquier diferencia y conserva los datos para consultas o futuros pedidos.'
+  ]);
+  return rows;
+ }
+ const sources=new WeakMap();
+ function refresh(lang){
+  for(const section of document.querySelectorAll('[data-product-guide]')){
+   const source=sources.get(section);
+   if(source&&section.lang!==lang)mount(source.node,source.p,lang);
+  }
+ }
+ function mount(node,p,lang=document.documentElement.lang){
   if(!node)return;
   const section=document.createElement('section');
-  section.lang='id';section.setAttribute('data-dirac-no-translate','');section.setAttribute('data-product-guide','');
-  for(const [h,v] of describe(p)){
+  if(!['en','ms','fr','es'].includes(lang))lang='id';
+  sources.set(section,{node,p});
+  section.lang=lang;section.setAttribute('data-dirac-no-translate','');section.setAttribute('data-product-guide','');
+  const local=lang==='id'?p:{...p,title:globalThis.SiteCoreI18n?.text?.(p.title)||p.title};
+  for(const [h,v] of localGuide(local,lang)){
    const a=document.createElement('h3'),b=document.createElement('p');
    a.textContent=h;b.textContent=v;section.append(a,b);
   }
@@ -170,7 +312,7 @@ const DiracGuide=(()=>{
    if(old)old.replaceWith(section);else node.append(section);
   }
  }
- return Object.freeze({identify,possible,describe,mount,facets:null});
+ return Object.freeze({identify,possible,describe,mount,refresh,facets:null});
 })();
 
 (() => {
@@ -415,7 +557,7 @@ const DiracGuide=(()=>{
           if (wanted !== null) node.setAttribute(attribute, wanted);
         }
       }
-      for (const link of document.querySelectorAll('a[data-keep-language]')) {
+      for (const link of document.querySelectorAll('a[data-keep-language], a[href*="laboratorium.html"], a[href*="parfum-"], a[href*="kontak.html"]')) {
         const href = link.getAttribute('href');
         if (!href || href.startsWith('#')) continue;
         const target = new URL(href, page);
@@ -595,7 +737,7 @@ const DiracGuide=(()=>{
       text(card.price, entry.priceLabel || '');
       text(card.contact, entry.quoteLabel);
     }
-    if (card.expander?.open && card.description && card.descriptionLanguage !== language && entry) {
+    if (card.description && card.descriptionLanguage !== language && entry) {
       replaceParagraphs(card.description, entry.description);
       card.descriptionLanguage = language;
     }

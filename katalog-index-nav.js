@@ -44,7 +44,8 @@ const DiracBrowse=(()=>{
    if(lab&&DiracLabWithdrawn(id))throw Error('Unavailable product');
    return {id,packet:(slots[j]>>>11)&(lab?7:1)};
   };
-  const select=(values,results)=>{
+  const {order,alphabetical,byPrice}=DiracFacetOrder(lab,slots,price,prices,az,rank,from);
+  const select=async(values,results,lang)=>{
    const [type,key,range]=values,sort=values[lab?2:3],id=keys.indexOf(key);
    const accepts=j=>{
     const v=slots[j];
@@ -55,21 +56,21 @@ const DiracBrowse=(()=>{
     return range==='all'||!!n&&(range==='under500'?n<5e5:range==='500to1500'?n>=5e5&&n<=15e5:range==='1500to3000'?n>15e5&&n<=3e6:n>3e6);
    };
    const direction=sort==='price-low'||sort==='price-asc'?1:sort==='price-high'||sort==='price-desc'?-1:0;
-   const compare=direction?(a,b)=>direction*(price[a]-price[b])||a-b:sort==='name'?(a,b)=>rank[a]-rank[b]:null;
    if(results){
     const kept=results.filter(r=>accepts(from(r.id)));
-    if(compare)kept.sort((a,b)=>compare(from(a.id),from(b.id)));
+    if(sort==='name')return order(kept,lang,r=>r.id);
+    if(direction)kept.sort((a,b)=>direction*(price[from(a.id)]-price[from(b.id)])||from(a.id)-from(b.id));
     return kept;
    }
+   const source=direction?byPrice(direction):sort==='name'?(await alphabetical(lang)).az:az;
    const a=new Uint32Array(count);
    let n=0;
-   for(let k=0;k<count;k++){const j=az[k];if(accepts(j))a[n++]=j}
+   for(let k=0;k<count;k++){const j=source[k];if(accepts(j))a[n++]=j}
    const out=a.subarray(0,n);
-   if(direction)out.sort(compare);
-   else if(!compare)for(let k=n-1;k>0;k--){const q=Math.floor(Math.random()*(k+1)),x=out[q];out[q]=out[k];out[k]=x}
+   if(!direction&&sort!=='name')for(let k=n-1;k>0;k--){const q=Math.floor(Math.random()*(k+1)),x=out[q];out[q]=out[k];out[k]=x}
    return {length:n,slice:(a,b)=>Array.from(out.subarray(a,b),decode)};
   };
-  return {select,keys};
+  return {select,keys,order};
  }
  return kind=>opening??=open(kind);
 })();
@@ -2108,7 +2109,9 @@ const R=async token=>{
   if(!valid())return;
   const results=L()?await y.matchFor(raw,valid):null;
   if(!valid())return;
-  I=catalogue.select(filters,results);
+  const page=await catalogue.select(filters,results,choose());
+  if(!valid())return;
+  I=page;
   if(results)DiracProductSearch.remember(n,true);
   M=0;W();
  }catch{if(valid())failBrowse()}
@@ -2128,6 +2131,8 @@ const U=()=>{if(!G(-1)&&!y?.page(-1)&&!E(-1))C()};const j=()=>{if(G(1)||y?.page(
  if(N)N.hidden=true;
  if(L())B=setTimeout(R,24,k);else void R(k);
 };
+const prepare=()=>{if(typeof DiracFacetOrder==='function'&&(e!=='lab'||mn))DiracBrowse(e).catch(()=>{})};
+for(const el of u)if(el.tagName==='SELECT'){el.addEventListener('focus',prepare,{once:true});el.addEventListener('pointerdown',prepare,{once:true,passive:true})}
 const z=()=>{if(n){n.value="";globalThis.DiracProductSearch.remember(n,true)}for(const e of u)if(e.tagName==="SELECT")e.selectedIndex=0;O();++k;h=false;g=0;y?.suspend(false);y?.refresh();if(p.length)S();else if(!f)void Y();if(!y)C()};const F=()=>{if(T)q();else if(L())y?.refresh();else if(e==="lab"&&g&&!f)P(g);else S()};const H=[];const Q=(e,t,a)=>{if(e){e.addEventListener(t,a);H.push([e,t,a])}};Q(r,"click",U);Q(s,"click",j);Q(r,"click",()=>diracPageTop(t));Q(s,"click",()=>diracPageTop(t));Q(n,"input",J);Q(document,"dirac:product-preview-language",F);for(const e of u){if(e.tagName==="BUTTON")Q(e,"click",z);else Q(e,"change",q)}const V=()=>{y?.cleanup();H.forEach((([e,t,a])=>e.removeEventListener(t,a)));b?.remove()};let X;function Y(){return X||=(async()=>{try{const t=await(primeInitial(e)||readGroup(e,initialGroupIndex(e)));x=(mn?mn.prioritize:sample)(t.records.filter((t=>t.kind===e&&(e==="lab"?!DiracLabWithdrawn(t.key):perfumeShowcase(t)))),1000);p=x.slice(0,52).map((t=>makeProduct(t,e)));if(!p.length)throw Error("No catalogue preview records");if(!f)S()}catch{X=null;if(!f&&!L()){t.inert=false;t.setAttribute("aria-busy","false");a.classList.remove("catalogue-search-busy");globalThis.DiracProductSearch.unavailable(a,(()=>{initialLoading(t,a);void Y()}))}}})()}if(!L())void Y();if(!y)C();return{get keys(){return x?x.map(e=>e.key):[]},page:()=>1+g/1000,full:m,cleanup:V}};
   const prioritize=(rows,productOf,stage)=>{
     if(!stage)return rows;
