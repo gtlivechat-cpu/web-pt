@@ -13,6 +13,7 @@ const chooser=a=>a[Math.floor(rnd()*a.length)];
 const langs=['id','en','ms','fr','es'];
 let lang=0;
 const words={
+returnBase:'Kembali ke pangkalan|Return to base|Kembali ke pangkalan|Retour à la base|Volver a la base',
 roadBay:'Kota|City|Bandar|Ville|Ciudad',
 skyBay:'Hanggar|Hangar|Hangar|Hangar|Hangar',
 warBay:'Tempur AI|AI combat|Tempur AI|Combat IA|Combate IA',
@@ -2387,24 +2388,51 @@ function buildIsland(){
   }
   if(!simple){block(steel,x+3,h,z,w*.38,1.2,d*.65);obstacles[obstacles.length-1].h+=1.2}
  }
+ // Clip lower surfaces once at build time. Even with a shallow mobile depth
+ // buffer, no ocean, beach or turf triangle can show through the runway.
+ let groundTiles=[];
+ function surface(c,x,z,w,d){
+  const l=x-w/2,r=x+w/2,t=z-d/2,b=z+d/2,next=[];
+  for(const cell of groundTiles){
+   const [k,a,u,e,v]=cell;
+   if(e<=l||a>=r||v<=t||u>=b){next.push(cell);continue}
+   if(a<l)next.push([k,a,u,l,v]);
+   if(e>r)next.push([k,r,u,e,v]);
+   if(u<t)next.push([k,Math.max(l,a),u,Math.min(r,e),t]);
+   if(v>b)next.push([k,Math.max(l,a),b,Math.min(r,e),v]);
+  }
+  next.push([c,l,t,r,b]);groundTiles=next;
+ }
+ function panels(c,x,y,z,w,d,size){
+  const rows=Math.ceil(d/size),cols=Math.ceil(w/size);
+  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)
+   flat(c,x+w*((j+.5)/cols-.5),y,z+d*((i+.5)/rows-.5),w/cols,d/rows);
+ }
  function apron(){
   for(const s of [-1,1]){
-   const x=s*267,z=s*441;
-   flat(road,x,.014,0,21,1320);
-   flat(road,s*366,.016,z,594,20);
-   flat(road,s*665,.017,0,25,1353);
-   flat(road,0,.016,s*665,1305,25);
+   surface(road,s*267,0,21,1320);
+   surface(road,s*366,s*441,594,20);
+   surface(road,s*665,0,25,1353);
+   surface(road,0,s*665,1305,25);
+   surface(base,s*150,0,186,842);
+   surface(road,s*74,0,26,820);
+   for(const v of [-386,0,386])surface(road,s*46,v,58,26);
+  }
+  surface(base,-646,0,204,408);
+  surface(0x848f90,0,0,49,1076);
+  surface(0x3f4b60,0,0,42,1060);
+  for(const [c,l,t,r,b] of groundTiles)
+   panels(c,(l+r)/2,0,(t+b)/2,r-l,b-t,c===0x3f4b60?30:96);
+  for(const s of [-1,1]){
+   const x=s*267;
    for(let q=-638;q<660;q+=simple?80:44){
     flat(paper,x,.029,q,.58,14);
     flat(paint,s*665,.029,q,.58,14);flat(paint,q,.029,s*665,14,.58);
    }
    // Aprons linked to the main strip by curved yellow taxi lines.
-   flat(base,s*150,.018,0,186,842);
-   flat(road,s*74,.021,0,26,820);
-   flat(paint,s*74,.04,0,.52,776);
+   panels(paint,s*74,.04,0,.52,776,40);
    for(const j of [-1,0,1]){
     const v=j*386;
-    flat(road,s*46,.024,v,58,26);
     flat(paint,s*38,.045,v,43,.55);
     for(const t of [-1,1]){
      const a=[s*59,.048,v],b=[s*74,.048,v+t*15];
@@ -2413,12 +2441,10 @@ function buildIsland(){
    }
   }
   // Bold piano keys, aim marks and mirrored runway designators 36 / 18.
-  flat(0x848f90,0,.021,0,49,1076);
-  flat(0x3f4b60,0,.026,0,42,1060);
   for(let z=-451;z<460;z+=27)flat(paper,0,.054,z,1.2,14);
   for(const s of [-1,1]){
-   flat(paper,s*20,.06,0,.53,1058);
-   flat(0xecc165,s*21.8,.06,0,.27,1058);
+   panels(paper,s*20,.06,0,.53,1058,30);
+   panels(0xecc165,s*21.8,.06,0,.27,1058,30);
    for(let z=-523;z<=524;z+=simple?46:23)flat(0xffd057,s*22.65,.086,z,1.22,2.6);
    flat(paper,0,.064,s*528,40,1.28);
    for(let m=0;m<6;m++)for(const t of [-1,1])flat(paper,t*(2.2+m*3),.069,s*510,1.72,22);
@@ -2446,9 +2472,14 @@ function buildIsland(){
  }
  buffer=[];origin();
  try{
-  flat(0x1684a2,0,-1.4,0,3400,3400);
   for(const s of [-1,1]){
-   flat(0x3ccac0,0,-1.15,s*777,1640,86);flat(0x3ccac0,s*777,-1.13,0,83,1467);
+   panels(0x1684a2,0,-1.4,s*1260,3400,880,256);
+   panels(0x1684a2,s*1260,-1.4,0,880,1640,256);
+   panels(0x3ccac0,0,-1.4,s*785,1640,70,128);
+   panels(0x3ccac0,s*785,-1.4,0,70,1500,128);
+   const edge=s*750;
+   quad(0xe7c793,[-750,0,edge],[750,0,edge],[750,-1.4,edge],[-750,-1.4,edge],.86);
+   quad(0xe7c793,[edge,0,-750],[edge,0,750],[edge,-1.4,750],[edge,-1.4,-750],.76);
    for(let i=0;i<5;i++){
     const x=s*(992+(i%2)*100),z=i*370-725,r=110+(i%3)*31;
     pillar(0x67a178,x,-1,z,r,61+i*9,19,7);
@@ -2459,11 +2490,11 @@ function buildIsland(){
     flat(0x9bddda,u,-.92,q,33,1.12);flat(0x9bddda,q,-.92,u,1.28,19);
    }
   }
-  block(0xe7c793,0,-1.4,0,1500,1.34,1500);
-  flat(0x83ac64,0,0,0,1430,1430);
+  surface(0xe7c793,0,0,1500,1500);
+  surface(0x83ac64,0,0,1430,1430);
   for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
    if(i===0||(i+j)%2===0)continue;
-   flat([0x96b461,0x76a464,0x8fb968][(i*j+15)%3],196*i,.006,196*j,190,186);
+   surface([0x96b461,0x76a464,0x8fb968][(i*j+15)%3],196*i,196*j,190,186);
   }
   apron();pad(-106,-290);pad(-106,-211);
   watchtower(95,-202);wind(56,-265);wind(-55,305);
@@ -2511,7 +2542,6 @@ function buildIsland(){
    }
   }
   // Western container quay and twin gantry cranes.
-  flat(base,-646,.02,0,204,408);
   block(steel,-782,-1.35,0,72,1.42,80);
   if(!simple)for(let i=0;i<6;i++)for(let j=0;j<3;j++){
    container(-573-j*23,i*42-123,[red,0x217b91,orange][(i+j)%3],(i+j)%2===1);
@@ -2572,6 +2602,7 @@ function flightLabel(k){
  return t(({board:bay===2?'fire':'pilot',turbo:tank?'turbo':'rise',drift:tank?'parkBrake':'sink',up:'thrust',down:'slow'})[k]||k);
 }
 function hangarMenu(){
+ put($('reset'),t(bay?'returnBase':'reset'));
  bays.forEach((b,i)=>b.setAttribute('aria-pressed',String(bay===i)));
  const open=bay!==0;
  for(const e of [$('road-modes'),$('road-cars'),$('road-info'),$('road-area'),$('road-tips')])e.hidden=open;

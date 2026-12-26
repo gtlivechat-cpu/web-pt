@@ -370,3 +370,6 @@ html:has(#ta-game[open]){overflow:hidden!important}
  #ta-game #ta-fleet strong{font-size:12px}
 }
 @media(pointer:coarse){#ta-game #ta-flight-tip{display:none}}
+@media(max-height:465px){
+ #ta-game.ta-sortie #ta-sheet{border-top:calc(56px + env(safe-area-inset-top)) solid transparent;padding-top:0}
+}
