@@ -8038,14 +8038,14 @@ function compactProductView(r,l){
 }
 function compactHubView(l){
   const title=compactLex('hub',l),summary=compactLex('choose',l);
-  const section=kind=>'<section><h2>'+escapeMarkup(compactLex(kind,l))+'</h2><ul>'+compactTopics.filter(c=>c.kind===kind).map(c=>'<li>'+compactLink(c.titles[l],compactHref('daftar',compactSliceCode(c,1),l))+' ('+c.keys.length+')</li>').join('')+(kind==='lab'?Object.keys(laboratoryBrandTopics).map(slug=>'<li>'+compactLink(workbookTopicText(slug,l).title,'./laboratorium.html?topik='+slug+(l==='id'?'':'&lang='+l))+' ('+workbookTopics[slug].count+')</li>').join('')+
+  const section=kind=>'<section><h2>'+escapeMarkup(compactLex(kind,l))+'</h2><ul>'+compactTopics.filter(c=>c.kind===kind).map(c=>'<li>'+compactLink(c.titles[l],compactHref('daftar',compactSliceCode(c,1),l))+' ('+(c.kind==='lab'?c.keys.filter(x=>!isWithdrawnLab('l'+x)).length:c.keys.length)+')</li>').join('')+(kind==='lab'?Object.keys(laboratoryBrandTopics).map(slug=>'<li>'+compactLink(workbookTopicText(slug,l).title,'./laboratorium.html?topik='+slug+(l==='id'?'':'&lang='+l))+' ('+workbookTopics[slug].count+')</li>').join('')+
     '<li>'+compactLink(illustrationTopicLabels[languages.indexOf(l)], './laboratorium.html?topik=ilustrasi-produk'+(l==='id'?'':'&lang='+l))+
     ' ('+illustratedCodes.length+')</li>':'')+'</ul></section>';
   return {field:'daftar',value:'produk',title:title+' · PT DINCORP INOVASI ASIA',summary,keywords:[compactLex('lab',l),compactLex('perfume',l),title].join(', '),image:'',alt:'',html:compactArticle('CollectionPage',l,'produk',compactSelection('daftar','produk',l)+'<nav>'+compactLink(compactLex('home',l),'./index.html'+(l==='id'?'':'?lang='+l))+'</nav><h1 itemprop="name">'+escapeMarkup(title)+'</h1><p>'+escapeMarkup(summary)+'</p>'+section('lab')+section('perfume'),title+' · PT DINCORP INOVASI ASIA',summary,[compactLex('lab',l),compactLex('perfume',l),title].join(', '))};
 }
 async function compactTopicView(g,n,l,load){
   const count=Math.ceil(g.keys.length/100),id=compactSliceCode(g,n);
-  const keys=g.keys.slice((n-1)*100,n*100).map(x=>(g.kind==='lab'?'l':'p')+x),rows=await load(keys);
+  const keys=g.keys.slice((n-1)*100,n*100).map(x=>(g.kind==='lab'?'l':'p')+x).filter(k=>g.kind!=='lab'||!isWithdrawnLab(k)),rows=await load(keys);
   const list=rows.map(r=>[r.key,compactLocale(r,l).name]);
   const slice=compactLex('page',l)+' '+n+'/'+count,tag=g.titles[l],type=compactLex(g.kind,l);
   const title=tag+' · '+type+' · '+slice,summary=tag+' · '+type+'. '+slice+'. '+list.slice(0,3).map(r=>r[1]).join(' · ');
@@ -9213,7 +9213,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='gzuYyGuig3XgQpDfFJZU6TCHYC72LYvtHAhI8kNUKofvql7tgQECPtqRi0IzQNQMFYOAhZQQBkdo3x2swJ/okA==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='MPnbo6bF+SfzzZdm+pIufKS+ST8aCBJDSxbQY+JvTG4FOmQykcYmwMDPapnAGM3JXG5sjgOsBaTjP16+7qkWIQ==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');

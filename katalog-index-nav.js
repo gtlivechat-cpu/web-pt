@@ -5502,7 +5502,7 @@ if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname)) {
       const section=el('section'),ul=el('ul');
       section.append(el('h2',label(kind)));
       for(const group of groups.filter(g=>g.kind===kind)){
-        const li=el('li');li.append(link(group.titles[lang],topic(group,1)),' ('+group.keys.length+')');ul.append(li);
+        const li=el('li');li.append(link(group.titles[lang],topic(group,1)),' ('+(group.kind==='lab'?group.keys.filter(k=>!DiracLabWithdrawn(k)).length:group.keys.length)+')');ul.append(li);
       }
       section.append(ul);view.append(section);
     }
@@ -5512,7 +5512,7 @@ if (/(?:^|\/)produk(?:\.html)?\/?$/i.test(location.pathname)) {
     const [code,p]=listing.split('-'),page=Number(p),group=groups.find(g=>g.id===code);
     if(!group || page<1 || page>Math.ceil(group.keys.length/100)) return;
     const total=Math.ceil(group.keys.length/100), slice=label('page')+' '+page+'/'+total;
-    const keys=group.keys.slice((page-1)*100,page*100);
+    const keys=group.keys.slice((page-1)*100,page*100).filter(k=>group.kind!=='lab'||!DiracLabWithdrawn(k));
     const rows=await Promise.all(keys.map(k=>globalThis.DiracCatalogImport.product(k)));
     const crumb=el('nav');crumb.append(link(label('hub'),address('daftar','produk')),' / '+label(group.kind));
     view.append(crumb);title(group.titles[lang]);view.append(el('p',slice));
