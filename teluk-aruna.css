@@ -332,3 +332,41 @@ html:has(#ta-game[open]){overflow:hidden!important}
  #ta-game #ta-guide .ta-route>div{padding:9px}
  #ta-game #ta-guide .ta-route p{font-size:13px}
 }
+
+/* Hanggar dan pertahanan Pulau Sagara */
+#ta-game .ta-bays,#ta-game #ta-fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#ta-game .ta-bays{background:#061729;border-radius:15px;margin:0 0 12px;padding:4px;gap:3px}
+#ta-game .ta-bays button{background:transparent;border-color:transparent;padding:6px 2px;gap:5px;min-height:40px;color:#cadaeb!important;font-size:14px}
+#ta-game .ta-bays button svg{width:19px;height:19px;stroke-width:1.8;flex-shrink:0}
+#ta-game .ta-bays button[aria-pressed="true"]{color:#042e37!important;background:#66f1d5}
+#ta-game .ta-bays button[data-ta-bay="2"][aria-pressed="true"]{color:#172439!important;background:#ffce64}
+#ta-game #ta-flight-info{margin:9px 0;color:#79edd9!important;font:750 13px/1.3 system-ui;letter-spacing:.01em}
+#ta-game #ta-fleet button{position:relative;flex-direction:column;background:linear-gradient(163deg,#1d455c,#0c263d);border:1px solid #466179;padding:6px 2px 10px;gap:1px;justify-content:flex-start;border-radius:13px}
+#ta-game #ta-fleet button[aria-pressed="true"]{background:linear-gradient(163deg,#20665f,#0d3741);border-color:#69ffdb;box-shadow:inset 0 0 0 1px #69ffdb}
+#ta-game #ta-fleet button[aria-pressed="true"]::after{content:"✓";color:#65ffda;position:absolute;right:7px;top:3px;font-size:14px}
+#ta-game.ta-battle #ta-flight-info,#ta-game.ta-battle #ta-fleet button[aria-pressed="true"]::after{color:#ffce64!important}
+#ta-game.ta-battle #ta-fleet button[aria-pressed="true"]{background:linear-gradient(163deg,#685036,#252833);border-color:#ffce64;box-shadow:inset 0 0 0 1px #ffce64}
+#ta-game #ta-fleet canvas{position:static;display:block;width:100%;height:auto;max-width:145px;pointer-events:none}
+#ta-game #ta-fleet strong{color:#fff!important;font:750 14px/1.3 system-ui}
+#ta-game #ta-fleet small{color:#d4e7f2!important;font:550 12px/1.25 system-ui}
+#ta-game #ta-flight-tip{color:#bcd6e7!important;font:500 12px/1.55 system-ui;margin:11px 0}
+#ta-game.ta-battle #ta-pad #ta-board{background:#ffca57;color:#091f31!important;border-color:#ffe4a0;letter-spacing:.03em}
+#ta-game.ta-battle #ta-pad #ta-board.ta-held{background:#ff7552!important}
+#ta-game.ta-sortie #ta-pad #ta-board[aria-pressed="true"]{background:#66f1d5;color:#062b38!important}
+@media(max-width:500px){
+ #ta-game .ta-bays button{font-size:12px;gap:3px}
+ #ta-game .ta-bays button svg{width:15px;height:15px}
+ #ta-game #ta-fleet strong{font-size:12px}
+ #ta-game #ta-fleet small{font-size:10px}
+ #ta-game #ta-fleet{gap:4px}
+}
+@media(max-height:465px){
+ #ta-game .ta-bays{margin-bottom:6px;padding:2px}
+ #ta-game .ta-bays button{min-height:32px;font-size:12px}
+ #ta-game #ta-flight-info{font-size:12px;margin:6px 0}
+ #ta-game #ta-fleet canvas{max-width:109px}
+ #ta-game #ta-fleet button{padding:1px 2px 5px}
+ #ta-game #ta-fleet small{font-size:10px}
+ #ta-game #ta-fleet strong{font-size:12px}
+}
+@media(pointer:coarse){#ta-game #ta-flight-tip{display:none}}
