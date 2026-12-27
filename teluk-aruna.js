@@ -27,8 +27,11 @@ baseAI:'Pulau Sagara · Pertahanan|Sagara Island · Defense|Pulau Sagara · Pert
 baseTrain:'Pulau Sagara · Latihan|Sagara Island · Training|Pulau Sagara · Latihan|Île Sagara · Entraînement|Isla Sagara · Entrenamiento',
 goalFly:'Lewati cincin emas. Tahan gas untuk lepas landas. Atur ketinggian dengan Naik dan Turun, atau pilih Pilot otomatis.|Fly through the gold rings. Accelerate to take off. Use Climb and Descend or engage Autopilot.|Terbang melalui gelang emas. Tekan gas untuk berlepas. Laras ketinggian atau pilih Autopilot.|Franchissez les anneaux dorés. Accélérez pour décoller. Ajustez l’altitude ou activez le pilote automatique.|Atraviesa los aros dorados. Acelera para despegar. Ajusta la altura o activa el piloto automático.',
 goalTread:'Lewati gerbang emas dengan tank. Putar di tempat, gunakan Nitro di jalur lurus, atau aktifkan kemudi otomatis.|Drive the tank through gold gates. Pivot in place, boost on straights or use Autopilot.|Pandu kereta kebal melalui gerbang emas. Pusing di tempat atau guna Autopilot.|Passez les portes dorées en char. Pivotez sur place ou utilisez le pilote automatique.|Cruza las puertas doradas en tanque. Gira sobre el sitio o activa el piloto automático.',
-goalFight:'Hadapi gelombang drone. Arahkan ke sasaran lalu tahan Tembak saat bingkai emas muncul. Hindari tembakan merah. Perbaikan otomatis.|Face drone waves. Aim and hold Fire when the frame turns gold. Evade red shots. Repairs are automatic.|Hadapi gelombang dron. Halakan dan tahan Tembak apabila bingkai emas muncul. Elak tembakan merah. Pembaikan automatik.|Affrontez les drones. Visez et maintenez Tir quand le cadre devient doré. Évitez les tirs rouges. Réparation automatique.|Enfrenta oleadas de drones. Apunta y mantén Fuego al ver el marco dorado. Evita los disparos rojos. Reparación automática.',
-fire:'Tembak|Fire|Tembak|Tir|Fuego',
+goalFight:'Tahan Rudal untuk menyerang drone. Lingkaran emas menandai sasaran terkunci. Rudal mengejar sasaran, tetapi tidak menembus gedung. Hindari tembakan merah.|Hold Missile to engage drones. A gold ring marks a lock. Missiles follow moving targets but cannot pass through buildings. Dodge red fire.|Tahan Peluru berpandu untuk menyerang dron. Bulatan emas menandakan sasaran dikunci. Peluru berpandu mengejar sasaran tetapi tidak menembusi bangunan. Elak tembakan merah.|Maintenez Missile pour attaquer les drones. Un cercle doré indique une cible verrouillée. Les missiles suivent leur cible sans traverser les bâtiments. Évitez les tirs rouges.|Mantén pulsado Misil para atacar a los drones. El círculo dorado indica un blanco fijado. Los misiles siguen el blanco, pero no atraviesan edificios. Esquiva los disparos rojos.',
+locked:'Terkunci|Locked|Dikunci|Verrouillé|Fijado',
+seeking:'Melacak|Tracking|Menjejak|Poursuite|Rastreo',
+scanning:'Memindai|Scanning|Mengimbas|Recherche|Buscando',
+fire:'Rudal|Missile|Peluru berpandu|Missile|Misil',
 pilot:'Pilot otomatis|Autopilot|Autopilot|Pilote auto|Piloto auto',
 pilotOn:'Otomatis|Auto|Auto|Auto|Auto',
 manualPilot:'Manual|Manual|Manual|Manuel|Manual',
@@ -2647,13 +2650,13 @@ function vehicleSpawn(){
 }
 function startSortie(){
  station=squad[craft].radio;parked=null;marker=null;vehicleSpawn();
- air={auto:false,hp:100,heat:0,delay:0,shield:3,targets:[],ammo:[],bits:[],repair:0,transition:0,lock:null,hit:0,ko:0,edge:false};
+ air={auto:false,hp:100,heat:0,delay:0,shield:3,targets:[],ammo:[],bits:[],repair:0,transition:0,lock:null,tracking:0,port:1,hit:0,ko:0,edge:false};
  if(bay===2)spawnSquad();else nextBeacon();
  save();go();
 }
 function recoverFlight(){
  vehicleSpawn();air.hp=100;air.heat=air.delay=air.repair=air.hit=0;air.shield=4;air.auto=false;
- air.ammo.length=0;air.bits.length=0;air.edge=false;air.lock=null;
+ air.ammo.length=0;air.bits.length=0;air.edge=false;air.lock=null;air.tracking=0;air.port=1;
  if(bay===2)spawnSquad();
  labels();toast(t('repaired'));
 }
@@ -2730,29 +2733,81 @@ function hurtFlight(power){
  scatter(hero,10,true);crashSound(.76,'car');
  if(!air.hp){air.repair=2.2;air.auto=false;air.ammo.length=0;scatter(hero,38);toast(t('repairing'),2.25)}
 }
-function shot(target,fromDrone){
- const enemy=!!fromDrone,body=fromDrone||hero,tank=craft===5;
- const yaw=body.a+(!enemy&&tank?body.turret:0),reach=enemy?1.4:tank?5.6:craft===4?6.3:3.7;
- const speed=enemy?68+Math.min(26,round*2):tank?232:333;
- const x=body.x+sin(yaw)*reach,z=body.z+cos(yaw)*reach,y=body.y+(enemy?.5:tank?1.92:craft===4?1.76:.87);
- let dx=sin(yaw),dy=body.pitch||0,dz=cos(yaw);
- if(target){
-  const lead=length3(body,target)/speed;
-  dx=target.x-x+(enemy?hero.v*sin(hero.a)*.48:target.vx)*lead;
-  dz=target.z-z+(enemy?hero.v*cos(hero.a)*.48:target.vz)*lead;
-  dy=target.y+(enemy?squad[craft].eye*.74:.55)-y+target.vy*lead;
+// HUD and seeker share a visible target. A launched rocket remembers it when the pilot turns.
+function launchTone(port){
+ if(muted||!audio||!fxGain||!prefs.effects)return;
+ crashSound(craft===5?.56:.33,'metal');
+ if(!noiseClip)return;
+ const n=audio.currentTime,jet=audio.createBufferSource(),tone=audio.createBiquadFilter(),env=audio.createGain();
+ jet.buffer=noiseClip;jet.playbackRate.value=.64;
+ tone.type='bandpass';tone.Q.value=.73;
+ tone.frequency.setValueAtTime(430,n);tone.frequency.exponentialRampToValueAtTime(3250,n+.081);
+ tone.frequency.exponentialRampToValueAtTime(350,n+.64);
+ env.gain.setValueAtTime(.02,n);env.gain.linearRampToValueAtTime(.48,n+.056);
+ env.gain.exponentialRampToValueAtTime(.0001,n+.7);
+ jet.connect(tone);tone.connect(env);
+ if(audio.createStereoPanner){
+  const pan=audio.createStereoPanner();
+  pan.pan.setValueAtTime(port*.58,n);pan.pan.linearRampToValueAtTime(0,n+.46);
+  env.connect(pan);pan.connect(fxGain);
+ }else env.connect(fxGain);
+ jet.start(n);jet.stop(n+.71);
+}
+function launchRocket(target){
+ const h=hero,a=air,tank=craft===5,jet=craft===4;
+ if(a.repair>0||a.delay>0||a.transition||a.ammo.length>=45)return;
+ const port=tank?0:(a.port=-a.port),yaw=h.a+(tank?h.turret:0);
+ const reach=tank?5.6:jet?2.15:1.93,off=port*(jet?3.07:2.37);
+ const x=h.x+sin(yaw)*reach+cos(yaw)*off,z=h.z+cos(yaw)*reach-sin(yaw)*off;
+ const y=h.y+(tank?1.92:jet?1.26:1.04)+h.pitch*reach+h.roll*off;
+ if(y<.14||shotBlocked(h.x,h.y+squad[craft].eye,h.z,x-h.x,y-h.y-squad[craft].eye,z-h.z)){
+  a.delay=.25;return;
  }
+ const speed=(tank?52:jet?67:47)+Math.max(0,h.v),angle=yaw+port*.077;
+ const loft=clamp(h.pitch+(tank?.21:.116),.02,.42),flat=speed*cos(loft);
+ a.ammo.push({x,y,z,u:sin(angle)*flat,v:speed*sin(loft),w:cos(angle)*flat,enemy:false,
+  missile:true,target,age:0,life:4.2,trail:[{x,y,z}],trace:0});
+ h.flash=.13;
+ a.delay=tank?.91:jet?.46:.59;
+ a.heat=Math.min(1,a.heat+(tank?.46:jet?.32:.36));
+ if(a.heat>=.99){a.delay=1.65;toast(t('cooling'),1.6)}
+ shake=tank?.19:.095;
+ launchTone(port);
+}
+function shot(target,fromDrone){
+ if(!fromDrone){launchRocket(target);return}
+ const body=fromDrone,yaw=body.a,speed=68+Math.min(26,round*2);
+ const x=body.x+sin(yaw)*1.4,z=body.z+cos(yaw)*1.4,y=body.y+.5;
+ const lead=length3(body,target)/speed;
+ const dx=target.x-x+hero.v*sin(hero.a)*.48*lead,dz=target.z-z+hero.v*cos(hero.a)*.48*lead;
+ const dy=target.y+squad[craft].eye*.74-y+target.vy*lead;
  const inv=speed/Math.max(.001,hypot(dx,dy,dz));
  if(air.ammo.length<45&&!shotBlocked(body.x,y,body.z,x-body.x,0,z-body.z))
-  air.ammo.push({x,y,z,u:dx*inv,v:dy*inv,w:dz*inv,enemy,life:enemy?4:1.35});
+  air.ammo.push({x,y,z,u:dx*inv,v:dy*inv,w:dz*inv,enemy:true,life:4});
  body.flash=.11;
- if(!enemy){
-  air.delay=tank?.69:craft===4?.135:.16;
-  air.heat=Math.min(1,air.heat+(tank?.32:.122));
-  if(air.heat>=.99){air.delay=1.65;toast(t('cooling'),1.6)}
-  shake=tank?.25:.066;chime(tank?126:430,tank?38:83,tank?.28:.098,.09);
-  if(tank)crashSound(.59,'metal');
+}
+function guideRocket(b,dt){
+ b.age+=dt;b.trace+=dt;
+ if(b.trace>=.033){
+  b.trace%=.033;
+  if(b.trail.length===14)b.trail.shift();
+  b.trail.push({x:b.x,y:b.y,z:b.z});
  }
+ const speed=hypot(b.u,b.v,b.w),next=Math.min(craft===4?288:204,speed+dt*(craft===4?192:159));
+ let bearing=Math.atan2(b.u,b.w),pitch=Math.atan2(b.v,hypot(b.u,b.w));
+ if(!b.target?.hp)b.target=air.lock?.hp?air.lock:null;
+ const e=b.target;
+ if(e){
+  const range=length3(b,e),lead=Math.min(.48,range/Math.max(next,66))*.81;
+  const dx=e.x+e.vx*lead-b.x,dz=e.z+e.vz*lead-b.z;
+  const loft=Math.min(5,range*.043)*clamp(1-b.age/.56,0,1);
+  const dy=e.y+.55+loft+e.vy*lead-b.y;
+  const turnRate=dt*(5.8+clamp((35-range)*.64,0,16));
+  bearing+=clamp(circle(Math.atan2(dx,dz)-bearing),-turnRate,turnRate);
+  pitch=towards(pitch,Math.atan2(dy,hypot(dx,dz)),turnRate);
+ }else pitch=towards(pitch,0,dt*.41);
+ const flat=next*cos(pitch);
+ b.u=flat*sin(bearing);b.v=next*sin(pitch);b.w=flat*cos(bearing);
 }
 // Closest point on this step's shot segment, so a fast bolt cannot skip a drone.
 function passes(b,p,dt,r,h){
@@ -2780,15 +2835,20 @@ function dogfight(dt){
   if(e.cooldown<=0&&d<range&&a.repair<=0){
    shot(h,e);e.cooldown=Math.max(1.35,3.7-round*.11)+rnd()*1.1;
   }
-  const angle=abs(circle(Math.atan2(-dx,-dz)-h.a)),metric=d+angle*82;
-  if((tank||angle<.82)&&d<304&&metric<rank){target=e;rank=metric}
+  const angle=abs(circle(Math.atan2(-dx,-dz)-h.a)),range3=length3(h,e);
+  const metric=range3+angle*(tank?48:85)-(a.lock===e?29:0),eyeY=h.y+squad[craft].eye;
+  if(range3<425&&metric<rank&&!shotBlocked(h.x,eyeY,h.z,-dx,e.y+.55-eyeY,-dz)){
+   target=e;rank=metric;
+  }
  }
+ a.tracking=target?Math.min(1,(target===a.lock?a.tracking:0)+dt*4.3):0;
  a.lock=target;
  const ideal=target&&tank?circle(Math.atan2(target.x-h.x,target.z-h.z)-h.a):0;
  h.turret=circle(h.turret+clamp(circle(ideal-h.turret),-dt*3.4,dt*3.4));
  if(held('board')&&a.delay<=0&&(!tank||!target||abs(circle(ideal-h.turret))<.14))shot(target,null);
  for(let i=a.ammo.length-1;i>=0;i--){
   const b=a.ammo[i];
+  if(b.missile)guideRocket(b,dt);
   b.x+=b.u*dt;b.y+=b.v*dt;b.z+=b.w*dt;b.life-=dt;
   let gone=b.life<0||b.y<0||shotBlocked(b.x,b.y,b.z,-b.u*dt,-b.v*dt,-b.w*dt);
   if(!gone&&b.enemy){
@@ -2797,10 +2857,10 @@ function dogfight(dt){
    }
   }else if(!gone){
    for(const e of a.targets)if(e.hp>0&&passes(b,e,dt,2.12,.55)){
-    gone=true;e.hp=Math.max(0,e.hp-(tank?4:1));e.hit=.14;a.hit=.15;scatter(e,5);
+    gone=true;e.hp=Math.max(0,e.hp-(tank?5:2));e.hit=.14;a.hit=.15;scatter(e,13);
     if(!e.hp){
      scatter(e,23);crashSound(.49,'metal');addXP(60);a.ko++;
-     if(a.lock===e)a.lock=null;
+     if(a.lock===e){a.lock=null;a.tracking=0}
      toast('+'+60+' XP  ·  '+a.ko+' '+t('drone'),1);
     }else chime(1100,670,.08);
     break;
@@ -2841,15 +2901,17 @@ function updateSortie(dt){
   if(assist){
    h.throttle=heli?34:craft===3?61:49;
    if(abs(heading)>.64)h.throttle=heli?9:takeoff+6;
-   h.alt=marker.y;
+   h.alt=marker.y;h.manualClimb=false;
   }else{
    if(thrust)h.throttle=s.speed;
    if(slow)h.throttle=0;
-   if(lift){
-    h.alt=Math.min(188,Math.max(h.alt,h.y)+dt*(heli?19:36));
-    if(!heli)h.throttle=Math.max(h.throttle,takeoff+10);
-   }else if(sink)h.alt=Math.max(.12,Math.min(h.alt,h.y)-dt*(heli?16:27));
+   if(lift||sink){
+    // Lead by one braking distance. Releasing the control captures the level actually reached.
+    h.alt=Math.max(.12,h.y+(lift?(heli?14:24):heli?-13:-20));
+    if(lift&&!heli)h.throttle=Math.max(h.throttle,takeoff+10);
+   }else if(h.manualClimb)h.alt=Math.max(.12,h.y+h.vy*abs(h.vy)/50);
    else if(thrust&&h.y<1&&h.alt<1)h.alt=48;
+   h.manualClimb=lift||sink;
   }
   h.v=towards(h.v,h.throttle,dt*s.acc*(slow?1.65:1));
   const liftOK=heli||h.v>=takeoff;
@@ -2966,6 +3028,46 @@ function craftShadow(h){
  }
  origin();
 }
+function drawRocket(b){
+ const d=Math.max(1,hypot(b.u,b.v,b.w)),x=b.u/d,y=b.v/d,z=b.w/d,a=Math.atan2(x,z);
+ const c=cos(a),s=sin(a),k=hypot(x,z);
+ const p=(v,u=0,h=0)=>[b.x+v*x+u*c-s*y*h,b.y+v*y+h*k,b.z+v*z-u*s-c*y*h];
+ rod(0xe5e8d2,p(-1.1),p(.86),.31);
+ rod(0x323c50,p(-1.36),p(-1.03),.35);
+ rod(0xff8023,p(.34),p(.53),.331);
+ const nose=p(1.56),t=p(.84,0,.19),l=p(.84,-.19),r=p(.84,.19),m=p(.84,0,-.19);
+ tri(0xffcd78,t,l,nose);tri(0xff9540,t,r,nose);tri(0xc03d13,m,r,nose);tri(0xff5b1a,m,l,nose);
+ const root=p(-.43),tail=p(-1.29);
+ tri(0xcfd9db,root,tail,p(-1.36,.66));tri(0xcfd9db,root,tail,p(-1.36,-.66));
+ tri(0x8ba4c3,root,tail,p(-1.36,0,.66));tri(0x8ba4c3,root,tail,p(-1.36,0,-.66));
+ const fire=p(-3.24-.41*sin(b.age*104));
+ tri(0xff6416,p(-1.29,.19),p(-1.29,-.19),fire);
+ tri(0xffb332,p(-1.29,0,.19),p(-1.29,0,-.19),fire);
+ rod(0xfff7c5,p(-1.38),p(-2.3),.181);
+}
+function exhaustRibbon(b){
+ if(!b.missile)return;
+ const light=screenPoint(b);
+ if(!light||light.z<1)return;
+ const halo=clamp(height*eye.f*.74/light.z,3,32);
+ hud.save();hud.lineCap='round';
+ let last=light;
+ b.trail.slice().reverse().forEach((spot,i)=>{
+  const p=screenPoint(spot);
+  if(p&&last&&p.z>1){
+   const opacity=(1-i/b.trail.length)*.6;
+   hud.strokeStyle=i<1?'#ffc566':'#eef4ed';hud.globalAlpha=opacity;
+   hud.lineWidth=clamp(height*eye.f*(.11+i*.024)/p.z,.85,11);
+   hud.beginPath();hud.moveTo(last.x,last.y);hud.lineTo(p.x,p.y);hud.stroke();
+  }
+  last=p;
+ });
+ hud.globalAlpha=1;
+ const bloom=hud.createRadialGradient(light.x,light.y,0,light.x,light.y,halo);
+ bloom.addColorStop(0,'#fffedf');bloom.addColorStop(.16,'#ffda8bef');bloom.addColorStop(.5,'#ff7a1f6b');bloom.addColorStop(1,'#ed490900');
+ hud.fillStyle=bloom;hud.fillRect(light.x-halo,light.y-halo,halo*2,halo*2);
+ hud.restore();
+}
 function fleetDrawing(){
  buffer=[];origin();
  const h=hero,a=air;
@@ -2988,8 +3090,8 @@ function fleetDrawing(){
  }
  origin();
  for(const b of a.ammo){
-  const c=b.enemy?0xff412a:0x61ffff,f=b.enemy?.064:.024;
-  rod(c,[b.x,b.y,b.z],[b.x-b.u*f,b.y-b.v*f,b.z-b.w*f],b.enemy?.43:.27);
+  if(b.missile){drawRocket(b);continue}
+  rod(0xff412a,[b.x,b.y,b.z],[b.x-b.u*.064,b.y-b.v*.064,b.z-b.w*.064],.43);
   block(0xffed8f,b.x,b.y,b.z,.51,.51,.51);
  }
  for(const p of a.bits){
@@ -3009,6 +3111,7 @@ function flightHUD(){
  const {left,top,sw,mh,mx,my,sx,sy,size}=hudBounds(w,h);
  hud.clearRect(0,0,w,h);hud.save();
  const cx=w*.5,cy=h*.5;
+ if(battle)a.ammo.forEach(exhaustRibbon);
  if(v.hit>0||a.repair>0){
   const grad=hud.createRadialGradient(cx,cy,h*.21,cx,cy,hypot(cx,cy));
   grad.addColorStop(0,'#ff4c2b00');grad.addColorStop(1,a.repair?'#c82a26af':'#ff432980');
@@ -3040,8 +3143,10 @@ function flightHUD(){
   }
   panel(p.x-sz,p.y-sz-8,sz*2,4,2,'#061426cc');panel(p.x-sz,p.y-sz-8,sz*2*e.hp/e.max,4,2,col);
   if(lock){
-   panel(p.x-23,p.y+sz+4,46,16,5,'#071b32ca');
-   text(Math.round(d)+' m',p.x,p.y+sz+12,10,ice,'center',43);
+   hud.strokeStyle=gold;hud.lineWidth=1.85;
+   hud.beginPath();hud.arc(p.x,p.y,sz+3,-pi/2,tau*a.tracking-pi/2);hud.stroke();
+   panel(p.x-24,p.y+sz+6,48,16,5,'#071b32e3');
+   text(Math.round(d)+' m',p.x,p.y+sz+14,10,ice,'center',44);
   }
  }
  if(battle){
@@ -3080,9 +3185,10 @@ function flightHUD(){
  }
  if(nearest){
   const rel=Math.atan2(nearest.x-v.x,nearest.z-v.z)-camHeading;
-  panel(mx-51,my-19,102,38,18);
-  arrow(mx-32,my,rel,10,gold);
-  text(Math.round(length3(v,nearest))+' m',mx+13,my,14,ice,'center',58);
+  panel(mx-51,my-19,102,battle?48:38,battle?12:18);
+  arrow(mx-32,my-(battle?3:0),rel,10,gold);
+  text(Math.round(length3(v,nearest))+' m',mx+13,my-(battle?4:0),14,ice,'center',58);
+  if(battle)text(t(!a.lock?'scanning':a.tracking<1?'seeking':'locked'),mx,my+15,11,a.lock?gold:aqua,'center',89);
  }
  panel(sx-52,sy-23,104,42,12);
  text(Math.round(abs(v.v)*3.6)+' km/h',sx,sy-11,14,ice,'center',89);
