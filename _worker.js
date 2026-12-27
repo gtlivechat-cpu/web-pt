@@ -215,14 +215,20 @@ async function visitArchive(value, format, visit, select) {
   const decoder = new TextDecoder('utf-8', {fatal:true});
   const dictionary = format === 'dictionary';
   const start = format === 'perfume' ? '"products":[' : dictionary ? '{' : '[';
-  const separator = dictionary ? '],"' : '},{"id":';
+  // A JSON string ends at a quote preceded by an even number of backslashes.
+  const dictionaryEnd = /[^\\](?:\\\\)*"\],"/g;
+  const memberEnd = (text, offset) => {
+    if (!dictionary) return text.indexOf('},{"id":', offset);
+    dictionaryEnd.lastIndex = offset;
+    return dictionaryEnd.test(text) ? dictionaryEnd.lastIndex - 3 : -1;
+  };
   const end = format === 'perfume' ? '],"_deferredCards":' : dictionary ? '}' : ']';
   let buffer = '', started = false, finished = false, received = 0;
   const consume = fragment => {
     if (!select(fragment)) return false;
     if (dictionary) {
       // Each member in these verified archives has exactly one array of
-      // strings. Its serialized value cannot contain an unescaped ]," token.
+      // strings. A closing bracket and comma can also occur inside one of them.
       const pair = JSON.parse('{' + fragment + '}');
       const key = Object.keys(pair)[0];
       return visit(key, pair[key]);
@@ -241,7 +247,7 @@ async function visitArchive(value, format, visit, select) {
       started = true;
     }
     let at, from = 0;
-    while ((at = buffer.indexOf(separator, from)) >= 0) {
+    while ((at = memberEnd(buffer, from)) >= 0) {
       if (consume(buffer.slice(from, at + 1))) return;
       from = at + 2;
     }
