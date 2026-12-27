@@ -1763,6 +1763,12 @@ function renderPreview(source, url, page, detail, record, translations) {
   const articleMeta = article ? {'article:published_time':date, 'article:modified_time':modified, 'article:section':section,
     ...(articleImage ? {'og:image':articleImage,'og:image:alt':articleAlt,
       'twitter:image':articleImage,'twitter:image:alt':articleAlt,'twitter:card':'summary_large_image'} : {})} : {};
+  const editionArticle=article&&record.localized===true&&/^w-[a-z0-9][a-z0-9-]{1,107}-[0-9]{5}$/.test(code);
+  if(editionArticle){
+    const icon=articleSeoImage('apple-touch-icon.png',url),alt='PT DINCORP INOVASI ASIA';
+    Object.assign(articleMeta,{'og:image':icon,'og:image:type':'image/png','og:image:width':'180','og:image:height':'180','og:image:alt':alt,
+      'twitter:card':'summary','twitter:image':icon,'twitter:image:alt':alt});
+  }
   const facts = article ? date : sku;
   const productView = !article && !record.workbookTopic && !detail.illustrationTopic && !detail.brandTopic;
   const factualTerms = productView ? [...new Set([title, instrument, record.searchRef, record.code, code, record.brand, record.searchSize, record.searchConcentration, record.category && localize(record.category)].filter(value => value != null && String(value).trim()).map(value => String(value).trim()))].join(', ') : '';
@@ -1775,7 +1781,7 @@ function renderPreview(source, url, page, detail, record, translations) {
   const description = instrument ? descriptionSnippet([instrument,record.searchRef,originalSummary].filter(Boolean).join(' · ')) : originalSummary;
   const news=record.kind==='berita-faktual'||record.kind==='berita-perusahaan';
   const identity=pageIdentity(languageURL(lang),lang,qualified,description,searchTerms,article?
-    {type:news?'NewsArticle':'Article',name:title,section,date,modified,image:articleImage,wordCount:lang==='id'&&Number.isSafeInteger(record.wordCount)&&record.wordCount>0?record.wordCount:null}:
+    {type:news?'NewsArticle':'Article',name:title,section,date,modified,image:articleImage,wordCount:(editionArticle||lang==='id')&&Number.isSafeInteger(record.wordCount)&&record.wordCount>0?record.wordCount:null}:
     productView?{type:'Product',name:title,alternate:instrument||record.alternateName,category,sku:sku||fact('sku'),identifier:record.searchRef||code,
       brand:record.brand||fact('brand'),size:record.searchSize||fact('size'),image:record.image,mpn:record.verifiedPhoto?fact('mpn'):''}:null,!article&&!productView);
   const instrumentName = instrument ? '<p itemprop="alternateName">' + escapeMarkup(instrument) + '</p>' : '';
