@@ -185,4 +185,9 @@ layout: null
   <sitemap><loc>{{o}}/sitemap-manik-34.xml</loc></sitemap>
   <sitemap><loc>{{o}}/sitemap-manik-35.xml</loc></sitemap>
   <sitemap><loc>{{o}}/sitemap-manik-36.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-id.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-en.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-ms.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-fr.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-es.xml</loc></sitemap>
 </sitemapindex>

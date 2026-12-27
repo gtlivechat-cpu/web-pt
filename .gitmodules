@@ -1,0 +1,6 @@
+[submodule "wawasan-1"]
+	path = wawasan-1
+	url = https://github.com/gtlivechat-cpu/khusus-untuk-wawasan-web-pt.git
+[submodule "wawasan-2"]
+	path = wawasan-2
+	url = https://github.com/gtlivechat-cpu/khususuntukwawasanwebpt-2.git

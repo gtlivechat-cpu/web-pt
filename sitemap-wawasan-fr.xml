@@ -1,0 +1,14 @@
+---
+layout: null
+---
+{%- assign o = site.github.url -%}{%- if site.url and site.url != empty -%}{%- assign o = site.url | append: site.baseurl -%}{%- endif -%}{%- assign o = o | replace_first: 'http://', 'https://' -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- capture a -%}{%- include_relative wawasan-1/alamat.json -%}{%- endcapture -%}
+{%- capture b -%}{%- include_relative wawasan-2/alamat.json -%}{%- endcapture -%}
+{%- assign ids = a | append: ',' | append: b | remove: '[' | remove: ']' | remove: '"' | split: ',' -%}
+{%- capture prefix -%}<url><loc>{{o}}/berita-detail.html?id={%- endcapture -%}
+{%- capture suffix -%}&amp;lang=fr</loc></url>{%- endcapture -%}
+{%- assign gap = suffix | append: prefix -%}
+{{ prefix }}{{ ids | join: gap }}{{ suffix }}
+</urlset>
