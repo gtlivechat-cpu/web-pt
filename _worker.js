@@ -985,10 +985,17 @@ async function unpackIllustrations(packet) {
       }
       const length = indices.reduce((sum,j) => sum + pieces[j].length,0);
       if (length < 1000 || length > 6000) throw new Error('Invalid illustrated catalogue description length');
+      const correction=packet.first+index===45657&&imageFile==='buslab507.webp'?[
+      ['Pendingin Sirip Aluminium','Satu pendingin logam berwarna perak dengan deretan sirip lurus dan sejajar.'],
+      ['Aluminium Fin Heat Sink','A silver-colored metal heat sink with rows of straight parallel fins.'],
+      ['Penyejuk Haba Bersirip Aluminium','Penyejuk logam berwarna perak dengan deretan sirip lurus dan selari.'],
+      ['Dissipateur thermique à ailettes en aluminium','Dissipateur métallique argenté muni de rangées d’ailettes droites et parallèles.'],
+      ['Disipador de calor de aletas de aluminio','Disipador metálico de color plateado con filas de aletas rectas y paralelas.']
+      ][i]:null;
       return [languages[i],{
-        title,summary,subcategory,category:equipment[i],unit:'',
-        keywords:[title,subcategory,imageFile.slice(0,-5)].join(', '),
-        get description() { return indices.map(j => pieces[j]).join(''); }
+        title:correction?.[0]||title,summary:correction?.[1]||summary,subcategory,category:equipment[i],unit:'',
+        keywords:[correction?.[0]||title,subcategory,imageFile.slice(0,-5)].join(', '),
+        get description() { const copy=indices.map(j => pieces[j]).join('');return correction?copy.replace(summary,()=>correction[1]).replace(title,()=>correction[0]).replace(title.toLowerCase(),()=>correction[0].toLowerCase()):copy; }
       }];
     }));
     return {
@@ -1043,14 +1050,40 @@ async function illustrationLabRow(env, origin, name, number) {
   const row = rows[number - rows[0]?.id];
   if (row?.id === number) return row;
 }
+function illustrationCard(product,language) {
+  const item=product.locales[language],number='LAB-'+product.id;
+  const i=['id','en','ms','fr','es'].indexOf(language);
+  const label=['Alat Laboratorium','Laboratory equipment','Peralatan makmal','Matériel de laboratoire','Equipos de laboratorio'][i];
+  const terms=[item.title,item.subcategory,label,item.keywords,number,'Sidoarjo','Indonesia','PT DINCORP INOVASI ASIA'];
+  const keys=new Set();
+  const keywords=terms.flatMap(x=>x.split(/,\s+/)).map(x=>x.trim()).filter(x=>{
+    const k=x.toLowerCase();
+    if(!k||keys.has(k))return false;
+    keys.add(k);return true;
+  }).join(', ');
+  let excerpt=item.summary;
+  if(i>0&&!product.assetSet) {
+    const marker=['','Visible details include ','Perincian yang kelihatan termasuk ','Les détails visibles comprennent ','Entre los detalles visibles se distinguen '][i];
+    const details=excerpt.startsWith(marker)?excerpt.slice(marker.length):excerpt;
+    excerpt=[number,item.title,details].join(' · ');
+  }else if(i>0&&excerpt.startsWith(labSetSingle[i])){
+    const features=item.description.split('\n\n',2)[1];
+    excerpt=number+' · '+(features?.startsWith(item.title)?features:item.title+'. '+item.subcategory+'.');
+  }
+  if(i>0&&product.assetSet&&excerpt.length>155&&excerpt.startsWith(labSetIncludes[i])){
+    excerpt=number+' · '+excerpt.slice(labSetIncludes[i].length);
+  }
+  const clean=excerpt.replace(/\s+/g,' ').trim();
+  const summary=clean.length<=155?clean:clean.slice(0,154).replace(/\s+\S*$/,'').replace(/[\s·,.;]+$/,'')+'…';
+  return {keywords,summary};
+}
 function illustrationRecord(item, lang) {
   const local = item.locales[lang], i = languages.indexOf(lang);
-  const title = local.title, code = 'LAB-'+item.id, summary = descriptionSnippet(local.summary);
+  const title = local.title, code = 'LAB-'+item.id, {summary,keywords}=illustrationCard(item,lang);
   const categoryLabel = ['Jenis peralatan','Equipment type','Jenis peralatan','Type de matériel','Tipo de equipo'][i];
   const referenceLabel = ['Kode ilustrasi','Illustration reference','Kod ilustrasi','Référence de l’illustration','Código de ilustración'][i];
   const facts = [[categoryLabel, local.subcategory || local.category, 'category'], [referenceLabel, code, item.assetSet?'sku':'']];
-  const keywords = local.keywords;
-  return {title, summary, code, image:item.imageUrl, searchRef:item.imageFile, localized:true, keywords, verifiedPhoto:true,
+  return {title, summary, code, image:item.imageUrl, searchRef:item.imageFile, localized:true, keywords, illustrationTerms:keywords, verifiedPhoto:true,
     illustratedProduct:true, workbookGroup:'ilustrasi-produk',
     productEntry:{title:title + ' | ' + code + ' | PT DINCORP INOVASI ASIA', summary, alt:title,
       facts, description:local.description.split(/\n\s*\n/), keywords}};
@@ -1782,7 +1815,7 @@ function renderPreview(source, url, page, detail, record, translations) {
   const fact=k=>record.productEntry?.facts?.find(row=>row[2]===k)?.[1];
   const category=localize(asText(record.category))||fact('category');
   const audience=localize(asText(record.audience));
-  const searchTerms=[...new Set([...topicTerms,category,audience,record.alternateName,fact('mpn'),fact('size'),...(record.keywords||'').split(/,\s+/),...factualTerms.split(/,\s+/),'PT DINCORP INOVASI ASIA'].flatMap(t=>String(t??'').trim().split(/,\s+/)).filter(t=>t&&!/\.(?:webp|png|jpg|jpeg|avif)$/i.test(t)))].join(', ');
+  const searchTerms=record.illustrationTerms||[...new Set([...topicTerms,category,audience,record.alternateName,fact('mpn'),fact('size'),...(record.keywords||'').split(/,\s+/),...factualTerms.split(/,\s+/),'PT DINCORP INOVASI ASIA'].flatMap(t=>String(t??'').trim().split(/,\s+/)).filter(t=>t&&!/\.(?:webp|png|jpg|jpeg|avif)$/i.test(t)))].join(', ');
   const originalSummary = record.productEntry?.summary || summary || [title, facts].filter(Boolean).join(' · ');
   const description = instrument ? descriptionSnippet([instrument,record.searchRef,originalSummary].filter(Boolean).join(' · ')) : originalSummary;
   const news=record.kind==='berita-faktual'||record.kind==='berita-perusahaan';
