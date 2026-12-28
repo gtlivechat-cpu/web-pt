@@ -373,3 +373,65 @@ html:has(#ta-game[open]){overflow:hidden!important}
 @media(max-height:465px){
  #ta-game.ta-sortie #ta-sheet{border-top:calc(56px + env(safe-area-inset-top)) solid transparent;padding-top:0}
 }
+
+/* Nusa Rush · the paint arena shares the existing game dialog. */
+#ta-game #ta-pad button.ta-tool{display:inline-flex;flex-direction:row;justify-content:center;gap:7px;width:clamp(100px,27vw,134px);height:46px;font:750 14px/1.1 system-ui,sans-serif;border-radius:24px;padding:0 8px;letter-spacing:0}
+#ta-game #ta-pad button.ta-tool svg{width:20px;height:20px;flex:none;stroke-width:2}
+#ta-game #ta-pad button#ta-paint{background:#ffc550;color:#112235!important;border-color:#fff0b8;box-shadow:0 4px 12px #01142760}
+#ta-game #ta-pad button#ta-paint.ta-held{background:#fff0b8!important}
+#ta-game #ta-pad button#ta-supply{color:#93ffeb!important;border-color:#85f4df;background:#081e32ed}
+#ta-game #ta-pad button#ta-supply:active{color:#102d37!important}
+#ta-game #ta-arsenal{width:min(692px,100%);border-radius:22px;background:radial-gradient(ellipse at 88% -35%,#1b5063,transparent 65%),#0a1f31;padding:clamp(12px,3vw,24px);color:#eefcff}
+#ta-game .ta-arsenal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+#ta-game .ta-arsenal-top div{min-width:0}
+#ta-game .ta-arsenal-top small{color:#71fbe0;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#ta-game #ta-arsenal h3{font:850 clamp(19px,4vw,28px)/1.13 system-ui,sans-serif;color:#f4fcff;margin:2px 0 0;overflow-wrap:anywhere;letter-spacing:-.02em}
+#ta-game .ta-funds{padding:8px 12px;background:#05182b;border:1px solid #657266;border-radius:12px;text-align:right;flex-shrink:0;display:grid;gap:3px}
+#ta-game .ta-funds small{color:#ffe1a7;letter-spacing:.04em}
+#ta-game .ta-funds strong{font:800 19px/1.12 system-ui,sans-serif;color:#ffc756;font-variant-numeric:tabular-nums}
+#ta-game #ta-arsenal p{color:#cfdfeb!important;font:500 13px/1.46 system-ui,sans-serif;margin:9px 0}
+#ta-game .ta-marker-rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#ta-game button.ta-loadout{display:grid;text-align:left;grid-template-columns:1fr auto;gap:3px 7px;padding:10px 12px;border-radius:14px;border:1px solid #406378;color:#eff8ff!important;background:linear-gradient(116deg,#143149,#10293e);overflow:hidden;letter-spacing:0}
+#ta-game button.ta-loadout:disabled{opacity:1;cursor:default}
+#ta-game button.ta-loadout[aria-pressed=true]{border-color:#66f5d7;background:#123c47;box-shadow:inset 0 0 0 1px #66f5d7}
+#ta-game button.ta-loadout:focus-visible{outline:3px solid #eefcff;outline-offset:2px}
+#ta-game button.ta-loadout .ta-marker-name{font:800 17px/1.25 system-ui,sans-serif;color:#f5ffff}
+#ta-game button.ta-loadout .ta-marker-kind{color:#bfdaeb;font:550 12px/1.3 system-ui,sans-serif;text-align:right;overflow-wrap:anywhere}
+#ta-game button.ta-loadout canvas{grid-column:1/-1;display:block;position:static;margin:0 auto;aspect-ratio:3/1;width:min(100%,239px);height:auto;background:none;pointer-events:none}
+#ta-game .ta-marker-info{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#ta-game .ta-mark-stats{color:#badce7;font:650 12px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#ta-game .ta-purchase{font:780 12px/1.25 system-ui,sans-serif;background:#fcd177;color:#162737;padding:7px 10px;border-radius:9px}
+#ta-game .ta-loadout:disabled .ta-purchase{color:#ffe5ad;background:#192531}
+#ta-game .ta-loadout[aria-pressed=true] .ta-purchase{background:#71efd7;color:#082a33}
+#ta-game .ta-arsenal-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:13px}
+#ta-game .ta-arsenal-footer div{min-width:0}
+#ta-game #ta-paint-hotkeys,#ta-game #ta-paint-status{display:block;font:650 12px/1.35 system-ui,sans-serif;color:#ffdd94}
+#ta-game #ta-paint-status{color:#b2cbdc;font-weight:500;margin-top:3px}
+#ta-game #ta-to-street{flex:none;min-height:44px}
+@media(max-width:579px){
+ #ta-game #ta-arsenal{padding:12px}
+ #ta-game button.ta-loadout{grid-template-columns:minmax(0,1fr);padding:9px;gap:3px}
+ #ta-game button.ta-loadout .ta-marker-kind{text-align:left;min-height:16px;font-size:11px}
+ #ta-game .ta-marker-info{display:grid;grid-template-columns:1fr;gap:7px;margin-top:3px}
+ #ta-game .ta-mark-stats{font-size:11px}
+ #ta-game .ta-purchase{text-align:center}
+ #ta-game .ta-marker-rack{gap:8px}
+ #ta-game .ta-arsenal-footer{flex-direction:column;align-items:stretch;gap:10px}
+ #ta-game #ta-arsenal p{font-size:12px}
+ #ta-game .ta-funds{padding:7px 9px}
+}
+@media(max-width:360px),(max-height:449px){
+ #ta-game #ta-pad button.ta-tool{height:40px;gap:5px;font-size:12px;width:96px}
+ #ta-game #ta-pad button.ta-tool svg{width:17px;height:17px}
+}
+@media(max-height:555px) and (min-width:610px){
+ #ta-game #ta-arsenal{padding:10px 14px}
+ #ta-game .ta-marker-rack{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}
+ #ta-game button.ta-loadout{grid-template-columns:1fr;gap:3px;padding:8px}
+ #ta-game button.ta-loadout .ta-marker-kind{text-align:left;font-size:11px}
+ #ta-game .ta-purchase{width:100%;padding:5px;text-align:center;font-size:11px}
+ #ta-game .ta-mark-stats{font-size:11px}
+ #ta-game #ta-arsenal p{font-size:11px;margin:6px 0}
+ #ta-game .ta-arsenal-top{margin-bottom:6px}
+ #ta-game .ta-arsenal-footer{margin-top:8px}
+}
