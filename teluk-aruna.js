@@ -6312,7 +6312,7 @@ for(const b of moveButtons){
  b.addEventListener('pointerdown',e=>{
   if(phase!=='play'||e.button!==0)return;
   e.preventDefault();b.setPointerCapture(e.pointerId);
-  touches.set(e.pointerId,b.dataset.taMove);b.classList.add('ta-held');
+  touches.set(e.pointerId,b.dataset.taMove);b.classList.add('ta-held');if(bay===1&&air?.auto)board();
  });
  const up=e=>{
   if(touches.delete(e.pointerId))lastInput=performance.now();
@@ -6350,7 +6350,7 @@ window.addEventListener('keydown',e=>{
  if(key==='board'&&bay===2&&!e.repeat)trigger();
  if(key==='camera'||key==='board'&&bay!==2){
   if(!e.repeat){if(key==='camera')changeCam();else board()}
- }else{keyHeld.add(e.code);pressed.add(key)}
+ }else{keyHeld.add(e.code);pressed.add(key);if(bay===1&&air?.auto)board()}
 });
 window.addEventListener('keyup',e=>{
  if(!dialog.open||!keyHeld.delete(e.code))return;
