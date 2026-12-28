@@ -190,4 +190,10 @@ layout: null
   <sitemap><loc>{{o}}/sitemap-wawasan-ms.xml</loc></sitemap>
   <sitemap><loc>{{o}}/sitemap-wawasan-fr.xml</loc></sitemap>
   <sitemap><loc>{{o}}/sitemap-wawasan-es.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-lanjutan-id.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-lanjutan-en.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-lanjutan-ms.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-lanjutan-fr.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-wawasan-lanjutan-es.xml</loc></sitemap>
+  <sitemap><loc>{{o}}/sitemap-jilid.xml</loc></sitemap>
 </sitemapindex>
