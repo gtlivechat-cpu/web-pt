@@ -38,3 +38,21 @@
 .mn-cardbody{display:grid;gap:.35rem;padding:1.05rem;overflow-wrap:anywhere}
 .mn-cardbody>span{color:#466077;font-size:.88rem}
 @media(max-width:760px){.mn-detail{grid-template-columns:1fr}.mn-wrap{width:92%}.mn-header{gap:1rem}.mn-search input[type=search]{flex-basis:10rem}.mn-info dl>div{font-size:.91rem}.mn-pages{justify-content:center}.mn-search button{padding:.75rem}}
+
+.mn-series{display:flex;gap:.5rem;flex-wrap:wrap;margin:.35rem 0 1rem}
+.mn-series a{display:none;align-items:center;gap:.78rem;min-height:2.75rem;padding:.55rem .9rem;border-radius:.8rem;border:1px solid #c3d2dd;background:#fff;color:#0b3459;font-size:.91rem;font-weight:700;text-decoration:none}
+:is(html:lang(id) .mn-series a[lang=id],html:lang(en) .mn-series a[lang=en],html:lang(ms) .mn-series a[lang=ms],html:lang(fr) .mn-series a[lang=fr],html:lang(es) .mn-series a[lang=es]){display:inline-flex}
+.mn-series a span{width:.53em;height:.53em;border-block-start:2px solid #815921;border-inline-end:2px solid #815921;transform:rotate(45deg)}
+.mn-series a:is(:focus-visible,:hover){border-color:#957330;background:#fffaf0}
+.mn-guide{max-width:76ch;margin:1.2rem auto;overflow-wrap:anywhere}
+.mn-guide h3,.mn-guide h4{color:#123859;line-height:1.36;text-wrap:balance}
+.mn-guide h3{border-top:1px solid #dce4ea;margin:1.6em 0 .75em;padding:.9em 0 0;font-size:clamp(1.25rem,2vw,1.54rem)}
+.mn-guide h4{font-family:var(--font-body,system-ui,sans-serif);font-size:1.02em;margin:1.6em 0 .55em}
+#lab-detail-summary .mn-guide p{line-height:1.82;margin:.75em 0 1.1em}
+.mn-guide a{color:#0e426e;font-weight:680;text-underline-offset:.22em;text-decoration:underline;display:inline-block;padding:.55em .1em}
+
+#lab-detail .ptd-market-image-wrap:has(#lab-detail-image[src*="/produk-lab/"]){aspect-ratio:320/326;background:#f4f1eb;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#lab-detail-image[src*="/produk-lab/"],#lab-grid [data-catalog-key^="LK"] .ptd-static-product-media>img{display:block;object-fit:contain;object-position:center;min-width:0;min-height:0;max-height:100%;width:100%;height:100%;background:#f4f1eb}
+#lab-grid [data-catalog-key^="LK"] .ptd-static-product-media{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.mn-card[data-manik^="LK"] .mn-visual{aspect-ratio:1.35;background:#f4f1eb}
+.mn-card[data-manik^="LK"] .mn-visual img{background:#f4f1eb}

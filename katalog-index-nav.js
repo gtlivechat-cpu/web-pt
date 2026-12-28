@@ -15,7 +15,7 @@ const DiracBrowse=(()=>{
  async function open(kind){
   const lab=kind==='lab',mn=lab&&globalThis.DiracManik;
   const [keys,prices,len,count,digest,packed]=lab?mn.facets:DiracGuide.facets;
-  if(len!==(lab?247831:19233)||count!==(lab?235214:16906))throw Error('Invalid catalogue size');
+  if(len!==(lab?247831+mn.toolsTotal:19233)||count!==(lab?235214+mn.toolsTotal:16906))throw Error('Invalid catalogue size');
   const raw=Uint8Array.fromBase64?Uint8Array.fromBase64(packed):Uint8Array.from(atob(packed),c=>c.charCodeAt(0));
   const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'));
   const reader=stream.getReader(),data=new Uint8Array(len*4+count*3);
@@ -36,9 +36,10 @@ const DiracBrowse=(()=>{
    if(!(slots[j]&32768)||rank[j]||price[j]>=prices.length||(slots[j]&1023)>=keys.length)throw Error('Invalid catalogue order');
    az[i]=j;rank[j]=i+1;
   }
-  const from=lab?id=>id[0]==='l'?133402+ +id.slice(1):id[0]==='M'?147830+ +id.slice(2):+id:id=>id[0]==='p'?8000+ +id.slice(1):id[0]==='J'?7000+ +id.slice(3):id[0]==='P'?6000+ +id.slice(6):+id;
+  const from=lab?id=>id[0]==='l'?133402+ +id.slice(1):id[0]==='M'?147830+ +id.slice(2):id[0]==='L'&&/^LK[0-9]{4}$/.test(id)?247830+ +id.slice(2):+id:id=>id[0]==='p'?8000+ +id.slice(1):id[0]==='J'?7000+ +id.slice(3):id[0]==='P'?6000+ +id.slice(6):+id;
   const decode=j=>{
    if(!rank[j])throw Error('Invalid catalogue position');
+   if(lab&&j>247830)return mn.toolPreview(j-247831);
    if(lab&&j>147830)return mn.preview(j-147831);
    const id=lab?j>133402?'l'+(j-133402):String(j):j>8000?'p'+(j-8000):j>7000?'JAM'+(j-7000):j>6000?'PARFUM'+(j-6000):String(j).padStart(3,'0');
    if(lab&&DiracLabWithdrawn(id))throw Error('Unavailable product');
@@ -3486,7 +3487,7 @@ async function searchCatalogue(e,t,i){const r=()=>active&&e===version;tentative=
 function runSearch(token,query){
 const raw=search.value,lang=language();
 const valid=()=>active&&!handed&&token===version&&raw===search.value&&lang===language();
-const only=mn&&/^mn(?:0[0-9]{5}|100000)$/i.test(raw.trim());
+const only=mn&&(/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw.trim())||mn.sole(raw));
 const added=mn&&mn.find(raw,lang,valid).then(v=>{
  if(!valid()||!v.length&&!only)return;
  mN=v;paint();
@@ -3579,7 +3580,7 @@ async function cataloguePage(e,t,r,a,i){if(!browseOrder){let{entries:t}=await fa
  const token=++version,ok=()=>valid()&&token===version&&filtered;
  const source=mn?mn.find(raw,language(),ok).then(items=>({items}),error=>({error})):null;
  hits=null;offset=0;
- if(!mn||!/^mn(?:0[0-9]{5}|100000)$/i.test(raw))await show(token,titleText(raw));
+ if(!mn||!/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw)&&!mn.sole(raw))await show(token,titleText(raw));
  const result=await source;if(result?.error)throw result.error;const other=result?.items;
  if(!ok())return [];
  const base=hits||[];
