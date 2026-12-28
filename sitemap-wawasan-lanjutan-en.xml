@@ -5,7 +5,8 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- capture a -%}{%- include_relative wawasan-1/lanjutan.json -%}{%- endcapture -%}
-{%- assign ids = a | remove: '[' | remove: ']' | remove: '"' | split: ',' -%}
+{%- capture b -%}{%- include_relative wawasan-2/lanjutan.json -%}{%- endcapture -%}
+{%- assign ids = a | append: ',' | append: b | remove: '[' | remove: ']' | remove: '"' | split: ',' -%}
 {%- capture prefix -%}<url><loc>{{o}}/berita-detail.html?id={%- endcapture -%}
 {%- capture suffix -%}&amp;lang=en</loc></url>{%- endcapture -%}
 {%- assign gap = suffix | append: prefix -%}
