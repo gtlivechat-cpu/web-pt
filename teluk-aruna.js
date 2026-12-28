@@ -401,7 +401,7 @@ function exhaustNote(load,gear,rpm,volume){
  node.buffer=bank;node.playbackRate.value=rate;
  amp.gain.setValueAtTime(0,now);amp.gain.linearRampToValueAtTime(level,now+.044);
  amp.gain.setValueAtTime(level,now+duration*.7);amp.gain.linearRampToValueAtTime(0,now+duration-.012);
- node.connect(amp);amp.connect(audio.destination);
+ node.connect(amp);amp.connect(mixBus);
  node.onended=()=>{node.disconnect();amp.disconnect();if(currentTake?.node===node)currentTake=null};
  currentTake={node,amp};lockUntil=now+.17;
  node.start(now,carIndex*6.5+offset,span);
@@ -413,7 +413,7 @@ const powertrains=[
  [10,1040,8540,.36,.34,.22],[8,970,7750,.68,.41,.27],[8,920,8400,.57,.24,.35],[6,980,9000,.73,.46,.29]
 ];
 function stopSound(){
- stopMotor();
+ stopMotor();ambience?.rest();
  if(radio)radio.pause();
  if(audio&&gain){
   gain.gain.setTargetAtTime(0,audio.currentTime,.02);
@@ -441,10 +441,10 @@ const recordings=[
 ];
 let tuned=-1,station=0,subBass,exhaust,partial,noiseClip;
 function radioPlay(){
+ if(!radio||!prefs.track||!prefs.master||muted)return;
  const index=phase==='play'?station:bay?squad[craft].radio:chosen;
- if(radio&&tuned!==index){radio.pause();radio.src=recordings[index];tuned=index}
-
- if(!radio||!prefs.track||!prefs.master||muted||radio.ended)return;
+ if(tuned!==index){radio.pause();radio.src=recordings[index];tuned=index}
+ if(radio.ended)return;
  const song=radio;
  song.play()?.catch(()=>{
   if(song===radio&&previewing){previewing=false;musicLabel()}
@@ -462,7 +462,8 @@ function audioOn(){
  try{
   if(!audio){
    audio=new (window.AudioContext||window.webkitAudioContext)();
-   gain=audio.createGain();gain.gain.value=0;gain.connect(audio.destination);
+   mixBus=outputBus();
+   gain=audio.createGain();gain.gain.value=0;gain.connect(mixBus);
    motor=audio.createOscillator();motor.type='triangle';motor.connect(gain);motor.start();
    overtone=audio.createOscillator();overtone.type='triangle';
    partial=audio.createGain();partial.gain.value=.13;
@@ -470,10 +471,11 @@ function audioOn(){
    exhaust=audio.createGain();exhaust.gain.value=0;
    subBass.connect(exhaust);exhaust.connect(gain);subBass.start();
    overtone.connect(partial);partial.connect(gain);overtone.start();
-   fxGain=audio.createGain();fxGain.connect(audio.destination);
+   fxGain=audio.createGain();fxGain.gain.value=0;fxGain.connect(mixBus);
+   ambience=soundField();
    const tyre=audio.createOscillator();skid=audio.createGain();skid.gain.value=0;
    tyre.frequency.value=678;tyre.type='triangle';tyre.connect(skid);skid.connect(fxGain);tyre.start();
-   musicGain=audio.createGain();musicGain.gain.value=0;musicGain.connect(audio.destination);
+   musicGain=audio.createGain();musicGain.gain.value=0;musicGain.connect(mixBus);
    radio=new Audio();radio.preload='none';tuned=-1;
    audio.createMediaElementSource(radio).connect(musicGain);
    radio.addEventListener('ended',advanceMusic);
@@ -494,16 +496,137 @@ function advanceMusic(event){
  radioPlay();
  if(clock>=notifyAt)toast('♫  '+stationNames[station],2);
 }
-function crashSound(level,kind){
- if(muted||!audio||!fxGain||prefs.effects===0)return;
- const time=audio.currentTime,scale=clamp(level,.12,1);
+function noiseBuffer(){
  if(!noiseClip){
   noiseClip=audio.createBuffer(1,Math.ceil(audio.sampleRate*.48),audio.sampleRate);
   const samples=noiseClip.getChannelData(0);
   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
  }
+ return noiseClip;
+}
+// One stereo effects bed per audio context. It follows the existing simulation clock.
+let mixBus,ambience;
+function outputBus(){
+ const bus=audio.createGain(),softLimit=audio.createWaveShaper();
+ bus.gain.value=.5;
+ softLimit.curve=Float32Array.of(-.961,-.959,-.956,-.952,-.946,-.937,-.922,-.898,-.865,-.815,-.733,-.625,-.5,-.375,-.25,-.125,0,.125,.25,.375,.5,.625,.733,.815,.865,.898,.922,.937,.946,.952,.956,.959,.961);
+ bus.connect(softLimit);softLimit.connect(audio.destination);
+ return bus;
+}
+function soundField(){
+ const buffer=noiseBuffer(),samples=buffer.getChannelData(0);
+ // Use the same spectrum at slightly different rates for a balanced stereo image.
+ const breeze=audio.createPeriodicWave(samples.subarray(0,768),samples.subarray(768,1536));
+ const airBus=audio.createGain(),blade=audio.createOscillator(),depth=audio.createGain();
+ depth.gain.value=0;blade.frequency.value=13;
+ blade.connect(depth);depth.connect(airBus.gain);airBus.connect(fxGain);blade.start();
+ function channel(trafficVoice,bearing){
+  const route=trafficVoice?fxGain:airBus;
+  const wave=audio.createOscillator(),filter=audio.createBiquadFilter(),amp=audio.createGain();
+  const pan=audio.createStereoPanner?.();
+  if(trafficVoice){
+   wave.setPeriodicWave(audio.createPeriodicWave(new Float32Array(9),Float32Array.of(0,1,.33,.25,.56,.24,.26,.12,.11)));
+   filter.type='lowpass';
+  }else{
+   wave.setPeriodicWave(breeze);
+   filter.type='bandpass';
+  }
+  wave.frequency.value=trafficVoice?71:3;
+  filter.Q.value=trafficVoice?.4:.78;filter.frequency.value=420;
+  amp.gain.value=0;
+  wave.connect(filter);filter.connect(amp);
+  if(pan){pan.pan.value=bearing;amp.connect(pan);pan.connect(route)}else amp.connect(route);
+  wave.start();
+  return (volume,pitch,cutoff,direction)=>{
+   const time=audio.currentTime;
+   amp.gain.setTargetAtTime(volume,time,volume>0?.031:.017);
+   if(volume<=0)return;
+   wave.frequency.setTargetAtTime(pitch,time,.068);
+   filter.frequency.setTargetAtTime(cutoff,time,.064);
+   if(pan&&direction!==undefined)pan.pan.setTargetAtTime(direction,time,.051);
+  };
+ }
+ const left=channel(false,-.66),right=channel(false,.66),near=channel(true,0);
+ let lastStep=-1,vehicle=null,at=0,ax=0,az=0;
+ function tread(h,speed){
+  const beat=Math.floor((street.step+pi*.42)/pi),strike=lastStep>=0&&beat!==lastStep;
+  lastStep=beat;
+  if(!strike||speed<.36||h.y>ground(h.x,h.z)+.09||abs(h.vy)>.52)return;
+  const now=audio.currentTime,side=beat%2?1:-1;
+  const shoe=audio.createBufferSource(),heel=audio.createBiquadFilter(),level=audio.createGain();
+  const pan=audio.createStereoPanner?.();
+  shoe.buffer=buffer;shoe.playbackRate.value=.68+speed*.025+side*.054;
+  heel.type='lowpass';heel.Q.value=1.48;
+  heel.frequency.setValueAtTime(side>0?1560:1360,now);
+  heel.frequency.exponentialRampToValueAtTime(270,now+.032);
+  heel.frequency.exponentialRampToValueAtTime(98,now+.13);
+  level.gain.setValueAtTime(0,now);
+  level.gain.linearRampToValueAtTime(.23+.019*speed,now+.004);
+  level.gain.exponentialRampToValueAtTime(.13,now+.025);
+  level.gain.exponentialRampToValueAtTime(.0001,now+.139);
+  shoe.connect(heel);heel.connect(level);
+  if(pan){pan.pan.value=side*.19;level.connect(pan);pan.connect(fxGain)}else level.connect(fxGain);
+  shoe.onended=()=>{shoe.disconnect();heel.disconnect();level.disconnect();pan?.disconnect()};
+  shoe.start(now,side>0?.19:.02);shoe.stop(now+.15);
+ }
+ function passBy(h,inside){
+  // Keep one spatial voice for the nearest audible vehicle, including its stop at a light.
+  let d2=32*32;
+  const car=traffic.reduce((found,item)=>{
+   if(item.hidden)return found;
+   const x=item.x-h.x,z=item.z-h.z,r=x*x+z*z;
+   if(r>=d2)return found;
+   d2=r;return item;
+  },null);
+  if(!car){near(0);vehicle=null;return}
+  const dx=car.x-h.x,dz=car.z-h.z,d=Math.sqrt(d2+1),dt=clock-at;
+  const rate=vehicle===car&&dt>.001?Math.min(14,hypot(car.x-ax,car.z-az)/dt):car.speed;
+  vehicle=car;ax=car.x;az=car.z;at=clock;
+  const vx=rate*sin(car.a)-h.v*sin(h.a),vz=rate*cos(car.a)-h.v*cos(h.a);
+  const ratio=343/(343+clamp((dx*vx+dz*vz)/d,-86,86));
+  const side=dx*(eye?.c??cos(h.a))-dz*(eye?.s??sin(h.a));
+  const fade=(1-d/33)**2/(1+d*.064),motorHz=51+(car.style||0)*4.3+rate*5.8;
+  near((inside?.039:.091)*fade,ratio*motorHz,inside?310:560+rate*49,clamp(side/d,-.94,.94));
+ }
+ function rest(){depth.gain.setTargetAtTime(0,audio.currentTime,.018);left(0);right(0);near(0);lastStep=-1;vehicle=null}
+ function road(speed,ratio){
+  if(!prefs.effects||!prefs.master){rest();return}
+  depth.gain.setTargetAtTime(0,audio.currentTime,.03);
+  const h=hero,inside=!parked&&cam===2,pace=clamp(ratio,0,1.18);
+  if(parked)tread(h,speed);else lastStep=-1;
+  passBy(h,inside);
+  const shore=clamp((Math.max(abs(h.x),abs(h.z))-L+107)/107,0,1);
+  const wash=shore*(.089+.054*sin(clock*1.14)+.017*sin(clock*2.53));
+  const tyre=parked?0:pace*(.137+abs(turn)*.038+(boost?.067:0));
+  const wind=tyre+wash,shell=inside?.52:1,ripple=.91+.086*sin(clock*2.92);
+  const tone=(inside?.54:1)*(435+pace*1100+120*sin(clock*1.78));
+  left(shell*wind*ripple,2.61+pace*4.3,tone);
+  right(shell*wind*(1.82-ripple),2.96+pace*4.89,tone*1.137);
+ }
+ function flight(v){
+  if(air.repair||!prefs.effects||!prefs.master){rest();return}
+  near(0);vehicle=null;lastStep=-1;
+  const shell=cam===2,pace=clamp(v,0,1.22);
+  // Rotor and tread pulses run on audio time, even when graphics slow down.
+  const pulseHz=craft<2?26*(craft?4:3)/tau:craft===2?29*3/tau:craft===5?abs(hero.v)*4/tau:0;
+  blade.frequency.setTargetAtTime(pulseHz,audio.currentTime,.05);
+  depth.gain.setTargetAtTime(craft<2?.56:craft===2?.23:craft===5?.41*pace:0,audio.currentTime,.031);
+  const pressure=craft<2?.138+.112*pace:craft===2?.097+.123*pace:
+   craft===5?.058+.165*pace:(.107+.216*pace)*(craft===4?1.11:.91);
+  const thrust=pressure*(shell?.51:1),pitch=(craft===5?1.72:3.94)+pace*(craft<2?2.93:4.36);
+  const filter=(craft===0?363:craft===1?478:craft===2?688:craft===5?272:craft===3?825:1240)*(shell?.52:1)*(1+pace*.85);
+  const gust=sin(clock*3.65)*.087;
+  left(thrust*(1+gust),pitch,filter);
+  right(thrust*(1-gust),pitch*1.118,filter*1.118);
+ }
+ return {rest,road,flight};
+}
+function crashSound(level,kind){
+ if(muted||!audio||!fxGain||prefs.effects===0)return;
+ const time=audio.currentTime,scale=clamp(level,.12,1);
+ const clip=noiseBuffer();
  const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),env=audio.createGain();
- src.buffer=noiseClip;
+ src.buffer=clip;
  filter.type='lowpass';filter.frequency.setValueAtTime(kind==='palm'?1130:kind==='car'?4600:2600,time);
  filter.frequency.exponentialRampToValueAtTime(135,time+.28);
  env.gain.setValueAtTime(.01,time);env.gain.linearRampToValueAtTime(.55*scale,time+.006);
@@ -530,7 +653,8 @@ function engine(){
  const floor=gear===0?0:.48+.26*gear/gears;
  const clockRate=idle+(limit-idle)*Math.min(1,floor+(1-floor)*rev+(load?.041:0)+(boost?.055:0));
  const rate=clockRate*cyl/(cyl===1?60:120);
- const now=audio.currentTime,volume=prefs.master*prefs.engine/10000,thrust=exotic?.113:.092;
+ ambience.road(speed,rpm);
+ const now=audio.currentTime,volume=prefs.master*prefs.engine/10000*(cam===2?.79:1),thrust=exotic?.113:.092;
  exhaustNote(load,gear,rpm,volume);
  motor.frequency.setTargetAtTime(rate,now,.055);
  overtone.frequency.setTargetAtTime(rate*(carIndex===0?2.02:carIndex===6?1.501:carIndex===9?2.006:1.993),now,.056);
@@ -543,7 +667,7 @@ function engine(){
 function silence(){
  stopMotor();voice=-1;
  if(radio){radio.pause();radio.removeAttribute('src');radio.load();radio=null}
- if(audio){audio.close().catch(()=>{});noiseClip=subBass=exhaust=partial=null;audio=gain=motor=overtone=musicGain=fxGain=skid=null}
+ if(audio){audio.close().catch(()=>{});mixBus=ambience=noiseClip=subBass=exhaust=partial=null;audio=gain=motor=overtone=musicGain=fxGain=skid=null}
  previewing=false;
 }
 function chime(hz,end,duration=.18,vol=.045){
@@ -4010,13 +4134,14 @@ function flightSound(){
   const a=craft===5?[0,1,.85,.38,.55,.34,.14,.22,.1]:craft<2?[0,1,.32,.64,.23,.42,.31,.11]:[0,1,.38,.19,.15,.09,.06];
   motor.setPeriodicWave(audio.createPeriodicWave(new Float32Array(a.length),Float32Array.from(a)));
  }
+ ambience.flight(v);
  const f=[42,51,74,108,149,32][craft]*(1+v*.92);
  const pulse=craft<2?.75+.24*cos(clock*52):craft===5?.86+.14*cos(clock*34):1;
  motor.frequency.setTargetAtTime(f,n,.08);subBass.frequency.setTargetAtTime(f*.503,n,.07);
  overtone.frequency.setTargetAtTime(f*(craft===4?4.42:craft===3?3.61:2.04),n,.09);
  partial.gain.setTargetAtTime(craft===4?.15:.21,n,.06);
  exhaust.gain.setTargetAtTime(craft===5?.87:.52,n,.06);
- gain.gain.setTargetAtTime(air.repair?0:prefs.master*prefs.engine*.0001*(.116+.088*v)*pulse,n,.018);
+ gain.gain.setTargetAtTime(air.repair?0:prefs.master*prefs.engine*.0001*(.116+.088*v)*pulse*(cam===2?.74:1),n,.018);
  skid.gain.setTargetAtTime(0,n,.02);
 }
 
