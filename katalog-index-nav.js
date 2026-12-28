@@ -2804,14 +2804,6 @@ const groupSlot=/( (?:listed under|catalogue under|di bawah|dalam kumpulan|dans 
 function localGroup(value,locale){
  return value.replace(groupSlot,(all,lead,source)=>Object.hasOwn(previewGroups,source)?lead+previewGroups[source][locale-1]:all);
 }
-const cardImageRoot=()=>{
-if(!/^https?:$/.test(location.protocol))return new URL('./',location.href).href;
-const host=String(location.hostname||'').trim().toLowerCase().replace(/\.$/,'');
-if(!host||host==='localhost'||/^(?:127(?:\.\d{1,3}){3}|\d{1,3}(?:\.\d{1,3}){3})$/.test(host)||host.includes(':'))return new URL('./',location.href).href;
-const labels=host.split('.');
-if(labels.length>2&&new Set(['auth','panel','order','shop','security','project','api','www','cs','dev','dev1','pt','cv','secure','parfum','domain','topup']).has(labels[0]))labels.shift();
-return 'https://pt.'+labels.join('.')+'/';
-};
 const cardImageSource=(row,proof)=>{
 const encoded=cardField(row,5);if(!encoded)return '';
 const file=row.file||'',folder=proof[1],source=encoded[0]==='='?encoded.slice(1):encoded.endsWith('/')?encoded+file:encoded;
@@ -2824,7 +2816,6 @@ if(visual||(match&&match[1]===folder))expected='https://gtkeamanan-sketch.github
 }else if(proof[5]&&folder==='cahayalab'&&/^cahayalab(?:[1-9]\d{0,2}|1000)\.webp$/.test(file))expected='https://gtkeamanan-sketch.github.io/cahayalab/'+file;
 else if(/^[a-z0-9-]{1,48}$/.test(folder)&&new RegExp('^'+folder+'(?:[1-9]\\d{0,2}|1000)\\.webp$').test(file))expected=(({jamlab:'https://gtlivechat-cpu.github.io/imgpt8/',kursilab:'https://hshshdjshsj.github.io/kursilab/',wifilab:'https://hshshdjshsj.github.io/wifi-lab/',tubelab:'https://hshshdjshsj.github.io/tubelab/'})[folder]||'https://gtdashboard737.github.io/'+folder+'/')+file;
 if(!expected&&!proof[3]&&/^lab(?:[1-9]\d{0,2}|1000)\.webp$/.test(file))expected='https://gtlivechat-cpu.github.io/imglab/'+file;
-if(!expected&&!proof[3]&&Number.isInteger(Number(row.id))&&Number(row.id)>=1&&Number(row.id)<=650&&encoded==='^'+row.id)return new URL('lb'+row.id+'.webp',cardImageRoot()).href;
 return expected&&source===expected?expected:'';
 }
 if(proof[0]===2){
