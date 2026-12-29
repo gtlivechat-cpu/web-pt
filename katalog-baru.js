@@ -780,7 +780,7 @@ const DiracGuide=(()=>{
     const terms = query.split(/\s+/).sort((a,b)=>b.length-a.length);
     const variants=globalThis.DiracCatalogMatcher?.seriesVariants(globalThis.DiracCatalogMatcher.seriesInput(search?.value));
     const nameScore=query&&globalThis.DiracCatalogMatcher?.seriesTitleScorer(query);
-    const cardGrid = catalog.querySelector('.catalog-grid');
+    const cardGrid = catalog.querySelector('[data-product-card]')?.closest('.catalog-grid');
     const matches = [];
     const candidates = [];
     for (const [key, card] of cards) {
