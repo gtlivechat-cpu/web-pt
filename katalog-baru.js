@@ -1801,7 +1801,7 @@ async function embedding(v,valid){
    offset+=n;
   }
  }
- if(lab)v.pooled=vec;
+ v.pooled=vec;
  const {b,w}=net[27];
  return imageKinds.map((type,j)=>{
   let score=b[j];
@@ -1858,7 +1858,7 @@ async function pictureEvidence(canvas,valid,contours){
  if(wide){
   // A catalogue poster can have captions at the left. Also check an ordinary landscape photograph.
   const full=visualInput(canvas,false),all=full.clear?await embedding(full,valid):[];
-  if(lab){entire=full;full.predictions=all}
+  entire=full;if(lab)full.predictions=all;
   if(all.length&&(!scores.length||all[0].score>scores[0].score+.09)){scores=all;sample=full}
  }
  if(!scores.length)return {types:sample.clear?contours:[]};
@@ -1880,6 +1880,180 @@ async function pictureEvidence(canvas,valid,contours){
  const types=sorted.filter((v,i)=>!i?v.score>=.46:i<3&&v.score>=.38&&v.score>sorted[0].score*.48);
  return {types,sample,full:entire,ambiguous:types.length>1&&types[1].score>types[0].score*.74||!!types.length&&types[0].score<.67};
 }
+// Optional visual neighbours for photographs without legible labels.
+// The public parameters are fetched only inside the camera flow. Pixel data and digests stay local.
+const imageRoot=new URL('.',document.currentScript.src);
+const photoAsset=lab?[1761871,"PQMVaktrKG18PZN0BRu32uKVQRsi4VaK0eW52UUct2Nh6ooo4OqwKKFWVg95fdoojVj3BqUrq7sIEzAeH8ubBw==",30179]:[602311,"ZL/SwbEhFGt+tYb6oYZWqDJ6gOTlcaOm/X4B7H6ALpOjvhs0gSBkFpX5DF+dNVcgNdfATfYZzvpWd699fJey4A==",9659];
+const formNames=imageKinds.concat(['oven','scopeCamera']);
+const formText=[
+ ['Produk dengan bentuk serupa','Periksa label, ukuran, dan varian sebelum memilih.','Bentuk vial serupa. Cari berdasarkan kemasan atau foto label untuk membedakan aroma.','Kemasan mirip. Foto label atau masukkan kode produk untuk mengenali isinya.'],
+ ['Products with a similar shape','Check the label, size and variant before selecting.','These vials look alike. Search by packaging or photograph the label to identify the fragrance.','Similar packaging. Photograph the label or enter a product code to identify the contents.'],
+ ['Produk dengan bentuk serupa','Semak label, saiz dan varian sebelum memilih.','Vial ini kelihatan serupa. Cari mengikut bungkusan atau ambil gambar label untuk membezakan haruman.','Bungkusan serupa. Ambil gambar label atau masukkan kod produk untuk mengenal pasti kandungannya.'],
+ ['Produits de forme similaire','Vérifiez l’étiquette, la taille et la variante avant de choisir.','Ces flacons se ressemblent. Recherchez par conditionnement ou photographiez l’étiquette pour identifier le parfum.','Emballages similaires. Photographiez l’étiquette ou saisissez la référence du produit pour identifier le contenu.'],
+ ['Productos de forma similar','Comprueba la etiqueta, el tamaño y la variante antes de elegir.','Estos viales se parecen. Busca por envase o fotografía la etiqueta para identificar la fragancia.','Envases similares. Fotografía la etiqueta o escribe el código de producto para identificar el contenido.']
+];
+function readShapes(buffer){
+ const header=new DataView(buffer),n=header.getUint32(8,true),count=header.getUint32(12,true);
+ const ensure=v=>{if(!v)throw Error('Invalid visual parameters')};
+ ensure(header.getUint32(0)===0x44494e01&&header.getUint8(4)===96&&header.getUint8(5)===Number(lab)&&header.getUint16(6,true)===2);
+ ensure(n===photoAsset[2]&&n>0&&n<=35000&&count===(lab?6000:0)&&buffer.byteLength===16+2*(448*4+96*4+448*96)+53*n+12*count);
+ let at=16;
+ const floats=size=>{
+  const a=Float32Array.from({length:size},(_,i)=>header.getFloat32(at+i*4,true));
+  ensure(a.every(Number.isFinite));at+=size*4;return a
+ };
+ const projections=[0,1].map(()=>{
+  const mean=floats(448),scale=floats(96);
+  ensure(scale.every(x=>x>0));
+  const coef=new Int8Array(buffer,at,448*96);at+=coef.length;
+  return {mean,scale,coef}
+ });
+ const id=Uint16Array.from({length:n},(_,i)=>header.getUint16(at+i*2,true));at+=n*2;
+ const inv=Float32Array.from(id,(_,i)=>{
+  const square=header.getUint16(at+i*2,true);ensure(square>0&&square<=4704);
+  return 1/Math.sqrt(square)
+ });
+ at+=n*2;
+ const flags=new Uint8Array(buffer,at,n);at+=n;
+ ensure(flags.every(t=>(t&127)<=formNames.length));
+ const compact=new Uint8Array(buffer,at,48*n),vectors=new Int8Array(96*n);
+ compact.forEach((v,i)=>{vectors[i*2]=(v&15)-7;vectors[i*2+1]=(v>>4)-7});
+ return {projections,id,inv,flags,vectors,exact:new Uint8Array(buffer,at+compact.length,12*count)}
+}
+async function loadShapes(){
+ const [size,digest]=photoAsset;
+ if(!globalThis.crypto?.subtle||!Number.isSafeInteger(size)||size<90000||size>=1900000||!/^[A-Za-z0-9+/]{86}==$/.test(digest))return null;
+ const url=new URL(lab?'objek-lab.bin':'objek-parfum.bin',imageRoot);
+ if(url.origin!==location.origin||imageRoot.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.username||url.password)return null;
+ url.searchParams.set('v',digest);
+ const response=await fetch(url,{mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'force-cache',integrity:'sha512-'+digest,signal:globalThis.AbortSignal?.timeout?.(9000)});
+ if(response.status!==200||response.redirected||!response.body||response.url!==url.href)return null;
+ const data=new Uint8Array(size);let used=0;
+ await response.body.pipeTo(new WritableStream({write(chunk){
+  if(!(chunk instanceof Uint8Array)||!chunk.length||chunk.length>size-used)throw Error('Invalid visual resource length');
+  data.set(chunk,used);used+=chunk.length;
+ }}));
+ if(used!==size||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',data))))!==digest)return null;
+ return readShapes(data.buffer)
+}
+let shapeTask;
+function shapesReady(){
+ if(navigator.connection?.saveData)return Promise.resolve(null);
+ return shapeTask??=loadShapes().catch(()=>null)
+}
+function formKey(n){
+ if(!Number.isSafeInteger(n)||n<1)return '';
+ if(lab){
+  if(n<=14428)return 'l'+n;
+  if(n>15000&&n<=18000)return 'LK'+String(n-15000).padStart(4,'0');
+  if(n>20000&&n<=43922)return String(n-20000);
+ }else{
+  if(n<=11232)return 'p'+n;
+  if(n>12000&&n<=13000)return 'PARFUM'+(n-12000);
+  if(n>13000&&n<=14000)return 'JAM'+(n-13000);
+  if(n>15000&&n<=24999)return String(n-15000);
+ }
+ return '';
+}
+function dot16(a,x,b,y){
+ return a[x]*b[y]+a[x+1]*b[y+1]+a[x+2]*b[y+2]+a[x+3]*b[y+3]+
+ a[x+4]*b[y+4]+a[x+5]*b[y+5]+a[x+6]*b[y+6]+a[x+7]*b[y+7]+
+ a[x+8]*b[y+8]+a[x+9]*b[y+9]+a[x+10]*b[y+10]+a[x+11]*b[y+11]+
+ a[x+12]*b[y+12]+a[x+13]*b[y+13]+a[x+14]*b[y+14]+a[x+15]*b[y+15]
+}
+function nearestForms(model,pooled,gray){
+ const {id,flags,vectors:w,inv,projections}=model;
+ const {scale,mean,coef}=projections[gray?1:0];
+ if(pooled?.length!==448||!pooled.every(Number.isFinite))return [];
+ const centred=pooled.map((value,j)=>value-mean[j]);
+ const a=scale.map((s,j)=>s*centred.reduce((total,x,i)=>total+x*coef[448*j+i],0));
+ const length=Math.sqrt(a.reduce((m,v)=>m+v*v,0));if(!(length>1e-7))return [];
+ const best=[];
+ id.forEach((v,j)=>{
+  const p=96*j;
+  const score=(dot16(a,0,w,p)+dot16(a,16,w,p+16)+dot16(a,32,w,p+32)+dot16(a,48,w,p+48)+dot16(a,64,w,p+64)+dot16(a,80,w,p+80))*inv[j]/length;
+  if(score<.48||best.length===5&&score<=best[4].score)return;
+  const key=formKey(v);
+  if(!key||lab&&globalThis.DiracLabWithdrawn?.(key))return;
+  best.push({key,score,group:!!(flags[j]&128),type:formNames[(flags[j]&127)-1]||''});
+  best.sort((a,b)=>b.score-a.score);
+  if(best.length>5)best.length=5
+ });
+ return best
+}
+function pickForms(best,gray){
+ if(!best.length)return null;
+ const first=best[0],gap=first.score-(best[1]?.score??.48),similar=best.filter(x=>x.score>=first.score-.055);
+ if((first.group||similar.some(x=>x.group&&x.score>=first.score-.029))&&first.score>=.74)return {group:true,options:[]};
+ if(first.group||first.score<(gray ? .775 : .79)&&!(first.score>.73&&gap>.085))return null;
+ const options=similar.filter(x=>!x.group).slice(0,3);
+ return {options,clear:!gray&&first.score>=.90&&gap>=.105,group:false}
+}
+function noColour(sample){
+ const a=sample.pixels;
+ return !a.some((x,i)=>!(i&3)&&(Math.abs(x-a[i+1])>9||Math.abs(x-a[i+2])>9))
+}
+async function similarForms(info,source,valid){
+ if(!info?.sample?.pooled||!valid())return null;
+ const model=await shapesReady();if(!model||!valid())return null;
+ let best=[],gray=false;
+ const check=v=>{
+  if(!v?.clear||!v.pooled)return;
+  const mono=noColour(v),rank=nearestForms(model,v.pooled,mono);
+  if(rank.length&&(!best.length||rank[0].score>best[0].score)){best=rank;gray=mono}
+ };
+ check(info.sample);if(info.full!==info.sample)check(info.full);
+ const ratio=source.width/source.height;
+ if(ratio>1.56&&ratio<1.99&&source.width>=240&&!(best[0]?.score>.88)&&valid()){
+  const x=Math.round(source.width*(lab ? .546 : .565)),y=Math.round(source.height*.157);
+  const cut=makeCanvas(Math.round(source.width*.947)-x,Math.round(source.height*.93)-y);
+  cut.getContext('2d').drawImage(source,-x,-y);
+  const region=visualInput(cut,false);
+  if(region.clear){await embedding(region,valid);if(valid())check(region)}
+ }
+ return valid()?pickForms(best,gray):null
+}
+async function toolByForm(id,lang,valid){
+ if(!lab||!/^LK[0-9]{4}$/.test(id)||!valid()||!globalThis.DiracManik)return null;
+ const n=Number(id.slice(2))-1;
+ if(n<0||n>=DiracManik.toolsTotal)return null;
+ const out=await DiracManik.find(id,lang,valid);
+ const found=out?.find(r=>r.lk&&r.n===n&&r.id===id);
+ const label=found?.names?.[languageIndex()];
+ if(!valid()||!label)return null;
+ return {id,label,local:'./produk-lab/'+['prismalab','kuarsalab','spektrumlab'][Math.floor(n/1000)]+(n%1000+1)+'.webp'}
+}
+async function knownTool(file,c,valid){
+ if(!lab||!file||!valid()||!crypto.subtle||file.size>200000||!(c.width===320&&c.height===326||c.width===1600&&c.height===900))return null;
+ const model=await shapesReady();if(!model?.exact?.length||!valid())return null;
+ const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()),0,12);
+ if(!valid())return null;
+ const pos=model.exact.findIndex((v,j)=>v===hash[0]&&j%12===0&&hash.every((b,n)=>b===model.exact[j+n]));
+ if(pos<0)return null;
+ return toolByForm(formKey(15001+pos/12%3000),document.documentElement.lang,valid)
+}
+async function byForm(key,lang,valid,fromList){
+ if(!valid()||!key||lab&&globalThis.DiracLabWithdrawn?.(key))return null;
+ if(key.startsWith('LK'))return toolByForm(key,lang,valid);
+ if(/^[lp][1-9]\d{0,4}$/.test(key)){
+  const product=await globalThis.DiracCatalogImport?.product(key);
+  if(!valid()||product?.kind!==kind||product.key!==key||!product.name||!product.visual)return null;
+  const p=globalThis.DiracProductLocales;
+  const content=product.assetVerified===true?p?.asset(product,lang):lab?
+   p?.lab(product.name,product.source_name,product.visual,product.reference,product.category,key,lang):
+   p?.perfume(product.name,product.format,product.volume,product.concentration,product.segment,key,lang,product.visual,product.status,product.visual_type);
+  const label=content?.name||(lang==='id'?product.name:'');
+  return label&&valid()?{id:key,label,product}:null
+ }
+ if(!/^(?:JAM|PARFUM)?[1-9]\d{0,4}$/.test(key))return null;
+ const rows=await fromList()?.lookup(key,valid);
+ if(!valid()||!Array.isArray(rows))return null;
+ const hit=rows.find(r=>r.id===key);
+ const label=hit?.names?.[languageIndex()];
+ return label?{id:key,label}:null
+}
+
+
 function pigment(r,g,b){
  const hi=Math.max(r,g,b),lo=Math.min(r,g,b),ch=hi-lo;
  if(hi<53||hi<76&&ch<18)return 1;
@@ -2552,7 +2726,7 @@ function imageDimensions(bytes){
  const d=new DataView(bytes),s=new Uint8Array(bytes),str=(i,n)=>String.fromCharCode(...s.subarray(i,i+n));
  if(d.getUint32(0)===0x89504e47&&d.getUint32(4)===0xd0a1a0a&&str(12,4)==='IHDR')return [d.getUint32(16),d.getUint32(20)];
  if(str(0,4)==='RIFF'&&str(8,4)==='WEBP'){
-  if(str(12,4)==='VP8X'&&!(s[20]&2))return [(d.getUint32(24,true)&16777215)+1,(d.getUint32(26,true)&16777215)+1];
+  if(str(12,4)==='VP8X'&&d.getUint32(16,true)===10&&!(s[20]&2))return [(d.getUint32(24,true)&16777215)+1,(d.getUint32(27,true)&16777215)+1];
   if(str(12,4)==='VP8 ')return [d.getUint16(26,true)&16383,d.getUint16(28,true)&16383];
   if(str(12,4)==='VP8L')return [(d.getUint32(21,true)&16383)+1,((d.getUint32(21,true)>>>14)&16383)+1];
  }
@@ -2572,6 +2746,7 @@ async function photo(file){
   const img=new Image();
   await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url});
   const a=img.naturalWidth,b=img.naturalHeight,scale=Math.min(1,1920/Math.max(a,b));
+  if(Math.min(a,b)<16||Math.max(a,b)>14000||a*b>5e7)throw RangeError();
   const c=makeCanvas(Math.round(a*scale),Math.round(b*scale)),ctx=c.getContext('2d');
   ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c;
  }finally{URL.revokeObjectURL(url)}
@@ -2622,7 +2797,7 @@ function openPanel(){
  dialog.append(choices);go.id='photo-submit';
  let visualTerms;
  function changed(){go.disabled=!query.value.trim();go.style.opacity=go.disabled?'.56':'1'}
- query.addEventListener('input',()=>{visualTerms=null;edit++;changed()});
+ query.addEventListener('input',()=>{markPhotoChoice();visualTerms=null;edit++;changed()});
  query.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}});
  function submit(){
   const value=query.value.trim();if(!value)return;if(!search.isConnected||search.disabled){status.textContent=tr(18);return}
@@ -2630,12 +2805,14 @@ function openPanel(){
   search.dispatchEvent(new Event('input',{bubbles:true}));
   search.scrollIntoView({block:'center',behavior:'instant'});
  }
- function reset(){visualTerms=null;drag=null;choices.replaceChildren();query.value='';result.hidden=true;changed()}
+ function reset(){visualTerms=null;drag=null;result.querySelector('[data-photo-options]')?.remove();choices.replaceChildren();query.value='';result.hidden=true;changed()}
  function suggest(i,values){
   if(!values.length)return;
-  el('div',choices,{...subtle,marginBottom:'5px'},tr(i));
-  const group=el('div',choices,row);
-  for(const value of values)button(group,value,()=>{edit++;query.value=value;changed()},{fontSize:'13px',padding:'8px 11px',maxWidth:'100%',textAlign:'left'});
+  const parent=i===11?el('div',choices,{}):choices;
+  if(i===11)parent.dataset.photoTypes='';
+  el('div',parent,{...subtle,marginBottom:'5px'},tr(i));
+  const group=el('div',parent,row);
+  for(const value of values)button(group,value,()=>{edit++;markPhotoChoice();query.value=value;changed()},{fontSize:'13px',padding:'8px 11px',maxWidth:'100%',textAlign:'left'});
  }
  function point(e){
   const r=frame.getBoundingClientRect();
@@ -2657,6 +2834,81 @@ function openPanel(){
   if(Math.min(Math.abs(x-a),Math.abs(y-b))<16)return;
   const c=makeCanvas(Math.abs(x-a),Math.abs(y-b));c.getContext('2d').drawImage(view,-Math.min(x,a),-Math.min(y,b));scan(c);
  });
+ function markPhotoChoice(key){
+  result.querySelectorAll('[data-photo-key]').forEach(b=>{
+   const selected=key===b.dataset.photoKey;
+   b.setAttribute('aria-pressed',String(selected));
+   b.style.borderColor=selected?teal:'#c5d5de';b.style.background=selected?'#ecf8f6':'#f4f8fb'
+  })
+ }
+ let imageLookup;
+ const fromList=()=>imageLookup??=globalThis.DiracProductSearch?.initialTitles(kind,document.createElement('input'),null,null,null,null,null,null,true);
+ async function formOptions(evidence,focus,valid,quiet){
+  const locale=languageIndex(),lang=document.documentElement.lang,copy=formText[locale];
+  const current=()=>valid()&&languageIndex()===locale;
+  const match=await similarForms(evidence,focus,current);
+  if(!current()||!match)return false;
+  if(match.group){
+   if(quiet){
+    choices.querySelector('[data-photo-types]')?.remove();
+    query.value='';changed();status.textContent=copy[lab?3:2];
+    if(!lab){
+     query.value=labelFor('decant');changed();
+     suggest(11,[labelFor('decant'),labelFor('vial')].filter(Boolean));
+    }
+   }
+   return true
+  }
+  const picks=[];
+  // A single verified, detached catalogue reader owns at most three lookups.
+  await match.options.reduce(async(prev,item)=>{
+   await prev;if(!current())return;
+   const v=await byForm(item.key,lang,current,fromList).catch(()=>null);
+   if(v&&current()&&typeof v.label==='string'&&v.label.trim()&&v.label.length<=700)picks.push(v)
+  },Promise.resolve());
+  if(!current()||!picks.length)return false;
+  choices.querySelector('[data-photo-types]')?.remove();
+  const block=el('section',result,{marginBottom:'12px'});
+  block.dataset.photoOptions='';block.setAttribute('aria-label',copy[0]);
+  el('div',block,{...subtle,fontWeight:'700',color:blue,marginBottom:'6px'},copy[0]);
+  const list=el('div',block,{display:'grid',gap:'7px'});
+  const choose=(v,touch)=>{
+   if(touch)edit++;
+   const text=v.label.length<=query.maxLength?v.label:v.id;
+   visualTerms??=new Map();visualTerms.set(text,v.id);query.value=text;changed();
+   markPhotoChoice(v.id);
+   if(touch&&go.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-8)dialog.scrollTop+=go.getBoundingClientRect().bottom-dialog.getBoundingClientRect().bottom+22;
+   status.textContent=copy[1];
+  };
+  picks.forEach(v=>{
+   const opt=button(list,'',()=>{if(dialog.open)choose(v,true)},{justifyContent:'flex-start',textAlign:'left',fontSize:'13px',gap:'10px',width:'100%',minWidth:'0',padding:'9px'});
+   opt.dataset.photoKey=v.id;opt.setAttribute('aria-pressed','false');
+   if(v.local||v.product){
+    const thumb=el('img',opt,{width:v.local?'56px':'78px',height:'56px',objectFit:'cover',borderRadius:'8px',flexShrink:'0'});
+    thumb.alt='';thumb.decoding='async';thumb.referrerPolicy='no-referrer';
+    if(v.local){
+     const u=new URL(v.local,imageRoot);
+     if(u.origin===location.origin){thumb.addEventListener('error',()=>thumb.remove(),{once:true});thumb.src=u.href}
+     else thumb.remove()
+    }else try{
+     const d=v.product;
+     globalThis.DiracCatalogImport.previewPhoto(thumb,{imageSource:d.image,image_local:d.image_local,key:d.key,kind:d.kind,assetVerified:d.assetVerified,catalogLocale:()=>({title:v.label})},null,()=>thumb.remove())
+    }catch{thumb.remove()}
+   }
+   const text=el('span',opt,{minWidth:'0',flex:'1',overflowWrap:'anywhere'});
+   el('span',text,{display:'block',fontSize:'11px',letterSpacing:'.055em',color:teal,marginBottom:'2px'},v.id.toUpperCase());
+   el('span',text,{display:'block',lineHeight:'1.35'},v.label);
+   el('span',opt,{color:teal,fontSize:'18px'},'›').setAttribute('aria-hidden','true')
+  });
+  result.prepend(block);
+  if(quiet&&match.clear&&picks[0].id===match.options[0].key)choose(picks[0],false);
+  else if(quiet){query.value='';changed();status.textContent=copy[1]}
+  if(quiet&&dialog.scrollTop===0&&document.activeElement!==query&&list.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-8){
+   dialog.scrollTop=Math.max(0,Math.min(status.offsetTop-16,list.getBoundingClientRect().bottom-dialog.getBoundingClientRect().bottom+22))
+  }
+  return true
+ }
+
  async function otherBottles(candidates,active){
   if(!candidates.length||!globalThis.DiracCatalogImport||navigator.connection?.saveData)return;
   const verified=await Promise.all(candidates.map(({key})=>globalThis.DiracCatalogImport.product(key).catch(()=>null)));
@@ -2692,6 +2944,11 @@ function openPanel(){
   if(!active())return;
   if(exact===null){status.textContent=tr(15);result.hidden=false;return}
   if(exact)return show(exact,true);
+  if(lab&&file){
+   const tool=await knownTool(file,c,()=>active()&&edit===version).catch(()=>null);
+   if(!active()||edit!==version)return;
+   if(tool)return show(tool,true);
+  }
   const focus=cropPoster(c),wide=focus.width/focus.height>1.42&&focus.width/focus.height<2.12;
   const scanner=lab&&globalThis.DiracManikPhoto;
   let candidate;
@@ -2765,8 +3022,12 @@ function openPanel(){
   query.value=best?.q||shape||raw[0]||'';
   status.textContent=best?tr(14):evidence.ambiguous?visualText(3):shape?tr(11)+' · '+shape:tr(failed?17:offline?18:15);
   result.hidden=false;changed();
-  if(!lab&&!specific&&first==='perfume'&&evidence.sample){
-   try{otherBottles(bottleChoices(evidence.sample,first),active).catch(()=>{})}catch{}
+  if(!specific&&evidence.sample){
+   const current=()=>active()&&edit===version;
+   const shown=await formOptions(evidence,focus,current,!items.length&&!key).catch(()=>false);
+   if(current()&&!shown&&!lab&&first==='perfume'){
+    try{otherBottles(bottleChoices(evidence.sample,first),current).catch(()=>{})}catch{}
+   }
   }
  }
  dialog.addEventListener('close',()=>{token++;frame.width=frame.height=1;original=view=null;dialog.remove();if(panel===dialog)panel=null},{once:true});
