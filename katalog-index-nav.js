@@ -1795,8 +1795,13 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
   const filePattern = /^[a-z0-9][a-z0-9._-]{0,100}\.webp$/i;
   const labFile = /^((?:seri00[1-7]lab|arunikalab|porcshe|mejalab))([1-9]\d{0,2}|1000)\.webp$/;
   const picturedLabFile = /^(belutberjaslab|guritaberpayunglab|kodokberdasilab|kometkesandunglab|kulkasbersayaplab|langitunmp|samudraunmp|siputberhelmlab|tokekbersepatulab)([0-9]{1,4})\.webp$/;
+  // The compact preview carries a key and a proposed filename, not the
+  // import status. Only these pending local photos lack a published file.
+  const pendingPhotoKeys=new Set('p5564 p5565 p5580 p5584 p5596 p5597 p5598 p5599 p5600 p5601 p5604 p5605 p5607 p5608 p5611 p5613 p5619 p5621 p5622 p5623 p5636 p5637 p5638 p5639 p5640 p5642 p5643 p5644 p5645 p5650 p5661 p5671 p5675 p5677 p5685 p5686 p5694 p5697 p5718 p5719 p5732 p5733 p5734 p5735 p5739 p5742 p5747 p5751 p5753 p5763 p5766 p5768 p5770 p5772 p5774 p5776 p5782 p5783 p5784 p5835 p5839 p5842 p5846 p5848 p5849 p5850 p5851 p5877 p5879 p5880 p5881 p5882 p5883 p5884 p5885 p5886 p5887 p5889 p5890 p5892 p5903 p5923 p5953 p5969 p5974 p5975 p6027 p6039 p6067 p6079 p6085 p6107 p6117 p6118 p6119 p6120 p6141 p6143 p6149 p6159 p6185 p6188 p6194 p6197 p6200 p6203 p6227 p6235 p6236 p6238 p6247 p6266 p6302 p6318 p6319 p6328 p6332 p6334 p6335 p6339 p6356 p6359 p6361 p6367 p6368 p6369 p6370 p6371 p6374 p6375 p6377 p6381 p6397 p6399 p6401 p6410 p6415 p6420 p6421 p6425 p6427 p6434 p6435 p6445 p6449 p6477 p6478 p6480 p6481 p6483 p6484 p6487 p6489 p6490 p6492 p6493 p6495 p6497 p6499 p6500 p6503 p6509 p6510 p6517 p6519 p6520 p6523 p6524 p6527 p6528 p6530 p6531 p6535 p6536 p6540 p6541 p6542 p6547 p6558 p6560 p6573 p6575 p6579 p6580 p6581 p6582 p6586 p6589 p6597 p6610 p6611 p6613 p6615 p6626 p6627 p6628 p6629 p6633 p6634 p6638 p6640 p6645 p6646 p6647 p6650 p6652 p6653 p6654 p6655 p6660 p6665 p6670 p6674 p6675 p6677 p6678 p6680 p6681 p6682 p6683 p6684 p6685 p6687 p6688 p6689 p6690 p6693 p6695 p6696 p6699 p6711 p6712 p6716 p6718 p6726 p6728 p6731 p6737 p6748 p6751 p6752 p6762 p6764 p6766 p6774 p6780 p6782 p6793 p6794 p6795 p6797 p6798 p6799 p6802 p6807 p6808 p6809 p6810 p6811 p6812 p6813 p6814 p6815 p6816 p6819 p6824 p6829 p6835 p6837 p6838 p6840 p6842 p6843 p6844 p6845 p6846 p6847 p6848 p6849 p6850 p6851 p6852 p6856 p6862 p6864 p6867 p6873 p6874 p6875 p6876 p6878 p6884 p6885 p6905 p6906 p6908 p6909 p6910 p6911 p6912 p6913 p6914 p6915 p6916 p6917 p6918 p6919 p6934 p6990 p6991 p6992 p6993 p6998 p6999 p7022 p7031 p7034 p7037 p7045 p7049 p7050 p7056 p7058 p7066 p7067 p7068 p7069 p7070 p7071 p7072 p7073 p7074 p7075 p7076 p7077 p7078 p7079 p7080 p7081 p7082 p7083 p7084 p7085 p7086 p7087 p7088 p7089 p7090 p7091 p7092 p7093 p7094 p7095 p7096 p7097 p7098 p7099 p7100 p7101 p7102 p7103 p7104 p7105 p7108 p7117 p7119 p7131 p7132 p7134 p7135 p7138 p7139 p7140 p7155 p7184 p7441 p7446 p7447 p7460 p8114 p8230 p8344 p8768 p8971 p8991 p9044 p9123'.split(' '));
+  const waitingPhoto=(file,item)=>item?.assetVerified!==true&&filePattern.test(file)&&
+    pendingPhotoKeys.has(item?.catalogKey||item?.key);
   const importedImage = (value,record) => {
-    if (!value) return '';
+    if (!value || waitingPhoto(value,record)) return '';
     if (filePattern.test(value)) return new URL(value,document.baseURI).href;
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.port || url.search || url.hash || !/^\/[a-z0-9]+\/[a-z0-9._-]+\.webp$/i.test(url.pathname)) return '';
@@ -1870,7 +1875,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       const basename=image.split('/').pop();
       product={id:key,code:key,docId:key,catalogKey:key,catalogSearch:[name,key,ref,format,volume,concentration,basename,basename.replace(/\.webp$/i,''),...aliases],
         name,catalogVisual:visual,category:format||'Parfum',size:volume,concentration,target:segment,ref,
-        imageSource:image,imageUrl:importedImage(image,row),img:basename,imageGenerated:Boolean(image),
+        imageSource:image,imageUrl:importedImage(image,row),img:basename,imageGenerated:Boolean(image)&&!waitingPhoto(image,row),
         status:'confirm',price:null,brand:'',statusSource:status,
         localize:(lang,nameOnly=false)=>row.assetVerified===true?globalThis.DiracProductLocales.asset(row,lang,nameOnly):globalThis.DiracProductLocales.perfume(name,format,volume,concentration,segment,key,lang,visual,status,visualType,nameOnly)};
     }
@@ -1914,7 +1919,8 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
     const index = Math.floor(number/1500);
     if (index >= groups[kind].length) return null;
     const group = await readGroup(kind,index);
-    const row = group.records[number%1500];
+    const source = group.records[number%1500];
+    const row = source&&waitingPhoto(source.image,source)?{...source,image:'',image_local:''}:source;
     return row?.key === key && row.kind === kind && !DiracLabWithdrawn(key) ? row : null;
   };
   const preload = kind => Object.hasOwn(groups,kind) ? Promise.all(groups[kind].map((_,index)=>readGroup(kind,index))).catch(()=>null) : Promise.resolve(null);
@@ -1941,8 +1947,8 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
     fr: ["PHOTO DU PRODUIT INDISPONIBLE", "Produit", "Demandez une photo récente et confirmez les caractéristiques avant de commander."],
     es: ["FOTO DEL PRODUCTO NO DISPONIBLE", "Producto", "Pida una foto reciente y confirme las especificaciones antes de hacer el pedido."]
   };
-  const productPreviewSource = title => {
-    const copy = previewText[document.documentElement.lang] || previewText.id;
+  const productPreviewSource = (title,detailLang) => {
+    const copy = previewText[langs.includes(detailLang)?detailLang:document.documentElement.lang] || previewText.id;
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns,"svg");
     svg.setAttribute("xmlns",ns); svg.setAttribute("viewBox","0 0 1200 675");
@@ -1956,7 +1962,7 @@ globalThis.DiracProductLocales = Object.freeze({asset:importedAssetLocale, lab:g
       textNode.setAttribute("fill",color); textNode.textContent = value; svg.append(textNode);
     };
     line(copy[0],155,23,"#79613a");
-    const label = String((title && globalThis.SiteCoreI18n?.text(title)) || title || copy[1]).replace(/[\u0000-\u001f\u007f]/g," ").slice(0,150);
+    const label = String((!detailLang && title && globalThis.SiteCoreI18n?.text(title)) || title || copy[1]).replace(/[\u0000-\u001f\u007f]/g," ").slice(0,150);
     line(label.slice(0,48),275,31,"#12334d");
     line(label.slice(48,96),323,31,"#12334d");
     line(label.slice(96),371,31,"#12334d");
@@ -5761,7 +5767,10 @@ const nativeSourceFields = (() => {
       }
     }
     const img=select('#lab-detail-image,[data-detail-image]');
-    if(first&&img){img.fetchPriority='high';img.loading='eager';}if(first)urlImage(img,r,m.alt,()=>{img.hidden=false;img.src=DiracCatalogImport.preview(model.title);});else if(img)img.alt=m.alt;
+    if(first&&img){img.fetchPriority='high';img.loading='eager';}if(first)urlImage(img,r,m.alt,()=>{img.hidden=false;img.src=DiracCatalogImport.preview(m.title,want);});else if(img){
+      img.alt=m.alt;
+      if(img.getAttribute('src')?.startsWith('data:image/svg+xml'))img.src=DiracCatalogImport.preview(m.title,want);
+    }
     if(first && img && r.assetVerified===true && Array.isArray(r.gallery)){
       detail.querySelector('[data-product-angles]')?.remove();
       const angles=node('div');
