@@ -817,7 +817,7 @@ function extensionData(r,d,id){
 function caption(v,i){
  const {base,raw,d,c}=v;
  if(i===1)return raw;
- const target=base.replace(d.terms,m=>d.words.get(m.toLowerCase())[i]);
+ const target=base.replace(d.terms,m=>(m==='CAT'&&!/\bCAT SERUM\b/.test(base)||m==='cat'&&/\b(?:catalase|pka) cat\b/i.test(base))?'CAT':d.words.get(m.toLowerCase())[i]);
  return d.categories[c][i]+' · '+target;
 }
 class ProductLocales {
@@ -9274,7 +9274,7 @@ function manikCore(read){
   return s.replace(/^[ ,·-]+|[ ,·-]+$/g,'').replace(/\s+,/g,',').replace(/\s{2,}/g,' ')||name;
  }
  function target(base,i){
-  return i===1?base:labels.get(base)?.[i]??base.replace(pattern,m=>/^(?:OF|AS|IN|OR)$/.test(m)?m:terms.get(m.toLowerCase())[i]);
+  return i===1?base:labels.get(base)?.[i]??base.replace(pattern,m=>(m==='CAT'&&!/\bCAT SERUM\b/.test(base)||m==='cat'&&/\b(?:catalase|pka) cat\b/i.test(base))?'CAT':/^(?:OF|AS|IN|OR)$/.test(m)?m:terms.get(m.toLowerCase())[i]);
  }
  const title=(r,i,base=subject(r))=>i===1?r[1]:d.cat[r[2]][i]+' · '+target(base,i);
  function code(n){return 'MN'+String(n+1).padStart(6,'0')}
@@ -9520,7 +9520,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='53vMYdEmNGEnrgqE4DD31wv0lW37C/tmrsetg1LiJOzPKmJViUZuGcIAyX67CwzoEN0NtneFKMWfKepUcyWj7Q==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='WE2/ElnFiXM0DAZbmxDRbRm3QUXegB+POBjGvK1Uy+0ckYsNYCacxQ5VReKWQU7SV0bnzLz7vFpJkiy3KxmvKw==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');

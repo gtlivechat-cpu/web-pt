@@ -263,7 +263,7 @@ function extensionData(r,d,id){
 function caption(v,i){
  const {base,raw,d,c}=v;
  if(i===1)return raw;
- const target=base.replace(d.terms,m=>d.words.get(m.toLowerCase())[i]);
+ const target=base.replace(d.terms,m=>(m==='CAT'&&!/\bCAT SERUM\b/.test(base)||m==='cat'&&/\b(?:catalase|pka) cat\b/i.test(base))?'CAT':d.words.get(m.toLowerCase())[i]);
  return d.categories[c][i]+' · '+target;
 }
 class ProductLocales {
