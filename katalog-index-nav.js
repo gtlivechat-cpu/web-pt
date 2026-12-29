@@ -722,12 +722,13 @@ if (document.querySelector('body[data-catalog]')) {
     const found = {};
     const source = String(value || '').normalize('NFKC').toLowerCase();
     const add = (kind, variant) => (found[kind] ||= new Set()).add(variant);
+    accessoryTerms(source).forEach(([,id])=>add('accessory',id));
     for (const m of source.matchAll(/(\d+(?:[.,]\d+)?)\s*(μl|µl|ul|ml|mm|cm|mg|kg|g|l)(?![\p{L}\p{N}])/gu)) {
       const [kind, factor] = measurementUnits[m[2]];
       add(kind, Number((Number(m[1].replace(',', '.')) * factor).toPrecision(12)));
     }
-    for (const m of source.matchAll(/[φø⌀]\s*(\d+(?:[.,]\d+)?)(?:\s*[/⁄]\s*(\d+))?/gu)) {
-      const diameter = Number(m[1].replace(',', '.')) / Number(m[2] || 1);
+    for (const m of source.matchAll(/[φø⌀]\s*(\d+(?:[.,]\d+)?)(?:\s*[/⁄]\s*(\d+))?(?:\s*(mm|cm)\b)?/gu)) {
+      const diameter = Number(m[1].replace(',', '.')) / Number(m[2] || 1) * (m[3]==='cm'?10:1);
       if (Number.isFinite(diameter)) add('diameter', Number(diameter.toPrecision(12)));
     }
     for (const m of source.matchAll(/\b(edp|edt|edc|eau de parfum|eau de toilette|eau de cologne|extrait de parfum)\b/g)) {
@@ -738,45 +739,136 @@ if (document.querySelector('body[data-catalog]')) {
   const subsetOf = typeof Set.prototype.isSubsetOf === 'function' ? Set.prototype.isSubsetOf : null;
   function seriesAllowsVariant(query, candidate) {
     return Object.entries(query).every(([kind, values]) =>
-      !candidate[kind] || (subsetOf ? subsetOf.call(values,candidate[kind]) : Array.from(values).every(v => candidate[kind].has(v))));
+      !candidate[kind] ? !differentMeasure(kind,candidate)&&kind!=='accessory' : (subsetOf ? subsetOf.call(values,candidate[kind]) : Array.from(values).every(v => candidate[kind].has(v))));
   }
   function seriesAllowsDescribedVariant(query,candidate,description) {
     if(!description||!(query.volume||query.mass||query.length||query.diameter))return false;
     let details;
     return Object.entries(query).every(([kind,values])=>
-      !candidate[kind]||Array.from(values).every(v=>candidate[kind].has(v)||
+      (!candidate[kind]&&!differentMeasure(kind,candidate)&&kind!=='accessory')||Array.from(values).every(v=>candidate[kind]?.has(v)||
         (/^(?:volume|mass|length|diameter)$/.test(kind)&&(details||=seriesVariants(description))[kind]?.has(v))));
   }
+  // Compare base-ten metric quantities without changing a printed model code.
+  // Keep decimal places exact, including leading and trailing zeroes.
+  const metricGroups=[['ul','ml','l'],['ug','mg','g','kg'],['mm','cm']];
+  const metricPart=/(?<![\p{L}\p{N}])(?<!\d[.,])(\d{1,10}(?:[.,]\d{1,9})?)\s*(ul|ml|ug|mg|kg|mm|cm|g|l)(?![\p{L}\p{N}])/giu;
+  function decimalShift(q,offset){
+    const [a,b='']=q.replace(',','.').split('.'),digits=a+b,point=a.length+offset;
+    const text=point<=0?'0.'+'0'.repeat(-point)+digits:point>=digits.length?digits.padEnd(point,'0'):digits.slice(0,point)+'.'+digits.slice(point);
+    return text.replace(/^0+(?=\d)/,'').replace(/(\.[0-9]*?)0+$/,'$1').replace(/\.$/,'');
+  }
+  function metricTitle(raw){
+    if(!raw||raw.length>520||!/\d/.test(raw))return '';
+    let measured=false;
+    const title=raw.replace(/[µμ](?=[lg]\b)/gi,'u').replace(metricPart,(_,n,unit)=>{
+      measured=true;
+      const u=unit.toLowerCase(),g=metricGroups.find(m=>m.includes(u));
+      const value=decimalShift(n,g.indexOf(u)*(g.length===2?1:3));
+      return ' '+value+' '+g[0]+' ';
+    });
+    return measured?title:'';
+  }
+
+  function metricAlternatives(raw){
+    const amounts=Array.from(raw.matchAll(metricPart));
+    if(amounts.length!==1)return [];
+    const [whole,n,unit]=amounts[0],i=amounts[0].index,u=unit.toLowerCase();
+    const group=metricGroups.find(options=>options.includes(u)),start=group.indexOf(u);
+    return group.map((suffix,k)=>{
+      const amount=decimalShift(n,(start-k)*(group.length===2?1:3));
+      return raw.slice(0,i)+amount+suffix+raw.slice(i+whole.length);
+    });
+  }
+
+  // Only break close ties using neighbouring letter keys.
+  const letterSteps=Uint16Array.from({length:192},(_,i)=>i);
+  const adjacent=new Uint8Array(128*128);
+  ['qwertyuiop','asdfghjkl','zxcvbnm','azertyuiop','qsdfghjklm','wxcvbn'].forEach(line=>{
+    letterSteps.subarray(1,line.length).forEach(i=>{
+      const left=line.charCodeAt(i-1),right=line.charCodeAt(i);
+      adjacent[left*128+right]=adjacent[right*128+left]=1;
+    });
+  });
+  function tieScore(key,word){
+    const n=word.length,m=key.length;
+    let prior=letterSteps.slice(0,n+1).map(i=>i*3),next=new Uint16Array(n+1),last=next.slice();
+    const positions=letterSteps.subarray(1,n+1);
+    letterSteps.subarray(1,m+1).forEach(i=>{
+      next[0]=i*3;
+      const ch=key.charCodeAt(i-1);
+      positions.forEach(j=>{
+        const letter=word.charCodeAt(j-1);
+        const penalty=ch===letter?0:adjacent[ch*128+letter]?2:4;
+        let cost=Math.min(prior[j]+3,next[j-1]+3,prior[j-1]+penalty);
+        if(i>1&&j>1&&letter===key.charCodeAt(i-2)&&ch===word.charCodeAt(j-2))cost=Math.min(cost,last[j-2]+2);
+        next[j]=cost;
+      });
+      const previous=last;last=prior;prior=next;next=previous;
+    });
+    return prior[n];
+  }
+
+  // Bind the qualifier to its object in all five catalogue languages.
+  // This also distinguishes, for example, "with lid" from "without lid".
+  const accessoryWords=/\b(?!dengan\s+tapa\b|con\s+cap\s+(?:oscuro|claro)\b|(?<=push-)no\s+cap\b)(without|with|no|con|sin|sans|avec|dengan|tanpa)\s+(box(?:es)?|caps?|lids?|packaging|filters?|needles?|tutup|kotak|jarum|kemasan|penutup|penapis|saringan|bo[iî]tes?|bouchon|couvercle|aiguille|filtre|caja|tapa|tap[oó]n|filtro|aguja|envase)\b/giu;
+  const accessoryGroups=[/^(?:box(?:es)?|kotak|bo[iî]tes?|caja)$/, /^(?:caps?|lids?|tutup|penutup|bouchon|couvercle|tapa|tap[oó]n)$/, /^(?:filters?|penapis|saringan|filtre|filtro)$/, /^(?:needles?|jarum|aiguille|aguja)$/, /^(?:packaging|kemasan|envase)$/];
+  function accessoryTerms(text){
+    return Array.from(text.matchAll(accessoryWords),m=>{
+      const n=accessoryGroups.findIndex(re=>re.test(m[2].toLowerCase()));
+      const sign=/^(?:with|con|avec|dengan)$/i.test(m[1])?1:-1;
+      return [m[0],(n+1)*sign];
+    });
+  }
+  const physicalKinds=['mass','length','volume'];
+  const differentMeasure=(kind,item)=>physicalKinds.includes(kind)&&!item[kind]&&physicalKinds.some(other=>item[other]);
+
+
+  const measuredSeriesNames=new WeakMap();
   function seriesRecord(record, series) {
-    const key=series+record.id,names=new Set([compact(searchableText(key))]),body=new Set([key]), identity=new Set(), seenTitles=new Set();let cleanBody=false,unitBody=false;
+    const key=series+record.id,names=new Set([compact(searchableText(key))]),body=new Set([key]), identity=new Set(), seenTitles=new Set();let cleanBody=false,unitBody=false,measurements;
     for(const code of searchLanguages){
       const item=record.locales?.[code];if(!item)continue;
-      for(const title of [item.name,item.title])if(title&&!seenTitles.has(title)){seenTitles.add(title);const raw=seriesClean(title),canonical=seriesUnits(raw);if(!cleanBody&&raw!==String(title).replace(/[™℠®]/gu,''))cleanBody=true;names.add(compact(seriesFold(canonical)));if(raw!==canonical){unitBody=true;names.add(compact(seriesFold(raw)));}identity.add(title);}
+      for(const title of [item.name,item.title])if(title&&!seenTitles.has(title)){seenTitles.add(title);const raw=seriesClean(title),canonical=seriesUnits(raw);if(!cleanBody&&raw!==String(title).replace(/[™℠®]/gu,''))cleanBody=true;names.add(compact(seriesFold(canonical)));
+        const measured=metricTitle(canonical);if(measured)(measurements??=new Set()).add(compact(seriesFold(measured)));
+        if(raw!==canonical){unitBody=true;names.add(compact(seriesFold(raw)));}identity.add(title);}
       for(const [label,value,property] of item.facts||[])if(property==='size'||label==='Concentration')identity.add(value);
       for(const value of [item.name,item.title,item.summary,item.category,item.keywords,item.alt,...(item.facts||[]).flat(),...(item.description||[])])if(value)body.add(value);
     }
     const rawDetail=Array.from(body).join(' '),detailText=unitBody?seriesUnits(rawDetail):rawDetail;
-    return {key,names:Array.from(names),variants:seriesVariants(seriesInput(Array.from(identity).join(' | '))),text:seriesFold(cleanBody?seriesBodyClean(detailText):detailText.replace(/[™℠®]/gu,'')),detailText};
+    const titles=Array.from(names);
+    if(measurements)measuredSeriesNames.set(titles,measurements);
+    return {key,names:titles,variants:seriesVariants(seriesInput(Array.from(identity).join(' | '))),text:seriesFold(cleanBody?seriesBodyClean(detailText):detailText.replace(/[™℠®]/gu,'')),detailText};
   }
 
-  function seriesTitleScorer(raw) {
+  function seriesTitleScorer(raw,typed=raw) {
+    const measure=metricTitle(seriesInput(typed)),equivalent=measure&&compact(seriesFold(measure));
     const query=compact(searchableText(raw));
     const digits=query.replace(/[^0-9]/g,'');
     if(!query||query.length>4096)return ()=>Infinity;
-    const limit=typoRadius(query),evaluate=titleDistance(query,limit);
+    const short=query.length>=3&&query.length<5&&!digits;
+    const limit=Math.max(typoRadius(query),query.length>=5||short?3:query.length>=3?2:0),evaluate=titleDistance(query,limit);
     let insertionDistance;
     return names=>{
+      if(equivalent&&measuredSeriesNames.get(names)?.has(equivalent))return 0;
       let best=Infinity;
       for(const name of names){
         const added=query.length-name.length;
         if(Math.abs(added)>limit){
+          if(query.length===2&&!digits&&name.length===4&&name.endsWith(query[1])&&name.slice(0,3).includes(query[0]))best=Math.min(best,4);
           if(added>limit&&added<=10&&name.length>=8&&name.replace(/[^0-9]/g,'')===digits&&
              (insertionDistance??=titleDistance(query,10))(name)===added)best=Math.min(best,added);
           continue;
         }
         if(name.replace(/[^0-9]/g,'')!==digits)continue;
         if(query===name)return 0;
-        if(limit)best=Math.min(best,evaluate(name));
+        if(limit){
+          const score=evaluate(name);
+          if(short&&score>2){
+            if(added!==-1||score!==3)continue;
+            if(query.length===3&&tieScore(query,name)>7)continue;
+          }
+          best=Math.min(best,score);
+        }
       }
       return best;
     };
@@ -886,7 +978,7 @@ if (document.querySelector('body[data-catalog]')) {
     });
     return matching.size===1?[...matching.values().next().value]:null;
   }
-  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,seriesRecord,seriesTitleScorer,nearestLabels,typoRadius,seriesVariants,seriesAllowsVariant,seriesAllowsDescribedVariant,seriesInput,seriesSearchText,recoverCatalogueTitle,recoverAnchoredTitle})});
+  Object.defineProperty(globalThis,'DiracCatalogMatcher',{value:Object.freeze({titleDistance,metricTitle,metricAlternatives,tieScore,accessoryTerms,seriesRecord,seriesTitleScorer,nearestLabels,typoRadius,seriesVariants,seriesAllowsVariant,seriesAllowsDescribedVariant,seriesInput,seriesSearchText,recoverCatalogueTitle,recoverAnchoredTitle})});
 })();
 
 (() => {
@@ -2637,6 +2729,441 @@ function closeLabel(d,x,key,raw){
 }
 function plainList(e,t,a,n,i,r,s,l,o,c,u,f){if(!a())return null;if(r.length>16&&r.length<200){const j=adjacentVariants(r,f,i,l);if(j)return j}if(r.length<=320&&f.length>=6&&!/[#|@★!\n]| \+ | · \d+$/.test(r)&&!l.codes.has(f)){const exact=l.exact.get(f),also=i&&extraReady?.exact.get(f);if(i&&extraReady&&also&&/^[A-Z]{7,20} \d{1,3} [A-Za-z]+$/.test(r)){const primary=[...many(exact),...many(also)].filter(v=>!DiracLabWithdrawn(v.id)),other=[];for(let p=0,end=r.indexOf(" ")-1;p<end;p++){if(f[p]===f[p+1])continue;const key=f.slice(0,p)+f[p+1]+f[p]+f.slice(p+2);for(const v of many(extraReady.exact.get(key)))if(!DiracLabWithdrawn(v.id)&&primary.some(t=>t.brand===v.brand&&t.category===v.category))other.push(v)}if(other.length&&primary.length)return fastListResult([...primary,...other])}if(!i&&exact&&!/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(f)&&!/^\d+$/.test(f))return directLabels(exact);if(i&&extraReady&&!extraReady.codes.has(f)&&!sharedKey(f)&&!/^laboratory |turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/i.test(r)&&!/^\d+$/.test(f)){if(exact&&!also&&!Array.isArray(exact)&&!DiracLabWithdrawn(exact.id))return directLabels(exact);if(also&&!exact&&!Array.isArray(also)&&!DiracLabWithdrawn(also.id))return directLabels(also)}}return remainder(e,t,a,n,i,r,s,l,o,c,u,f)}async function remainder(e,t,a,n,i,r,s,l,o,c,u,f){if(r.length<=440&&f.length>=5&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||extraReady&&!extraReady.exact.has(f)&&!extraReady.codes.has(f))){if((r.endsWith(".")||r.endsWith("…")||r.includes(" · ")||/[.,]/.test(r)||r.includes(" ")&&(!i||r.length>38&&fastPending.has("lab-captions")))&&f.length>=6){if(i&&r.includes(" · ")){const parts=r.split(" · ",24);for(let j=parts.length-2;j>0;j--){const k=keyText(parts[j]),hit=[...many(l.codes.get(k)),...many(extraReady.codes.get(k))].filter(v=>v.packet===7&&v.keys[0]===k&&!DiracLabWithdrawn(v.id));if(!hit.length)continue;const prefix=keyText(parts.slice(0,j-1).join(" ")),brand=keyText(parts[j-1]),candidates=hit.filter(v=>v.brand===brand&&(!prefix||v.labels.includes(prefix)));if(candidates.length)return fastListResult(candidates,{caption:keyText(parts.slice(j-1).join(" "))})}}const table=await fastCaptionTable(l);if(!a())return null;const hit=captionPair(table,f,r,l);if(hit)return hit}if(f.length<=320&&!/^pipe(?:t|tte) (?:tetes|titis|compte-gouttes)$/i.test(r)&&!/[\n@#|]/.test(r)){let equal=[];if(f.length<70&&(!masksByDirectory.has(l)||i&&!masksByDirectory.has(extraReady))){const take=k=>{const v=l.exact.get(k),z=i&&extraReady.exact.get(k);if(v)equal.push(...many(v));if(z)equal.push(...many(z))};for(let p=0;p<f.length-1;p++){if(f.charCodeAt(p)<97||f.charCodeAt(p+1)<97)continue;const lead=f.slice(0,p);if(f[p]!==f[p+1])take(lead+f[p+1]+f[p]+f.slice(p+2));if(!p||f.charCodeAt(p-1)<97)continue;for(let j=p+1;j<f.length&&j<=p+10&&f.charCodeAt(j)>=97;j++)take(lead+f.slice(j))}}else equal=insertedLetters(l,i?extraReady:null,f,2);if(equal.length){const within=k=>{const extra=f.length-k.length;if(extra<0||extra>10||k.length<4)return false;let start=0;while(start<k.length&&f[start]===k[start])start++;if(!extra)return start+1<k.length&&k[start]===f[start+1]&&k[start+1]===f[start]&&k.slice(start+2)===f.slice(start+2);if(!start||k.slice(start)!==f.slice(start+extra))return false;const words=r.toLowerCase().split(/[^\p{L}\d.]+/u).map(w=>keyText(w));for(let st=start;st>0&&st>=start-10;st--){if(st!==start&&f[st]!==f[st+extra])break;const edit=f.slice(st-1,st+extra+1);if(!/^[a-z]+$/.test(edit))continue;let at=0;for(const w of words){if(at<st&&st+extra<at+w.length&&w.slice(st-at-1,st-at+extra+1)===edit)return true;at+=w.length}}return false},matches=equal.filter(e=>(!i||!DiracLabWithdrawn(e.id))&&e.labels.some(within));if(matches.length)return fastListResult(matches,{typo:true})}}}if(r.length>=4&&r.length<=155&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const skip=!i&&/\s+(?:tanpa|without|sans|sin)\s+(\p{L}+)$/iu.exec(r),p=phraseForCustomer(skip?r.slice(0,skip.index):r,i)||skip&&/^oud$/i.test(skip[1])&&r.slice(0,skip.index);if(p){const h=i?extraReady||await extraDirectory():null;if(!a())return null;if(!h?.exact.has(f)&&!h?.codes.has(f)){const key=keyText(p),same=[...many(l.exact.get(key)),...many(h?.exact.get(key))].filter(x=>!i||!DiracLabWithdrawn(x.id));if(i&&same.length)return fastListResult(same);const z=await everyday(l,h,p,a,skip?.[1]);if(!a())return null;if(z||skip)return z}}}if(r.length>=4&&r.length<=155&&!/[★@|\n]/.test(r)&&/\s/.test(r)&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const w=buyerTerms(r,i),z=!i&&/^p[ae]rfume? [\p{L} ]{2,24}$/iu.test(r)?await everyday(l,null,w||r,a):w&&keyText(w)!==f&&await buyerMatch(w,f,i,l,a,r);if(!a())return null;if(z)return z}if(r.length>=900){const t=textLead(l,i?extraReady||await extraDirectory():null,r);if(!a())return null;if(t){if(!i&&t.ids.length>1){const e=/(?:\b(?:entri|entry|entrée|entrada)\s+(p\d{1,5})\b|\b(?:katalog|catalogue|catálogo|code)\s*:\s*([a-z]*\d+)\b)/i.exec(r.slice(0,650));if(e){const a=t.entries.find(t=>t.id.toLowerCase()===(e[1]||e[2]).toLowerCase());if(a)return fastListResult([a,...t.entries])}}if(i&&t.ids.length>1){const n=await broaderList(e,r,a,l,f,i,s);if(!a())return null;if(n?.entries.length)return fastListResult([...n.entries.filter(e=>t.entries.includes(e)),...t.entries])}return t}}if(i&&r.length>=445&&r.length<900){const e=/ (?:tercatat pada katalog |tercantum pada daftar |appears in the laboratory |is listed in the laboratory |disenaraikan dalam |figure (?:au catalogue|dans la liste) |figura en (?:el cat[aá]logo|la lista) )/i.exec(r);if(e){const t=many(l.exact.get(keyText(r.slice(0,e.index)))).filter(e=>!DiracLabWithdrawn(e.id));if(t.length)return fastListResult(t)}}if(r.length<445&&(!l.exact.has(f)&&!extraReady?.exact.has(f)||!i&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(f))){const t=(i?r.replace(/(?<=\d)\s*[×x](?=\s*\d+\s*[cm]m\b)/gi,"x"):r).replace(orderTail,"").trim(),n=t===r?f:keyText(t),s=i?n:perfumeVariant(n);const o=e=>!i||!DiracLabWithdrawn(e.id);if(t.length>=35&&!t.includes(" · ")&&(i?t.includes("\n\n"):/\.\s|\.$/.test(t))){const e=await briefIndex(l,i).catch(()=>null);if(!a())return null;const r=e?.get(i?keyText(t.split("\n\n",1)[0]):n);if(r)return fastListResult(r)}if(i&&t.length>=30&&!extraReady?.exact.has(n)){const e=/ · (P\d{8,10}) · /i.exec(t);if(e){const t=many(l.codes.get(e[1].toLowerCase())).filter(e=>e.id.startsWith("l")&&o(e));if(t.length)return fastListResult(t)}if(t.endsWith(".")&&!t.includes(" · ")){if(t.includes(", dan ")&&t.length<240){const e=await setDescriptions(t,false,true).catch(()=>null);if(!a())return null;if(e?.captionExact){const t=e.rows.map(e=>l.ids.get(String(e.id))).filter(e=>e&&o(e));if(t.length)return fastListResult(t)}}const e=t.indexOf(". ");if(e>2&&e<185){const a=keyText(t.slice(0,e)),n=many(l.exact.get(a)).filter(o);if(n.length&&n.some(e=>e.packet===1))return fastListResult(n);if(!n.length&&t.length<=240){const e=l.variants??=new Map;if(!e.size)for(const t of l.entries)if(t.packet===4&&t.keys[1]&&o(t))for(const a of t.labels)if(a.endsWith(t.keys[1]))indexText(e,a.slice(0,-t.keys[1].length),t);const t=e.get(a);if(t)return fastListResult(many(t))}}}}if(!i&&t.includes(" · ")&&t.length>25){const e=t.split(" · ");while(e.length>1){e.pop();const t=l.exact.get(keyText(e.join(" ")));if(t)return fastListResult(many(t))}}if(t.length>=38&&!t.includes(" · ")&&!extraReady?.exact.has(n)){if(i){const e=t.replace(/^Items documented in the image include /i,"Set of ").replace(/^Barang yang dicatat pada imej termasuk /i,"Set ").replace(/^Les objets documentés dans l.image comprennent /i,"Ensemble ").replace(/^Los objetos documentados en la imagen incluyen /i,"Conjunto ");if(e!==t){const t=many(l.exact.get(keyText(e))).filter(e=>o(e)&&e.packet===6);if(t.length)return fastListResult(t)}}const e=/ (?:termasuk kelompok |is listed (?:under |in the )|disenaraikan (?:di bawah |dalam )|figure dans la cat[eé]gorie |figura en la categor[ií]a |tercantum dalam kategori |tercatat pada katalog |is offered as |es una opci[oó]n |merupakan pilihan |adalah pilihan |is an option |est une option |ialah pilihan )|\. (?:Keterangan ilustrasi |Illustration caption |L[eé]gende de l.illustration |Descripci[oó]n de la ilustraci[oó]n )/i.exec(t);if(e&&e.index>=3){const a=keyText(t.slice(0,e.index)),n=many(l.exact.get(a)).filter(o);if(n.length){if(n.length>1&&i){const a=keyText(t.slice(e.index)),i=e=>e.keys.some(e=>e.length>=5&&a.includes(e));n.sort((e,t)=>+i(t)-+i(e))}return fastListResult(n)}}}if(i&&t.length<82){const t=n.replace(/^(?:(?:alat(?:buat|untuk)?(?:meng|ng|peng)?ukur|pengukur|meter)(?:ph|keasaman)(?:air)?|(?:water)?phmeter(?:air)?|phmetrepoureau|medidordephparaagua)$/,"alatukurph").replace(/^(?:(?:alat(?:buat|untuk)?(?:meng|ng|peng)?ukur|pengukur)suhu(?:badan|air)?|watertemperaturethermometer|thermometrepoureau|termometroparaagua)$/,"thermometer").replace(/^(?:alat(?:buat|untuk)?(?:ng|meng|peng)?ukur(?:kekeruhanair|turbiditas)|waterturbiditymeter|turbidimetre|medidordeturbidez)$/,"turbiditymeter").replace(/^(?:kacamatakeselamatan|safetyglasses|cerminmatakeselamatan|lunettesdeprotection|gafasdeseguridad)$/,"kacamatapelindung").replace(/^(?:mikroskop(?:untuk)?(?:sekolah|pelajar)|schoolmicroscope|microscopescolaire|microscopioescolar)$/,"mikroskop");if(t!==n){const n=l.exact.get(t);if(n)return fastListResult(many(n).filter(o));const r=await broaderList(e,t,a,l,t,i,false);if(!a())return null;if(r)return r}}if(t!==r&&/(?:x\d+$|·\s*\d)/i.test(r)&&n!==f&&f.length<320&&(!i||extraReady)){const e=insertedLetters(l,i?extraReady:null,f,true).filter(e=>o(e)&&e.labels.some(e=>e.replace(/\D/g,"")===f.replace(/\D/g,"")));if(e.length)return fastListResult(e,{typo:true})}if(n!==f&&i&&!extraReady){await extraDirectory();if(!a())return null}if(s!==n||t!==r){const e=i?extraReady||await extraDirectory():null;if(!a())return null;const t=[...many(l.exact.get(s)),...many(e?.exact.get(s))].filter(o);if(t.length&&!l.exact.has(f)&&!e?.exact.has(f))return fastListResult(t)}if(!introWords.test(t)&&n.length>=7&&n.length<=320&&!l.exact.has(n)&&!l.codes.has(n)&&(!i||extraReady&&!extraReady.exact.has(n)&&!extraReady.codes.has(n))&&!/^\d+$/.test(n)){const e=n.replace(/\D/g,"");const a=i?extraReady:null;const c=insertedLetters(l,a,n,true);if(/\d(?:[a-z]{1,10}[.,]|[.,][a-z]{1,10})\d/i.test(r)){const e=keyText(r.replace(/(\d)(?:[a-z]{1,10}[.,]|[.,][a-z]{1,10})(?=\d)/gi,"$1."));const t=[...many(l.exact.get(e)),...many(a?.exact.get(e))].filter(o);if(t.length)return fastListResult(t,{typo:true})}if(s!==n)c.push(...insertedLetters(l,a,s,true));const u=c.filter(t=>o(t)&&t.labels.some(t=>t.replace(/\D/g,"")===e&&t.length>=4));if(u.length&&u[0].labels.some(t=>{if(t.length!==n.length-1)return false;let i=0;while(i<t.length&&t[i]===n[i])i++;return n.slice(i+1)===t.slice(i)}))return fastListResult(u,{typo:true});if(u.length&&!(!i&&/\b(?:cewek?|cowok?|aux?|sovaj|number|oud|arab|rose|scent|bau|melati|kopi|jeruk|mawar)\b/i.test(t))&&!(i&&/\b(?:tabung uji|glass?|tub[eo]s?|penitis|scale|penimbang|balance|balanza|p[eé]tri|conical|kelalang|tiub|nitril[eoa]?|botol|lavador|bottle|pissette|kertas|filter|filtre|filtro)\b/i.test(t))&&(!i&&u.some(e=>e.labels.some(e=>e.length===n.length-1))&&!/\b(?:aroma|wangi|pria|wanita|men|women|lelaki|homme|hombre|mujer|femme)\b/i.test(t)||!(/(?:di[o0]r|lattafa|chanel|^bikar|^gelas (?:kimia|ukur|takar)\b|^tabung tes|^selang|tubing|^pipet tetes|^timbangan (?:digital|analitik)|^pipeta de vidrio)/i.test(t)||!i&&t.length<=44&&/\b(?:parfum|perfume|aroma|minyak wangi|afnan|fragrance)\b/i.test(t))))return fastListResult(u,{typo:true})}const c=introWords.test(t);if(c||!i&&/^(?:sauvage|oud|chanelno5|lattafaasad|afnan9pm|9pmafnan)$/.test(n)||t.length<=154&&!t.includes(" · ")&&(!l.exact.has(n)&&!l.codes.has(n)&&!extraReady?.exact.has(n)&&!extraReady?.codes.has(n))&&(i?/(?:\b(?:selang|tubing|timbangan|tabung|protein\w*|beaker|bikar|gelas|erlenm\w*|b[eé]cher|antibodi|pipet\w*|silinder|graduatt?ed|probeta|microscope|mikroscop|eprouvette|éprouvette|biology|tissue culture|precipitados|measuring|tubes?|tubos?|scale|penimbang|balance|balanza|p[eé]tri|conical|kelalang|tiub|silikon|nitril[eoa]?|botol|lavador|bottle|pissette|kertas|filter|filtre|filtro)\b)/i:/\b(?:parfum|perfume|fragrance|minyak|bois[eé]|woody|scent|dior|di0r|oud|vanilla|sauva\w*|manis|chan[eé]l|afnan|lattafa|cristian|ysl)\b/i).test(t)){const e=i?extraReady||await extraDirectory():null;if(!a())return null;if(c||!e?.exact.has(n)&&!e?.codes.has(n)){const n=await everyday(l,e,t,a);if(!a())return null;if(n)return n}}}if(r.length>=900){if(i)return broaderList(e,r,a,l,f,i,s);const t=r.slice(0,475),n=/(?:\b(?:entry|entri|entrée|entrada|registro|ficha)\s+(p\d{1,5})\b|(?:katalog|catalogue|catálogo|code)\s*:\s*([a-z]*\d+)\b|\b(PARFUM\d{1,6})\b)/i.exec(t);if(n){const e=n[1]?.toLowerCase()||n[2]||n[3],t=l.ids.get(e)||l.ids.get(e.toUpperCase());if(t)return directLabels(t)}const o=keyText(t.slice(0,225));for(let e=o.length;e>=12;e--){const t=l.exact.get(o.slice(0,e))||l.codes.get(o.slice(0,e));if(t)return directLabels(t)}for(let e=11;e>=4;e--){let t=l.exact.get(o.slice(0,e));if(t&&!Array.isArray(t)&&t.labels[0]===o.slice(0,e))return directLabels(t)}if(o.length>=40){const e=o.slice(0,32),t=l.entries.filter(t=>t.labels.some(t=>t.startsWith(e)));if(t.length)return fastListResult(t)}return null}if(i&&/^la?bl?\d{1,6}$/.test(f)){const e=f.replace(/^la?b/,"");const t=l.ids.get(e)||newBatchId(e)&&(extraReady||await extraDirectory()).ids.get(e);if(t&&a()&&!DiracLabWithdrawn(e))return fastListResult([t,...many(l.codes.get(f))]);if(!a()||DiracLabWithdrawn(e))return null}if(!s&&!r.includes("#")&&!r.includes(" + ")&&!/^[a-z]*\d+$/.test(f)){const e=o===f&&c?c:l.exact.get(f);if(e&&i&&/^laboratory /i.test(r)&&!l.codes.has(f)){const t=l.exact.get(f.slice(10));if(t)return fastListResult([...many(e),...many(t)].filter(e=>!DiracLabWithdrawn(e.id)))}if(!i){if(e&&!l.codes.has(f))return directLabels(e)}else if(!sharedKey(f)&&!(f.length<44&&/^anti|^(?:poly|mono)clonalanti|^recombinantanti/.test(f))){if(e&&!Array.isArray(e)&&!l.codes.has(f)&&!DiracLabWithdrawn(e.id)&&!/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(f))return directLabels(e);if(extraReady&&!e&&!l.codes.has(f)){const e=o===f&&u?u:extraReady.exact.get(f),t=extraReady.codes.get(f);if(e&&!t)return directLabels(e);if(t&&!e&&many(t).some(e=>e.keys[0]===f))return directLabels(t)}}}if((r.includes(" ")||/[+×@|·!]/.test(r))&&!l.exact.has(f)&&!l.codes.has(f)&&(!i||!extraReady?.exact.has(f)&&!extraReady?.codes.has(f))){const t=i?/^(?:alat (?:lab|makmal)|lab(?:oratory|oratorium|oratoire|oratorio)?|makmal|peralatan (?:laboratorium|makmal)|[eé]quipement de laboratoire|equipo de laboratorio)\s+/i:/^(?:minyak wangi|parfum|perfume|pewangi|fragrance)\s+/i;const n=r.replace(orderTail,"").trim();let o=r.replace(t,"").trim();if(!i&&o===r&&n===r&&r.length<210&&!r.includes(" · "))o=r.replace(/(?<!\bde)\s+(?:minyak wangi|parfum|perfume|pewangi|fragrance)$/i,"").trim();const c=o!==r?o:n,u=c===r?f:keyText(c);if(c&&c!==r){if(n!==r&&!s&&/[+·]/.test(r)){const e=await fastCaptionTable(l);if(!a())return null;const t=captionPair(e,f,r,l)||captionPair(e,keyText(n),n,l);if(t)return t}const t=i?extraReady||await extraDirectory():null;if(!a())return null;if(!t?.exact.has(f)&&!t?.codes.has(f)){const s=[...many(l.exact.get(u)),...many(t?.exact.get(u)),...many(l.codes.get(u)),...many(t?.codes.get(u))];if(o!==r&&r.length<320&&qtyRe.test(r)){const e=keyText(r.replace(qtyRe,""));s.push(...many(l.exact.get(e)),...many(t?.exact.get(e)))}if(s.length){if(n===r&&u.length<5)s.push(...insertedLetters(l,t,f));const e=keyText(r.slice(n.length));return fastListResult(s.sort((t,a)=>+(a.pack===e)-+(t.pack===e)))}const c=insertedLetters(l,t,f);if(c.length)return fastListResult(c,{typo:true});if(i&&n===r&&u.length>=13&&o.length<160&&!r.includes(" · ")){const e=[l,t].flatMap(e=>e.entries.filter(e=>e.labels.some(e=>e.startsWith(u))&&!DiracLabWithdrawn(e.id)));if(e.length)return fastListResult(e)}if(n!==r&&o!==r){const e=keyText(n);const a=[...many(l.exact.get(e)),...many(t?.exact.get(e))];if(a.length)return fastListResult(a)}if(n!==r||o!==r&&u.length>=3&&r.length<(i?42:210)&&!r.includes(" · ")&&!/^fragrance world\b/i.test(r)){const t=n!==r?n:o;if(n===r&&f.length>25){const e=captionPair(await fastCaptionTable(l),f,r,l);if(!a())return null;if(e)return e}if(!i&&u.length===4){const e=l.entries.filter(e=>e.labels.some(e=>e.includes(u)));const t=e=>e.labels[0].length-(e.labels.some(e=>e.includes(u)&&/^(?:$|for|ed[pct]|eau|pour|\d)/.test(e.split(u)[1]))?90:0);if(e.length)return fastListResult(e.sort((e,a)=>t(e)-t(a)))}const s=await broaderList(e,t,a,l,keyText(t),i,i&&t.length>440);if(s||!a())return s}}}}return broaderList(e,r,a,l,f,i,s)}async function broaderList(e,t,a,n,i,r,s){const l=fastListResult,o=keyText;if(r&&i.length<40&&!n.exact.has(i)&&!n.codes.has(i)&&!t.includes("#")){const e=n.families??=new Map(DiracProductLocales.labSearchFamilies().flatMap(e=>e.concat(e[1]==="Erlenmeyer flask"?["erlenmeyer"]:[]).map(t=>[o(t),e])));const t=e.get(i);if(t&&(i.length<5||/^(?:thermometer|microscope|graduated pipette|dropping pipette|test tube|erlenmeyer flask|glass beaker|volumetric flask|graduated cylinder|glass funnel|sampler)$/i.test(t[1]))){const e=t.map(e=>o(e)),a=t=>!t.labels.some(t=>e.some(e=>e.length>3&&t.includes(e)))||/clip|clamp|rack|holder|stand|adapter|coupler/.test(t.labels[0]);const i=(n.groupHit??=Object.create(null))[e[1]]??=n.entries.filter(t=>t.labels.some(t=>e.some(e=>e.length<5?t.startsWith(e)||t.endsWith(e):t.includes(e)))&&!DiracLabWithdrawn(t.id)).sort((e,t)=>e.labels[0].length-t.labels[0].length+100*(+a(e)-a(t)));if(i.length)return l(i)}}if(r&&/^(?:(?:timbangan|neraca|penimbang)analiti[ks]|analyticalbalance|balanceanalytique|balanzaanalitica)$/.test(i)){const e=n.analytical??=n.entries.filter(e=>e.labels.some(e=>/analyticalbalance|balanceanalytique|balanzaanalitica|neracaanalitik|timbangananalitik/.test(e))&&!DiracLabWithdrawn(e.id)).sort((e,t)=>e.labels[0].length-t.labels[0].length);if(e.length)return l(e)}if(r&&i.length<44&&!t.includes("#")){const e=antiH.exec(i);if(e){const t=extraReady||await extraDirectory();if(!a())return null;const r=[...many(t.exact.get(i)),...many(n.exact.get(i)),...many(t.codes.get(i)),...many(n.codes.get(i))];if(r.length){const a=t.exact.has(i)?[...many(t.near.get(i))]:[];for(let r=e[0].length;r<i.length;r++){if(i.charCodeAt(r)<=57)continue;const e=i.slice(0,r)+i.slice(r+1);a.push(...many(t.exact.get(e)),...many(n.exact.get(e)))}if(a.length)return l([...r,...a],{typo:"mixed"})}}}if(s){const e=t.slice(0,440),r=extraReady||await extraDirectory();if(!a())return null;const s=quotedBatch(e,i,r).concat(quotedBatch(e,i,n));if(s.length)return l(s);if(t.length>=900){const e=await(globalThis.DiracLabQuery?.detailLead(t,n,o,fastCaptionTable,setDescriptions));if(!a()||e)return e||null;if(t.length>=980&&/\n\s*\n/.test(t))return null}i=o(t)}if(t.length>6&&t.includes(" + ")){const e=t.lastIndexOf(" + "),s=o(t.slice(0,e)),c=o(t.slice(e+3));if(s&&/^\d/.test(c)){const e=r?extraReady||await extraDirectory():null;if(!a())return null;const t=[...many(n.exact.get(i)),...many(e?.exact.get(i)),...many(n.exact.get(s)),...many(e?.exact.get(s)),...many(n.codes.get(s)),...many(e?.codes.get(s))];if(t.length)return l(t.sort((e,t)=>+(t.pack===c)-+(e.pack===c)))}}if(r&&sharedKey(i)&&!t.startsWith("#")){const e=extraReady||await extraDirectory();if(!a())return null;return l([...many(e.exact.get(i)),...many(e.codes.get(i)),...many(e.ids.get(i)),...many(n.exact.get(i)),...many(n.codes.get(i)),...many(n.ids.get(i))])}if(r&&newBatchId(i.replace(/^lab/,""))){const e=i.replace(/^lab/,""),t=(extraReady||await extraDirectory()).ids.get(e);if(t&&a())return l([t]);if(!a()||DiracLabWithdrawn(e))return null}if(!t.includes("#")&&!/^[a-z]*\d+$/.test(i)){const e=n.exact.get(i);if(e&&!Array.isArray(e)&&!n.codes.has(i)&&(!r||!DiracLabWithdrawn(e.id)&&!/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(i)))return l([e])}if(i.length>=4&&i.length<=1100&&(!n.exact.has(i)&&!n.codes.has(i))&&(t.length>38||t.endsWith(".")||t.includes(" · ")||e==="perfume")){const e=await fastCaptionTable(n);if(!a())return null;const r=captionPair(e,i,t,n);if(r)return r;}if(r&&t.includes(" · ")&&!n.exact.has(i)&&!n.codes.has(i)&&/(?:elabscience|b[t ]+lab|himedia|invitrogen|biologix)/i.test(t)){const e=extraReady||await extraDirectory();if(!a())return null;const r=quotedBatch(t,i,e).concat(quotedBatch(t,i,n));if(r.length)return l(r)}const c=e=>n.ids.get(e)||n.ids.get(e.toUpperCase())||n.ids.get(e.toLowerCase());const u=/^(#|lab[- ]?)?([a-z]*\d+)$/i.exec(t),f=u?c(u[2]):/^[a-z]+\d+$/.test(i)?c(i):null;if(f&&u?.[1])return l([f]);if(t.includes("#")){let e;for(const a of t.matchAll(/·\s*#([a-z]*\d+)(?=$|[\s·.,;:!?\/])/gi)){const t=c(a[1]);if(!t||e&&t!==e){e=null;break}e=t}if(e)return l([e])}const d=many(n.exact.get(i)),g=many(n.codes.get(i));if(f)return l([f,...d,...g]);const h=t.replace(/^(?:judul|nama produk|product name|product title|title|titre|nom du produit|t[ií]tulo|nombre del producto|tajuk|deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu,"").replace(/\s+(?:deskripsi|keterangan|penerangan|description|descripci[oó]n)\s*[:：]\s*/iu," ");let p;if(r&&i.length>=2&&![...d,...g].some(e=>!DiracLabWithdrawn(e.id))){p=extraReady||await extraDirectory();if(!a())return null;if(t.length>120||t.includes(" · ")){const e=quotedBatch(t,i,p).concat(quotedBatch(t,i,n));if(e.length)return l(e)}}if(!d.length&&!g.length&&!p?.exact.has(i)&&!p?.codes.has(i)&&i.length<=320){const e=o(h.replace(qtyRe,""));if(e&&e!==i){const t=[...many(n.exact.get(e)),...many(p?.exact.get(e))];if(t.length)return l(t)}const a=insertedLetters(n,p,i);if(t!==i&&/^[a-z0-9.]+$/i.test(t))a.push(...insertedLetters(n,p,t.toLowerCase()));if(a.length&&(!/\d+(?:kg|mg|ug|g|ml|ul|l|mm|cm|tests?|tes|pcs?|units?)$/.test(i)||!fastAffix(n,i).length&&!p?.exact.has(e)))return l(a,{typo:true})}if(p){const e=extraLookup(p,t,i);if(e.length){if(p.categoriesByName.has(i)){const t=e=>e.labels.some(e=>e.startsWith(i)||e.endsWith(i));return l([...e,...n.entries.filter(t),...p.entries.filter(t)])}if(p.brands.has(i))return l([...n.entries.filter(e=>e.brand===i),...e]);return l(e)}}if(r&&!d.length&&!g.length&&/^[a-z]{2,10}[- ]\d{3,10}[a-z]?$/i.test(t)){const e=globalThis.DiracLabQuery?.reference?.(n,i);if(e)return l(e)}if(!r&&!d.length&&!g.length&&i.length>=6&&i.length<=48&&/\s/.test(t)){const e=t.toLowerCase().match(/[a-z]{3,}/g);if(e?.length===2&&e.join("")===i){const[t,a]=e,r=DiracCatalogMatcher.titleDistance(i,2),s=[];for(const e of n.entries){const n=e.labels[0];if(!n.includes(t)&&!n.includes(a))continue;let l=n.startsWith(i)?0:n.includes(i)?1:n.includes(t)&&n.includes(a)?2:3;if(l===3&&r(n.slice(0,i.length))>2&&r(n.slice(0,i.length+1))>2&&r(n.slice(0,i.length-1))>2)continue;s.push([e,l,n.length])}if(s.length){s.sort((e,t)=>e[1]-t[1]||e[2]-t[2]);const e=s[0][1];return l(s.filter(t=>e===3||t[1]<3).map(e=>e[0]),{typo:e===3})}}}if(r&&!d.length&&!g.length&&t.length<175&&/\s/.test(t)&&/plastik|gading|porsel|ivory|porcelain|muestra|echantillon|sampel|graduated|pour|cerat/i.test(t)){const e=wordMatches(n,t);if(e.length)return l(e)}if(!d.length&&!g.length&&i.length>6){const e=lookupKey(t),a=many(n.exact.get(e));if(a.length)return l(a);const i=t.split(/[·;|\n]/,1)[0];if(i.length>=4&&i.length<t.length){const e=many(n.exact.get(o(i)));if(e.length)return l(e)}}if(e==="lab"&&i.length<85&&/turbid|turbiet|kekeruh|airkeruh|nephelomet|nefelomet/.test(i)&&!t.includes("·")){const e=i.replace(/\d+(?:pcs?|pieces?|buah|units?|biji|piezas?|unites?|unidades?)$/,"");const t=/portab(?:le|el)|portati[fl]|mudahalih|handheld|pocket|genggam/;const a=e.replace(/(?:air|water|deleau|delagua)$/,"").replace(/(?:alat)?(?:pengukur|penguji|ukur|uji|meter)?(?:kekeruhan|airkeruh|turbiditas)|turbidi?met(?:er|re|ro)|turbidity(?:met(?:er|re)|tester|monitor)?|(?:medidorde)?turbidez|turbidite|nephelometer|nefelomet(?:er|ro)/g,"").replace(t,"").replace(/(?:standar[d]?|piawaian|norm[ae])?iso/,"");if(!a){const a=n.meters??=n.entries.filter(e=>e.labels.some(e=>/turbidimet|turbidity|kekeruhan|turbidez|turbidite|nephelomet|nefelomet/.test(e)));const i=t.test(e),r=e.includes("iso");const s=a.filter(e=>(!i||e.labels.some(e=>t.test(e)))&&(!r||e.labels.some(e=>e.includes("iso"))));if(s.length)return l([...d,...g,...s])}}if(e==="lab"&&globalThis.DiracLabQuery&&i.length<=320&&(!d.length||d.length>1||/elisa|himedia|biologix|btlab|elabscience|\d(?:g|ml|mg|ul|ug|tests?|tes)$/.test(i))){const e=DiracLabQuery.find(n,i,d,g);if(e.length)return l([...e,...d,...g])}if(d.length||g.length){const a=e==="lab"&&/\s\+\s*\d+(?:[.,]\d+)?\s*(?:[umkµμ]?[gl])$/i.test(t)?fastAffix(n,i):[];return l([...d,...g,...a])}let m=h===t?i:o(h);if(m!==i&&n.exact.has(m))return l(many(n.exact.get(m)));if(e==="lab"&&/^(?:fireproof|fireporrf|tahanapi|fireresistant|ignifuge|ignifugo)$/.test(m)){const e=n.fire??=n.entries.filter(e=>e.labels.some(e=>/fireproof|fireresistant|tahanapi|ignifug/.test(e)));if(e.length)return l(e)}const b=/^(?:(?:sku|ref(?:erence)?|kode(?: produk)?|product code|code(?: produit)?|código|kod(?: produk)?|référence)\s*[:#-]?\s+|#)?([a-z]*[- ]?\d+|[a-z0-9]+[-./_][a-z0-9.-]+)(?:[\s,;|/!]+(?:x\s*)?\d+(?:[.,]\d+)?\s*(?:pcs?|ml|ul|µl|mg|kg|g|mm|cm|l|buah|units?|biji|pieces?|tests?|tes)?)?$/iu.exec(h);if(b){const e=o(b[1]),t=c(e),a=[...many(n.exact.get(e)),...many(n.codes.get(e))];if(t||a.length)return l(t?[t,...a]:a)}const y=h.replace(/\s+(?:[x×]\s*\d+|\d+\s*(?:pcs?|pieces?|units?|buah|unit[ée]s?|unidades?|biji|piezas?))\.?\s*$/iu,"");const k=y===h?m:o(y);if(k&&k!==m){const e=c(k),t=[...many(n.exact.get(k)),...many(n.codes.get(k))];if(e||t.length)return l(e?[e,...t]:t)}if(e==="lab"&&m.length<95&&!t.includes("·")&&/(?:firepr|firepo|fireresist|tahanapi|ignifug|coupefeu|antifuego|rs232)/.test(m)){const e=namedFamily(n,m);if(e.length)return l(e)}const x=fastAffix(n,m);if(x.length){if(x.length>1){const e=x.filter(e=>e.labels.some(t=>{if(!m.startsWith(t))return false;const a=m.slice(t.length);return a&&/^\d+(?:\.\d+)?(?:kg|mg|ml|ul|g|l|tests?|tes)$/.test(a)&&(e.pack===a||e.keys.some(e=>e===a||e===a+"m"||e.endsWith(a)&&!/\d/.test(e.slice(-a.length-1,-a.length))))}));if(e.length)return l(e)}return l(x)}const w=supplierMatch(n,t,m);if(w.length)return l(w,{detail:true});if(m.length>=4&&m.length<=1100){const i=[];const r=lengthSlot(m);if(m.length>9)for(let e=Math.min(m.length-3,320);e>=3;e--){if(!(n.widths[r+(e-1>>>5)]&1<<(e-1&31)))continue;const t=m.slice(0,e),s=n.exact.get(t);if(!s)continue;const c=m.slice(e);if(c.endsWith("ilustrasikemasan")){const e=many(s).filter(e=>e.packet===7&&e.pack&&c.endsWith("kemasan"+e.pack+"ilustrasikemasan"));if(e.length){const t=await DiracJSON.read(DiracBatchLab.source),n=[];for(const i of e){if(!a())return null;const e=Number(i.id),r=(await DiracBatchLab.load(t,e))[(e-68403)%1e3];if(r?.id!==e)continue;const s=o(r.subcategory),l=o(r.sourceName);const u=c.startsWith(l)?c.slice(l.length):c;if(u===s+"kemasan"+i.pack+"ilustrasikemasan"||u===s+"pilihankemasan"+i.pack+"ilustrasikemasan")n.push(i)}if(n.length)return l(n)}}const u=many(s).filter(e=>e.labels.includes(c)||e.keys.includes(c)||c===e.pack);if(u.length)return l(u);i.push([many(s),c])}if(n.kind==="perfume"||i.length||m.length>=8){let r;try{r=await fastCaptionTable(n)}catch(n){if(e!=="lab"||!a())throw n;return recoverBatch(t,a).catch(()=>{throw missingBatch})}if(!a())return null;for(const[e,t]of i){const a=new Set(r(t)),n=e.filter(e=>a.has(e));if(n.length)return l(n,{caption:t})}const s=r(m);if(s.length)return l(s,{caption:m});if(k!==m&&k.length>=4){const e=r(k);if(e.length)return l(e,{caption:k});for(const[e,t]of i){const a=k.slice(m.length-t.length);if(!a)continue;const n=new Set(r(a)),i=e.filter(e=>n.has(e));if(i.length)return l(i,{caption:a})}}}}if(k.length>=4&&k.length<=320){if(k.length>=5&&k.length<56&&/^[a-z]+$/.test(k)){const e=e=>e.labels.some(e=>e.includes(k));const t=n.entries.filter(e);if(p)t.push(...p.entries.filter(e));if(t.length)return l(t)}const e=substituted(n,p,k);if(e.length)return l(e,{typo:true});const t=p?closeLabels(p,k):[],a=closeLabels(n,k);if(t.length||a.length){const e=DiracCatalogMatcher.titleDistance(k,10);const n=t=>Math.min(...t.labels.map(t=>e(t)),...t.packet===7?[e(t.keys[0])]:[]);const i=[...a,...t].map(e=>[e,n(e)]).sort((e,t)=>e[1]-t[1]);if(i[0][1]<=Math.min(10,Math.max(1,Math.floor(k.length*.37))))return l(i.filter(e=>e[1]<=i[0][1]+1).map(e=>e[0]),{typo:true})}}if(/\s/.test(t)&&t.length<175){const e=wordMatches(n,t).concat(p?wordMatches(p,t):[]);if(e.length)return l(e,{typo:!e.some(e=>e.labels.some(e=>e.includes(k)))})}const L=a=>{if(e==="lab"&&globalThis.DiracLabQuery){a=DiracLabQuery.restrict(t,a);if(!a.length)a=DiracLabQuery.approximate(n,t,k)}return l(a,{typo:true})};if(e==="lab"){const e=/^(.{4,}?)(\d+(?:[.]\d+)?(?:mg|kg|g|ml|ul|l|tests?|tes))$/.exec(m);if(e){const[,t,a]=e,i=[];for(let e=70713;e<n.entries.length;e++){const r=n.entries[e];if(r.pack===a&&r.labels.some(e=>e.startsWith(t)))i.push(r)}if(i.length)return l(i.sort((e,t)=>e.labels[0].length-t.labels[0].length));const r=fastTypo(n,m),s=fastTypo(n,t).filter(e=>e.pack===a);if(s.length||r.length)return L([...r,...s])}}if(/[a-z][@$!](?=[a-z])/i.test(h)){const e=o(h.replace(/([a-z])([@$!])(?=[a-z])/gi,(e,t,a)=>t+(a==="@"?"a":a==="$"?"s":"i")));const t=many(n.exact.get(e));if(t.length)return L(t)}const D=namedFamily(n,k);if(D.length)return l(D);const A=o(y,true);const M=A!==k?[...fastTypo(n,A),...fastTypo(n,k)]:fastTypo(n,k);if(y!==h&&(!M.length||!/[!#|／~]$/.test(y.trim()))){const e=fastTypo(n,m);if(e.length)return L([...e,...M])}if(M.length||e==="lab")return L(M);return null}
 const extensionQuery=e=>e.length>=6&&e.length<200&&/(?:^recombinant |\b(?:antibody|eli(?:sa|spot) kit|protein|isotype control|FITC|biotin|medium|agar|broth)\b)/i.test(e);async function exactExtension(e){if(typeof diracNamePacket!=='function')return;const r=diracNamePacket(e);if(!(r>=0&&r<50))return;const[t,n]=await Promise.all([DiracJSON.read(DiracBatchLab.extra).then(e=>DiracBatchLab.extension(e,15+r)),loadOnce('released-names',()=>searchIndexBytes(new Blob([fastBinary('eNq1WEuO1jAMPhpH4QgcAAkfhWMgNuMjzJIV8nJWkAUSlrDiQNv8rZM4j86IaDT9myZO/PnzI0lp3Ph4iOmKKSXcfyE7Q8+vS02cPnK6+FWS4mhwSFYomKXxoUw41REfl5R+U7PO9k2TEXB0FoP0WnOpQZ4Ec3PBpbs65pD6Tb2livYCrmlcdGPflLFkyQaODGzuNnrM5K7YqoXCDMsLVeYzPZoxgv1/nBntbN9cHn43LgMDEeGcESebjiP7QIsEysXIIQbs8gNrjeJp1V9JQ7t2XA0LVP6qrWFePzQb0pmd3/0YBSpttgk+K7hmHnV8LfiWkBUaRgezhjBSuUGsI1VsaQIL4TLuo6Rajpu9BKujupCeA8KtHNEP8LQe8aeenecqJesP0BnrsZ96O6buPMjDaJL/xnqjv0lq3kKdgYpfMoBdLWiRK9kXx6iZLV7O6XgWXJvWW2H68FfshiWTwn3uQYUMDmIr99KwNvrtFZJMVeLee0YjR7M4CFcjYi6v6woLAKbmu/gEC8wsN90Uk6HBHrc3P5krt0arEzsf0smHQPP4TUM+MBX0ODJuOsxFb2zSRA4ywKr5yvu68LrKpk9vPhkADwT1DSH6ap/E912Zoh1b2SHrC/e0ZgtT6LFX+CRPrK3MftHxsS0FsvjAXX8UP2dRn1JYqJLLYFlw6qP9nCBdYaOmCKvLnHDsW8BjCIWjh9ZpVyNzMp2acEN2OVwiITi7ATQS0OMdxOmRrDKUeKOeC9vArIwoKMRdW+mX49k/EW6+kas83f9orErofAmjQMdeGUwXX6iXdrhV/3OSM+NdtMBLEE4zaUO75fgojuY4yW5RjzFgwOH9If8+wHpsNNvEGmehtfKWx1lI+mDJevRcu6i4VImrsrEpomJ6TYOOPyiMK6ZYki7jTqsmjHjzCuNxB5U7uIMHWs8LY5laEZZKaXwvFIe1SL0WyLa139fztT561RbKCEHf2f/0Ofh04wgBjnuHUKmFffYsmD5sOrLUECL53JL2qqUwjbeZa8BTK5STmlcZ3veFTvjgwRhZusyU0YdYS8UM7lGIShjsEQ3RaLkwV5PrMeNHvSxwDsbiNK0Lxy38mq+xxN7OUTFLJ7ewZDSiGsjg2jHaZ3Owfk7/sUkTbf4CpykG+A==')]).stream().pipeThrough(new DecompressionStream('deflate')),6250,{aborted:false}))]);return t.find(r=>{const t=r.id-83403;return!r.excluded&&r.raw===e&&n[t>>>3]>>>(t&7)&1&&!DiracLabWithdrawn(r.id)})}async function namedHits(e){if(typeof diracNameGroups!=='function'||e.length>145)return;const r=diracNameGroups(e);if(!r)return;const[t,n,a,s,i]=r;const o=await loadOnce('released-lists',()=>searchIndexBytes(new Blob([fastBinary(t)]).stream().pipeThrough(new DecompressionStream('deflate')),n,{aborted:false}));if(a<0||s>o.length||a>=s)return;let c=0,f=[],u=0,m=0;for(const e of o.subarray(a,s)){u|=(e&127)<<m;if(e&128){m+=7;if(m>21)return;continue}c+=u>>>1^-(u&1);u=m=0;if(c<0||c>=14e5||f.length>=1800)return;const r=(c%2e5>=1e5?'l':'')+c%1e5;if(DiracLabWithdrawn(r))return;f.push({id:r,packet:Math.floor(c/2e5)})}if(!m&&f.length)return{entries:f,typo:!!i}}
+  const spellScripts=new URL(document.currentScript?.src||location.href,location.href);
+  const spellFiles={"lab":[1897798,"GkSg13laImu4hd/GyiZuRUreL5eHhiPrIBhSGJVAievw5+PeDj8aTSMNomBrFTJeFy4G6+bYSOqunl9/bvfP3A==",8890165,"/zZ8xQNjE4hFv6hQ7/IlB+hL4U0lyEGpnQ9pka3JtzZa0tQUrZxCr5C8OXm7Ia0O5tm/Db3GZwaf9ddyPIteCg==",102901,35138,6780],"perfume":[295579,"me8ESxj/JK9paDrPwvWrEgVMo4jR41lxbwM7lS5/5db1hZolD8NUv05wtW+j7nUbpGydWL1wTAD4Qz1XCI7TAw==",2470493,"OU/ywSWhIf3KCRvXYN/uF6u9fbmERclRUDxhM716JXUxlJBoP4lA+MaNqD2htcN4KlJRQm1rN2K8ecazylgO4A==",0,3716,13391]};
+  const spellReady=new Map();
+  const spellStages=new Map();
+  async function spellLoad(kind){
+    const [stored,hash,size,digest,total,extra,profile]=spellFiles[kind];
+    const url=new URL(kind==='lab'?'ejaan-lab.bin':'ejaan-parfum.bin',spellScripts);
+    if(url.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.username||url.password)throw Error('Invalid catalogue location');
+    url.searchParams.set('v',hash);
+    const signal=AbortSignal.timeout(30000);
+    const response=await fetch(url,{mode:'same-origin',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',integrity:'sha512-'+hash,signal});
+    if(response.status!==200||response.redirected||response.url!==url.href)throw Error('Invalid catalogue response');
+    const bytes=await searchIndexBytes(response.body,stored,signal);
+    if(await searchIndexDigest(bytes)!==hash)throw Error('Invalid catalogue archive');
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+    const data=await searchIndexBytes(stream,size,signal);
+    if(await searchIndexDigest(data)!==digest)throw Error('Invalid catalogue spelling');
+    return [data,total,extra,profile];
+  }
+  function prepareSpell(kind){
+    if(!Object.hasOwn(spellFiles,kind))return Promise.resolve(null);
+    if(!spellStages.has(kind)){
+      const pending=Promise.all([spellLoad(kind),fastDirectory(kind),kind==='lab'?extraDirectory():null])
+        .then(([part,base,added])=>spellIndex(kind,part,base,added))
+        .then(index=>{spellReady.set(kind,index);return index})
+        .catch(()=>null);
+      spellStages.set(kind,pending);
+    }
+    return spellStages.get(kind);
+  }
+
+
+  // A unit change is only accepted within one dimension and by an exact
+  // decimal shift. No rounding, implicit unit or concentration substitution.
+  const spellAmount=/(?<![\p{L}\p{N}])(?<!\d[.,])(\d{1,10}(?:[.,]\d{1,9})?)\s*(ul|ml|ug|mg|kg|mm|cm|g|l)(?![\p{L}\p{N}])/giu;
+  const spellStrength=/\b(edp|edt|edc|eau\s+de\s+(?:parfum|toilette|cologne)|extrait\s+de\s+parfum)\b/i;
+  const spellScent=[['edp','eaudeparfum'],['edt','eaudetoilette'],['edc','eaudecologne'],['extraitdeparfum']];
+  const spellQuantity=raw=>unitText(raw.normalize('NFKC')).replace(/[µμ](?=[lg]\b)/gi,'u');
+  function spellScentBits(raw){
+    const parts=raw.match(/\b(?:edp|edt|edc|eau\s+de\s+(?:parfum|toilette|cologne)|extrait\s+de\s+parfum)\b/gi);
+    return parts?parts.reduce((code,v)=>{
+      const term=v.toLowerCase().replace(/\s+/g,'');
+      const group=spellScent.findIndex(tags=>tags.includes(term));
+      return group<0?code:code|(1<<group);
+    },0):0;
+  }
+  function spellEquivalent(raw,lab,quick){
+    if(/\d/.test(raw)){
+      const standard=spellQuantity(raw);
+      const normalized=normalizeKey(standard);
+      if(normalized!==normalizeKey(raw)){
+        const found=quick(standard,normalized);
+        if(found)return found;
+      }
+      const matches=[];
+      globalThis.DiracCatalogMatcher.metricAlternatives(standard).forEach(variant=>{
+        if(normalizeKey(variant)===normalized)return;
+        const found=quick(variant);
+        if(found&&(found.heading||found.qualified))matches.push(...found.entries);
+      });
+      if(matches.length)return {entries:[...new Set(matches)],qualified:true};
+    }
+    if(!lab&&spellStrength.test(raw)){
+      const variant=raw.replace(spellStrength,value=>{
+        const key=normalizeKey(value),pair=spellScent.find(options=>options.includes(key));
+        return pair?.find(v=>v!==key)||value;
+      });
+      if(variant!==raw)return quick(variant);
+    }
+    return null;
+  }
+  // A typo in the proper name "Vie Est Belle" can look like EDT. Only
+  // resolve it inside that name and with a separate, written-out strength.
+  function spellScentName(raw){
+    // A digit within a stylised brand followed by L Femme or L Homme is not a litre count.
+    raw=raw.replace(/([a-z]\d+)\s+l(?=\s+(?:femme|homme)\b)/gi,'$1');
+    return /\b(?:eau\s+de\s+(?:toilette|parfum|cologne)|extrait\s+de\s+parfum)\b/i.test(raw)?
+      raw.replace(/\bvie\s+edt\s+(?=bell[a-z]?\b)/i,'Vie Est '):raw;
+  }
+  function spellConstraint(raw,lab,scents){
+    const required=/\d/.test(raw)?Array.from(spellQuantity(raw).matchAll(spellAmount),m=>normalizeKey(m[0])):[];
+    const mask=lab?0:spellScentBits(spellScentName(raw));
+    // A model or a fragrance name can contain "Sin" or "Con". Match an
+    // explicit packaging qualifier in its phrase, not an isolated substring.
+    const qualifiers=raw.toLowerCase().match(/\b(?:tanpa|without|sans|dengan|with|avec)\b|\b(?:sin|con)(?=\s+(?:caja|tap[oó]n|tapa|incluid[oa]|envase|bolsa|asas?|etiqueta|filtro|rosca)\b)/g);
+    const width=qualifiers&&/\bwith\s+(x\b|measuring\b|\d+(?:[.,]\d+)?)/i.exec(raw);
+    if(qualifiers)required.push(...qualifiers.filter(word=>word!=='with'||!width));
+    globalThis.DiracCatalogMatcher.accessoryTerms(raw).forEach(([term])=>required.push(normalizeKey(term)));
+    if(!mask&&!required.length&&!width)return null;
+    const dimension=width&&normalizeKey(width[1]);
+    return (text,entry)=>(!mask||(scents.get(entry.id)&mask)===mask)&&
+      (!width||text.includes('with'+dimension)||text.includes('width'+dimension)||
+       (/\bthread\b/i.test(raw)&&text.includes('withn'+dimension+'thread')))&&required.every(amount=>text.includes(amount));
+  }
+  function spellCodeOnly(key){
+    return /^(?:(?:mn|lk|lab|lb|l|p|parfum|jam|din|prismalab|kuarsalab|spektrumlab|optiklab|lensalab|tabunglab|kristallab|safirlab|edisi)\d+|\d+)$/.test(key);
+  }
+
+
+  // This directory contains normalized spellings. Product records are still read
+  // from their original verified packets, with the catalogue's exclusion rules.
+  async function spellSlices(count,width,task){
+    let until=performance.now()+9;
+    await Array.from({length:Math.ceil(count/width)},(_,i)=>i*width).reduce(async (previous,start)=>{
+      await previous;
+      if(performance.now()>until){
+        await yieldSearchWork();
+        until=performance.now()+9;
+      }
+      task(start,Math.min(start+width,count));
+    },Promise.resolve());
+  }
+  function spellParts([bytes,count,extra,profile]){
+    const decoder=new TextDecoder('utf-8',{fatal:true}),header=new DataView(bytes.buffer,bytes.byteOffset,32);
+    let position=32;
+    const [ids,skus,brands,units,text,code,supplement,attributes]=Array.from({length:8},(_,i)=>{
+      const end=position+header.getUint32(i<<2,true);
+      if(end>bytes.length)throw Error('Invalid catalogue range');
+      const part=bytes.subarray(position,end);
+      position=end;
+      return i===5?part:part.length?decoder.decode(part).split('\n'):[];
+    });
+    if(position!==bytes.length||supplement.length!==extra||attributes.length!==profile||![ids,skus,brands,units,text].every(col=>col.length===count))throw Error('Invalid catalogue size');
+    let cursor=0,previous=[];
+    const steps=Array.from({length:12},(_,i)=>i);
+    const take=(id,i)=>{
+      const fragments=text[i].split(' '),n=code[cursor++];
+      if(!(n>0&&n<=steps.length))throw Error('Invalid heading count');
+      const labels=steps.slice(0,n).map(j=>{
+        const start=code[cursor++],end=code[cursor++],index=code[cursor++],last=previous[j]||'';
+        if(start+end>last.length||index>=fragments.length)throw Error('Invalid heading');
+        const value=last.slice(0,start)+fragments[index]+(end?last.slice(-end):'');
+        if(!value||value.length>180)throw Error('Invalid catalogue label');
+        return value;
+      });
+      previous=labels;
+      return {id,labels,keys:skus[i]?[skus[i]]:[],brand:brands[i],pack:units[i]};
+    };
+    return {ids,supplement,attributes,take,finish(){if(cursor!==code.length)throw Error('Invalid catalogue offset')}};
+  }
+  async function spellGroups(terms,power){
+    const mask=(1<<power)-1,start=new Uint32Array(mask+2);
+    const hash=new Uint32Array(terms.length);
+    await spellSlices(terms.length,6144,(a,b)=>terms.slice(a,b).forEach((text,j)=>{
+      const key=labelHash(text)&mask;
+      hash[a+j]=key;
+      start[key+1]++;
+    }));
+    let sum=0;
+    await spellSlices(start.length,65536,(a,b)=>start.subarray(a,b).forEach((n,j)=>{start[a+j]=sum+=n}));
+    const ref=new Uint32Array(terms.length),at=start.slice();
+    await spellSlices(terms.length,16384,(a,b)=>hash.subarray(a,b).forEach((key,j)=>{ref[at[key]++]=a+j}));
+    return (text,accept)=>{
+      const k=labelHash(text)&mask;
+      ref.subarray(start[k],start[k+1]).forEach(i=>{if(terms[i]===text)accept(i)});
+    };
+  }
+  async function spellIndex(kind,part,base,added){
+    const lab=kind==='lab';
+    const parts=spellParts(part),extra=new Map(),terms=[],owners=[],items=[];
+    const endings=new Set(),suffixes=new Map(),profiles=new Map(),scents=new Map();
+    await spellSlices(parts.attributes.length,1024,(a,b)=>parts.attributes.slice(a,b).forEach(line=>{
+      const [id,bits,keys]=line.split('|');
+      if(!id||profiles.has(id)||!/^(?:[0-9]|1[0-5])$/.test(bits)||keys===undefined)throw Error('Invalid product specification');
+      profiles.set(id,keys);
+      if(+bits)scents.set(id,+bits);
+    }));
+    const note=value=>{
+      if(!value)return;
+      if(value.includes(' '))value.split(' ').filter(Boolean).forEach(token=>endings.add(token));
+      else endings.add(value);
+    };
+    const add=(entry)=>{
+      const id=entry.id;
+      if(lab&&DiracLabWithdrawn(id))return;
+      const also=extra.get(id),target=items.length<<2;
+      items.push(entry);
+      note(entry.pack);note(entry.brand);note(also?.[3]);note(also?.[4]);
+      const title=name=>{if(name){terms.push(name);owners.push(target)}};
+      const sku=name=>{if(name&&name[0]!=='~'){terms.push(name);owners.push(target|1)}};
+      const measured=profiles.get(id);
+      if(measured)measured.split(' ').forEach(value=>{terms.push('@'+value);owners.push(target|3)});
+      profiles.delete(id);
+      entry.labels.forEach(title);
+      if(also?.[1])also[1].split(' ').forEach(title);
+      entry.keys.forEach(sku);
+      if(also?.[2])sku(also[2]);
+      terms.push(id.toLowerCase());
+      owners.push(target|2);
+    };
+    await spellSlices(parts.supplement.length,2048,(a,b)=>parts.supplement.slice(a,b).forEach(text=>{
+      const row=text.split('|');
+      if(row.length!==5||!base.ids.has(row[0])||extra.has(row[0]))throw Error('Invalid catalogue alias');
+      extra.set(row[0],row);
+    }));
+    await spellSlices(base.entries.length,1536,(a,b)=>base.entries.slice(a,b).forEach(add));
+    if(added)await spellSlices(added.entries.length,1536,(a,b)=>added.entries.slice(a,b).forEach(add));
+    await spellSlices(parts.ids.length,1024,(a,b)=>parts.ids.slice(a,b).forEach((id,j)=>{
+      if(!/^(?:MN[0-9]{6}|LK[0-9]{4})$/.test(id))throw Error('Invalid catalogue ID');
+      add(parts.take(id,a+j));
+    }));
+    parts.finish();
+    // Further tools use the same authenticated titles as the main catalogue.
+    // Avoid another download of the same names in the spelling archive.
+    const tools=lab?globalThis.DiracManik:null,amount=tools?.toolsTotal??3000;
+    if(lab&&(!Number.isSafeInteger(amount)||amount<3000||amount>9999))throw Error('Invalid product count');
+    if(lab&&amount>3000){
+      const additions=await tools.newTitles();
+      if(additions.length!==amount-3000)throw Error('Missing catalogue headings');
+      await spellSlices(additions.length,160,(a,b)=>additions.slice(a,b).forEach(([id,names,sku,brand,sizes],j)=>{
+        if(id!=='LK'+(3001+a+j)||names.length!==5||sizes.length!==5||profiles.has(id))throw Error('Invalid catalogue headings');
+        const labels=[...new Set(names.map(t=>normalizeKey(t)))];
+        if(!labels.every(t=>t&&t.length<=180))throw Error('Invalid product label');
+        const quantity=names.map(t=>globalThis.DiracCatalogMatcher.metricTitle(spellQuantity(t))).filter(Boolean);
+        if(quantity.length)profiles.set(id,[...new Set(quantity.map(t=>normalizeKey(t)))].join(' '));
+        add({id,labels,keys:[normalizeKey(sku)],brand:normalizeKey(brand),pack:[...new Set(sizes.map(t=>normalizeKey(t)))].join(' ')});
+      }));
+    }
+    if(profiles.size||items.length!==(lab?235214+amount:16906)||owners.length!==terms.length)throw Error('Incomplete spelling directory');
+    const refs=new Uint32Array(owners);
+    owners.length=0;
+    const group=await spellGroups(terms,lab?20:16);
+    endings.forEach(value=>{
+      const ch=value.slice(-1);
+      if(!suffixes.has(ch))suffixes.set(ch,new Set());
+      suffixes.get(ch).add(value.length);
+    });
+    const lookup=(text,visit)=>group(text,i=>visit(items[refs[i]>>>2],refs[i]&3));
+    const same=(field,suffix)=>!!field&&(field===suffix||field.includes(' ')&&field.split(' ').includes(suffix));
+    const option=(row,suffix)=>{
+      const more=extra.get(row.id);
+      return same(row.pack,suffix)||same(row.brand,suffix)||same(more?.[3],suffix)||same(more?.[4],suffix)||row.id.toLowerCase()===suffix||row.keys.includes(suffix)||more?.[2]===suffix;
+    };
+    const quick=(raw,key=normalizeKey(raw))=>{
+      if(!key||key.length>240)return null;
+      const byId=[],headings=[],byCode=[];
+      const distinct=new Set();
+      const record=(entry,flag)=>{
+        const id=entry.id;
+        if(flag===2&&distinct.has(id)){
+          if(!byId.includes(entry))byId.push(entry);
+        }else if(!distinct.has(id)){
+          distinct.add(id);
+          (flag===2?byId:flag?byCode:headings).push(entry);
+        }
+      };
+      const tagged=raw.match(/(?:\s|·|^)[#＃]\s*([a-z]{0,18}\d{1,10})\s*$/i);
+      if(tagged?.index){
+        const suffix=normalizeKey(tagged[1]),prefix=normalizeKey(raw.slice(0,tagged.index));
+        lookup(prefix,(row,flag)=>{if(!flag&&option(row,suffix))record(row,row.id.toLowerCase()===suffix?2:1)});
+        if(byId.length||byCode.length)return {entries:byId.concat(byCode),tag:true};
+
+      }
+      lookup(key,record);
+      // A stated pack size or brand must belong to the same product.
+      const exact=headings.length;
+      if(/\d/.test(key)){
+        const unit=globalThis.DiracCatalogMatcher.metricTitle(spellQuantity(raw));
+        if(unit)lookup('@'+normalizeKey(unit),row=>record(row,0));
+      }
+      if(!byId.length&&key.length>=5)suffixes.get(key.slice(-1))?.forEach(n=>{
+        if(key.length<n+3)return;
+        const tail=key.slice(-n);
+        if(endings.has(tail))lookup(key.slice(0,-n),(row,flag)=>{if(!flag&&option(row,tail))record(row,0)});
+      });
+      if(distinct.size){
+        const entries=byId.length?[...new Set(byId.concat(headings,byCode))]:headings.concat(byCode);
+        return {entries,heading:exact>0,id:byId.length>0,qualified:headings.length>exact};
+      }
+      return null;
+    };
+    const fuzzy=await spellNear(terms,refs,items,lab,scents,extra);
+    return {search(raw){
+      if(!raw||raw.length>320)return null;
+      const key=normalizeKey(raw),exact=quick(raw,key);
+      if(exact){
+        if(!lab&&!exact.id&&spellStrength.test(raw)){
+          const mask=spellScentBits(raw);
+          exact.entries=exact.entries.filter(row=>(scents.get(row.id)&mask)===mask);
+          if(!exact.entries.length)return null;
+        }
+        return exact;
+      }
+      if(!key||spellCodeOnly(key)||/\s·\s*#\s*[a-z]*\d+\s*$/i.test(raw))return null;
+      const found=spellEquivalent(raw,lab,quick)||fuzzy(key,raw);
+      if(found||!/\d/.test(raw))return found;
+      // Search the canonical quantities as well, e.g. a misspelt title
+      // with "0,06 L" when the catalogue lists the same item as "60 ml".
+      const measured=globalThis.DiracCatalogMatcher.metricTitle(spellQuantity(raw));
+      return measured?fuzzy('@'+normalizeKey(measured),measured,3):null;
+    }};
+  }
+
+
+  // Numeric buckets and character counts only shorten the candidate list.
+  // Confirm each candidate against the original normalized title.
+  async function spellNear(terms,refs,items,lab,scents,extra){
+    const slots=lab?2048:512,mask=slots-1;
+    const numeric=s=>s.replace(/[^0-9.]+/g,'');
+    const first=new Uint32Array(slots*192+1);
+    const group=new Uint16Array(refs.length);
+    await spellSlices(refs.length,4096,(a,b)=>refs.subarray(a,b).forEach((ref,j)=>{
+      const tag=ref&3;
+      if(tag===1||tag===2)return;
+      const i=a+j,t=terms[i],n=t.length;
+      if(!tag){
+        const row=items[ref>>>2];
+        // A repeated brand alone must not crowd out a misspelt product name.
+        if(row.labels[0]!==t&&(row.brand===t||extra.get(row.id)?.[3]===t))return;
+      }
+      if(n<3||n>180)return;
+      const key=1+(labelHash(numeric(t))&mask);
+      first[(key-1)*192+n+1]++;
+      group[i]=key;
+    }));
+    let count=0;
+    await spellSlices(first.length,65536,(a,b)=>first.subarray(a,b).forEach((n,j)=>{first[a+j]=count+=n}));
+    const doc=new Uint32Array(count),spread=new Uint32Array(count*8),at=first.slice();
+    const steps=Uint16Array.from({length:192},(_,i)=>i),pair=new Uint8Array(16384);
+    pair.forEach((_,i)=>{pair[i]=Math.imul(i,-1640531527)>>>25});
+    function fingerprint(text,row,start){
+      let a=0,b=0,c=0,d=0,x=0,y=0,z=0,w=0,p=0;
+      steps.subarray(0,text.length).forEach(i=>{
+        const l=text.charCodeAt(i),m=l>=97?1<<l:0;
+        d|=c&m;c|=b&m;b|=a&m;a|=m;
+        const f=pair[(p<<7)+l],bit=1<<f;
+        if(f<64){if(f<32)x^=bit;else y^=bit}
+        else if(f<96)z^=bit;else w^=bit;
+        p=l;
+      });
+      row[start]=a;row[start+1]=b;row[start+2]=c;row[start+3]=d;
+      row[start+4]=x;row[start+5]=y;row[start+6]=z;row[start+7]=w;
+    }
+    await spellSlices(refs.length,2048,(a,b)=>group.subarray(a,b).forEach((id,j)=>{
+      if(!id)return;
+      const i=a+j,text=terms[i],n=text.length;
+      const p=at[(id-1)*192+n]++;
+      doc[p]=i;
+      fingerprint(text,spread,p<<3);
+    }));
+    const dense=new Map();
+    await spellSlices(first.length-1,8192,(a,b)=>first.subarray(a,b).forEach((start,j)=>{
+      const end=first[a+j+1];
+      if(end-start>=128)dense.set(start,Array.from(doc.subarray(start,end)));
+    }));
+    function pop(x){
+      x-=x>>>1&0x55555555;
+      x=(x&0x33333333)+(x>>>2&0x33333333);
+      return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;
+    }
+    const bands=[0,1,2,-1,3,-2,4,-3,5,-4,6,-5,7,-6,8,-7,9,-8,10,-9,-10];
+    function fuzzy(key,raw,mode=0){
+      const n=key.length;
+      if(n<3||n>170||!/[a-z]/.test(key))return null;
+      const number=numeric(key),pos=(labelHash(number)&mask)*192+n;
+      const limit=Math.min(10,n<4&&number?2:n<13?3:Math.max(4,Math.floor(n*.24)));
+      const start=first[pos-limit],end=first[pos+limit+1];
+      if(end<=start)return null;
+      const fits=spellConstraint(raw,lab,scents),query=new Uint32Array(8);
+      fingerprint(key,query,0);
+      const [a,b,c,d,x,y,z,w]=query;
+      const distance=globalThis.DiracCatalogMatcher.titleDistance(key,limit);
+      let best=limit+1,radius=limit,scored=0;
+      const found=[];
+      let examined=0;
+      const pending=limit>=5&&!number?Array.from({length:limit+1},()=>[]):null;
+      const compare=(p,apart,gap)=>{
+        const text=terms[p];
+        const score=distance(text);
+        scored++;
+        if(score>radius||numeric(text)!==number||fits&&!fits(text,items[refs[p]>>>2]))return;
+        if(n===3&&score>2&&(text.length-n!==1||globalThis.DiracCatalogMatcher.tieScore(key,text)>7))return;
+        best=Math.min(best,score);
+        radius=Math.min(radius,best+1);
+        found.push({score,apart,gap,text,index:refs[p]>>>2,tie:0});
+      };
+      const visit=delta=>{
+        const diff=Math.abs(delta);
+        if(diff>radius)return;
+        const left=first[pos+delta],right=first[pos+delta+1];
+        if(left===right)return;
+        examined+=right-left;
+        const check=(p,k)=>{
+          const j=(left+k)<<3;
+          const firstGap=pop(a^spread[j])+pop(b^spread[j+1]);
+          if(firstGap+diff>2*radius)return;
+          const gap=firstGap+pop(c^spread[j+2])+pop(d^spread[j+3]);
+          if(gap+diff>2*radius)return;
+          const apart=pop(x^spread[j+4])+pop(y^spread[j+5])+pop(z^spread[j+6])+pop(w^spread[j+7]);
+          if(gap+apart+2*diff>6*radius)return;
+          if((refs[p]&3)!==mode)return;
+          // Resolve the closer spellings first on large text-only lists.
+          // Each edit can change at most two letter counts or six combined
+          // count and pair bits, including the difference in length.
+          if(pending&&radius>4){
+            const cost=Math.max((gap+diff+1)>>1,Math.floor((gap+apart+2*diff+5)/6));
+            if(cost>3){pending[cost].push(j);return}
+          }
+          compare(p,apart,gap);
+        };
+        const list=dense.get(left);
+        if(list)list.forEach(check);
+        else doc.subarray(left,right).forEach(check);
+      };
+      bands.forEach(visit);
+      pending?.forEach((list,cost)=>{
+        if(cost>radius)return;
+        list.forEach(j=>{
+          if(cost>radius)return;
+          const gap=pop(a^spread[j])+pop(b^spread[j+1])+pop(c^spread[j+2])+pop(d^spread[j+3]);
+          const apart=pop(x^spread[j+4])+pop(y^spread[j+5])+pop(z^spread[j+6])+pop(w^spread[j+7]);
+          compare(doc[j>>>3],apart,gap);
+        });
+      });
+      if(!found.length)return null;
+      const picked=new Set(),out=[];
+      const near=found.filter(hit=>hit.score<=best+1&&(best>1||hit.score===1||hit.text.length-n===2));
+      if(near.length>1&&n<48&&(near.length<400||n<9)){
+        const ties=new Map();
+        near.forEach(hit=>{
+          if(!ties.has(hit.text))ties.set(hit.text,globalThis.DiracCatalogMatcher.tieScore(key,hit.text));
+          hit.tie=ties.get(hit.text);
+        });
+      }
+      near.sort((a,b)=>a.score-b.score||a.tie-b.tie||a.apart-b.apart||a.gap-b.gap||a.index-b.index).forEach(hit=>{
+        if(picked.has(hit.index)||out.length>=128)return;
+        picked.add(hit.index);
+        out.push(items[hit.index]);
+      });
+      return {entries:out,fuzzy:true,best,stats:[examined,scored,best]};
+    }
+    return fuzzy;
+  }
+
+
 function initialTitles(kind,search,grid,status,previous,next,pageLabel,hydrate,lookupOnly=false) {
 if(!search||!globalThis.DiracJSON)return null;
 if(!lookupOnly)restore(search);
@@ -3088,6 +3615,7 @@ if(kind==='lab'&&hits){
  hits=hits.filter(row=>!DiracLabWithdrawn(row.id));
  if(globalThis.DiracLabQuery&&(tentative||broader||/porcine|cerdo|babi/i.test(search.value)))hits=DiracLabQuery.restrict(search.value,hits);
 }
+if(!lookupOnly&&!description&&(tentative||broader||hasAccessory(search.value)))hits=consistentRows(search.value,hits);
 if(lookupOnly||filtered)return;
 const lang=language(),locale=searchLanguages.indexOf(lang),labels=copy[lang];
 mR=mN?.length?mn.join(hits,mN):hits;
@@ -3496,15 +4024,103 @@ async function show(t,e){relatedFor=splitFor="";const a=()=>active&&!handed&&t==
 }if(kind==="lab"&&a()){const t=await fastDirectory(kind).catch(()=>null);if(!t||!a())return;const e=collectBatch(t,keyText(i));if(!e.length)return;const r=await fastRows(e,a);if(!a())return;hits=[...new Map([...hits||[],...r].map(t=>[t.id,t])).values()];paint()}}
 async function showPrevious(e,t){const i=()=>active&&!handed&&e===version;const a=search.value.trim(),s=a.length>=900?a.replace(orderTail,"").trim():a;if(a!==s)t=titleText(s);const n=kind==="lab"?globalThis.DiracProductLocales.originalInstrument(s):numbered(kind,s);if(s!==n){t=titleText(n);if(!/\d/.test(n)&&n.split(" ").length<=4&&n.length<65&&s.length<110){const e=await directory();const a=await commonMatches(s,titleText(s),e,i);if(!i())return;const r=s.replace(/^[#\s]+|[!\s]+$/gu,"");const l=titleText(r);const o=tokenMask(l,e)|tokenMask(t,e);if(index.rows.length!==totalRows&&o)await readTitles(o);if(!i())return;const d=setPossible(normalize(r))?await setTitles(r,false,true):null;if(!i())return;const c=orderedExact(n,t);const u=orderedExact(r,l).filter(e=>e.names.some(e=>titleText(e)===l));if(d?.exactTitle)u.push(...d.rows);if(c.length&&(a.length||u.length)){hits=[...new Map([...u,...c,...a].map(e=>[e.id,e])).values()];tentative=tiedFirst=broader=description=fieldsComplete=false;paint();return}}}const r=(n.length>10&&(n.startsWith("1")||n.slice(-12).includes("1"))&&!n.includes("·")&&!index.exact.has(t)?n.replace(/^(?:1\s*(?:pc[s]?|pieces?|unit|buah|unite|unidad|pieza|biji)\s+)(?=.{8})|\s+[(]?1\s*(?:pcs?|pieces?|unit|buah|unite|unidad|pieza|biji)[)]?$/iu,""):n).replace(/^[①-⑳❶-❿]\s*/u,"").replace(/^(?:[•▪‣✓✅🔎]\s*)?(?:(?:\d{1,3}[.)]|[(]\d{1,3}[)])\s+(?=\S))?/u,"").replace(/^(?:judul|nama produk|product (?:name|title)|title|titre|nom du produit|titulo|título|nombre del producto|tajuk|deskripsi|keterangan|penerangan|description|descripción)\s*[:：]\s*/iu,"").replace(/\s+(?:deskripsi|keterangan|penerangan|description|descripción)\s*[:：]\s*/iu," ");const l=r===n?t:titleText(r);if(l.length>=3&&l.length<=720&&(kind==="lab"?photoProof(l):sourceNames(l))){const e=await directory();const t=kind==="lab"?await verifiedPhoto(l,i):await importedCopies(r,l,e,i);if(!i())return;if(t.length){if(index.rows.length!==totalRows)await readTitles(tokenMask(l,e));if(!i())return;const a=orderedExact(r,l);const s=kind==="lab"&&setPossible(normalize(r))?await setTitles(r,false,true):null;if(!i())return;hits=[...new Map([...s?.exactTitle?s.rows:[],...a,...t].map(e=>[e.id,e])).values()];tentative=tiedFirst=broader=description=fieldsComplete=false;if(hits.length===1)lastUnique=hits[0].id;paint();return}}if(index.rows.length===totalRows&&l.includes(" ")&&l.length<100&&index.exact.get(l)?.length===1&&!knownFamilies.has(l)&&!r.includes("#")&&(kind!=="lab"||!setPossible(normalize(r)))&&!shortCopy(l)&&!referenceInput(r)){const e=index.exact.get(l);if(e[0].names.some(e=>titleText(e)===l)){const t=await equivalents(r);if(!i())return;hits=named(r,l,null,t,e);if(hits[0]?.id===e[0].id)lastUnique=hits[0].id;tentative=tiedFirst=broader=description=fieldsComplete=false;paint();return}}if(r.includes("#")&&/#(?:[lp]|jam|parfum)?\d/iu.test(r)){const e=await byCardCode(r,i);if(!i())return;if(e){hits=[e];lastUnique=e.id;tentative=tiedFirst=description=broader=false;fieldsComplete=true;paint();return}}if(l.length<850&&l.length>=3&&(kind==="lab"?/\b(?:bottle|botol|flacon|frasco|sample|sampel|echantillon|echantillons|muestra|muestras|glass|kaca|verre|vidrio|tube|tabung|tiub|tubo|tubos|lame|lames|slide|slaid|portaobjetos|cover|penutup|couvercle|tapa|bouchon|tapon|cap|pensteril|sterilisateur|esterilizador|sterilizer|chemical|kimia|chimiques|quimicos|corong|entonnoir|embudo|funnel)\b/u.test(l):/\b(?:size|saiz|taille|tamano|type|jenis|tipo|packaging|pembungkusan|emballage|envase|variant|variasi|variante|sealed|bermeterai|scelle|precintado|patchouli|pachuli|saffron|safron|azafran)\b/u.test(l))){const e=new Set(localizedCopies(l));let t=2166136261;for(let i=0;i<l.length&&i<280;i++){const a=l.charCodeAt(i);if(a===32)for(const i of localizedCopies(l,t>>>0))e.add(i);t=Math.imul(t^a,16777619)}if(e.size){const t=[];for(const a of e){const e=await byCardCode("#"+a,i);if(!i())return;if(e&&matchesCopy(e,l)&&(kind!=="lab"||!DiracLabWithdrawn(e.id))&&!e.names.some(e=>titleText(e)===l))t.push(e)}if(t.length){if(index.rows.length<totalRows){const e=await exactMask(l,tokenMask(l,await directory()));if(e&&i())await readTitles(e);if(!i())return}hits=prioritizePrevious([...new Set([...orderedExact(r,l),...t])]);if(hits.length===1)lastUnique=hits[0].id;tentative=tiedFirst=broader=false;description=fieldsComplete=true;paint();return}}}const o=copySharedHits.get(l);if(o&&l.length>=16&&index.rows.length===totalRows&&!index.exact.has(l)&&(kind==="perfume"||!setPossible(normalize(r)))){hits=prioritizePrevious(o);tentative=tiedFirst=broader=false;description=fieldsComplete=true;remember(search,true);paint();return}if(index.rows.length===totalRows&&l.length>=16&&l.length<640&&!index.exact.has(l)&&(kind==="perfume"||!setPossible(normalize(r)))){const e=verifiedPairs.get(l)||await translatedPair(l,null,i);if(!i())return;if(e.length){if(e.length<=12&&!verifiedPairs.has(l)){if(verifiedPairs.size>=32)verifiedPairs.delete(verifiedPairs.keys().next().value);verifiedPairs.set(l,e)}hits=prioritizePrevious(e);if(hits.length===1)lastUnique=hits[0].id;tentative=tiedFirst=broader=false;description=fieldsComplete=true;remember(search,true);paint();return}}await searchCatalogue(e,l,r);if(!i())return;if(!hits?.length&&r.length<=250){const t=alternateMeasure(r).replace(/\bjerry can\b/giu,"jerrycan");if(titleText(t)!==l)await searchCatalogue(e,titleText(t),t)}if(i()&&!tentative&&hits?.length){if(hits.length===1)lastUnique=hits[0].id;else if(index.exact.has(l)){const e=headingsFor(l,index.exact.get(l));lastUnique=e.length===1&&hits[0].id===e[0].id?e[0].id:undefined}}}
 async function searchCatalogue(e,t,i){const r=()=>active&&e===version;tentative=false;tiedFirst=false;description=false;fieldsComplete=false;let a,n=false;if(kind==="lab"&&t.length>500&&t.length<=8192){const e=t.slice(0,1200);const i=/\b([a-z]+\d+[a-z]*\d*) webp\b/u.exec(e)?.[1];if(i){const n=shardMask("#"+i,await directory());if(n&&r())await readTitles(n);if(!r())return;const s=/\blb[1-9]\d{0,5}\b/u.exec(e)?.[0];const l=/\bp\d{9}\b/u.exec(e)?.[0];const o=(index.refs.get(i)||[]).map(([e])=>e);const c=o.filter(r=>!DiracLabWithdrawn(r.id)&&identifierKey(r.file)===i&&r.names.some(e=>t.startsWith(titleText(e)+" "))&&(e.includes(" "+i+" ")&&e.indexOf(" "+i+" ")!==e.lastIndexOf(" "+i+" ")||[s,l].some(e=>e&&index.refs.get(e)?.some(([e])=>e===r))));if(c.length===1)a=c[0]}}if(!a&&kind==="lab"&&t.length>=976&&t.length<=8192){const e=t.slice(t.lastIndexOf(" ",t.lastIndexOf(" ")-1)+1);n=matchesLabDetailEnding(e);if(n){try{if(t.length<=3669)a=await exactLabDetail(t);if(!a&&r()){const e=globalThis.DiracLabSetRouting?.detailSourceText?.(t);if(e)a=await exactLabDetail(e)}if(!a&&r()){const e=/^(.{4,600}) \1(?= )/u.exec(t);const i=e?t.indexOf(" "+e[1]+" ",e[0].length):-1;if(i>=0&&i<=1250&&t.length-i<=3670)a=await exactLabDetail(t.slice(i+1))}}catch{}if(!r())return}}const s=a?[a]:await fullCopy(t);if(!r())return;let l=false;if(!s.length){try{const e=await publishedCopy(t,r,i);if(e.length){s.push(...e);l=true}}catch{}if(!r())return}if(n&&!s.length){try{const e=await verifyLabCopy(t,r);if(e)s.push(e)}catch{}if(!r())return}let o,c;const f=a&&normalize(i.slice(-120).replace(/^\S*\s*/u,""));const d=Boolean(f)&&!setPossible(f)||kind==="lab"&&t.length<=110&&/\bfire[a-z]{3,8}\b/u.test(t)&&t.split(" ").some(e=>/^fire[a-z]{3,8}$/u.test(e)&&DiracCatalogMatcher.titleDistance("fireproof",2)(e)<=2)&&!setPossible(normalize(i.replace(/\bfire[a-z]{3,8}\b/gu,"fireproof")));const u=kind==="lab"&&t.length>=2&&!d,h=d?null:referenceInput(i);let p=false;const g=(e=false)=>{if(c&&(!e||p))return c;p=e;return c=setTitles(i,e).then(t=>{if(e===p)o=t;return t})};try{if(s[0]&&(kind==="lab"||t.length>=768||l)){hits=s;description=true;fieldsComplete=true;broader=false;remember(search,true);paint();return}const a=knownFamilies.get(normalize(i));const c=e=>String(e).normalize("NFC").toLowerCase().replace(/\s+/gu," ").trim();const f=(a,n=false,s=false)=>{const l=visibleCopyRows(i),c=e=>{let i=e?.rows||[];if(e?.captionExact&&!e.corrected&&lastUnique&&i.length>1){const e=i.find(e=>e.id===lastUnique);if(e&&e.names.some((i,r)=>titleText(summaryFor(e,r))===t)){i=prioritizePrevious(i)}}const r=e?.exactTitle||e?.captionExact?[...i,...a,...l]:[...a,...l,...i];if(!i.length&&!l.length)return a;const n=new Map;for(const e of r)if(!n.has(e.id))n.set(e.id,e);return[...n.values()]};description=Boolean(o?.description||l.length);if(description)remember(search,true);hits=c(o);broader=false;tentative=n||!a.length&&Boolean(o?.corrected);paint();if(!n&&!tentative&&!description&&hits.length>0&&hits.length<=12&&replayReady())replayToken=e;if(u&&!s&&o===undefined)g(n).then(e=>{if(r()&&e?.rows.length){if(e.description&&!description){description=true;offset=0;remember(search,true)}hits=c(e);paint()}},()=>{})};const d=directory();d.catch(()=>{});if(u&&!h&&t.length<=200&&t.includes(" ")&&setPossible(normalize(i))){const e=await d;const i=await exactMask(t,tokenMask(t,e));if(!r())return;if(i)readTitles(i).catch(()=>{})}if(u&&t.includes(" ")&&setPossible(normalize(i))){const e=await setTitles(i,false,true);if(!r())return;if(e?.rows.length||e?.exactTitle||e?.captionExact)o=e}if(!h?.explicit&&shortCopy(t)){await loadVisibleCopies(i);if(!r())return}if(u&&globalThis.DiracLabSetRouting.reference(i)>=0){await g();if(!r())return;if(o?.direct){f([]);return}}const[p,m]=await Promise.all([d,h?.explicit||h?.file||/^\d+$/.test(t)?null:equivalents(i)]);if(!r())return;const w=tokenMask(t,p),x=h?shardMask("#"+h.key,p):0;if(u&&!o&&!w&&!h?.explicit&&t.includes(" ")&&setPossible(normalize(i))&&!shortCopy(t)&&t.split(" ").length<4){g().then(e=>{if(r()&&!hits&&e?.rows.length)f([],false,true)},()=>{})}const b=(h?await exactMask("#"+h.key,x):0)|(!a&&t.includes(" ")?await exactMask(t,w):0)|(m?.mask||0);if(!r())return;if(b){await readTitles(b);if(!r())return;const e=identityHits(h),n=orderedExact(i,t);if(!a&&n.length&&t.includes(" ")&&(titleText(copyNoise(i))===t||n.some(e=>e.names.some(e=>c(e)===c(i))))){f(named(i,t,a,m,n),false,true);return}if(e.length){hits=e;broader=false;paint();return}}if(!h?.file){const e=kind==="lab"?i.replace(/(\d)\s*(centim[eè]t(?:er|re)s?|cent[ií]metros?|sentimeter|milligram(?:me)?s?|miligramos?|miligram|kilogram(?:me)?s?|kilogramos?|gram(?:me)?s?|gramos?)(?![\p{L}\p{N}_]|[ -](?:negative?|positive?|negati[fv]|positi[fv]))/giu,(e,t,i)=>t+" "+{c:"cm",s:"cm",m:"mg",k:"kg",g:"g"}[i[0].toLowerCase()]):i;const a=(e!==i?e:copyNoise(kind==="perfume"&&/ \/ .* \/ /u.test(i)?i.replaceAll(" / "," "):i)).replace(/(\d)(\s*)(?=(?:cm|mm|m)[²³](?![\p{L}\p{N}]))/giu,(e,t,i)=>t+(i?"":" "));const n=titleText(a),s=h?.explicit?referenceInput(a):null;if(n!==t&&(!h?.explicit||s?.key===h.key&&s.filter!==h.filter)){await readTitles(w|x|tokenMask(n,p));if(!r())return;if(!identityHits(h).length){const e=identityHits(s),r=e.length?e:orderedExact(a,n);if(r.length){f([...new Set([...r,...orderedExact(i,t)])],true);return}}}}if(!a){const e=orderedExact(i,t);if(e.length){f(named(i,t,a,m,e),false,true);return}}if(o?.exactTitle||o?.captionExact){if(w)await readTitles(w);if(!r())return;const e=orderedExact(i,t);f(a||e.length?named(i,t,a,m,e):[],false,true);return}const T=async()=>{let e=await loadVisibleCopies(i);if(!e.length&&kind==="perfume"&&i.includes(",")&&i.length<660){const t=i.replace(/\s+(?:dan|and|et|y)\s+(?=[^,]+$)/iu,", ");if(t!==i&&r())e=await loadVisibleCopies(t)}if(!r())return false;if(!e.length&&t.includes(" ")&&t.length<800){e=await translatedPair(t,p,r)}if(!r()||!e.length)return false;e=prioritizePrevious(e);description=true;hits=[...new Map([...e,...o?.rows||[]].map(e=>[e.id,e])).values()];broader=false;fieldsComplete=true;remember(search,true);paint();return true};const k=t.split(" ").length;if(k>=4&&t.length>=2){if(await T()||!r())return}if(!h?.explicit&&!h?.file&&!a&&!o?.literal&&!visibleCopyRows(i).length){if(kind==="lab"&&/^(?=.*\b(?:glass|kaca|verre|vidrio)\b)(?=.*\b(?:beaker|beker|bikar|becher|precipitados)\b)(?=.*\b\d+ ml\b)/u.test(t)){const e=t.replace(/\b(?:gelas beker|bikar|becher|vaso de precipitados)\b/gu,"beaker").replace(/\b(?:glass|kaca|verre|vidrio|de|en)\b/gu," ").replace(/ +/gu," ").trim();const a=/^(?:beaker (\d+) ml|(\d+) ml beaker)$/u.exec(e);if(a){const e=a[1]||a[2],t="beaker "+e+" ml";await readTitles(tokenMask(t,p));if(!r())return;const n=wordHits("glass "+t).filter(e=>permitted(e,scopeOf(i))&&e.names.some(e=>/\bglass\b/.test(titleText(e))));const s=orderedExact(t,t).filter(e=>permitted(e,scopeOf(i))&&e.names.some(e=>titleText(e)===t)&&/\blaboratory glassware\b/u.test(titleText(summaryFor(e,1))));if(n.length&&s.length){f([...new Set([...n,...s])],false,true);return}}}const e=await importedCopies(i,t,p,r);if(!r())return;if(e.length){f(e,false,true);return}const a=await commonMatches(i,t,p,r);if(!r())return;if(a.length){const e=scopeOf(i);f([...new Set([...a,...wordHits(t).filter(t=>permitted(t,e))])],false,true);return}const n=o?.rows?.length?[]:await alternateTitles(i,t,p,r);if(!r())return;const s=n.length?[]:await translatedTerms(i,t,p,r);if(!r())return;if(n.length||s.length){const e=scopeOf(i);f([...new Set([...n,...s,...wordHits(t).filter(t=>permitted(t,e))])],false,true);return}}if(kind==="lab"&&!h?.explicit&&!h?.file&&!o?.literal&&(t.includes(" ")||/^fire[a-z]+$/.test(t))){const e=await variantMatches(i,t,p,r);if(!r())return;if(e){if(u&&setPossible(normalize(i))&&!firePhrase.test(t)&&!e.corrected)await g();if(!r())return;f(e.rows,e.corrected,true);return}}let y=false;const v=async()=>{if(!a&&!h?.explicit&&!h?.file&&!o?.rows.length&&!n&&index.rows.length===totalRows&&t.length>=6&&t.length<=250&&!index.exact.has(t)&&!wordHits(t).length){y=true;const e=await nearTitle(t,r);if(!r())return;const a=kind==="lab"&&nearSetTitles&&setCardSource?await nearSetTitles(normalize(i),r):[];if(!r())return;if(e.length||a.length){const t=scopeOf(i);const r=new Set;for(const i of e)for(const e of index.exact.get(i)){if(permitted(e,t)&&e.names.some(e=>titleText(e)===i))r.add(e)}for(const e of a){if(permitted({...e,terms:e.names},t))r.add(e)}if(r.size){f([...r],true,true);return true}}}};if(index.rows.length===totalRows&&(await v()||!r()))return;if(u&&!a&&t.includes(" ")){await g();if(!r())return;if(o?.captionExact&&!o.corrected){f([]);return}if(i.length>=60&&o?.rows.length&&o.rows.length<=52&&!o.corrected&&o.description&&/\s+(?:dan|and|et|y|[·/])\s+/iu.test(i)&&i.split(/\s+(?:dan|and|et|y|[·/])\s+/iu).filter(e=>e.trim().split(/\s+/u).length>=5).length>=2){f([],false,true);return}if(o?.rows.length&&!hits)f([],false,true)}if(!a){let e=all;if(packets.size<parts.length){e=w;globalThis.DiracCatalogMatcher.recoverCatalogueTitle(i,titleText,t=>{e|=tokenMask(t,p);return null})}if(e)await readTitles(e);if(!r())return;const n=orderedExact(i,t);if(n.length){f(named(i,t,a,m,n),false,true);return}const s=globalThis.DiracCatalogMatcher.recoverCatalogueTitle(i,titleText,(e,t)=>index.exact.get(e)?.filter(i=>i.names.some(t=>titleText(t)===e)&&permitted(i,scopeOf(t))));if(s){f(s,true);return}}let C=(h?.explicit?x:w|x)|(m?.mask||0);const M=withoutCategory(i);if(M!==i){const e=titleText(M);C|=await exactMask(e,tokenMask(e,p))}if(!h?.explicit&&!a&&t.includes(" ")){const e=alternateWords(i,t);if(e)C|=tokenMask(e,p)}if(a)for(const e of a)C|=tokenMask(e,p);const D=()=>{if(hits||!r()||h||!C)return;const e=named(i,t,a,m);if(e.length){hits=e;broader=true;paint()}};if(C)await readTitles(C,D);if(!r())return;let S=identityHits(h);if(!S.length&&(!h?.explicit||!h.key))S=named(i,t,a,m);if(S.length){if(h?.explicit){hits=S;broader=false;paint()}else f(S);return}if(!h?.explicit&&!a&&/^\p{L}{3,64}$/u.test(t)){const e=await globalThis.DiracCatalogueUI.prefixWords(kind,t);if(!r())return;const a=e.reduce((e,t)=>e|shardMask(t,p),0);if(a){await readTitles(a);if(!r())return;const t=scopeOf(i),n=new Set;for(const i of e)for(const e of index.words.get(i)||[])if(permitted(e,t,true))n.add(e);if(n.size){if(r())f([...n]);if(u){await g();if(r())f([...n])}return}}}if(kind==="lab"&&!h?.explicit&&!a&&/^[a-z]{4}$/.test(t)&&!o?.rows?.length){await readTitles(all);if(!r())return;const e=await nearTitle(t,r);if(!r())return;const a=e.filter(e=>e.length===4&&e[0]===t[0]&&e[3]===t[3]);if(a.length===1){const e=index.exact.get(a[0]).filter(e=>e.names.some(e=>titleText(e)===a[0])&&permitted(e,scopeOf(i)));if(e.length){const a=await globalThis.DiracCatalogueUI.correctedWords(kind,t);if(!r())return;const n=a.length?(index.words.get(a[0])||[]).filter(e=>permitted(e,scopeOf(i),true)):[];f([...new Set([...e,...n])],true,true);return}}}if(!h?.explicit&&!a&&/^\p{L}{4,64}$/u.test(t)){const e=await globalThis.DiracCatalogueUI.correctedWords(kind,t);if(!r())return;if(e.length){const t=e[0],a=shardMask(t,p);if(a){await readTitles(a);if(!r())return;const e=scopeOf(i),n=(index.words.get(t)||[]).filter(t=>permitted(t,e,true));if(n.length){if(r())f(n,true);if(u){await g();if(r())f(n,true)}return}}}}if(u)await g();if(!r())return;if(o?.rows.length){f([]);return}if(k<4&&t.length>=2&&!h?.explicit){if(await T()||!r())return}if(copyHead(i)){await expandFields(e);return}if(globalThis.DiracProductSearch.otherCatalogBrand(kind,i)){hits=[];broader=false;paint();return}if(!h?.explicit&&k>=4&&fieldQuery(i)){await readTitles(all);if(!r())return;const e=await earlyFields(kind,i,index.rows,r,index.words);if(!r())return;if(e?.length){const t=scopeOf(i);let r;const a=()=>r??=globalThis.DiracCatalogMatcher.seriesVariants(quantityTerms(i).join(" ").replaceAll("@"," "));const n=e.map(e=>index.byId.get(String(e))).filter(e=>e&&permitted(e,t,false,a));if(n.length){hits=n;description=true;fieldsComplete=true;broader=false;paint();return}}}if(!h?.explicit){const a=t.split(" ");const n=a.reduce((e,t)=>t.length>=3?e|shardMask(t,p):e,0);if(n&~C)await readTitles(n);if(!r())return;if(index.rows.length===totalRows){const e=await correctedTerms(i,t,r);if(!r())return;if(e.length){f(e,true,true);return}}S=await nearestTitles(index,t,e);if(!r())return;if(S.length){hits=S;tentative=true;broader=true;paint()}}if(kind==="lab"&&!h?.explicit){const a=await setTitles(i,true);if(!r())return;if(a?.rows.length){const i=a.corrected?S.length?S:await nearestTitles(index,t,e,true):[];if(!r())return;description=Boolean(a.description);if(description)remember(search,true);hits=i.concat(a.rows);tentative=true;broader=false;paint();return}}await readTitles(all);if(!r())return;const O=identityHits(h);if(!O.length&&!y&&(await v()||!r()))return;if(O.length){S=O;tentative=false}else if(h?.explicit){S=orderedExact(i,t);tentative=false}else{const r=named(i,t,a,m);if(!r.length){const e=scopeOf(i);const t=globalThis.DiracCatalogMatcher.recoverAnchoredTitle(i,e=>index.words.get(e)?.slice(0,257),e=>e.names,t=>permitted(t,e));if(t){hits=t;tentative=true;broader=false;paint();return}}S=r.length?r:await nearestTitles(index,t,e);tentative=!r.length&&Boolean(S.length)}if(!r())return;if(S.length){hits=S;broader=false;paint();return}if(!h?.explicit){const a=await correctedTerms(i,t,r);if(!r())return;if(a.length){f(a,true,true);return}const n=await naturalHits(i,t,r);if(!r())return;if(n.length){hits=n;broader=false;paint();return}const s=await nearestTitles(index,t,e,true);if(!r())return;if(s.length){hits=s;tentative=true;broader=false;paint();return}}if(t.length<2){hits=[];broader=false;paint();return}const z=typeof earlyFields==="function"?await earlyFields(kind,i,index.rows,r,index.words):null;if(!r())return;if(z!==null){const e=scopeOf(i);let t;const r=()=>t??=globalThis.DiracCatalogMatcher.seriesVariants(quantityTerms(i).join(" ").replaceAll("@"," "));const a=z.map(e=>index.byId.get(String(e))).filter(t=>t&&permitted(t,e,false,r));if(a.length||!z.length){hits=a;broader=false;paint();return}}await expandFields(e)}finally{if(r()&&kind==="perfume"&&i.length<=350){const e=i.replace(/\beau de (parfum|toilette|cologne)\b/giu,(e,t)=>({parfum:"EDP",toilette:"EDT",cologne:"EDC"}[t.toLowerCase()]));if(e!==i){const t=titleText(e),i=await directory(),a=await exactMask(t,tokenMask(t,i));if(a&&r()){await readTitles(a);if(r()){const i=orderedExact(e,t).filter(e=>e.names.some(e=>titleText(e)===t));if(i.length){hits=[...new Set([...hits||[],...i])];paint()}}}}if(!hits?.length&&(h?.explicit||copyHead(i)||/\s[ivxlcdm]+$/i.test(i))){await readTitles(all);if(r()){const e=scopeOf(i),t=e=>index.words.get(e)?.slice(0,257),r=e=>e.names;let a=globalThis.DiracCatalogMatcher.recoverAnchoredTitle(i,t,r,t=>permitted(t,e));if(!a&&/\s[ivxlcdm]+$/i.test(i)){const e=/\b(\p{L}{6,12})\s+([ivxlcdm]+)$/iu.exec(i);const n=["varian","variant","variante","variasi","variation"];if(e&&!n.includes(e[1].toLowerCase())){const s=globalThis.DiracCatalogMatcher.titleDistance(e[1].toLowerCase(),3);a=globalThis.DiracCatalogMatcher.recoverAnchoredTitle(i,t,r,t=>n.some(r=>s(r)<=3&&permitted(t,scopeOf(i.slice(0,e.index)+r+" "+e[2]))))}}if(a?.length){hits=a;tentative=true;broader=false;paint()}}}}if(r()&&kind==="perfume"&&!l&&!h?.explicit&&(!fieldsComplete||!hits?.length)){const[,e]=perfumeComponentText(i);const a=/\d/.test(i)?quantityTerms(i):[];const n=!e&&!a.length&&kitName(t);if((a.length||e||n)&&fieldQuery(i)){const s=normalize(unitText(i).replace(searchUnits," ")).split(" ").filter(e=>e.length>2&&!photoStop.has(e)).join(" ");const l=new Set(hits),o=e=>e&&/\b(?:gift set|bundle)\b/i.test(e.names[1]+" "+cardText(cardField(e,0),1,e.names[1],e.previewDictionary,(e.preview?.[7]||0)&2));if(s&&!hits?.some(e=>o(e)&&e.terms.includes(t))&&(e||n||wordHits(s).some(e=>!l.has(e)&&o(e)))){try{await readTitles(all);const e=await earlyFields(kind,i,index.rows,r,index.words);if(r()&&e?.length){const t=scopeOf(i);let r;const n=()=>r??=globalThis.DiracCatalogMatcher.seriesVariants(a.join(" ").replaceAll("@"," "));const s=e.map(e=>index.byId.get(e)).filter(e=>{if(!o(e)||l.has(e))return false;if(permitted(e,t,false,n))return true;const i=cardText(cardField(e,2),1,e.names[1],e.previewDictionary,(e.preview?.[7]||0)&2048);const r=/ \u00b7 (men|women|unisex)$/.exec(i);return r&&permitted({...e,terms:[...e.terms,"for "+r[1]]},t,false,n)});if(s.length){hits=(hits||[]).concat(s);paint()}}}catch{}}}}if(r()){let e=u&&!h?.explicit&&!h?.file&&globalThis.DiracLabSetRouting.reference(i)<0?c?await c:o?.literal?o:hits?.length&&t.length>3?await setDescriptions(i,false,true):await g():null;if(r()&&c&&hits?.length&&(!p&&!e?.rows.length&&(tentative||fieldsComplete)||e?.corrected)&&!h?.explicit&&!h?.file){const t=signedMemberSpelling(i);if(t){const i=await setTitles(t,false,true);if(i?.rows.length)e=e?.rows.length?{...e,rows:e.rows.concat(i.rows)}:i}}if(!lookupOnly&&r()&&e?.rows.length&&!setCardSource)await setTitles(i,false,true);if(r()&&(s[0]||e?.rows.length)){hits=[...new Map([...hits||[],...s,...e?.rows||[]].map(e=>[e.id,e])).values()];description||=Boolean(e?.description);paint()}if(r()&&!h?.explicit&&/^\p{L}{2,3}$/u.test(t)){const e=await globalThis.DiracCatalogueUI.prefixWords(kind,t),a=await directory(),n=e.reduce((e,t)=>e|shardMask(t,a),0);if(n&&r()){await readTitles(n);if(r()){const t=new Map((hits||[]).map(e=>[e.id,e])),r=scopeOf(i);for(const i of e)for(const e of index.words.get(i)||[])if(permitted(e,r,true))t.set(e.id,e);hits=[...t.values()];paint()}}}}}}
+function allowSpelling(raw=''){
+  return raw.length<=320&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)&&
+    (kind!=='lab'||mn)&&!/\.(?:png|webp|jpe?g)$/i.test(raw)&&!/(?:https?:|[<>])/i.test(raw);
+}
+function spellingAnswer(book,raw){
+  if(!book||!allowSpelling(raw))return null;
+  const key=normalizeKey(raw);
+  if(!key||/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw.trim()))return null;
+  // Short fragments, category names and broad discovery queries retain the
+  // current catalogue search, including its synonyms and filters.
+  if(!/\d/.test(key)&&(key.length<5||releaseBrands[kind].has(normalize(raw))||/^(?:antibod[yi]|antikor|anticorps|anticuerpo|elisa|kitelisa|beaker|gelasukur|pipet|pipette|mikroskop|microscope|centrifuge|sentrifus|laboratorium|laboratory|parfum|fragrance|perfume|sauvage|cologne|eaudeparfum|eaudetoilette|decant|parfumwanita|parfumpria)$/.test(key)))return null;
+  const result=book.search(raw);
+  if(!result?.entries.length||result.entries.length>160)return null;
+  if(result.fuzzy&&(key.length<6&&result.best>2||
+    /^(?:\d+[a-z]{0,3}|[a-z]{1,5}\d{5,})$/.test(raw.trim().toLowerCase())))return null;
+  return result;
+}
+// Use the same explicit variant test as the full catalogue. A fallback
+// spelling may not reverse the requested concentration, volume or size.
+function hasAccessory(raw){
+  return raw.length<=320&&/\b(?:without|with|no|sin|con|avec|sans|tanpa|dengan)\b/i.test(raw)&&globalThis.DiracCatalogMatcher.accessoryTerms(raw).length>0;
+}
+function consistentRows(raw,rows){
+  if(!rows?.length||!raw||raw.length>320||(!/\d/.test(raw)&&!spellStrength.test(raw)&&!hasAccessory(raw)))return rows;
+  const rules=globalThis.DiracCatalogMatcher;
+  const wanted=rules.seriesVariants(unitText(kind==='lab'?raw:spellScentName(raw))),properties=Object.keys(wanted);
+  if(!properties.length)return rows;
+  return rows.filter(row=>{
+    const titles=row.names;
+    if(!titles?.length||row.mn&&titles[0]===row.id)return true;
+    const actual=rules.seriesVariants(unitText(titles.join(' | ')));
+    return rules.seriesAllowsVariant(wanted,actual);
+  });
+}
+async function spellingRows(answer,raw,valid){
+  if(!valid())return [];
+  let selected=answer.entries;
+  if(kind==='lab'){
+    selected=selected.filter(row=>!DiracLabWithdrawn(row.id));
+    if(globalThis.DiracLabQuery)selected=DiracLabQuery.restrict(raw,selected);
+  }
+  if(!selected.length)return [];
+  const legacy=selected.filter(item=>item.packet!==undefined);
+  const verified=legacy.length?await fastRows(legacy,valid):[];
+  if(!valid())return [];
+  if(verified.length!==legacy.length||verified.some((row,i)=>row.id!==legacy[i].id))throw Error('Incomplete catalogue slice');
+  let i=0;
+  const answerRows=selected.map(item=>{
+    if(item.packet!==undefined)return verified[i++];
+    const index=Number(item.id.slice(2))-1;
+    const row=item.id.startsWith('LK')?mn.toolPreview(index):mn.preview(index);
+    if(row.id!==item.id)throw Error('Invalid catalogue position');
+    return row;
+  });
+  return answer.fuzzy?consistentRows(raw,answerRows):answerRows;
+}
+async function paintSpelling(answer,raw,valid){
+  if(!answer||!valid())return false;
+  const rows=await spellingRows(answer,raw,valid);
+  if(!valid()||!rows.length)return false;
+  splitFor=relatedFor='';
+  mN=null;hits=rows;offset=0;
+  tentative=!!answer.fuzzy;tiedFirst=broader=description=fieldsComplete=false;
+  if(hits.length===1)lastUnique=hits[0].id;
+  paint();
+  return true;
+}
+
+
 function runSearch(token,query){
 const raw=search.value,lang=language();
 const valid=()=>active&&!handed&&token===version&&raw===search.value&&lang===language();
 const only=mn&&(/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw.trim())||mn.sole(raw));
+const prepared=spellReady.get(kind);
+const proposal=!only&&spellingAnswer(prepared,raw);
+const ordinary=()=>{
 const added=mn&&mn.find(raw,lang,valid).then(v=>{
  if(!valid()||!v.length&&!only)return;
  mN=v;paint();
 }).catch(()=>{if(valid())globalThis.DiracProductSearch.unavailable(status,()=>runSearch(++version,query))});
-void (only?added:show(token,query)).then(()=>{
+const normal=only?added:show(token,query);
+if(!prepared&&!only&&allowSpelling(raw)&&raw.length>=5){
+  // Start the existing lookup immediately on a cold page. A later result
+  // may refine that same query only while it still owns the first page.
+  const current=()=>valid()&&!filtered&&!offset;
+  void Promise.all([normal,added,prepareSpell(kind)]).then(([, ,book])=>{
+    if(!book||!current())return;
+    const answer=spellingAnswer(book,raw);
+    if(!answer||answer.fuzzy&&(hits?.length||mN?.length)&&!tentative)return;
+    if(mR?.length===answer.entries.length&&mR.every((v,i)=>v.id===answer.entries[i].id))return;
+    return paintSpelling(answer,raw,current);
+  }).catch(()=>{});
+}
+return normal;
+};
+const activeSearch=proposal?paintSpelling(proposal,raw,valid).then(done=>done||!valid()?undefined:ordinary()):ordinary();
+void activeSearch.then(()=>{
 if(!active||handed||token!==version||raw!==search.value||lang!==language())return;
 remember(search,true);
 if(kind==='lab'&&hits?.length)priorSearch=query;
@@ -3577,7 +4193,9 @@ if(lookupOnly)return {async lookup(raw,valid){
  return valid()&&token===version&&hits?.length?hits:null;
 }};
 const routed=q=>kind==='lab'&&q.length<=145&&typeof diracFirstRead!=='undefined'&&diracFirstRead?.lookup&&(diracFirstRead.lookup(q)||!/[+;&%#0-9]/.test(q)&&diracFirstRead.lookup(customerLab(q,true)));
-const warm=()=>{!active||handed||filtered||search.value.trim()||Promise.all([fastDirectory(kind),"lab"===kind?extraDirectory():null]).then(([e,t])=>{if(!navigator.connection?.saveData&&("perfume"===kind&&search===document.activeElement||!(navigator.deviceMemory<4))&&search.isConnected&&!search.value&&"visible"===document.visibilityState)return wordIndex(e,t)}).catch(()=>{})};search.addEventListener("focus",()=>{warm(),"perfume"!==kind||!globalThis.SiteCoreContentV2||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType)||(prepareCards(),scentData())},{once:!0}),navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType)||(globalThis.requestIdleCallback||setTimeout)(()=>{"visible"===document.visibilityState&&search.isConnected&&!search.value&&search!==document.activeElement&&warm()}),search.addEventListener("input",onInput),onInput();
+const warm=()=>{
+if(active&&!handed&&!filtered&&search.isConnected&&document.visibilityState==='visible'&&allowSpelling())void prepareSpell(kind);
+!active||handed||filtered||search.value.trim()||Promise.all([fastDirectory(kind),"lab"===kind?extraDirectory():null]).then(([e,t])=>{if(!navigator.connection?.saveData&&("perfume"===kind&&search===document.activeElement||!(navigator.deviceMemory<4))&&search.isConnected&&!search.value&&"visible"===document.visibilityState)return wordIndex(e,t)}).catch(()=>{})};search.addEventListener("focus",()=>{warm(),"perfume"!==kind||!globalThis.SiteCoreContentV2||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType)||(prepareCards(),scentData())},{once:!0}),navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType)||(globalThis.requestIdleCallback||setTimeout)(()=>{"visible"===document.visibilityState&&search.isConnected&&!search.value&&search!==document.activeElement&&warm()}),search.addEventListener("input",onInput),onInput();
 function suspend(paused=true){filtered=paused;++version;clearTimeout(timer);mR=mN=hits=null;lastQuery='';replayToken=0;replayFirst='';replaySecond='';replayInputAt=0;}
 function handoff(){
 if(handed)return;
@@ -3590,6 +4208,14 @@ commonCache.clear();noteRows=null;verifiedPairs.clear();sharedHeadings.clear();p
 let browseOrder;
 async function cataloguePage(e,t,r,a,i){if(!browseOrder){let{entries:t}=await fastDirectory(kind);if(kind==="lab")t=t.concat((await extraDirectory()).entries);if(!a())return;const i=new Set(e);const n=t.filter(e=>{if(i.has(e.id)||DiracLabWithdrawn(e.id))return false;i.add(e.id);return true});const shown=mn?e.filter(k=>/^LK[0-9]{4}$/.test(k)).length:0;if(n.length!==r-e.length-(mn?mn.total:0)+shown)throw Error("Invalid browse index");const s=Math.floor(Math.random()*n.length);browseOrder=n.slice(s).concat(n.slice(0,s));if(mn)browseOrder=mn.mix(browseOrder,undefined,shown)}const n=browseOrder.slice(t-e.length,t-e.length+i);const s=mn?await mn.rows(n,a,fastRows):await fastRows(n,a);if(!a())return;if(s?.length!==n.length||!s.every((e,t)=>e.id===n[t].id))throw Error("Invalid browse page");const o=s.find(e=>+e.id>=setStart&&+e.id<setStart+setCount);if(o&&!setCardSource)await setTitles(o.id,false,true);if(!a())return;const l=language(),d=searchLanguages.indexOf(l),c=globalThis.DiracCatalogImport.labels();return()=>s.map(e=>previewCard(e,d,l,c))}return {handoff,cataloguePage,async matchFor(raw,valid){
  const token=++version,ok=()=>valid()&&token===version&&filtered;
+ const activeBook=spellReady.get(kind)||allowSpelling(raw)&&raw.length>=5&&await prepareSpell(kind);
+ if(!ok())return [];
+ const decision=spellingAnswer(activeBook,raw);
+ if(decision){
+   const matched=await spellingRows(decision,raw,ok);
+   if(!ok())return [];
+   if(matched.length){hits=matched;offset=0;return matched}
+ }
  const source=mn?mn.find(raw,language(),ok).then(items=>({items}),error=>({error})):null;
  hits=null;offset=0;
  if(!mn||!/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw)&&!mn.sole(raw))await show(token,titleText(raw));
