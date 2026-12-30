@@ -9,7 +9,7 @@ const resourceIntegrity = {"wawasan-2/bacaan-98001.json":[277445,"j17IDjdWbp1mSc
   "teks-pilihan.json": [67620,"Y0mAK8w7zxQvOiro7gtEx0iPsfUTx6tEsPdyBKpKgFHJk17yl37PdvazEVL5F8fVCN9bFw5WjiZhupmm6rU5wg=="],
 
   "katalog-manik-optik.json": [245554,"wJZxy3nsD5AbW1FlRTXP/9aECStQv9BIkgAAzKpswAl3z1i9ewUkY5RueZ/GsB6g4lM1q1KvB7hZnIx7TnIZBg=="],
-  "katalog-manik-alat.json": [701456,"g/s1gFYJ36GIEkgkoWjraVzkW1ZXKcgqMkAmdiJDOxJ9fknLdM+n5j0aQRsw5haOZwv3xF2MBfOr+djecAfDVA=="],
+  "katalog-manik-alat.json": [701455,"fKedsQOtesryO/Oerd6sOxREPcJBfzyE0einzBap5RQr5jCbLe4Zx2uwVyYV8MyQfAMCgGCMEasN1UDFHeYAcg=="],
   "katalog-manik-panduan.json": [404139,"Rl3NIec0uTFFGU6RoHM4Q+0bagSSkDtOwZmcLbCYt9INlaf0Vxy7cKIhwi4bsu4+28s4+PQcIMcol4vSabd+nQ=="],
   "katalog-manik-1.json": [1277717,"Eq99s7A91pQSpzT+S6Xov5wN4yPCg0cC7Y9E4SnAV7Z5kwHkJSMj1ObH4SNCF9rTzybznT1u5EmAqxjWuswiPw=="],
   "katalog-manik-2.json": [1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],
@@ -9138,7 +9138,7 @@ function labTools(read,unpack,validate){
   }}));
   validate(used===p.size&&btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',out))))===p.hash);
   if(file==='alat'){
-   validate(typeof p.asset==='string'&&/^https:\/\/github\.com\/gtlivechat\-cpu\/$/.test(p.asset));
+   validate(typeof p.asset==='string'&&/^https:\/\/gtlivechat\-cpu\.github\.io\/$/.test(p.asset));
    asset=p.asset;
   }
   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(out));
@@ -9573,7 +9573,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='BHYeV9shr46rQ1q42n8f+nVUHUjssiF/Lyar80M/hpEXaTQsUlFaC5eAgV8wiAulXvtjnAD4e8tvBW5dToRCsQ==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='7hkK8KEQ423SkYdrYBchQCaQ3XeT2oAPuQ4jmmQk1NmasH/JK9T1r5RurlBRUZHx/5CenMkjBrCbSGEkZFsiVA==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');

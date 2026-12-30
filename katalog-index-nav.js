@@ -65,11 +65,16 @@ const DiracBrowse=(()=>{
    }
    const source=direction?byPrice(direction):sort==='name'?(await alphabetical(lang)).az:az;
    const a=new Uint32Array(count);
-   let n=0;
-   for(let k=0;k<count;k++){const j=source[k];if(accepts(j))a[n++]=j}
-   const out=a.subarray(0,n);
-   if(!direction&&sort!=='name')for(let k=n-1;k>0;k--){const q=Math.floor(Math.random()*(k+1)),x=out[q];out[q]=out[k];out[k]=x}
-   return {length:n,slice:(a,b)=>Array.from(out.subarray(a,b),decode)};
+   const random=!direction&&sort!=='name',tail=lab&&random;
+   let n=0,late=0;
+   for(let k=0;k<count;k++){
+    const j=source[k];if(!accepts(j))continue;
+    if(tail&&j>247830)a[count-1-late++]=j;else a[n++]=j;
+   }
+   if(late)a.copyWithin(n,count-late);
+   const out=a.subarray(0,n+late);
+   if(random)for(let k=out.length-1;k>0;k--){const low=k<n?0:n,q=low+Math.floor(Math.random()*(k-low+1)),x=out[q];out[q]=out[k];out[k]=x}
+   return {length:out.length,slice:(a,b)=>Array.from(out.subarray(a,b),decode)};
   };
   return {select,keys,order};
  }
