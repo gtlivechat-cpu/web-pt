@@ -9573,7 +9573,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='a3I8pRS9JQ3vT1SyoezMjFtsx9tU1/jCUMqQKb4d/UJXEG7WxCmISb0URaL2naBOmbwQMh+bOmGuM9qtIee2EQ==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='Q1q+RhmqYPhuk72DmYsUg6gLcsddqcea51zgL8Ba5GKa+HvQzm8kzKkZsSH9XEez1HwhNA4KJ0KYjwctF70VmQ==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');

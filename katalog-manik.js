@@ -1140,7 +1140,7 @@ function manikScanner(core,api,read,language){
 
 function toolFinder(t){
  const index=new Map(),languages=new Map(),ids=new Set(),shared=new Set(["100009","101150","101921","103240","103797","103897","105010","10575","107800","1089","110540","112010","112137","112157","112700","113276","114199","11655","120010","120033","120056","120460","12121","130297","1339","14245","14591","14615","14632","15041","1550","16532","16611","16623","1665","1672","1700","1708","1722","17241","1727","19203","2001","20304","20650","20652","21601","21753","21878","22077","22241","22857","2300","23452","2385","2578","2591","270","27064","2841","2910","30015","3013","3020","3032","3140","3203","3231","3262","3510","3518","3535","3544","3740","3801","38018","3805","3945","397","40870","4121","42941","4330","45388","46368","4698","48244","48656","49210","49329","50008","50225","50287","50363","50481","50696","50869","50913","52038","5220","5251","52779","5290","5300","5302","5330","53414","54027","54409","54540","54574","5461","54631","54723","55087","5562","57215","57644","58073","58093","58105","5912","59135","59151","59200","5963","59712","59782","60124","6030","60917","61375","61780","62464","6247","62984","63740","63825","6388","63945","64040","64402","64492","6463","64688","65078","65096","65114","65214","65260","6536","6565","65718","65812","65899","65900","65913","65914","65944","66228","66302","66601","66658","66712","66749","66787","66795","67056","67074","67123","67393","67471","67700","67742","68233","6831","6919","6961","6972","70213","70260","7111","7143","71722","71894","72336","72665","72666","7304","73049","73182","73195","73417","742","75017","7527","765","7828","79101","7911","80207","804","806","807","8123","81423","81530","82519","8290","8303","84500","84501","85209","8533","85446","85793","85873","86068","86069","86437","8671","86727","87686","8800","88067","8830","88366","89032","89091","894","89763","89842","92002","92045","92194","93385","93386","96500653","96680200","976","978","adaptortermometerkaca","agitadorvortexdevelocidadvariable","agitateurvortexavitessevariable","amberglassdropperbottle","anneaudesupportpourstatif","arbredagitationahelice","bakipipetuntuklaci","balljointclamp","botolpencucimakmal","botolpenitiskacaambar","botolpolietilenaberkeran","botolsemprotlaboratorium","botolteteskacaamber","capsuladeevaporaciondeporcelana","capsuledevaporationenporcelaine","cawanpenguapporselen","cawantimbangaluminium","cincinpenyanggastatif","coarsesievebrush","dongkrakmejalaboratorium","embudodeadicioncilindrico","erlenmeyerflask","filterseratkaca","flaconcomptegouttesenverreambre","forcedconvectiondryingoven","frascocuentagotasdevidrioambar","frascolavadordelaboratorio","gelasukurkaca","horizontalpipetterack","kelalangdasarbulatdualeher","kelalangerlenmeyer","keranjangpencucipipet","kertassaringkualitatif","kolomdistilasivigreux","kondensorspiralgraham","konektorselanglepascepat","laboratorywashbottle","labubulatlehersempit","labuerlenmeyer","lb116","lb1200","lb7100","matrazerlenmeyer","mikropipetdelapankanal","naturalconvectionoven","pengocokorbitaldigital","penyumbatgetahdualubang","perekamelektronikduakanal","pipetplastiksekalipakai","pipetvolumetrikkelasa","pissettedelaboratoire","polypropylenebuchnerfunnel","pompavakumgenggam","porcelainevaporatingdish","porcelainmortarandpestle","porospengadukbalingbaling","qualitativefilterpaper","rakpipetmendatar","raktabungsentrifuskerucut","reservoirpipetputih","retortstandsupportring","sambungansikupfa","screwcaptesttube","screwcapwithsealingring","sekopsampelpolietilena","selangsilikonuntukpompa","selpengukurkonduktivitas","sikattabungreaksi","sugicotpxbeakerwithhandle","sumbatkaretdualubang","sumbatkarettirus","tabungpenyimpanpipet","tabungreaksikaca","testtubeholder","tutupbotolpengeringbeku","tutupulirfenolik","twoneckroundbottomflask","variablespeedvortexmixer","wadahtimbangantistatis","wadahtimbangpersegi"]);
- const flat=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[μµ]/g,'u').replace(/×/g,'x').replace(/ø/g,'o');
+ const flat=value=>/^[\x00-\x7f]*$/.test(value)?value.toLowerCase():value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[μµ]/g,'u').replace(/×/g,'x').replace(/ø/g,'o');
  const key=s=>flat(s).replace(/[^a-z0-9]+/g,'');
  const exactText=x=>flat(x).replace(/(\d)[,.](?=\d)/g,'$1~').replace(/[^a-z0-9~]+/g,' ').trim();
  const metric=Object.freeze({l:[1000000,'ul'],ml:[1000,'ul'],ul:[1,'ul'],m:[1000,'mm'],cm:[10,'mm'],mm:[1,'mm'],um:[.001,'mm'],kg:[1000000,'mg'],g:[1000,'mg'],mg:[1,'mg']});
@@ -1184,6 +1184,7 @@ function toolFinder(t){
  function language(d,i){
   if(languages.has(i))return languages.get(i);
   const n=s=>norm(s,i),pair=new Map(),title=new Map(),tokens=new Map(),subs=new Map(),codes=new Map();
+  const widths=new Uint16Array(2*d.rows.length);
   const list=d.rows.map((r,j)=>{
    const brand=n(r.b),name=n(r.n[i]),size=n(d.size[r.u][i]),cat=n(d.cat[r.c][i]),code=key(r.k),label=key(r.n[i]);
    const main=[name,size,brand,n(r.k),cat,t.photo(j).series,code,label,key(r.b)].join(' ');
@@ -1195,6 +1196,7 @@ function toolFinder(t){
     const tags=r.n.join(' ').match(/\b(?:TLC|KLT|CCM|CCF|NMR|RMN)\b/g);
     tags?.forEach(alias=>words.add(alias.toLowerCase()));
    }
+   widths[2*j]=label.length;widths[2*j+1]=code.length;
    put(title,name,j);
    const base=r.n[i]+' ';
    sets(pair,[d.size[r.u][i],r.b,r.k,t.id(j)].map(q=>exactText(base+q)),j);
@@ -1203,7 +1205,7 @@ function toolFinder(t){
   });
   const starts=new Map();
   tokens.forEach((ids,word)=>{if(word.length>2)put(starts,word.slice(0,2),word)});
-  const result={list,pair,title,tokens,subs,codes,starts};
+  const result={list,pair,title,tokens,subs,codes,starts,widths};
   if(languages.size>=2)languages.delete(languages.keys().next().value);
   languages.set(i,result);return result;
  }
@@ -1215,35 +1217,49 @@ function toolFinder(t){
  const results=(d,ids,exact=false)=>{
   const a=ids.map(j=>row(j,d));a.exact=exact;return a;
  };
+ const positions=Array.from({length:126},(_,i)=>i);
+ const work=[new Uint16Array(126),new Uint16Array(126),new Uint16Array(126)];
  function distance(x,y,cap){
   if(x===y)return 0;
   if(Math.abs(x.length-y.length)>cap)return cap+1;
-  const m=y.length,chars=y.split(''),xs=x.split(''),none=cap+1;
-  let a=Array.from({length:m+1},(_,k)=>k),c=a.slice(),prev=a.slice();
-  const outside=xs.some((ch,j)=>{
+  const m=y.length,none=cap+1;
+  let [a,c,prev]=work;
+  a.set(positions);
+  let failed=false;
+  positions.some(j=>{
+   if(j===x.length)return true;
+   const start=Math.max(0,j-cap),end=Math.min(m,j+cap+1);
    let best=c[0]=j+1;
-   chars.forEach((other,k)=>{
-    const v=Math.min(c[k]+1,a[k+1]+1,a[k]+Number(ch!==other));
-    const d=j&&k&&x[j-1]===other&&y[k-1]===ch?Math.min(v,prev[k-1]+1):v;
+   if(start)c[start]=none;
+   c[end+1]=none;
+   positions.some(pos=>{
+    const k=start+pos;
+    if(k>=end)return true;
+    const v=Math.min(c[k]+1,a[k+1]+1,a[k]+Number(x[j]!==y[k]));
+    const d=j&&k&&x[j-1]===y[k]&&y[k-1]===x[j]?Math.min(v,prev[k-1]+1):v;
     c[k+1]=d;if(d<best)best=d;
+    return false;
    });
    const temp=prev;prev=a;a=c;c=temp;
-   return best>cap;
+   failed=best>cap;return failed;
   });
-  return outside?none:a[m];
+  return failed?none:a[m];
  }
  const close=(data,q,numbered,required)=>{
   if(q.length<4||q.length>114)return [];
-  const query=grams(q),similar=new Map();
+  const query=grams(q),similar=new Uint8Array(data.widths.length),seen=[];
+  const cap=q.length<7?1:Math.min(10,Math.max(2,Math.floor(q.length*.29)));
   const weigh=(index,code)=>query.forEach(g=>index.get(g)?.forEach(j=>{
-   const k=2*j+code;similar.set(k,(similar.get(k)||0)+1);
+   const k=2*j+code;
+   if(Math.abs(data.widths[k]-q.length)>cap)return;
+   if(++similar[k]===1)seen.push(k);
   }));
   weigh(data.subs,0);if(numbered)weigh(data.codes,1);
-  const cap=q.length<7?1:Math.min(10,Math.max(2,Math.floor(q.length*.29)));
-  const pairs=[...similar].filter(([k,v])=>v>=Math.max(1,query.length-3*cap-1)).map(([k,v])=>{
+  const least=Math.max(1,query.length-3*cap-1);
+  const pairs=seen.filter(k=>similar[k]>=least).map(k=>{
    const j=k>>1,r=data.list[j],s=k&1?r.code:r.label;
-   return {j,v,s};
-  }).filter(r=>Math.abs(r.s.length-q.length)<=cap&&!(numbered&&q.startsWith(r.s)&&/\d/.test(q.slice(r.s.length)))).sort((a,b)=>b.v-a.v);
+   return {j,v:similar[k],s};
+  }).filter(r=>!(numbered&&q.startsWith(r.s)&&/\d/.test(q.slice(r.s.length)))).sort((a,b)=>b.v-a.v);
   const same=required?pairs.filter(r=>required.every(w=>data.list[r.j].words.has(w))):pairs;
   const decimal=q.match(/\d+/g)?.join('|');
   const noMeasure=s=>s.replace(/(\d)(?:mm|cm|mg|ml|ul|kg|m|l|g)/g,'$1');
