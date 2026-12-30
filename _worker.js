@@ -9,7 +9,7 @@ const resourceIntegrity = {"wawasan-2/bacaan-98001.json":[277445,"j17IDjdWbp1mSc
   "teks-pilihan.json": [67620,"Y0mAK8w7zxQvOiro7gtEx0iPsfUTx6tEsPdyBKpKgFHJk17yl37PdvazEVL5F8fVCN9bFw5WjiZhupmm6rU5wg=="],
 
   "katalog-manik-optik.json": [102114,"GCBFbZvReB6e+jlZjwU8IN/7WheFT2BFOCqtV6/Zb3Mxj1kkGcF/rmQ2/4W+N3rp/1yQDKwrTh7cZGIBGzpJQA=="],
-  "katalog-manik-alat.json": [701411,"V+Om3PFeEvALTw8fscwb+7g7fYzlBLp5Jh9UIXvpX2Cbs90FYIZhd2SXHkghRH0Aa2+BUlnZinnl0b/dnplIng=="],
+  "katalog-manik-alat.json": [701530,"Nt/EtmXYS1e0EzrTdcRu94Oy3AtX3dEvjt2y9rCoU8N2lNuG1TnxQgLe1LDyc5vSu+0t2sYl5xJLxWa4awGZVQ=="],
   "katalog-manik-panduan.json": [366339,"WYqJFdIm//TC3dwx49HSGIRn9DP1klrirkGnw7oo0186Ml28bcWmMXQdji1UP4l5j1lf273L0/gyL5RM1DFuJg=="],
   "katalog-manik-1.json": [1277717,"Eq99s7A91pQSpzT+S6Xov5wN4yPCg0cC7Y9E4SnAV7Z5kwHkJSMj1ObH4SNCF9rTzybznT1u5EmAqxjWuswiPw=="],
   "katalog-manik-2.json": [1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],
@@ -9120,12 +9120,13 @@ function labTools(read,unpack,validate){
  const photo=j=>{
   validate(valid(j));
   const series=seriesFor(j),file=series+(j%1000+1)+'.webp';
-  return {series,file,src:'./produk-lab/'+file};
+  validate(!!asset);
+  return {series,file,src:asset+series+'/'+file};
  };
  const text=t=>typeof t==='string'&&t.length>0&&t.length<=700&&!/[<>\x00-\x1f]/.test(t);
  const locale=a=>Array.isArray(a)&&a.length===5&&a.every(text);
  const matches=(x,n)=>Number.isSafeInteger(x)&&x>=0&&x<n;
- let baseData,richData;
+ let baseData,richData,asset;
  async function open(file){
   const p=await read('katalog-manik-'+file+'.json');
   validate(p?.encoding==='deflate-base64-v1'&&Number.isSafeInteger(p.size)&&p.size>0&&p.size<=3000000&&typeof p.data==='string'&&p.data.length<=1800000&&/^[a-zA-Z0-9+/]{86}==$/.test(p.hash));
@@ -9136,6 +9137,10 @@ function labTools(read,unpack,validate){
    out.set(chunk,used);used+=chunk.byteLength;
   }}));
   validate(used===p.size&&btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',out))))===p.hash);
+  if(file==='alat'){
+   validate(typeof p.asset==='string'&&/^https:\/\/[a-z0-9.-]{3,90}\/[a-z0-9-]{1,39}\/web-pt\/[0-9a-f]{40}\/produk-lab\/$/.test(p.asset));
+   asset=p.asset;
+  }
   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(out));
  }
  function ready(){
@@ -9409,7 +9414,7 @@ function manikView(core){
  function toolLink(r,i,src,copy){
   const element=(tag,c,...children)=>h(tag,c?{class:'ptd-static-product-'+c}:{},...children);
   return h('a',{class:'ptd-static-product-link',href:path({produk:r.id},i),'data-dirac-no-translate':'','aria-label':copy[2]+' · '+r.name},
-   element('div','media',h('img',{...(src?{src}:{}),alt:r.name,width:320,height:326,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer'})),
+   element('div','media',h('img',{...(src?{src}:{}),alt:r.name,width:1600,height:900,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer'})),
    element('div','body',element('p','kicker',r.cat),element('h3','',r.name),
     element('p','brand',[r.brand,r.sku].filter(Boolean).join(' · ')),element('p','notes',[r.note,r.size===r.sku?'':r.size,r.id].filter(Boolean).join(' · ')),
     element('p','price',copy[3]),element('div','meta',element('span','status',copy[0]),h('span',{class:'ptd-static-detail-cta'},copy[2]))));
@@ -9568,7 +9573,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='56vskJdO3QnclA/y08hS58213YtBwxe3PuRUe6MgvTlqd5k4ZnV5c2Vs1AAzLb3jhVhy4a0esYPfdCzkVkmE7Q==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='p8hxrZObo6Zijwmu8CHb3E93IIgBwdemefDVBRwENlUw6UftmHEFizO8XW0Ub8nXN9/aQ86q08huSMrDpg9mwg==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');
