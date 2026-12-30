@@ -1921,7 +1921,7 @@ function readShapes(buffer){
  return {projections,id,inv,flags,vectors,exact:new Uint8Array(buffer,at+compact.length,12*count)}
 }
 const photoTools=[154016,"37c7QbNdIedOwBmwoTL9nY2S05px5v1R5GVqP7Mnry7e7IZ5PnC8oYwWVyomN7rrCLBBdrSYS0yPRVvWd+XH/A==",2000];
-const photoParts=[[325016,"Lus+W8Wmvn+HRfo7q+dsaRomzef6ZPOFsJjjs1L5EVmKEbULPfmtB5AiCBB99ennli8fbCQyGNhdpcWPCuyAPw==",5000,5000,"objek-alat-2.bin"],[65016,"PE+5jcCbbAHn5vT0cdsugWPfM337mUsBLYLS2zLqK9JWHsFWB6VKtQQWrnn+G47MPuRee2Fbn0nxIVqqPVSmlg==",1000,10000,"objek-alat-3.bin"]];
+const photoParts=[[325016,"Lus+W8Wmvn+HRfo7q+dsaRomzef6ZPOFsJjjs1L5EVmKEbULPfmtB5AiCBB99ennli8fbCQyGNhdpcWPCuyAPw==",5000,5000,"objek-alat-2.bin"],[130016,"WfSZlFEmiHgHtskT9C4coaDlYFZbYjZHbnRo0XMXHvDN/TMk+66VYFsi+szmq+vHE6l5trOyFYGgXWtKYMChiQ==",2000,10000,"objek-alat-3.bin"]];
 const photoCount=photoTools[2]+photoParts.reduce((count,part)=>count+part[2],0);
 function appendTools(base,buffer,part=photoTools){
  const first=part===photoTools,start=first?3000:part[3],size=part[2],h=new DataView(buffer);
