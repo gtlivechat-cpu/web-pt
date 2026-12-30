@@ -1920,7 +1920,7 @@ function readShapes(buffer){
  compact.forEach((v,i)=>{vectors[i*2]=(v&15)-7;vectors[i*2+1]=(v>>4)-7});
  return {projections,id,inv,flags,vectors,exact:new Uint8Array(buffer,at+compact.length,12*count)}
 }
-const photoTools=[77016,"CnXeAkVaduc+qnhWZjEzVoa4PKSHd8qUD8e1cneApi28SQ9fEmUi8uuzh4NZDH+TmncaFy2j+gak8cYkM12O4w==",1000];
+const photoTools=[115516,"tZGldKR+xhwH6hgfyR28AFofhrmpbx2EiZpb4EM/fc6D3W4oPRySvlu5tn7SNNgGhwgZnCZ5oQbRYKAe21PbRg==",1500];
 function appendTools(base,buffer){
  const size=photoTools[2],h=new DataView(buffer);
  const check=ok=>{if(!ok)throw Error('Invalid tool photographs')};
