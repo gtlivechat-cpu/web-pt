@@ -2058,7 +2058,7 @@ async function toolByForm(id,lang,valid){
  const found=out?.find(r=>r.lk&&r.n===n&&r.id===id);
  const label=found?.names?.[languageIndex()];
  if(!valid()||!label)return null;
- return {id,label,local:'./produk-lab/'+["prismalab","kuarsalab","spektrumlab","optiklab","lensalab","tabunglab","kristallab","safirlab","edisi"][Math.floor(n/1000)]+(n%1000+1)+'.webp'}
+ return {id,label,tool:true}
 }
 async function knownTool(file,c,valid){
  if(!lab||!file||!valid()||!crypto.subtle||file.size>200000||!(c.width===320&&c.height===326||c.width===1600&&c.height===900))return null;
@@ -2921,13 +2921,20 @@ function openPanel(){
   picks.forEach(v=>{
    const opt=button(list,'',()=>{if(dialog.open)choose(v,true)},{justifyContent:'flex-start',textAlign:'left',fontSize:'13px',gap:'10px',width:'100%',minWidth:'0',padding:'9px'});
    opt.dataset.photoKey=v.id;opt.setAttribute('aria-pressed','false');
-   if(v.local||v.product){
-    const thumb=el('img',opt,{width:v.local?'56px':'78px',height:'56px',objectFit:'cover',borderRadius:'8px',flexShrink:'0'});
+   if(v.local||v.product||v.tool){
+    const thumb=el('img',opt,{width:v.tool?'80px':v.local?'56px':'78px',height:v.tool?'45px':'56px',objectFit:v.tool?'contain':'cover',borderRadius:'8px',flexShrink:'0'});
     thumb.alt='';thumb.decoding='async';thumb.referrerPolicy='no-referrer';
     if(v.local){
      const u=new URL(v.local,imageRoot);
      if(u.origin===location.origin){thumb.addEventListener('error',()=>thumb.remove(),{once:true});thumb.src=u.href}
      else thumb.remove()
+    }else if(v.tool){
+     try{
+      const key=v.id;
+      if(!lab||!/^LK[0-9]{4}$/.test(key))throw Error();
+      thumb.addEventListener('error',()=>thumb.remove(),{once:true});
+      thumb.src=DiracManik.toolPoster(key);
+     }catch{thumb.remove()}
     }else try{
      const d=v.product;
      globalThis.DiracCatalogImport.previewPhoto(thumb,{imageSource:d.image,image_local:d.image_local,key:d.key,kind:d.kind,assetVerified:d.assetVerified,catalogLocale:()=>({title:v.label})},null,()=>thumb.remove())
