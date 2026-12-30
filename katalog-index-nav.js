@@ -36,7 +36,7 @@ const DiracBrowse=(()=>{
    if(!(slots[j]&32768)||rank[j]||price[j]>=prices.length||(slots[j]&1023)>=keys.length)throw Error('Invalid catalogue order');
    az[i]=j;rank[j]=i+1;
   }
-  const from=lab?id=>id[0]==='l'?133402+ +id.slice(1):id[0]==='M'?147830+ +id.slice(2):id[0]==='L'&&/^LK[0-9]{4}$/.test(id)?247830+ +id.slice(2):+id:id=>id[0]==='p'?8000+ +id.slice(1):id[0]==='J'?7000+ +id.slice(3):id[0]==='P'?6000+ +id.slice(6):+id;
+  const from=lab?id=>id[0]==='l'?133402+ +id.slice(1):id[0]==='M'?147830+ +id.slice(2):id[0]==='L'&&/^LK(?:[0-9]{4}|1[0-9]{4})$/.test(id)?247830+ +id.slice(2):+id:id=>id[0]==='p'?8000+ +id.slice(1):id[0]==='J'?7000+ +id.slice(3):id[0]==='P'?6000+ +id.slice(6):+id;
   const decode=j=>{
    if(!rank[j])throw Error('Invalid catalogue position');
    if(lab&&j>247830)return mn.toolPreview(j-247831);
@@ -2939,7 +2939,7 @@ const extensionQuery=e=>e.length>=6&&e.length<200&&/(?:^recombinant |\b(?:antibo
     // Further tools use the same authenticated titles as the main catalogue.
     // Avoid another download of the same names in the spelling archive.
     const tools=lab?globalThis.DiracManik:null,amount=tools?.toolsTotal??3000;
-    if(lab&&(!Number.isSafeInteger(amount)||amount<3000||amount>9999))throw Error('Invalid product count');
+    if(lab&&(!Number.isSafeInteger(amount)||amount<3000||amount!==10000))throw Error('Invalid product count');
     if(lab&&amount>3000){
       const additions=await tools.newTitles();
       if(additions.length!==amount-3000)throw Error('Missing catalogue headings');
@@ -4036,7 +4036,7 @@ function allowSpelling(raw=''){
 function spellingAnswer(book,raw){
   if(!book||!allowSpelling(raw))return null;
   const key=normalizeKey(raw);
-  if(!key||/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw.trim()))return null;
+  if(!key||/^(?:mn(?:0[0-9]{5}|100000)|lk(?:[0-9]{4}|1[0-9]{4}))$/i.test(raw.trim()))return null;
   // Short fragments, category names and broad discovery queries retain the
   // current catalogue search, including its synonyms and filters.
   if(!/\d/.test(key)&&(key.length<5||releaseBrands[kind].has(normalize(raw))||/^(?:antibod[yi]|antikor|anticorps|anticuerpo|elisa|kitelisa|beaker|gelasukur|pipet|pipette|mikroskop|microscope|centrifuge|sentrifus|laboratorium|laboratory|parfum|fragrance|perfume|sauvage|cologne|eaudeparfum|eaudetoilette|decant|parfumwanita|parfumpria)$/.test(key)))return null;
@@ -4101,7 +4101,7 @@ async function paintSpelling(answer,raw,valid){
 function runSearch(token,query){
 const raw=search.value,lang=language();
 const valid=()=>active&&!handed&&token===version&&raw===search.value&&lang===language();
-const only=mn&&(/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw.trim())||mn.sole(raw));
+const only=mn&&(/^(?:mn(?:0[0-9]{5}|100000)|lk(?:[0-9]{4}|1[0-9]{4}))$/i.test(raw.trim())||mn.sole(raw));
 const prepared=spellReady.get(kind);
 const proposal=!only&&spellingAnswer(prepared,raw);
 const ordinary=()=>{
@@ -4211,7 +4211,7 @@ verifiedFields.delete(index.rows);index.rows.length=0;index.byId.clear();index.e
 commonCache.clear();noteRows=null;verifiedPairs.clear();sharedHeadings.clear();packets.clear();cardPackets.clear();replayPackets=0;masks=null;exactTable=null;siblings=null;copyPackets.clear();copyHits.clear();copySharedHits.clear();fd=null;fr.clear();legacyPerfumeCopies?.clear();for(const rows of packetRows)rows.length=0;
 }
 let browseOrder;
-async function cataloguePage(e,t,r,a,i){if(!browseOrder){let{entries:t}=await fastDirectory(kind);if(kind==="lab")t=t.concat((await extraDirectory()).entries);if(!a())return;const i=new Set(e);const n=t.filter(e=>{if(i.has(e.id)||DiracLabWithdrawn(e.id))return false;i.add(e.id);return true});const shown=mn?e.filter(k=>/^LK[0-9]{4}$/.test(k)).length:0;if(n.length!==r-e.length-(mn?mn.total:0)+shown)throw Error("Invalid browse index");const s=Math.floor(Math.random()*n.length);browseOrder=n.slice(s).concat(n.slice(0,s));if(mn)browseOrder=mn.mix(browseOrder,undefined,shown)}const n=browseOrder.slice(t-e.length,t-e.length+i);const s=mn?await mn.rows(n,a,fastRows):await fastRows(n,a);if(!a())return;if(s?.length!==n.length||!s.every((e,t)=>e.id===n[t].id))throw Error("Invalid browse page");const o=s.find(e=>+e.id>=setStart&&+e.id<setStart+setCount);if(o&&!setCardSource)await setTitles(o.id,false,true);if(!a())return;const l=language(),d=searchLanguages.indexOf(l),c=globalThis.DiracCatalogImport.labels();return()=>s.map(e=>previewCard(e,d,l,c))}return {handoff,cataloguePage,async matchFor(raw,valid){
+async function cataloguePage(e,t,r,a,i){if(!browseOrder){let{entries:t}=await fastDirectory(kind);if(kind==="lab")t=t.concat((await extraDirectory()).entries);if(!a())return;const i=new Set(e);const n=t.filter(e=>{if(i.has(e.id)||DiracLabWithdrawn(e.id))return false;i.add(e.id);return true});const shown=mn?e.filter(k=>/^LK(?:[0-9]{4}|1[0-9]{4})$/.test(k)).length:0;if(n.length!==r-e.length-(mn?mn.total:0)+shown)throw Error("Invalid browse index");const s=Math.floor(Math.random()*n.length);browseOrder=n.slice(s).concat(n.slice(0,s));if(mn)browseOrder=mn.mix(browseOrder,undefined,shown)}const n=browseOrder.slice(t-e.length,t-e.length+i);const s=mn?await mn.rows(n,a,fastRows):await fastRows(n,a);if(!a())return;if(s?.length!==n.length||!s.every((e,t)=>e.id===n[t].id))throw Error("Invalid browse page");const o=s.find(e=>+e.id>=setStart&&+e.id<setStart+setCount);if(o&&!setCardSource)await setTitles(o.id,false,true);if(!a())return;const l=language(),d=searchLanguages.indexOf(l),c=globalThis.DiracCatalogImport.labels();return()=>s.map(e=>previewCard(e,d,l,c))}return {handoff,cataloguePage,async matchFor(raw,valid){
  const token=++version,ok=()=>valid()&&token===version&&filtered;
  const activeBook=spellReady.get(kind)||allowSpelling(raw)&&raw.length>=5&&await prepareSpell(kind);
  if(!ok())return [];
@@ -4223,7 +4223,7 @@ async function cataloguePage(e,t,r,a,i){if(!browseOrder){let{entries:t}=await fa
  }
  const source=mn?mn.find(raw,language(),ok).then(items=>({items}),error=>({error})):null;
  hits=null;offset=0;
- if(!mn||!/^(?:mn(?:0[0-9]{5}|100000)|lk[0-9]{4})$/i.test(raw)&&!mn.sole(raw))await show(token,titleText(raw));
+ if(!mn||!/^(?:mn(?:0[0-9]{5}|100000)|lk(?:[0-9]{4}|1[0-9]{4}))$/i.test(raw)&&!mn.sole(raw))await show(token,titleText(raw));
  const result=await source;if(result?.error)throw result.error;const other=result?.items;
  if(!ok())return [];
  const base=hits||[];
