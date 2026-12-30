@@ -1921,14 +1921,18 @@ function readShapes(buffer){
  return {projections,id,inv,flags,vectors,exact:new Uint8Array(buffer,at+compact.length,12*count)}
 }
 const photoTools=[154016,"37c7QbNdIedOwBmwoTL9nY2S05px5v1R5GVqP7Mnry7e7IZ5PnC8oYwWVyomN7rrCLBBdrSYS0yPRVvWd+XH/A==",2000];
-function appendTools(base,buffer){
- const size=photoTools[2],h=new DataView(buffer);
+const photoParts=[[32516,"YhZcb817VjgShshBSbnPl52Zevd9RuH/NjKhHHlVTon+d0RVoJVwLUYVEPa5vq/ZdE7jxvZZ1aTAfJD4NgX4NQ==",500,5000,"objek-alat-2.bin"]];
+const photoCount=photoTools[2]+photoParts.reduce((count,part)=>count+part[2],0);
+function appendTools(base,buffer,part=photoTools){
+ const first=part===photoTools,start=first?3000:part[3],size=part[2],h=new DataView(buffer);
  const check=ok=>{if(!ok)throw Error('Invalid tool photographs')};
- check(lab&&Number.isSafeInteger(size)&&size>0&&size<=5030&&size+3000===globalThis.DiracManik?.toolsTotal);
- check(h.byteLength===16+77*size&&h.getUint32(0)===0x44494e02&&h.getUint32(4)===0x60010000&&h.getUint32(8,true)===size&&h.getUint32(12,true)===size*2);
+ check(lab&&Number.isSafeInteger(size)&&size>0&&size<=5000&&photoCount+3000===globalThis.DiracManik?.toolsTotal);
+ check(Number.isSafeInteger(start)&&start+size<=3000+photoCount&&start+size<=23535&&base.id.length===30179+start-3000);
+ check(first?size===2000:photoParts.includes(part)&&start>=5000&&start%5000===0&&part[4]==='objek-alat-'+(start/5000+1)+'.bin');
+ check(h.byteLength===16+(first?77:65)*size&&h.getUint32(0)===(first?0x44494e02:0x44494e03)&&h.getUint32(4)===0x60010000&&h.getUint32(8,true)===size&&h.getUint32(12,true)===size*(first?2:1));
  const id=Uint16Array.from({length:size},(_,i)=>{
   const key=h.getUint16(16+2*i,true);
-  check(key===45001+i);return key
+  check(key===42001+start+i);return key
  });
  const flags=new Uint8Array(buffer,16+size*4,size),packed=new Uint8Array(buffer,16+size*5,48*size);
  check(flags.every(f=>f<=formNames.length));
@@ -1946,20 +1950,22 @@ function appendTools(base,buffer){
   const merged=new a.constructor(a.length+b.length);
   merged.set(a);merged.set(b,a.length);return merged
  };
- const exact=new Uint8Array(buffer,16+size*53,24*size);
+ const exact=new Uint8Array(buffer,16+size*53,(first?24:12)*size);
  return {...base,id:concat(base.id,id),inv:concat(base.inv,inv),flags:concat(base.flags,flags),vectors:concat(base.vectors,vectors),exact:concat(base.exact,exact)}
 }
 async function loadShapes(){
- if(!lab||globalThis.DiracManik?.toolsTotal!==photoTools[2]+3000)return shapeResource(false);
- const [model,extra]=await Promise.all([shapeResource(false),shapeResource(true).catch(()=>null)]);
+ if(!lab||globalThis.DiracManik?.toolsTotal!==photoCount+3000)return shapeResource(false);
+ const [model,extra,...pieces]=await Promise.all([shapeResource(false),shapeResource(photoTools).catch(()=>null),...photoParts.map(p=>shapeResource(p).catch(()=>null))]);
  if(!model||!extra)return model;
- return appendTools(model,extra)
+ const initial=appendTools(model,extra);
+ return pieces.reduce((active,buf,i)=>buf&&active.id.length===30179+photoParts[i][3]-3000?appendTools(active,buf,photoParts[i]):active,initial)
 }
 
 async function shapeResource(extra){
- const [size,digest]=extra?photoTools:photoAsset;
- if(!globalThis.crypto?.subtle||!Number.isSafeInteger(size)||(extra?(!lab||size!==16+77*photoTools[2]||size<93||size>=400000):size<90000)||size>=1900000||!/^[A-Za-z0-9+/]{86}==$/.test(digest))return null;
- const url=new URL(extra?'objek-alat.bin':lab?'objek-lab.bin':'objek-parfum.bin',imageRoot);
+ const [size,digest]=extra||photoAsset;
+ if(extra&&extra!==photoTools&&(!photoParts.includes(extra)||extra[4]!=='objek-alat-'+(photoParts.indexOf(extra)+2)+'.bin'))return null;
+ if(!globalThis.crypto?.subtle||!Number.isSafeInteger(size)||(extra?(!lab||size!==16+(extra===photoTools?77:65)*extra[2]||size<(extra===photoTools?93:81)||size>=400000):size<90000)||size>=1900000||!/^[A-Za-z0-9+/]{86}==$/.test(digest))return null;
+ const url=new URL(extra===photoTools?'objek-alat.bin':extra?extra[4]:lab?'objek-lab.bin':'objek-parfum.bin',imageRoot);
  if(url.origin!==location.origin||imageRoot.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.username||url.password)return null;
  url.searchParams.set('v',digest);
  const response=await fetch(url,{mode:'same-origin',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'force-cache',integrity:'sha512-'+digest,signal:globalThis.AbortSignal?.timeout?.(9000)});
@@ -1983,7 +1989,7 @@ function formKey(n){
   if(n<=14428)return 'l'+n;
   if(n>15000&&n<=18000)return 'LK'+String(n-15000).padStart(4,'0');
   if(n>20000&&n<=43922)return String(n-20000);
-  if(n>45000&&n<=45000+photoTools[2]&&n-42000<=globalThis.DiracManik?.toolsTotal)return 'LK'+String(n-42000);
+  if(n>45000&&n<=45000+photoCount&&n-42000<=globalThis.DiracManik?.toolsTotal)return 'LK'+String(n-42000);
  }else{
   if(n<=11232)return 'p'+n;
   if(n>12000&&n<=13000)return 'PARFUM'+(n-12000);
@@ -2067,7 +2073,7 @@ async function knownTool(file,c,valid){
  if(!valid())return null;
  const pos=model.exact.findIndex((v,j)=>v===hash[0]&&j%12===0&&hash.every((b,n)=>b===model.exact[j+n]));
  if(pos<0)return null;
- const id=pos<72000?15001+pos/12%3000:45001+(pos/12-6000)%photoTools[2];
+ const id=pos<72000?15001+pos/12%3000:pos<120000?45001+(pos/12-6000)%photoTools[2]:47001+(pos/12-10000);
  return toolByForm(formKey(id),document.documentElement.lang,valid)
 }
 async function byForm(key,lang,valid,fromList){
