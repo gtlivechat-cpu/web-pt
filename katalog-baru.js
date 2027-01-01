@@ -1921,7 +1921,7 @@ function readShapes(buffer){
  return {projections,id,inv,flags,vectors,exact:new Uint8Array(buffer,at+compact.length,12*count)}
 }
 const photoTools=[154016,"37c7QbNdIedOwBmwoTL9nY2S05px5v1R5GVqP7Mnry7e7IZ5PnC8oYwWVyomN7rrCLBBdrSYS0yPRVvWd+XH/A==",2000];
-const photoParts=[[325016,"Lus+W8Wmvn+HRfo7q+dsaRomzef6ZPOFsJjjs1L5EVmKEbULPfmtB5AiCBB99ennli8fbCQyGNhdpcWPCuyAPw==",5000,5000,"objek-alat-2.bin"],[130016,"WfSZlFEmiHgHtskT9C4coaDlYFZbYjZHbnRo0XMXHvDN/TMk+66VYFsi+szmq+vHE6l5trOyFYGgXWtKYMChiQ==",2000,10000,"objek-alat-3.bin"]];
+const photoParts=[[325016,"GvPYPgAvLT1zeJTEz2vABBY6iKLYeMVSGn4DJQ64w5gXeh+kK7LM6IoJQfOji0NMwmgLCryxLfRbzF0w/BHTlA==",5000,5000,"objek-alat-2.bin"],[195016,"GIx0HWel/+izMjv26SC8ysOrhaw0aetvSTgGv5uTf2Up9ZGdWGrZtqxfoR78i1lgmKfJx6ErKTlVxav2gXg3kw==",3000,10000,"objek-alat-3.bin"]];
 const photoCount=photoTools[2]+photoParts.reduce((count,part)=>count+part[2],0);
 function appendTools(base,buffer,part=photoTools){
  const first=part===photoTools,start=first?3000:part[3],size=part[2],h=new DataView(buffer);
@@ -2071,7 +2071,10 @@ async function knownTool(file,c,valid){
  const model=await shapesReady();if(!model?.exact?.length||!valid())return null;
  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()),0,12);
  if(!valid())return null;
- const pos=model.exact.findIndex((v,j)=>v===hash[0]&&j%12===0&&hash.every((b,n)=>b===model.exact[j+n]));
+ const photos={"WKdW+KYzJFwjF6NI":"NDnO76ce180NYGXh","f1otF8CHKLKT85fu":"9+8Nvu0jmQ1QwCGm","fKxJPRn3lXmVGd1i":"98YYSmbz2YZDzGlF","cjg/LYZgE8l2pDq0":"LchRFzJeewmEAbN1","YYK6KPtUC2C61hsS":"sMpcBYa+3faanPL4","fWsoMw5fw0AxT3QC":"GHrYhfSyzjT4KmaE","v+31K8M7B1EtuMjE":"AS8hCWabOFBfEZDq","cQed6wfxeFb59/Mt":"Cv71q9NT2TVHAn+W","mwlstkUIIhx2XT5L":"dz0k0ucfMlsydAi2"};
+ const original=btoa(String.fromCharCode(...hash));
+ const match=Object.hasOwn(photos,original)?Uint8Array.from(atob(photos[original]),c=>c.charCodeAt(0)):hash;
+ const pos=model.exact.findIndex((v,j)=>v===match[0]&&j%12===0&&match.every((b,n)=>b===model.exact[j+n]));
  if(pos<0)return null;
  const id=pos<72000?15001+pos/12%3000:pos<120000?45001+(pos/12-6000)%photoTools[2]:47001+(pos/12-10000);
  return toolByForm(formKey(id),document.documentElement.lang,valid)
