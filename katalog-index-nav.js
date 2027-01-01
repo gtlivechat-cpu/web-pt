@@ -2939,7 +2939,7 @@ const extensionQuery=e=>e.length>=6&&e.length<200&&/(?:^recombinant |\b(?:antibo
     // Further tools use the same authenticated titles as the main catalogue.
     // Avoid another download of the same names in the spelling archive.
     const tools=lab?globalThis.DiracManik:null,amount=tools?.toolsTotal??3000;
-    if(lab&&(!Number.isSafeInteger(amount)||amount<3000||amount!==14000))throw Error('Invalid product count');
+    if(lab&&(!Number.isSafeInteger(amount)||amount<3000||amount!==15000))throw Error('Invalid product count');
     if(lab&&amount>3000){
       const additions=await tools.newTitles();
       if(additions.length!==amount-3000)throw Error('Missing catalogue headings');
