@@ -9,12 +9,12 @@ const resourceIntegrity = {"wawasan-3/bacaan-100001.json":[287035,"LQxc7fPFTzsou
   "teks-pilihan.json": [67620,"Y0mAK8w7zxQvOiro7gtEx0iPsfUTx6tEsPdyBKpKgFHJk17yl37PdvazEVL5F8fVCN9bFw5WjiZhupmm6rU5wg=="],
 
   "katalog-manik-optik.json": [499915,"pxLcd2oYP88jlbxcabMnW2odmW5iKU9qU2J/fiD8E9hbHVuxl3O7Vdpxu0tI5TbsGOoEMOURhKnZc8qAf1glog=="],
-  "katalog-manik-ukur.json": [521079,"FDDjztxuX9p/YGucTmLa4+nyjXbprWnV2vjHyn8aiOTJMfl36FGZNZVNCo/gj9UOfmuOfZUJq7b4JSLSDeEPug=="],
+  "katalog-manik-ukur.json": [521119,"qSP+4K6FvUDGayicgvPYcWQmHTQznVOX+MSreyDxpTruuqShbojMMnCi4CC+AP8DiDfupir62lDunxi+6r63mQ=="],
   "katalog-manik-perkakas.json": [580555,"siwFQL1hTBBPT+jhGW6cL1wFlTL6siu3zUdqeInZRcmVfnr+E3pDw2ndFbl2FxErCvTJvWYuo72PAdFPJfbrKw=="],
-  "katalog-manik-uraian.json": [261159,"BfANRP5/mGwDvbDuhLGDmE38m9btGSA+Z5DEg27SndiaBLm8v2cARbq8K03dwal2SI1aajkjsD1H0v7AHG85Sg=="],
-  "katalog-manik-bagian.json": [565331,"Fg0PiFb0ZsFWInB2B42ZaZyAqu/QunmprNECtBv5Vk7MgQJ+II6UqIkeIStEwVLqykwG2uG65qEgcfFq539iNQ=="],
+  "katalog-manik-uraian.json": [261187,"IJK2AAf51qeDz6F88MJEv//vDFBNVP5b0k7HsdK5yUYj0i9ViUYcHVm/cLztu+4yYOQmpkNg4J4SBqDWjcmDeQ=="],
+  "katalog-manik-bagian.json": [565371,"0pjrr4bkFfmjWi5F43qXCdBdAO0BEl3i4XpSnBFPmOpInybOcOl8+QN/I5noa7ZjZ4Vq9hiINvzRIJ7JlsAVcQ=="],
   "katalog-manik-suku.json": [290062,"R2LrWjm2g1s0uATLEJ+t7qtzeTbH+Vm7LQJzNN/yzA/rFFlhl4kryt0gKoGwpn7aUgO75cXB1ndk+pLuUCfWIA=="],
-  "katalog-manik-alat.json": [701455,"fKedsQOtesryO/Oerd6sOxREPcJBfzyE0einzBap5RQr5jCbLe4Zx2uwVyYV8MyQfAMCgGCMEasN1UDFHeYAcg=="],
+  "katalog-manik-alat.json": [701531,"MDRQeAZiSdIFY1fRC1haG+SbF4XaG1V74Z6ppHH+gfA4r0M7NrSjCBVIaYHx0pQZ7PMddtwSwFPI0UBf1OdYdg=="],
   "katalog-manik-panduan.json": [849567,"bAMy5OW4aF4esFxY4HCHfjBdWDDsUZoALBHmd5a1SFr/xC1n7SrW3lTW1nuKJXb1uvgyqHZWFZgx8Ckdn5NS9g=="],
   "katalog-manik-1.json": [1277717,"Eq99s7A91pQSpzT+S6Xov5wN4yPCg0cC7Y9E4SnAV7Z5kwHkJSMj1ObH4SNCF9rTzybznT1u5EmAqxjWuswiPw=="],
   "katalog-manik-2.json": [1289993,"mzNPZORrHx98wjMwS6X4ZYe+Zbt7U0Go/DngwixMHt5oyUOVnpWVj1jSwgj/MmykUFkWodC8iJXZLzX47+pTOw=="],
@@ -9583,7 +9583,7 @@ async function manikResponse(request,env,url){
     bytes.set(chunk.value,at);at+=chunk.value.length;
    }
   }finally{if(!done)await reader.cancel().catch(()=>{});reader.releaseLock()}
-  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='PVxUVjo9CEO2SdYsTrJKI/NSHd7prPKyyd5lu6tjM3OlX04+jbSGaTNT6WvYWHd0OKJJU/MqX42yqFqUN9f9Zw==')return compactError(503);
+  if(!done||btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',bytes))))!=='4sB2/7QrM1Sc1lSmu6jPcrjB7ry3nhq0trCaNOXZHaGz4n5fPKRpyVfO1fADBac6H8MISo39eGKM6Ym7ABekpw==')return compactError(503);
   const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const csp=source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
   const a=source.indexOf('<section class="section lab-intro"'),b=source.indexOf('<section class="section paper lab-order"');
