@@ -1921,7 +1921,7 @@ function readShapes(buffer){
  return {projections,id,inv,flags,vectors,exact:new Uint8Array(buffer,at+compact.length,12*count)}
 }
 const photoTools=[154016,"37c7QbNdIedOwBmwoTL9nY2S05px5v1R5GVqP7Mnry7e7IZ5PnC8oYwWVyomN7rrCLBBdrSYS0yPRVvWd+XH/A==",2000];
-const photoParts=[[325016,"GvPYPgAvLT1zeJTEz2vABBY6iKLYeMVSGn4DJQ64w5gXeh+kK7LM6IoJQfOji0NMwmgLCryxLfRbzF0w/BHTlA==",5000,5000,"objek-alat-2.bin"],[325016,"TBI5T5MzxHeU8Ex322GYczms/sG5aLu/mO06VpQ6395y0wSeR9Cf0cEggix/pk85afte0VvVqOAVwAc07cPkRQ==",5000,10000,"objek-alat-3.bin"]];
+const photoParts=[[325016,"GvPYPgAvLT1zeJTEz2vABBY6iKLYeMVSGn4DJQ64w5gXeh+kK7LM6IoJQfOji0NMwmgLCryxLfRbzF0w/BHTlA==",5000,5000,"objek-alat-2.bin"],[325016,"TBI5T5MzxHeU8Ex322GYczms/sG5aLu/mO06VpQ6395y0wSeR9Cf0cEggix/pk85afte0VvVqOAVwAc07cPkRQ==",5000,10000,"objek-alat-3.bin"],[65016,"aMyaDsc5ZNjwUnumbWj478TOP+dr69RInGs91YOqKarJjcGCqspftEE04pJHzPvfyblP3IyILfU3oLUsqELWLA==",1000,15000,"objek-alat-4.bin"]];
 const photoCount=photoTools[2]+photoParts.reduce((count,part)=>count+part[2],0);
 function appendTools(base,buffer,part=photoTools){
  const first=part===photoTools,start=first?3000:part[3],size=part[2],h=new DataView(buffer);
